@@ -19,6 +19,9 @@
     </div>
   </header>
   <main class="dashboard-main">
+    <div class="app-shell">
+      <%- include("partials/sidebar", { activeSection: "" }) %>
+      <div class="app-content">
     <p class="eyebrow">PANEL PRINCIPAL</p>
     <h1>Hola, <%= user.name %>.</h1>
     <p class="muted">Este es el punto de partida para organizar tu emprendimiento.</p>
@@ -39,6 +42,8 @@
       <article class="module-card"><span class="module-icon">▦</span><h3>Inventario</h3><p>Control de vinilos y materiales.</p><span class="module-state">Próximamente</span></article>
       <article class="module-card"><span class="module-icon">⇄</span><h3>Compras</h3><p>Proveedores y reposición de insumos.</p><span class="module-state">Próximamente</span></article>
       <article class="module-card"><span class="module-icon">$</span><h3>Finanzas</h3><p>Costos, ingresos y ganancias.</p><span class="module-state">Próximamente</span></article>
+    </div>
+      </div>
     </div>
   </main>
 </body>
