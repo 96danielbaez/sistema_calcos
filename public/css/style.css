@@ -671,4 +671,5 @@ body.delete-confirm-open{overflow:hidden}
 /* Precio por unidad destacado en violeta en la tabla de insumos */
 .insumos-group-table .insumo-unit-price{color:#8054c7!important}
 
-.insumos-group-table .insumo-unit-price-heading{background:#f0e9fb!important;color:#8054c7!important}
+.insumos-group-table .insumo-unit-price-heading{background:#f0e9fb!important;color:#8054c7!important;border-left:2px solid #c9cbd3!important;border-right:2px solid #c9cbd3!important}
+.insumos-group-table td.insumo-unit-price{border-left:2px solid #c9cbd3!important;border-right:2px solid #c9cbd3!important}
