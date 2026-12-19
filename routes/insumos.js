@@ -175,34 +175,40 @@ router.post("/extraer", async (req, res) => {
   }
 });
 
+async function actualizarPrecios() {
+  const insumos = await Insumo.find({ urlProveedor: { $exists: true, $ne: "" } }).sort({ nombre: 1 });
+  let actualizados = 0;
+  const fallidos = [];
+
+  for (const insumo of insumos) {
+    try {
+      const producto = await consultarProducto(insumo.urlProveedor);
+      insumo.precioTotal = producto.precio;
+      insumo.precio = producto.precio / insumo.cantidad;
+      await insumo.save();
+      actualizados++;
+    } catch (error) {
+      fallidos.push(insumo.nombre);
+      console.error("No se pudo actualizar el precio de", insumo.nombre, error.message);
+    }
+  }
+
+  return { total: insumos.length, actualizados, fallidos };
+}
+
 router.post("/actualizar", async (req, res, next) => {
   try {
-    const insumos = await Insumo.find({ urlProveedor: { $exists: true, $ne: "" } }).sort({ nombre: 1 });
-    if (!insumos.length) {
+    const resultado = await actualizarPrecios();
+    if (!resultado.total) {
       req.session.toast = { type: "error", message: "No hay insumos con una URL de proveedor guardada." };
       return res.redirect("/insumos");
     }
 
-    let actualizados = 0;
-    const fallidos = [];
-    for (const insumo of insumos) {
-      try {
-        const producto = await consultarProducto(insumo.urlProveedor);
-        insumo.precioTotal = producto.precio;
-        insumo.precio = producto.precio / insumo.cantidad;
-        await insumo.save();
-        actualizados++;
-      } catch (error) {
-        fallidos.push(insumo.nombre);
-        console.error("No se pudo actualizar el precio de", insumo.nombre, error.message);
-      }
-    }
-
-    const detalleFallidos = fallidos.length
-      ? " No se pudieron actualizar: " + fallidos.join(", ") + "."
+    const detalleFallidos = resultado.fallidos.length
+      ? " No se pudieron actualizar: " + resultado.fallidos.join(", ") + "."
       : "";
-    req.session.toast = actualizados
-      ? { type: "success", message: "Precios actualizados: " + actualizados + " de " + insumos.length + "." + detalleFallidos }
+    req.session.toast = resultado.actualizados
+      ? { type: "success", message: "Precios actualizados: " + resultado.actualizados + " de " + resultado.total + "." + detalleFallidos }
       : { type: "error", message: "No se pudo actualizar ningún precio." + detalleFallidos };
     res.redirect("/insumos");
   } catch (error) { next(error); }
@@ -248,4 +254,5 @@ router.post("/:id/eliminar", async (req, res, next) => {
     res.redirect("/insumos");
   } catch (e) { next(e); }
 });
+router.actualizarPrecios = actualizarPrecios;
 module.exports = router;
