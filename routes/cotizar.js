@@ -20,6 +20,22 @@ async function render(req, res, error = null, status = 200) {
   res.status(status).render("cotizar", { insumos, cotizaciones, error });
 }
 router.get("/", async (req, res, next) => { try { await render(req, res); } catch (e) { next(e); } });
+router.post("/:id/eliminar", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      req.session.toast = { type: "error", message: "La cotización seleccionada no es válida." };
+      return res.redirect("/cotizar");
+    }
+    const cotizacion = await Cotizacion.findByIdAndDelete(req.params.id);
+    if (!cotizacion) {
+      req.session.toast = { type: "error", message: "La cotización ya no existe o fue eliminada." };
+      return res.redirect("/cotizar");
+    }
+    req.session.toast = { type: "success", message: "Cotización #" + String(cotizacion.numero).padStart(5, "0") + " eliminada correctamente." };
+    return res.redirect("/cotizar");
+  } catch (e) { next(e); }
+});
+
 router.post("/", async (req, res, next) => {
   try {
     const cliente = String(req.body.cliente || "").trim();
