@@ -64,6 +64,9 @@
   }
 
   function closeModal() {
+    if (/^\/insumos\/[^/]+\/editar\/?$/.test(window.location.pathname)) {
+      window.history.replaceState(window.history.state, "", "/insumos/");
+    }
     modal.hidden = true;
     document.body.classList.remove("insumo-modal-open");
     previousFocus?.focus();
