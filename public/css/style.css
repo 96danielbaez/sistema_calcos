@@ -377,3 +377,48 @@ body.calendar-modal-open{overflow:hidden}
 @keyframes calendarModalIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.calendar-order-modal{padding:12px}.calendar-order-dialog{padding:19px;border-radius:15px}.calendar-order-modal-content{grid-template-columns:1fr}.calendar-order-detail:nth-child(4){grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.calendar-order-dialog{animation:none}}
+
+
+/* Prioridades simplificadas y pedidos finalizados */
+.order-card-high-priority{
+  border-left:4px solid #d97706;
+  background:#fffaf1;
+}
+.order-card-high-priority:hover{
+  background:#fff4df;
+  border-left-color:#b45309;
+  box-shadow:0 10px 26px #d9770626;
+}
+.priority-alta{
+  background:#fff0d6;
+  color:#9a4d08;
+  border:1px solid #f3d19a;
+}
+.priority-normal{
+  background:#f1f2f5;
+  color:#687184;
+}
+.order-card-delivered{
+  background:#f3f4f6;
+  border-left:4px solid #9ca3af;
+  filter:saturate(.45);
+}
+.order-card-delivered .order-card-heading h3,
+.order-card-delivered .order-card-description,
+.order-card-delivered .order-card-meta,
+.order-card-delivered .order-card-finance>strong{
+  color:#737b88;
+}
+.order-card-delivered .priority-badge,
+.order-card-delivered .order-status,
+.order-card-delivered .payment-badge{
+  background:#e5e7eb;
+  color:#687184;
+  border-color:#d1d5db;
+}
+.order-card-delivered:hover{
+  background:#eceff2;
+  border-left-color:#9ca3af;
+  box-shadow:0 8px 20px #37415112;
+}
+.order-card-delivered .order-number{color:#858c99!important}
