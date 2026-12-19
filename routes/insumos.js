@@ -97,11 +97,13 @@ function datos(body) {
   const precioTotal = Number(body.precioTotal);
   const unidadIngresada = String(body.unidad || "").trim();
   const unidad = categoria === "VINILO" ? "metros" : categoria === "ACCESORIO" ? "unidad" : unidadIngresada;
+  const anchoCm = categoria === "VINILO" && String(body.anchoCm || "").trim() !== "" ? Number(body.anchoCm) : null;
   return {
     nombre: String(body.nombre || "").trim(),
     categoria,
     cantidad,
     unidad,
+    anchoCm,
     precioTotal,
     precio: cantidad > 0 ? precioTotal / cantidad : NaN,
     proveedor: String(body.proveedor || "").trim(),
@@ -113,6 +115,7 @@ function validar(d) {
   if (!["VINILO", "ACCESORIO", "OTROS"].includes(d.categoria)) return "Seleccioná una categoría válida.";
   if (!Number.isFinite(d.cantidad) || d.cantidad <= 0) return "Ingresá una cantidad mayor a cero.";
   if (d.categoria === "ACCESORIO" && !Number.isInteger(d.cantidad)) return "La cantidad de accesorios debe ser un número entero.";
+  if (d.categoria === "VINILO" && (!Number.isInteger(d.anchoCm) || d.anchoCm < 1 || d.anchoCm > 1000)) return "Ingresá el ancho del vinilo en centímetros (por ejemplo, 51, 61 o 121).";
   if (!d.unidad || d.unidad.length > 30) return "Ingresá una unidad de medida válida.";
   if (!Number.isFinite(d.precioTotal) || d.precioTotal < 0 || !Number.isFinite(d.precio)) return "Ingresá un precio total válido.";
   if (d.proveedor.length > 120 || d.notas.length > 1000) return "Revisá la longitud de los campos.";
