@@ -42,7 +42,7 @@ router.post("/", async (req, res, next) => {
       if (!ids[i]) continue;
       if (!mongoose.isValidObjectId(ids[i])) return render(req, res, "Uno de los insumos seleccionados no es válido.", 400);
       const cantidad = numero(cantidades[i]);
-      if (!Number.isFinite(cantidad) || cantidad <= 0) return render(req, res, "Cada insumo seleccionado debe tener una cantidad mayor a cero.", 400);
+      if (!Number.isInteger(cantidad) || cantidad <= 0) return render(req, res, "La cantidad de cada insumo debe ser un número entero mayor a cero.", 400);
       const insumo = await Insumo.findById(ids[i]).lean();
       if (!insumo) return render(req, res, "Uno de los insumos ya no existe. Actualizá la página.", 400);
       const subtotal = cantidad * insumo.precio;
