@@ -10,6 +10,7 @@
 
   const money = value => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0);
   const number = value => new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(Number(value) || 0);
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 
   function updateInfo(line) {
     const select = line.querySelector('select[name="insumoId"]');
@@ -22,7 +23,7 @@
     }
     const d = option.dataset;
     const rows = [];
-    const add = (label, value) => rows.push('<div class="quote-info-row"><span>' + label + '</span><strong>' + value + '</strong></div>');
+    const add = (label, value) => rows.push('<div class="quote-info-row"><span>' + escapeHtml(label) + '</span><strong>' + escapeHtml(value) + '</strong></div>');
     if (d.categoria === "VINILO" && Number(d.anchoCm) > 0) {
       const area = Number(d.anchoCm) * 100;
       add("AUTOADHESIVO", "VINILO");
@@ -38,7 +39,7 @@
       add("PRECIO TOTAL", money(d.precioTotal));
     }
     if (d.proveedor) add("PROVEEDOR", d.proveedor);
-    panel.innerHTML = '<div class="quote-insumo-info-title">' + d.nombre + '</div>' + rows.join("");
+    panel.innerHTML = '<div class="quote-insumo-info-title">' + escapeHtml(d.nombre) + '</div>' + rows.join("");
   }
 
   function updateAllInfo() {
