@@ -8,7 +8,7 @@ const router = express.Router();
 const ESTADOS = ["Pendiente", "En curso", "Terminado", "Entregado", "Cancelado"];
 const ESTADOS_PAGO = ["No abonado", "Seña", "Abonado"];
 const MEDIOS_PAGO = ["Efectivo", "Transferencia"];
-const PRIORIDADES = ["Automática", "Baja", "Normal", "Alta", "Urgente"];
+const PRIORIDADES = ["Normal", "Alta"];
 
 router.use(requireAuth);
 
@@ -37,14 +37,8 @@ function diferenciaDias(fecha, hoy) {
   return Math.round((fechaEntrega - fechaActual) / 86400000);
 }
 
-function prioridadCalculada(pedido, hoy) {
-  if (pedido.prioridad && pedido.prioridad !== "Automática") return pedido.prioridad;
-  const dias = diferenciaDias(pedido.entregaEstimada, hoy);
-  if (dias === null) return "Normal";
-  if (dias <= 0) return "Urgente";
-  if (dias === 1) return "Alta";
-  if (dias <= 3) return "Normal";
-  return "Baja";
+function prioridadCalculada(pedido) {
+  return pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Alta" : "Normal";
 }
 
 function etiquetaEntrega(pedido, hoy) {
@@ -74,7 +68,7 @@ function datosFormulario(body) {
     medioPago: body.medioPago,
     estado,
     estadoPago,
-    prioridad: PRIORIDADES.includes(body.prioridad) ? body.prioridad : "Automática",
+    prioridad: PRIORIDADES.includes(body.prioridad) ? body.prioridad : (["Urgente", "Alta"].includes(body.prioridad) ? "Alta" : "Normal"),
     precio: precioIngresado,
     montoAbonado
   };
@@ -114,7 +108,7 @@ function valoresVista(pedido = {}) {
     medioPago: pedido.medioPago || "Efectivo",
     estado: pedido.estado === "Abonado" ? "Pendiente" : (pedido.estado || "Pendiente"),
     estadoPago: pedido.estadoPago || (pedido.estado === "Abonado" || (Number(pedido.precio || 0) > 0 && Number(pedido.montoAbonado || 0) >= Number(pedido.precio || 0)) ? "Abonado" : Number(pedido.montoAbonado || 0) > 0 ? "Seña" : "No abonado"),
-    prioridad: pedido.prioridad || "Automática",
+    prioridad: pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Alta" : "Normal",
     precio: pedido.precio ?? "",
     montoAbonado: (pedido.estadoPago === "Abonado" || pedido.estado === "Abonado") ? (pedido.precio ?? 0) : (pedido.montoAbonado ?? 0)
   };
@@ -129,7 +123,7 @@ function prepararPedido(pedido, hoy) {
   return {
     ...pedido,
     estado: estadoPedido,
-    prioridadCalculada: prioridadCalculada(pedido, hoy),
+    prioridadCalculada: prioridadCalculada(pedido),
     etiquetaEntrega: etiquetaEntrega(pedido, hoy),
     atrasado: activo && dias !== null && dias < 0,
     diasEntrega: dias,
@@ -145,10 +139,11 @@ router.get("/", async (req, res, next) => {
     const registros = await Pedido.find().lean();
     const hoy = hoyArgentina();
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
-    const prioridadPeso = { Urgente: 0, Alta: 1, Normal: 2, Baja: 3 };
+    const prioridadPeso = { Alta: 0, Normal: 1 };
     pedidos.sort((a, b) =>
-      Number(b.atrasado) - Number(a.atrasado) ||
+      Number(["Entregado", "Cancelado"].includes(a.estado)) - Number(["Entregado", "Cancelado"].includes(b.estado)) ||
       prioridadPeso[a.prioridadCalculada] - prioridadPeso[b.prioridadCalculada] ||
+      Number(b.atrasado) - Number(a.atrasado) ||
       (a.diasEntrega ?? 99999) - (b.diasEntrega ?? 99999) ||
       b.numero - a.numero
     );
