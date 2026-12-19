@@ -212,7 +212,12 @@ router.post("/extraer", async (req, res) => {
 });
 
 async function actualizarPrecios() {
-  const insumos = await Insumo.find({ urlProveedor: { $exists: true, $ne: "" } }).sort({ nombre: 1 });
+  const [todosLosInsumos, proveedoresInactivos] = await Promise.all([
+    Insumo.find({ urlProveedor: { $exists: true, $ne: "" } }).sort({ nombre: 1 }),
+    Proveedor.find({ activo: false }).select("nombre").lean()
+  ]);
+  const inactivos = new Set(proveedoresInactivos.map((p) => p.nombre.toLowerCase()));
+  const insumos = todosLosInsumos.filter((i) => !inactivos.has(String(i.proveedor || "").toLowerCase()));
   let actualizados = 0;
   const fallidos = [];
 
