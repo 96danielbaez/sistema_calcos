@@ -56,7 +56,6 @@ function etiquetaEntrega(pedido, hoy) {
 }
 
 function datosFormulario(body) {
-  const precio = body.precio === undefined || body.precio === "" ? NaN : Number(body.precio);
   const montoAbonadoIngresado = body.montoAbonado === undefined || body.montoAbonado === "" ? 0 : Number(body.montoAbonado);
   const estado = body.estado;
   const precioIngresado = body.precio === undefined || body.precio === "" ? NaN : Number(body.precio);
@@ -105,7 +104,7 @@ function valoresVista(pedido = {}) {
     estado: pedido.estado || "Pendiente",
     prioridad: pedido.prioridad || "Automática",
     precio: pedido.precio ?? "",
-    montoAbonado: pedido.montoAbonado ?? 0
+    montoAbonado: pedido.estado === "Abonado" ? (pedido.precio ?? 0) : (pedido.montoAbonado ?? 0)
   };
 }
 
