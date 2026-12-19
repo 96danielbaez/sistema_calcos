@@ -5,7 +5,8 @@ const Counter = require("../models/Counter");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
-const ESTADOS = ["Pendiente", "Abonado", "En curso", "Terminado", "Entregado", "Cancelado"];
+const ESTADOS = ["Pendiente", "En curso", "Terminado", "Entregado", "Cancelado"];
+const ESTADOS_PAGO = ["No abonado", "Seña", "Abonado"];
 const MEDIOS_PAGO = ["Efectivo", "Transferencia"];
 const PRIORIDADES = ["Automática", "Baja", "Normal", "Alta", "Urgente"];
 
@@ -58,8 +59,9 @@ function etiquetaEntrega(pedido, hoy) {
 function datosFormulario(body) {
   const montoAbonadoIngresado = body.montoAbonado === undefined || body.montoAbonado === "" ? 0 : Number(body.montoAbonado);
   const estado = body.estado;
+  const estadoPago = body.estadoPago;
   const precioIngresado = body.precio === undefined || body.precio === "" ? NaN : Number(body.precio);
-  const montoAbonado = estado === "Abonado" ? precioIngresado : montoAbonadoIngresado;
+  const montoAbonado = estadoPago === "Abonado" ? precioIngresado : estadoPago === "No abonado" ? 0 : montoAbonadoIngresado;
   return {
     fechaPedido: body.fechaPedido,
     entregaEstimada: body.entregaEstimada || null,
@@ -69,6 +71,7 @@ function datosFormulario(body) {
     informacionAdicional: String(body.informacionAdicional || "").trim(),
     medioPago: body.medioPago,
     estado,
+    estadoPago,
     prioridad: PRIORIDADES.includes(body.prioridad) ? body.prioridad : "Automática",
     precio: precioIngresado,
     montoAbonado
@@ -84,11 +87,13 @@ function validar(datos) {
   if (!datos.contacto || datos.contacto.length > 120) return "El contacto es obligatorio y no puede superar los 120 caracteres.";
   if (datos.informacionAdicional.length > 2000) return "La información adicional no puede superar los 2000 caracteres.";
   if (!MEDIOS_PAGO.includes(datos.medioPago)) return "Seleccioná un medio de pago válido.";
-  if (!ESTADOS.includes(datos.estado)) return "Seleccioná un estado válido.";
+  if (!ESTADOS.includes(datos.estado)) return "Seleccioná un estado del pedido válido.";
+  if (!ESTADOS_PAGO.includes(datos.estadoPago)) return "Seleccioná un estado de pago válido.";
   if (!PRIORIDADES.includes(datos.prioridad)) return "Seleccioná una prioridad válida.";
   if (!Number.isFinite(datos.precio) || datos.precio < 0) return "Ingresá un precio válido igual o mayor a cero.";
   if (!Number.isFinite(datos.montoAbonado) || datos.montoAbonado < 0) return "Ingresá un importe abonado válido.";
   if (datos.montoAbonado > datos.precio) return "El importe abonado no puede superar el precio total.";
+  if (datos.estadoPago === "Seña" && (datos.montoAbonado <= 0 || datos.montoAbonado >= datos.precio)) return "La seña debe ser mayor a cero y menor que el precio total.";
   return null;
 }
 
@@ -101,27 +106,31 @@ function valoresVista(pedido = {}) {
     contacto: pedido.contacto || "",
     informacionAdicional: pedido.informacionAdicional || "",
     medioPago: pedido.medioPago || "Efectivo",
-    estado: pedido.estado || "Pendiente",
+    estado: pedido.estado === "Abonado" ? "Pendiente" : (pedido.estado || "Pendiente"),
+    estadoPago: pedido.estadoPago || (pedido.estado === "Abonado" || (Number(pedido.precio || 0) > 0 && Number(pedido.montoAbonado || 0) >= Number(pedido.precio || 0)) ? "Abonado" : Number(pedido.montoAbonado || 0) > 0 ? "Seña" : "No abonado"),
     prioridad: pedido.prioridad || "Automática",
     precio: pedido.precio ?? "",
-    montoAbonado: pedido.estado === "Abonado" ? (pedido.precio ?? 0) : (pedido.montoAbonado ?? 0)
+    montoAbonado: (pedido.estadoPago === "Abonado" || pedido.estado === "Abonado") ? (pedido.precio ?? 0) : (pedido.montoAbonado ?? 0)
   };
 }
 
 function prepararPedido(pedido, hoy) {
+  const estadoPedido = pedido.estado === "Abonado" ? "Pendiente" : pedido.estado;
   const precio = Number(pedido.precio || 0);
-  const abonado = pedido.estado === "Abonado" ? precio : Number(pedido.montoAbonado || 0);
+  const abonado = pedido.estadoPago === "Abonado" || pedido.estado === "Abonado" ? precio : Number(pedido.montoAbonado || 0);
   const dias = diferenciaDias(pedido.entregaEstimada, hoy);
-  const activo = !["Entregado", "Cancelado"].includes(pedido.estado);
+  const activo = !["Entregado", "Cancelado"].includes(estadoPedido);
   return {
     ...pedido,
+    estado: estadoPedido,
     prioridadCalculada: prioridadCalculada(pedido, hoy),
     etiquetaEntrega: etiquetaEntrega(pedido, hoy),
     atrasado: activo && dias !== null && dias < 0,
     diasEntrega: dias,
     montoAbonado: abonado,
+    estadoPago: pedido.estadoPago || (pedido.estado === "Abonado" || (precio > 0 && abonado >= precio) ? "Abonado" : abonado > 0 ? "Seña" : "No abonado"),
     saldoPendiente: Math.max(0, precio - abonado),
-    estadoPago: abonado <= 0 ? "Sin pagar" : abonado >= precio ? "Pagado" : "Señado"
+    etiquetaPago: abonado <= 0 ? "No abonado" : abonado >= precio ? "Abonado" : "Seña"
   };
 }
 
@@ -148,7 +157,7 @@ router.get("/", async (req, res, next) => {
       saldoTotal: pedidos.reduce((total, pedido) => total + pedido.saldoPendiente, 0)
     };
 
-    res.render("pedidos", { pedidos, resumen, estados: ESTADOS });
+    res.render("pedidos", { pedidos, resumen, estados: ESTADOS, estadosPago: ESTADOS_PAGO });
   } catch (error) {
     next(error);
   }
@@ -161,6 +170,7 @@ router.get("/nuevo", (req, res) => {
     pedido: valoresVista({ fechaPedido: new Date() }),
     error: null,
     estados: ESTADOS,
+    estadosPago: ESTADOS_PAGO,
     mediosPago: MEDIOS_PAGO,
     prioridades: PRIORIDADES
   });
@@ -173,7 +183,7 @@ router.post("/", async (req, res, next) => {
     if (errorValidacion) {
       return res.status(400).render("pedido-form", {
         titulo: "Nuevo pedido", accion: "/pedidos", pedido: valoresVista(datos),
-        error: errorValidacion, estados: ESTADOS, mediosPago: MEDIOS_PAGO, prioridades: PRIORIDADES
+        error: errorValidacion, estados: ESTADOS, estadosPago: ESTADOS_PAGO, mediosPago: MEDIOS_PAGO, prioridades: PRIORIDADES
       });
     }
 
@@ -223,6 +233,7 @@ router.post("/:id/editar", async (req, res, next) => {
         pedido: valoresVista(datos),
         error: errorValidacion,
         estados: ESTADOS,
+        estadosPago: ESTADOS_PAGO,
         mediosPago: MEDIOS_PAGO,
         prioridades: PRIORIDADES
       });
@@ -243,7 +254,6 @@ router.post("/:id/estado", async (req, res, next) => {
     const pedido = await Pedido.findById(req.params.id);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
     pedido.estado = req.body.estado;
-    if (req.body.estado === "Abonado") pedido.montoAbonado = pedido.precio;
     await pedido.save();
     res.redirect("/pedidos");
   } catch (error) {
