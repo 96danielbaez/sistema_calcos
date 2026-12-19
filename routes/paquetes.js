@@ -25,10 +25,10 @@ function validar(d) {
 }
 async function render(req, res, paquete = null, error = null, status = 200) {
   const paquetes = await Paquete.find().sort({ nombre: 1 }).lean();
-  res.status(status).render("paquetes", { paquetes, paquete: paquete || {}, error });
+  res.status(status).render("paquetes", { paquetes, paquete: paquete || {}, mostrarFormulario: paquete !== null, error });
 }
 router.get("/", async (req, res, next) => { try { await render(req, res); } catch (e) { next(e); } });
-router.get("/nuevo", (req, res, next) => render(req, res).catch(next));
+router.get("/nuevo", (req, res, next) => render(req, res, {}).catch(next));
 router.post("/", async (req, res, next) => {
   try {
     const d = datos(req.body), error = validar(d);
