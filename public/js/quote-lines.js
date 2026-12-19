@@ -1,136 +1,77 @@
 (() => {
-  const list = document.getElementById("quote-lines");
-  const template = document.getElementById("quote-line-template");
-  const addButton = document.getElementById("add-quote-line");
-  const resetButton = document.getElementById("reset-quote-lines");
-  const count = document.getElementById("quote-line-count");
-  if (!list || !template || !addButton || !resetButton || !count) return;
+  const root = document.getElementById("cut-calculator");
+  if (!root) return;
 
-  const maxLines = 8;
+  const money = value => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number.isFinite(value) ? value : 0);
+  const number = value => new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(value);
+  const readNumber = id => {
+    const value = Number(document.getElementById(id).value);
+    return Number.isFinite(value) && value > 0 ? value : 0;
+  };
 
-  const money = value => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0);
-  const number = value => new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(Number(value) || 0);
-  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-
-  function updateInfo(line) {
-    const select = line.querySelector('select[name="insumoId"]');
-    const panel = line.querySelector("[data-insumo-info]");
-    const option = select?.selectedOptions?.[0];
-    if (!panel) return;
-    if (!option || !option.value) {
-      panel.innerHTML = '<div class="quote-insumo-info-empty">Seleccioná un insumo para ver sus datos.</div>';
-      return;
-    }
+  function materialData(selectId) {
+    const option = document.getElementById(selectId).selectedOptions[0];
+    if (!option || !option.value) return null;
     const d = option.dataset;
-    const rows = [];
-    const add = (label, value) => rows.push('<div class="quote-info-row"><span>' + escapeHtml(label) + '</span><strong>' + escapeHtml(value) + '</strong></div>');
-    if (d.categoria === "VINILO" && Number(d.anchoCm) > 0) {
-      const area = Number(d.anchoCm) * 100;
-      add("AUTOADHESIVO", "VINILO");
-      add("ANCHO", number(d.anchoCm) + " cm");
-      add("CANTIDAD CM2", number(area) + " cm²");
-      add("COSTO VINILO", money(d.precio));
-      add("COSTO * CM2", money(Number(d.precio) / area));
-    } else {
-      add("CATEGORÍA", d.categoria || "OTROS");
-      add("UNIDAD", d.unidad || "—");
-      add("PRECIO POR UNIDAD", money(d.precio));
-      add("CANTIDAD DE COMPRA", number(d.cantidadCompra) + " " + (d.unidad || ""));
-      add("PRECIO TOTAL", money(d.precioTotal));
+    const width = Number(d.ancho);
+    const quantity = Number(d.cantidad);
+    const unitPrice = Number(d.precio);
+    const totalPrice = Number(d.precioTotal);
+    if (!(width > 0) || !(quantity > 0) || !(unitPrice >= 0)) {
+      return { name: d.nombre, valid: false, reason: "Este insumo no tiene un ancho registrado. Editalo en Insumos y materiales para poder calcular el costo por cm²." };
     }
-    if (d.proveedor) add("PROVEEDOR", d.proveedor);
-    panel.innerHTML = '<div class="quote-insumo-info-title">' + escapeHtml(d.nombre) + '</div>' + rows.join("");
+    const availableArea = width * 100 * quantity;
+    const costPerCm2 = availableArea > 0 ? totalPrice / availableArea : 0;
+    return { name: d.nombre, valid: true, width, quantity, unitPrice, totalPrice, availableArea, costPerCm2 };
   }
 
-  function updateAllInfo() {
-    list.querySelectorAll("[data-quote-line]").forEach(updateInfo);
-  }
-
-  function updateControls() {
-    const total = list.querySelectorAll("[data-quote-line]").length;
-    addButton.disabled = total >= maxLines;
-    count.textContent = total + " de " + maxLines + " insumos";
-    list.querySelectorAll(".quote-line-duplicate").forEach(button => {
-      button.disabled = total >= maxLines;
-      button.title = total >= maxLines ? "Máximo de 8 insumos" : "Duplicar";
-    });
-  }
-
-  function renumber() {
-    [...list.querySelectorAll("[data-quote-line]")].forEach((line, index) => {
-      const select = line.querySelector('select[name="insumoId"]');
-      const quantity = line.querySelector('input[name="cantidad"]');
-      const selectLabel = line.querySelector('label[for^="insumo-"]');
-      const quantityLabel = line.querySelector('label[for^="cantidad-"]');
-      select.id = "insumo-" + index;
-      quantity.id = "cantidad-" + index;
-      selectLabel.htmlFor = select.id;
-      selectLabel.textContent = "Insumo " + (index + 1);
-      quantityLabel.htmlFor = quantity.id;
-    });
-    updateControls();
-    updateAllInfo();
-  }
-
-  function createLine(index) {
-    const html = template.innerHTML
-      .replaceAll("__INDEX__", String(index))
-      .replaceAll("__NUMBER__", String(index + 1));
-    const wrapper = document.createElement("div");
-    wrapper.innerHTML = html.trim();
-    return wrapper.firstElementChild;
-  }
-
-  list.addEventListener("change", event => {
-    if (event.target.matches('select[name="insumoId"]')) updateInfo(event.target.closest("[data-quote-line]"));
-  });
-
-  addButton.addEventListener("click", () => {
-    const total = list.querySelectorAll("[data-quote-line]").length;
-    if (total >= maxLines) return;
-    list.appendChild(createLine(total));
-    renumber();
-    list.lastElementChild?.querySelector("select")?.focus();
-  });
-
-  list.addEventListener("click", event => {
-    const duplicateButton = event.target.closest(".quote-line-duplicate");
-    if (duplicateButton) {
-      const total = list.querySelectorAll("[data-quote-line]").length;
-      if (total >= maxLines) return;
-      const source = duplicateButton.closest("[data-quote-line]");
-      const copy = source.cloneNode(true);
-      source.after(copy);
-      renumber();
-      copy.querySelector("select")?.focus();
-      return;
+  function renderMaterial(type) {
+    const isVinyl = type === "vinyl";
+    const selectId = isVinyl ? "cut-vinyl" : "cut-transfer";
+    const detailsId = isVinyl ? "vinyl-details" : "transfer-details";
+    const data = materialData(selectId);
+    const panel = document.getElementById(detailsId);
+    if (!data) {
+      panel.innerHTML = '<p class="cut-empty">Seleccioná un ' + (isVinyl ? "vinilo" : "transfer") + ' para ver su superficie y costo por cm².</p>';
+      return null;
     }
-
-    const removeButton = event.target.closest(".quote-line-remove");
-    if (!removeButton) return;
-    const line = removeButton.closest("[data-quote-line]");
-    const rows = list.querySelectorAll("[data-quote-line]");
-    if (rows.length === 1) {
-      line.querySelector('select[name="insumoId"]').selectedIndex = 0;
-      line.querySelector('input[name="cantidad"]').value = "";
-      updateInfo(line);
-    } else {
-      line.remove();
+    if (!data.valid) {
+      panel.innerHTML = '<p class="cut-warning">' + data.reason + '</p>';
+      return data;
     }
-    renumber();
-  });
+    panel.innerHTML = '<div class="cut-material-stat"><span>Ancho del rollo</span><strong>' + number(data.width) + ' cm</strong></div>' +
+      '<div class="cut-material-stat"><span>Superficie comprada</span><strong>' + number(data.availableArea) + ' cm²</strong></div>' +
+      '<div class="cut-material-stat"><span>Precio de compra</span><strong>' + money(data.totalPrice) + '</strong></div>' +
+      '<div class="cut-material-rate"><span>Costo por cm²</span><strong>' + money(data.costPerCm2) + '</strong></div>';
+    return data;
+  }
 
-  resetButton.addEventListener("click", () => {
-    const rows = [...list.querySelectorAll("[data-quote-line]")];
-    rows.slice(1).forEach(row => row.remove());
-    const first = list.querySelector("[data-quote-line]");
-    if (first) {
-      first.querySelector("select").selectedIndex = 0;
-      first.querySelector('input[name="cantidad"]').value = "";
-      updateInfo(first);
-    }
-    renumber();
-  });
+  function calculate() {
+    const vinyl = renderMaterial("vinyl");
+    const transfer = renderMaterial("transfer");
+    const vinylArea = readNumber("vinyl-width") * readNumber("vinyl-height");
+    const transferArea = readNumber("transfer-width") * readNumber("transfer-height");
+    const vinylCost = vinyl?.valid ? vinylArea * vinyl.costPerCm2 : 0;
+    const transferCost = transfer?.valid ? transferArea * transfer.costPerCm2 : 0;
+    const fmtArea = area => area > 0 ? number(area) + " cm²" : "— cm²";
 
-  renumber();
+    document.getElementById("vinyl-area").textContent = fmtArea(vinylArea);
+    document.getElementById("transfer-area").textContent = fmtArea(transferArea);
+    document.getElementById("vinyl-cost").textContent = money(vinylCost);
+    document.getElementById("transfer-cost").textContent = money(transferCost);
+    document.getElementById("summary-vinyl-area").textContent = fmtArea(vinylArea);
+    document.getElementById("summary-transfer-area").textContent = fmtArea(transferArea);
+    document.getElementById("summary-vinyl-cost").textContent = money(vinylCost);
+    document.getElementById("summary-transfer-cost").textContent = money(transferCost);
+    document.getElementById("summary-total").textContent = money(vinylCost + transferCost);
+  }
+
+  root.addEventListener("input", calculate);
+  root.addEventListener("change", calculate);
+  document.getElementById("reset-cut-calculator").addEventListener("click", () => {
+    root.querySelectorAll("select").forEach(select => { select.selectedIndex = 0; });
+    root.querySelectorAll('input[type="number"]').forEach(input => { input.value = ""; });
+    calculate();
+  });
+  calculate();
 })();
