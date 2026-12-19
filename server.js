@@ -1,0 +1,85 @@
+require("dotenv").config();
+
+const express = require("express");
+const mongoose = require("mongoose");
+const session = require("express-session");
+const MongoStore = require("connect-mongo");
+const helmet = require("helmet");
+const { rateLimit } = require("express-rate-limit");
+const authRoutes = require("./routes/auth");
+const requireAuth = require("./middleware/requireAuth");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+if (!process.env.MONGODB_URI || !process.env.SESSION_SECRET) {
+  console.error("Faltan MONGODB_URI o SESSION_SECRET en el archivo .env");
+  process.exit(1);
+}
+
+if (process.env.SESSION_SECRET.length < 32) {
+  console.error("SESSION_SECRET debe tener al menos 32 caracteres.");
+  process.exit(1);
+}
+
+app.set("view engine", "ejs");
+app.set("views", "./views");
+app.disable("x-powered-by");
+app.use(helmet());
+app.use(express.urlencoded({ extended: false }));
+app.use(express.static("public"));
+
+app.use(session({
+  name: "sistema_calcos.sid",
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  store: MongoStore.create({
+    mongoUrl: process.env.MONGODB_URI,
+    collectionName: "sessions",
+    ttl: 60 * 60 * 8
+  }),
+  cookie: {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 1000 * 60 * 60 * 8
+  }
+}));
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: "Demasiados intentos. Esperá unos minutos y volvé a intentar."
+});
+
+app.use((req, res, next) => {
+  res.locals.currentUser = req.session.user || null;
+  next();
+});
+
+app.get("/", (req, res) => {
+  if (req.session.user) return res.redirect("/panel");
+  res.redirect("/login");
+});
+
+app.use("/", authRoutes(loginLimiter));
+
+app.get("/panel", requireAuth, (req, res) => {
+  res.render("dashboard", { user: req.session.user });
+});
+
+app.use((req, res) => {
+  res.status(404).send("Página no encontrada.");
+});
+
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => {
+    app.listen(PORT, () => console.log(`Sistema Calcos disponible en http://localhost:${PORT}`));
+  })
+  .catch((error) => {
+    console.error("No se pudo conectar con MongoDB:", error.message);
+    process.exit(1);
+  });
