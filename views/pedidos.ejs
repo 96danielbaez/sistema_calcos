@@ -113,12 +113,16 @@
                 </form>
                 <form action="/pedidos/<%= pedido._id %>/pago" method="POST" class="quick-payment-form" data-payment-form>
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                  <label class="sr-only" for="pago-<%= pedido._id %>">Estado del pago</label>
-                  <select id="pago-<%= pedido._id %>" name="estadoPago" aria-label="Estado del pago" data-payment-select>
-                    <% estadosPago.forEach((estadoPago) => { %><option value="<%= estadoPago %>" <%= pedido.estadoPago === estadoPago ? "selected" : "" %>><%= estadoPago %></option><% }) %>
-                  </select>
-                  <input class="quick-deposit-input" type="number" name="montoAbonado" min="0.01" step="0.01" placeholder="Importe seña" aria-label="Importe de la seña" value="<%= pedido.estadoPago === "Seña" ? pedido.montoAbonado : "" %>" data-deposit-input <%= pedido.estadoPago === "Seña" ? "" : "hidden" %>>
-                  <button class="quick-payment-submit" type="submit">Guardar pago</button>
+                  <input type="hidden" name="estadoPago" value="<%= pedido.estadoPago %>" data-payment-value>
+                  <div class="payment-choice-buttons" role="group" aria-label="Estado del pago">
+                    <button class="payment-choice payment-choice-paid <%= pedido.estadoPago === "Abonado" ? "is-active" : "" %>" type="button" data-payment-choice="Abonado">Abonado</button>
+                    <button class="payment-choice payment-choice-unpaid <%= pedido.estadoPago === "No abonado" ? "is-active" : "" %>" type="button" data-payment-choice="No abonado">No abonado</button>
+                    <button class="payment-choice payment-choice-partial <%= pedido.estadoPago === "Seña" ? "is-active" : "" %>" type="button" data-payment-choice="Seña">Seña</button>
+                  </div>
+                  <div class="deposit-entry" data-deposit-entry <%= pedido.estadoPago === "Seña" ? "" : "hidden" %>>
+                    <input class="quick-deposit-input" type="number" name="montoAbonado" min="0.01" step="0.01" placeholder="Importe de la seña" aria-label="Importe de la seña" value="<%= pedido.estadoPago === "Seña" ? pedido.montoAbonado : "" %>" data-deposit-input <%= pedido.estadoPago === "Seña" ? "" : "disabled" %>>
+                    <button class="quick-payment-confirm" type="submit" data-deposit-confirm>Guardar seña</button>
+                  </div>
                 </form>
                 <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
                 <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="delete-order-form">
