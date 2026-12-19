@@ -73,7 +73,7 @@
                   <td>
                     <div class="order-actions">
                       <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
-                      <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST">
+                      <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="delete-order-form">
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                         <button class="table-action delete-action" type="submit">Eliminar</button>
                       </form>
@@ -87,5 +87,6 @@
       <% } %>
     </section>
   </main>
+  <script src="/js/pedidos.js" defer></script>
 </body>
 </html>
