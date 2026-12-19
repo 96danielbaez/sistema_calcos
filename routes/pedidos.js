@@ -217,6 +217,10 @@ router.post("/", async (req, res, next) => {
       ? (datos.fechaEntregaReal ? new Date(datos.fechaEntregaReal) : new Date(`${hoyArgentina()}T00:00:00.000Z`))
       : null;
     await Pedido.create({ ...datos, fechaEntregaReal, numero: counter.seq });
+    req.session.toast = {
+      type: "success",
+      message: `Pedido #${String(counter.seq).padStart(5, "0")} creado correctamente.`
+    };
     res.redirect("/pedidos");
   } catch (error) {
     next(error);
@@ -266,6 +270,13 @@ router.post("/:id/editar", async (req, res, next) => {
       });
     }
 
+    const cambios = [];
+    if (pedido.prioridad !== datos.prioridad) cambios.push(`Prioridad: ${datos.prioridad}`);
+    if ((pedido.estado === "Abonado" ? "Pendiente" : pedido.estado) !== datos.estado) cambios.push(`Estado: ${datos.estado}`);
+    if ((pedido.estadoPago || "No abonado") !== datos.estadoPago) cambios.push(`Pago: ${datos.estadoPago}`);
+    if (Number(pedido.precio || 0) !== datos.precio || Number(pedido.montoAbonado || 0) !== datos.montoAbonado) cambios.push("Importes actualizados");
+    if (String(fechaInput(pedido.entregaEstimada)) !== String(fechaInput(datos.entregaEstimada))) cambios.push("Entrega estimada actualizada");
+
     const estabaEntregado = pedido.estado === "Entregado";
     let fechaEntregaReal = null;
     if (datos.estado === "Entregado") {
@@ -280,6 +291,12 @@ router.post("/:id/editar", async (req, res, next) => {
 
     Object.assign(pedido, datos, { fechaEntregaReal });
     await pedido.save();
+    req.session.toast = {
+      type: "success",
+      message: cambios.length
+        ? cambios.slice(0, 3).join(" · ")
+        : "Los cambios del pedido se guardaron correctamente."
+    };
     res.redirect("/pedidos");
   } catch (error) {
     next(error);
@@ -289,7 +306,12 @@ router.post("/:id/editar", async (req, res, next) => {
 router.post("/:id/eliminar", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
-    await Pedido.findByIdAndDelete(req.params.id);
+    const pedido = await Pedido.findByIdAndDelete(req.params.id);
+    if (!pedido) return res.status(404).send("Pedido no encontrado.");
+    req.session.toast = {
+      type: "success",
+      message: `Pedido #${String(pedido.numero).padStart(5, "0")} eliminado correctamente.`
+    };
     res.redirect("/pedidos");
   } catch (error) {
     next(error);
