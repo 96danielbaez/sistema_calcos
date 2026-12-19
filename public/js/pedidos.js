@@ -94,12 +94,76 @@ document.addEventListener("DOMContentLoaded", () => {
       date: card.dataset.delivery,
       number: card.dataset.orderNumber || "",
       client: card.dataset.orderClient || "",
+      description: card.dataset.orderDescription || "",
+      whatsapp: card.dataset.orderWhatsapp || "",
+      instagram: card.dataset.orderInstagram || "",
+      email: card.dataset.orderEmail || "",
+      created: card.dataset.orderCreated || "",
+      deliveryLabel: card.dataset.orderDeliveryLabel || "",
       status: card.dataset.status || "Pendiente",
-      url: card.dataset.orderUrl || card.getAttribute("href") || "",
+      payment: card.dataset.orderPayment || "",
+      method: card.dataset.orderMethod || "",
+      price: card.dataset.orderPrice || "",
+      paid: card.dataset.orderPaid || "",
+      balance: card.dataset.orderBalance || "",
+      priority: card.dataset.orderPriority || "",
       overdue: card.dataset.overdue === "true"
     }));
 
-  const today = new Date();
+
+  const modal = document.getElementById("calendar-order-modal");
+  const modalTitle = document.getElementById("calendar-order-modal-title");
+  const modalContent = document.getElementById("calendar-order-modal-content");
+
+  function addDetail(label, value) {
+    if (!value) return;
+    const item = document.createElement("div");
+    item.className = "calendar-order-detail";
+    const name = document.createElement("span");
+    name.className = "calendar-order-detail-label";
+    name.textContent = label;
+    const content = document.createElement("strong");
+    content.textContent = value;
+    item.append(name, content);
+    modalContent.appendChild(item);
+  }
+
+  function openOrderDetails(order) {
+    modalTitle.textContent = "#" + order.number + " · " + order.client;
+    modalContent.replaceChildren();
+    addDetail("Estado del pedido", order.status);
+    addDetail("Estado del pago", order.payment);
+    addDetail("Prioridad", order.priority);
+    addDetail("Descripción", order.description);
+    addDetail("WhatsApp", order.whatsapp);
+    addDetail("Instagram", order.instagram);
+    addDetail("Correo", order.email);
+    addDetail("Fecha del pedido", order.created);
+    addDetail("Entrega estimada", order.deliveryLabel + " · " + parseDate(order.date).toLocaleDateString("es-AR"));
+    addDetail("Medio de pago", order.method);
+    addDetail("Precio total", order.price);
+    addDetail("Monto abonado", order.paid);
+    if (order.balance && order.balance !== "$ 0,00" && order.balance !== "$ 0,00") {
+      addDetail("Saldo pendiente", order.balance);
+    }
+    modal.hidden = false;
+    document.body.classList.add("calendar-modal-open");
+    modal.querySelector("[data-modal-close]")?.focus();
+  }
+
+  function closeOrderDetails() {
+    modal.hidden = true;
+    document.body.classList.remove("calendar-modal-open");
+  }
+
+  modal?.querySelectorAll("[data-modal-close]").forEach((button) => {
+    button.addEventListener("click", closeOrderDetails);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal && !modal.hidden) closeOrderDetails();
+  });
+
+    const today = new Date();
   let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   let selectedDate = dateKey(today);
   const weekdays = ["L", "M", "X", "J", "V", "S", "D"];
@@ -133,9 +197,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     matches.forEach((order) => {
-      const link = document.createElement("a");
+      const link = document.createElement("button");
+      link.type = "button";
       link.className = "calendar-order-item";
-      link.href = order.url;
+      link.addEventListener("click", () => openOrderDetails(order));
       const title = document.createElement("span");
       title.className = "calendar-order-title";
       title.textContent = "#" + order.number + " · " + order.client;
