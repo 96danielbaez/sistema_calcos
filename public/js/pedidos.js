@@ -79,3 +79,155 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("delivery-calendar-grid");
+  const monthLabel = document.getElementById("calendar-month-label");
+  const selectedLabel = document.getElementById("calendar-selected-label");
+  const ordersList = document.getElementById("calendar-orders-list");
+  if (!grid || !monthLabel || !ordersList) return;
+
+  const orders = Array.from(document.querySelectorAll(".order-card[data-delivery]"))
+    .filter((card) => card.dataset.delivery && card.dataset.status !== "Cancelado")
+    .map((card) => ({
+      date: card.dataset.delivery,
+      number: card.dataset.orderNumber || "",
+      client: card.dataset.orderClient || "",
+      status: card.dataset.status || "Pendiente",
+      url: card.dataset.orderUrl || card.getAttribute("href") || "",
+      overdue: card.dataset.overdue === "true"
+    }));
+
+  const today = new Date();
+  let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  let selectedDate = dateKey(today);
+  const weekdays = ["L", "M", "X", "J", "V", "S", "D"];
+
+  function dateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return year + "-" + month + "-" + day;
+  }
+
+  function parseDate(key) {
+    const parts = key.split("-").map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  function renderSelectedOrders() {
+    const matches = orders.filter((order) => order.date === selectedDate)
+      .sort((a, b) => a.number.localeCompare(b.number));
+    selectedLabel.textContent = "Entregas · " + parseDate(selectedDate).toLocaleDateString("es-AR", {
+      day: "numeric", month: "long"
+    });
+    ordersList.replaceChildren();
+
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "calendar-empty";
+      empty.textContent = "No hay entregas programadas para este día.";
+      ordersList.appendChild(empty);
+      return;
+    }
+
+    matches.forEach((order) => {
+      const link = document.createElement("a");
+      link.className = "calendar-order-item";
+      link.href = order.url;
+      const title = document.createElement("span");
+      title.className = "calendar-order-title";
+      title.textContent = "#" + order.number + " · " + order.client;
+      const meta = document.createElement("span");
+      meta.className = "calendar-order-meta";
+      const status = document.createElement("span");
+      status.className = "calendar-order-status";
+      status.textContent = order.status;
+      if (order.status === "Terminado" || order.status === "Entregado") status.classList.add("status-done");
+      if (order.overdue) status.classList.add("status-overdue");
+      const action = document.createElement("span");
+      action.textContent = "Ver pedido ↗";
+      meta.append(status, action);
+      link.append(title, meta);
+      ordersList.appendChild(link);
+    });
+  }
+
+  function renderCalendar() {
+    monthLabel.textContent = displayedMonth.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
+    grid.replaceChildren();
+    weekdays.forEach((day) => {
+      const heading = document.createElement("span");
+      heading.className = "calendar-weekday";
+      heading.textContent = day;
+      grid.appendChild(heading);
+    });
+
+    const first = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), 1);
+    const offset = (first.getDay() + 6) % 7;
+    const daysInMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 0).getDate();
+
+    for (let i = 0; i < offset; i++) {
+      const blank = document.createElement("span");
+      blank.className = "calendar-day is-outside";
+      grid.appendChild(blank);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), day);
+      const key = dateKey(date);
+      const dayOrders = orders.filter((order) => order.date === key);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "calendar-day";
+      button.textContent = String(day);
+      button.setAttribute("aria-label", date.toLocaleDateString("es-AR", { dateStyle: "full" }) +
+        (dayOrders.length ? ", " + dayOrders.length + " entregas" : ""));
+      if (key === dateKey(today)) button.classList.add("is-today");
+      if (key === selectedDate) button.classList.add("is-selected");
+
+      if (dayOrders.length) {
+        const dots = document.createElement("span");
+        dots.className = "calendar-day-dots";
+        const types = new Set(dayOrders.map((order) => {
+          if (order.overdue) return "dot-overdue";
+          return ["Terminado", "Entregado"].includes(order.status) ? "dot-done" : "dot-pending";
+        }));
+        Array.from(types).slice(0, 3).forEach((type) => {
+          const dot = document.createElement("i");
+          dot.className = type;
+          dots.appendChild(dot);
+        });
+        button.appendChild(dots);
+      } else {
+        const spacer = document.createElement("span");
+        spacer.className = "calendar-day-dots";
+        button.appendChild(spacer);
+      }
+
+      button.addEventListener("click", () => {
+        selectedDate = key;
+        renderCalendar();
+        renderSelectedOrders();
+      });
+      grid.appendChild(button);
+    }
+  }
+
+  document.getElementById("calendar-prev")?.addEventListener("click", () => {
+    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
+    selectedDate = dateKey(displayedMonth);
+    renderCalendar();
+    renderSelectedOrders();
+  });
+  document.getElementById("calendar-next")?.addEventListener("click", () => {
+    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
+    selectedDate = dateKey(displayedMonth);
+    renderCalendar();
+    renderSelectedOrders();
+  });
+
+  renderCalendar();
+  renderSelectedOrders();
+});
