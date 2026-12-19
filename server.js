@@ -13,6 +13,7 @@ const requireAuth = require("./middleware/requireAuth");
 const csrfProtection = require("./middleware/csrfProtection");
 const pedidosRoutes = require("./routes/pedidos");
 const insumosRoutes = require("./routes/insumos");
+const proveedoresRoutes = require("./routes/proveedores");
 const paquetesRoutes = require("./routes/paquetes");
 const cotizarRoutes = require("./routes/cotizar");
 
@@ -112,6 +113,7 @@ app.get("/panel", requireAuth, (req, res) => {
 
 app.use("/pedidos", pedidosRoutes);
 app.use("/insumos", insumosRoutes);
+app.use("/proveedores", proveedoresRoutes);
 app.use("/paquetes", paquetesRoutes);
 app.use("/cotizar", cotizarRoutes);
 
