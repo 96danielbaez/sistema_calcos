@@ -84,6 +84,14 @@ const loginLimiter = rateLimit({
 
 app.use((req, res, next) => {
   res.locals.currentUser = req.session.user || null;
+  res.locals.toast = null;
+
+  // Las notificaciones se muestran una sola vez después de una redirección.
+  if (req.method === "GET" && req.session.toast) {
+    res.locals.toast = req.session.toast;
+    delete req.session.toast;
+  }
+
   next();
 });
 
