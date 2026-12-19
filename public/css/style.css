@@ -737,13 +737,13 @@ body.insumo-modal-open{overflow:hidden}
 /* Entrada visible de los modales de paquetes e insumos */
 .paquete-modal-backdrop,
 .insumo-modal-backdrop{
-  animation: modal-overlay-enter .42s ease-out both !important;
+  animation: modal-overlay-enter .25s ease-out both !important;
 }
 .paquete-modal-dialog,
 .insumo-modal-dialog{
   transform-origin: center center;
   will-change: transform, opacity;
-  animation: modal-window-enter .62s cubic-bezier(.18,.89,.32,1.28) both !important;
+  animation: modal-window-enter .38s cubic-bezier(.18,.89,.32,1.28) both !important;
 }
 @keyframes modal-overlay-enter{
   from{opacity:0;backdrop-filter:blur(0)}
