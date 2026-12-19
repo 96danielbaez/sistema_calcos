@@ -37,8 +37,8 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .user-label{font-size:13px;color:#687184}
 .logout-button{border:1px solid #e2e5eb;background:white;padding:9px 13px;border-radius:8px;color:#4b5565;cursor:pointer;font-size:12px}
 .dashboard-main{width:min(1100px,90%);margin:54px auto}
-.dashboard-main>.eyebrow{margin:0 0 10px}
-.dashboard-main>h1{font-size:34px;margin:0 0 8px}
+.dashboard-main .app-content>.eyebrow{margin:0 0 10px}
+.dashboard-main .app-content>h1{font-size:34px;margin:0 0 8px}
 .welcome-panel{margin-top:34px;padding:34px 38px;border-radius:18px;background:linear-gradient(110deg,#751724,#6d3cc7);color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
 .panel-kicker{font-size:10px;letter-spacing:1.5px;color:#f1bfc5;font-weight:700}
 .welcome-panel h2{font-size:27px;margin:13px 0 8px}
@@ -63,7 +63,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .orders-main{margin-top:44px}
 .page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
 .page-heading .eyebrow{margin:0 0 10px}
-.page-heading h1,.order-form-main>h1{font-size:34px;margin:0 0 8px}
+.page-heading h1,.order-form-main .app-content>h1{font-size:34px;margin:0 0 8px}
 .page-heading .muted{margin:0}
 .new-order-button{margin:0;text-decoration:none;gap:10px;white-space:nowrap}
 .orders-panel,.order-form-panel{background:#fff;border:1px solid #e9ebf0;border-radius:16px;overflow:hidden}
