@@ -209,3 +209,8 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .orders-balance-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 19px;margin:0 0 18px;background:#fff;border:1px solid #e9ebf0;border-radius:12px;color:#687184;font-size:12px}
 .orders-balance-summary strong{font:800 16px Manrope,sans-serif;color:#252d3d}
 @media(max-width:480px){.orders-balance-summary{align-items:flex-start;flex-direction:column;gap:5px}}
+
+.quick-status-form{display:flex;align-items:center;gap:6px}
+.quick-status-form select{max-width:130px;min-width:112px}
+.quick-status-submit{border:0;border-radius:7px;background:#fff0f1;color:#a92332;padding:8px 9px;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.quick-status-submit:hover{background:#f9dfe2}
