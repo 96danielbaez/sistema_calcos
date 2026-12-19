@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const matchesFilter =
         activeFilter === "Todos" ||
         status === activeFilter ||
+        (activeFilter === "Urgentes" && ["Urgente", "Alta"].includes(card.dataset.priority)) ||
         (activeFilter === "Atrasados" && card.dataset.overdue === "true") ||
         (activeFilter === "Finalizados" && ["Entregado", "Cancelado"].includes(status));
       const matchesSearch = (card.dataset.search || "").includes(query);
