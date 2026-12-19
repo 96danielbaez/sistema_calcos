@@ -11,7 +11,7 @@
 <div class="form-grid form-grid-three">
 <div class="field-group"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" maxlength="120" required value="<%= insumo.nombre || '' %>" placeholder="Vinilo holográfico"></div>
 <div class="field-group"><label for="categoria">Categoría *</label><select id="categoria" name="categoria" required><option value="VINILO" <%= insumo.categoria === "VINILO" ? "selected" : "" %>>VINILO</option><option value="ACCESORIO" <%= insumo.categoria === "ACCESORIO" ? "selected" : "" %>>ACCESORIO</option><option value="OTROS" <%= !["VINILO","ACCESORIO"].includes(insumo.categoria) ? "selected" : "" %>>OTROS</option></select></div>
-<div class="field-group" id="unidad-field"><label for="unidad">Unidad de medida *</label><input id="unidad" name="unidad" maxlength="30" required value="<%= insumo.unidad || '' %>" placeholder="Ej. paquete, litro, caja"></div>
+<div class="field-group" id="unidad-field"><label for="unidad">Unidad de medida *</label><input id="unidad" name="unidad" maxlength="30" required <%= ["VINILO", "ACCESORIO"].includes(insumo.categoria) ? "readonly" : "" %> value="<%= insumo.unidad || (insumo.categoria === "VINILO" ? "metros" : insumo.categoria === "ACCESORIO" ? "unidad" : "") %>" placeholder="Ej. paquete, litro, caja"></div>
 <div class="field-group"><label for="cantidad">Cantidad *</label><input id="cantidad" name="cantidad" type="number" min="0.01" step="any" required value="<%= insumo.cantidad ?? 1 %>" placeholder="Ej. 30"></div>
 <div class="field-group"><label for="precioTotal">Precio total de compra (ARS) *</label><input id="precioTotal" name="precioTotal" type="number" min="0" step="0.01" required value="<%= insumo.precioTotal ?? insumo.precio ?? '' %>"></div>
 <div class="field-group"><label for="precioUnitarioPreview">Precio por unidad (calculado)</label><input id="precioUnitarioPreview" type="text" readonly value="<%= insumo.precio != null ? new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(insumo.precio) : "" %>"></div>
@@ -37,13 +37,13 @@
   const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 });
   function updateCategory() {
     if (category.value === "VINILO") {
-      unit.value = "metros"; unit.readOnly = true; unitField.hidden = false;
+      unit.value = "metros"; unit.setAttribute("readonly", "readonly"); unitField.hidden = false;
       quantity.step = "any"; quantity.min = "0.01";
     } else if (category.value === "ACCESORIO") {
-      unit.value = "unidad"; unit.readOnly = true; unitField.hidden = false;
+      unit.value = "unidad"; unit.setAttribute("readonly", "readonly"); unitField.hidden = false;
       quantity.step = "1"; quantity.min = "1";
     } else {
-      unit.readOnly = false; unitField.hidden = false;
+      unit.removeAttribute("readonly"); unitField.hidden = false;
       unit.placeholder = "Ej. paquete, litro, caja";
       quantity.step = "any"; quantity.min = "0.01";
     }
