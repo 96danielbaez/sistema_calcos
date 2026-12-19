@@ -604,7 +604,7 @@ body.delete-confirm-open{overflow:hidden}
 .insumos-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .insumos-heading-actions form{display:flex;align-items:center;margin:0}
 .insumos-heading-actions .primary-button,
-.insumos-heading-actions .secondary-button{display:inline-flex;align-items:center;justify-content:center;height:46px;min-height:46px;margin:0;padding:0 16px;box-sizing:border-box;line-height:1;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.insumos-heading-actions .secondary-button{display:inline-flex;align-items:center;justify-content:center;height:54px;min-height:54px;margin:0;padding:0 22px;box-sizing:border-box;line-height:1;border-radius:11px;font-size:14px;font-weight:700;white-space:nowrap}
 .insumos-heading-actions .primary-button{gap:10px}
 .insumos-heading-actions .secondary-button{border:1px solid #e3d9f1;background:#fff;color:#6d3cc7;cursor:pointer}
 .insumos-heading-actions .secondary-button:hover{background:#f5f0fc}
