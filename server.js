@@ -3,6 +3,7 @@ require("dotenv").config();
 const dns = require("node:dns");
 const express = require("express");
 const mongoose = require("mongoose");
+const cron = require("node-cron");
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
 const helmet = require("helmet");
@@ -131,6 +132,17 @@ app.use((error, req, res, next) => {
 
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => {
+    cron.schedule("0 0 * * *", async () => {
+      console.log("[Precios] Iniciando actualización automática diaria.");
+      try {
+        const resultado = await insumosRoutes.actualizarPrecios();
+        console.log("[Precios] Actualización automática finalizada:", resultado);
+      } catch (error) {
+        console.error("[Precios] Falló la actualización automática:", error);
+      }
+    }, { timezone: "America/Argentina/Buenos_Aires" });
+
+    console.log("Actualización automática de precios programada todos los días a las 00:00 (Argentina).");
     app.listen(PORT, () => console.log(`Sistema Calcos disponible en http://localhost:${PORT}`));
   })
   .catch((error) => {
