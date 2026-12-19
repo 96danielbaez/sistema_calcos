@@ -38,6 +38,22 @@ router.post("/", async (req, res, next) => {
     res.redirect("/paquetes");
   } catch (e) { next(e); }
 });
+router.get("/:id/duplicar", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Paquete no encontrado.");
+    const original = await Paquete.findById(req.params.id).lean();
+    if (!original) return res.status(404).send("Paquete no encontrado.");
+
+    const copia = {
+      nombre: `Copia de ${original.nombre}`.slice(0, 140),
+      descripcion: original.descripcion || "",
+      unidades: original.unidades ?? null,
+      caracteristicas: original.caracteristicas || "",
+      precio: original.precio
+    };
+    await render(req, res, copia);
+  } catch (e) { next(e); }
+});
 router.get("/:id/editar", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Paquete no encontrado.");
