@@ -35,6 +35,7 @@
       <article class="summary-card"><span>EN PRODUCCIÓN</span><strong><%= resumen.enCurso %></strong><small>Trabajos en curso</small></article>
       <article class="summary-card"><span>POR ENTREGAR</span><strong><%= resumen.porEntregar %></strong><small>Terminados</small></article>
       <article class="summary-card summary-danger"><span>ATRASADOS</span><strong><%= resumen.atrasados %></strong><small>Fecha de entrega vencida</small></article>
+      <article class="summary-card summary-success"><span>FINALIZADOS</span><strong><%= resumen.finalizados %></strong><small>Entregados o cancelados</small></article>
     </section>
 
     <div class="orders-balance-summary">Saldo pendiente de cobro: <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumen.saldoTotal) %></strong></div>
@@ -124,11 +125,13 @@
                     <button class="quick-payment-confirm" type="submit" data-deposit-confirm>Guardar seña</button>
                   </div>
                 </form>
-                <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
-                <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="delete-order-form">
-                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                  <button class="table-action delete-action" type="submit">Eliminar</button>
-                </form>
+                <div class="order-card-edit-delete">
+                  <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
+                  <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="delete-order-form">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="table-action delete-action" type="submit">Eliminar</button>
+                  </form>
+                </div>
               </div>
             </article>
           <% }) %>
