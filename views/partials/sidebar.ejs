@@ -1,6 +1,6 @@
 <aside class="module-sidebar" aria-label="Navegación principal">
   <p class="module-sidebar-label">MENÚ PRINCIPAL</p>
-  <nav class="module-sidebar-nav" data-sidebar-nav>
+  <nav class="module-sidebar-nav" data-sidebar-nav data-menu-list>
     <% (menuItems || []).forEach((item) => { %>
       <a class="module-nav-link <%= activeSection === item.id ? 'is-active' : '' %>" href="<%= item.href %>" data-menu-id="<%= item.id %>" <%= activeSection === item.id ? 'aria-current="page"' : '' %>>
         <span class="module-nav-icon"><%= item.icon %></span><span><%= item.label %></span>
@@ -8,7 +8,7 @@
       </a>
     <% }); %>
   </nav>
-  <div class="module-sidebar-editor" data-sidebar-editor data-csrf="<%= csrfToken %>">
+  <div class="module-sidebar-editor" data-sidebar-editor data-menu-editor data-csrf="<%= csrfToken %>">
     <button class="module-menu-edit" type="button" data-menu-edit>↕ Organizar menú</button>
     <div class="module-menu-edit-actions">
       <button class="module-menu-save" type="button" data-menu-save hidden>Guardar posición</button>
