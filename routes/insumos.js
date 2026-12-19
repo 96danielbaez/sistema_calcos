@@ -306,12 +306,84 @@ async function consultarProducto(rawUrl, anchoCm = null) {
 
 router.post("/grupos", async (req, res, next) => {
   try {
-    const nombre = String(req.body.nombre || "").trim().replace(/\\s+/g, " ");
+    const nombre = String(req.body.nombre || "").trim().replace(/\s+/g, " ");
     if (!nombre || nombre.length > 80) {
       req.session.toast = { type: "error", message: "El nombre del grupo debe tener entre 1 y 80 caracteres." };
       return res.redirect("/insumos");
     }
-    const existe = await GrupoInsumo.findOne({ nombre: new RegExp("^" + nombre.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\router.post("/extraer", async (req, res) => {") + "$", "i") });
+    const existentes = await GrupoInsumo.find().select("nombre").lean();
+    if (existentes.some((g) => g.nombre.toLowerCase() === nombre.toLowerCase())) {
+      req.session.toast = { type: "error", message: "Ya existe un grupo con ese nombre." };
+      return res.redirect("/insumos");
+    }
+    const ultimo = await GrupoInsumo.findOne().sort({ orden: -1 }).select("orden").lean();
+    await GrupoInsumo.create({ nombre, orden: (ultimo?.orden || 0) + 1 });
+    req.session.toast = { type: "success", message: "Grupo creado. Arrastrá insumos para organizarlos." };
+    res.redirect("/insumos");
+  } catch (e) { next(e); }
+});
+
+router.post("/grupos/:id/renombrar", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Grupo no encontrado.");
+    const nombre = String(req.body.nombre || "").trim().replace(/\s+/g, " ");
+    if (!nombre || nombre.length > 80) {
+      req.session.toast = { type: "error", message: "Ingresá un nombre válido para el grupo." };
+      return res.redirect("/insumos");
+    }
+    const existentes = await GrupoInsumo.find({ _id: { $ne: req.params.id } }).select("nombre").lean();
+    if (existentes.some((g) => g.nombre.toLowerCase() === nombre.toLowerCase())) {
+      req.session.toast = { type: "error", message: "Ya existe otro grupo con ese nombre." };
+      return res.redirect("/insumos");
+    }
+    const grupo = await GrupoInsumo.findById(req.params.id);
+    if (!grupo) return res.status(404).send("Grupo no encontrado.");
+    const anterior = grupo.nombre;
+    grupo.nombre = nombre;
+    await grupo.save();
+    await Insumo.updateMany({ grupo: anterior }, { $set: { grupo: nombre } });
+    req.session.toast = { type: "success", message: "Grupo renombrado correctamente." };
+    res.redirect("/insumos");
+  } catch (e) { next(e); }
+});
+
+router.post("/grupos/:id/eliminar", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Grupo no encontrado.");
+    const grupo = await GrupoInsumo.findByIdAndDelete(req.params.id);
+    if (!grupo) return res.status(404).send("Grupo no encontrado.");
+    await Insumo.updateMany({ grupo: grupo.nombre }, { $set: { grupo: "", orden: 0 } });
+    req.session.toast = { type: "success", message: "Grupo eliminado. Sus insumos quedaron en «Sin organizar»." };
+    res.redirect("/insumos");
+  } catch (e) { next(e); }
+});
+
+router.post("/organizacion", async (req, res) => {
+  try {
+    const items = JSON.parse(String(req.body.orden || "[]"));
+    if (!Array.isArray(items) || items.length > 2000) return res.status(400).json({ error: "Orden inválido." });
+    const grupos = await GrupoInsumo.find().select("nombre").lean();
+    const nombres = new Set(grupos.map((g) => g.nombre));
+    const ids = items.map((item) => String(item.id || ""));
+    if (new Set(ids).size !== ids.length || items.some((item) =>
+      !mongoose.isValidObjectId(item.id) ||
+      !(item.grupo === "" || nombres.has(String(item.grupo))) ||
+      !Number.isInteger(Number(item.orden)) || Number(item.orden) < 0
+    )) return res.status(400).json({ error: "La organización contiene datos inválidos." });
+    const operaciones = items.map((item) => ({
+      updateOne: {
+        filter: { _id: item.id },
+        update: { $set: { grupo: String(item.grupo), orden: Number(item.orden) } }
+      }
+    }));
+    if (operaciones.length) await Insumo.bulkWrite(operaciones, { ordered: false });
+    res.json({ ok: true });
+  } catch (error) {
+    res.status(400).json({ error: "No se pudo guardar el orden." });
+  }
+});
+
+router.post("/extraer", async (req, res) => {") + "$", "i") });
     if (existe) {
       req.session.toast = { type: "error", message: "Ya existe un grupo con ese nombre." };
       return res.redirect("/insumos");
