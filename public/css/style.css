@@ -609,3 +609,7 @@ body.delete-confirm-open{overflow:hidden}
 .insumos-heading-actions .secondary-button{border:1px solid #e3d9f1;background:#fff;color:#6d3cc7;cursor:pointer}
 .insumos-heading-actions .secondary-button:hover{background:#f5f0fc}
 @media(max-width:520px){.insumos-heading-actions{width:100%}.insumos-heading-actions form,.insumos-heading-actions>a{flex:1}.insumos-heading-actions button,.insumos-heading-actions>a{width:100%;justify-content:center}}
+
+
+/* Separación entre el listado de insumos y el acceso a proveedores */
+.provider-shortcut{margin-top:24px}
