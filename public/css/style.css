@@ -666,3 +666,7 @@ body.delete-confirm-open{overflow:hidden}
 /* Separación visual entre grupos de insumos */
 .insumos-group{margin-bottom:18px;padding-bottom:14px}
 .insumos-group:last-of-type{margin-bottom:0}
+
+
+/* Precio por unidad destacado en violeta en la tabla de insumos */
+.insumos-group-table .insumo-unit-price{color:#8054c7!important}
