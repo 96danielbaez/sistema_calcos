@@ -862,3 +862,21 @@ body.insumo-modal-open{overflow:hidden}
 .cut-reset{margin-top:14px;padding:7px 0;color:#81778f;font-size:11px;cursor:pointer}
 @media(max-width:850px){.cut-material-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.cut-material-card,.cut-total-panel{padding:16px}.cut-total-grid{grid-template-columns:1fr}.cut-total-grid .cut-grand-total{grid-column:auto}.cut-dimension-fields{gap:9px}}
+
+
+/* Calculadora de corte simplificada y configuración persistente */
+.cut-simple{max-width:850px;padding:22px;background:#fff;border:1px solid #e9ebf0;border-radius:15px}
+.cut-simple-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cut-simple .field-group{gap:7px}
+.cut-simple .field-group label{font-size:11px}
+.cut-simple .field-group select,.cut-simple .field-group input{width:100%;min-height:42px}
+.cut-simple-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px;padding-top:20px;border-top:1px solid #edf0f3}
+.cut-simple-dimension-group h3{margin:0 0 12px;color:#343044;font:700 13px Manrope,sans-serif}
+.cut-simple-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cut-simple-line{min-height:30px;margin:10px 0 0;color:#858092;font-size:10px;line-height:1.5}
+.cut-simple-total{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:19px;padding:17px 18px;border-radius:10px;background:#f5f0fb}
+.cut-simple-total span{color:#594276;font-size:12px;font-weight:700}
+.cut-simple-total strong{color:#7046a7;font:800 22px Manrope,sans-serif}
+.cut-simple-saved{margin:11px 0 0;color:#9299a5;font-size:10px}
+.cut-simple .cut-reset{margin-top:8px;padding:7px 0;color:#81778f;font-size:10px;cursor:pointer}
+@media(max-width:650px){.cut-simple{padding:16px}.cut-simple-materials,.cut-simple-dimensions{grid-template-columns:1fr;gap:15px}.cut-simple-total strong{font-size:19px}}
