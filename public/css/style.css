@@ -585,3 +585,16 @@ body.delete-confirm-open{overflow:hidden}
 @keyframes delete-confirm-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.delete-confirm-dialog{animation:none}.delete-confirm-submit{transition:none}}
 @media(max-width:480px){.delete-confirm-dialog{padding:26px 20px 20px}.delete-confirm-actions{flex-direction:column-reverse}.delete-confirm-actions button{width:100%}}
+
+
+/* Extracción de precio desde el proveedor en el formulario de insumos */
+.scrape-controls{display:flex;align-items:stretch;gap:8px}
+.scrape-controls input{flex:1;min-width:0}
+.scrape-controls .secondary-button{white-space:nowrap;padding:10px 13px}
+.scrape-url-field{grid-column:1/-1}
+#scrapeStatus{margin:0;min-height:15px}
+#scrapeStatus[data-state="success"]{color:#287447}
+#scrapeStatus[data-state="error"]{color:#b42332}
+#scrapeStatus[data-state="loading"]{color:#6d3cc7}
+.scrape-controls button:disabled{opacity:.65;cursor:wait}
+@media(max-width:520px){.scrape-controls{align-items:stretch;flex-direction:column}.scrape-controls .secondary-button{width:100%}}
