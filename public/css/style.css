@@ -205,3 +205,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
   .summary-card>span{font-size:9px}
   .order-filters{padding:11px 13px}
 }
+
+.orders-balance-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 19px;margin:0 0 18px;background:#fff;border:1px solid #e9ebf0;border-radius:12px;color:#687184;font-size:12px}
+.orders-balance-summary strong{font:800 16px Manrope,sans-serif;color:#252d3d}
+@media(max-width:480px){.orders-balance-summary{align-items:flex-start;flex-direction:column;gap:5px}}
