@@ -3,10 +3,10 @@
 <body class="dashboard-page"><%- include("partials/toast") %>
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link" href="/panel">Volver al panel</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "insumos" }) %><div class="app-content">
-<div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Insumos y materiales</h1><p class="muted">Cargá cantidades y precios totales de compra. El sistema calcula el precio por unidad.</p></div><div class="insumos-heading-actions"><form method="POST" action="/insumos/actualizar"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="secondary-button" type="submit">↻ Actualizar</button></form><a class="primary-button new-order-button" href="/insumos/nuevo">＋ Agregar insumo</a></div></div>
+<div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Insumos y materiales</h1><p class="muted">Cargá cantidades y precios totales de compra. El sistema calcula el precio por unidad.</p></div><div class="insumos-heading-actions"><form method="POST" action="/insumos/actualizar"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="secondary-button" type="submit">↻ Actualizar</button></form><button class="primary-button new-order-button" type="button" id="open-insumo-modal">＋ Agregar insumo</button></div></div>
 <% if (error) { %><div class="alert form-alert"><%= error %></div><% } %>
-<% if (mostrarFormulario) { %>
-<section class="order-form-panel module-edit-panel"><div class="form-section-title"><span>＋</span><div><h2><%= insumo._id ? "Editar insumo" : "Nuevo insumo" %></h2><p>Ingresá la cantidad comprada y el precio total de esa cantidad.</p></div></div>
+
+<div class="insumo-modal" id="insumo-modal" <%= mostrarFormulario ? "" : "hidden" %>><button class="insumo-modal-backdrop" type="button" data-close-insumo-modal aria-label="Cerrar ventana"></button><section class="insumo-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="insumo-modal-title"><div class="paquete-modal-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h2 id="insumo-modal-title"><%= insumo._id ? "Editar insumo" : "Nuevo insumo" %></h2><p>Ingresá la cantidad comprada y el precio total de esa cantidad.</p></div><button class="paquete-modal-close" type="button" data-close-insumo-modal aria-label="Cerrar">×</button></div><% if (error) { %><div class="alert form-alert"><%= error %></div><% } %><section class="order-form-panel module-edit-panel">
 <form class="order-form" method="POST" action="<%= insumo._id ? '/insumos/' + insumo._id + '/editar' : '/insumos' %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
 <div class="form-grid form-grid-three">
 <div class="field-group scrape-url-field"><label for="scrapeUrl">Extraer</label><div class="scrape-controls"><input id="scrapeUrl" name="urlProveedor" type="url" maxlength="500" value="<%= insumo.urlProveedor || '' %>" placeholder="Pegá el enlace del producto"><button class="secondary-button" id="applyScrape" type="button">Aplicar scrap</button></div><div class="field-group" id="scrape-width-field" hidden><label for="scrapeWidth">Variante ELEA</label><select id="scrapeWidth"><option value="61">61 cm</option><option value="122">122 cm</option></select><p class="field-help">Cada ancho se guarda como un insumo independiente.</p></div><p class="field-help" id="scrapeStatus" role="status" aria-live="polite">Se completarán el nombre y el precio normal publicado.</p></div>
@@ -19,8 +19,8 @@
 <div class="field-group"><label for="precioUnitarioPreview">Precio por unidad (calculado)</label><input id="precioUnitarioPreview" type="text" readonly value="<%= insumo.precio != null ? new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(insumo.precio) : "" %>"></div>
 <div class="field-group"><label for="proveedor">Proveedor habitual</label><select id="proveedor" name="proveedor"><option value="">Sin proveedor</option><% proveedores.forEach((p) => { %><option value="<%= p.nombre %>" <%= insumo.proveedor === p.nombre ? "selected" : "" %>><%= p.nombre %></option><% }) %><% if (insumo.proveedor && !proveedores.some((p) => p.nombre === insumo.proveedor)) { %><option value="<%= insumo.proveedor %>" selected><%= insumo.proveedor %> (anterior)</option><% } %></select><p class="field-help"><a href="/proveedores">Administrar proveedores</a></p></div>
 <div class="field-group"><label for="notas">Notas</label><input id="notas" name="notas" maxlength="1000" value="<%= insumo.notas || '' %>"></div>
-</div><div class="form-footer"><div class="form-footer-actions"><a class="secondary-button" href="/insumos">Cancelar</a><button class="primary-button save-order-button" type="submit">Guardar insumo</button></div></div></form></section>
-<% } %>
+</div><div class="form-footer"><div class="form-footer-actions"><button class="secondary-button" type="button" data-close-insumo-modal>Cancelar</button><button class="primary-button save-order-button" type="submit">Guardar insumo</button></div></div></form></section>
+<% } %></section></div>
 
 <section class="orders-panel"><div class="orders-panel-heading"><h2>Listado de insumos</h2><p><span id="insumos-visible-count"><%= insumos.length %></span> de <%= insumos.length %> materiales · Organizá tus grupos y arrastrá los materiales.</p><% if (ultimaActualizacionPrecios) { %><p class="insumos-last-price-update">Última actualización de precios: <strong><%= new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeStyle: "short", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(ultimaActualizacionPrecios)) %> hs</strong></p><% } else { %><p class="insumos-last-price-update is-empty">Última actualización de precios: <span>Aún no se realizó</span></p><% } %></div>
 <div class="insumos-toolbar">
@@ -35,7 +35,7 @@
 </div>
 <div id="insumos-groups" class="insumos-groups" data-csrf="<%= csrfToken %>">
 <% const groupNames = grupos.map(g => g.nombre); const sections = [...grupos.map(g => ({nombre:g.nombre, id:String(g._id), items:insumos.filter(i => i.grupo === g.nombre)})), {nombre:"Sin organizar", id:"", items:insumos.filter(i => !i.grupo || !groupNames.includes(i.grupo))}]; %>
-<% if (!insumos.length) { %><div class="empty-state"><div class="empty-state-icon">▦</div><h3>Todavía no cargaste insumos</h3><p>Agregá vinilos, accesorios y otros materiales para usarlos al cotizar.</p><a class="secondary-button" href="/insumos/nuevo">Agregar primer insumo</a></div><% } else { %>
+<% if (!insumos.length) { %><div class="empty-state"><div class="empty-state-icon">▦</div><h3>Todavía no cargaste insumos</h3><p>Agregá vinilos, accesorios y otros materiales para usarlos al cotizar.</p><button class="secondary-button" type="button" id="open-insumo-modal-empty">Agregar primer insumo</button></div><% } else { %>
 <% sections.forEach((group) => { %>
 <section class="insumos-group" data-group="<%= group.nombre %>">
   <div class="insumos-group-heading">
@@ -53,6 +53,7 @@
 
 </div></div></main>
 <script src="/js/insumos-form.js" defer></script>
+<script src="/js/insumos-modal.js" defer></script>
 <script src="/js/insumos-filters.js" defer></script>
 <script src="/js/insumos-organize.js" defer></script>
 
