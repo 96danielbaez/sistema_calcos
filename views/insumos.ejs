@@ -23,9 +23,10 @@
 <% } %>
 <section class="orders-panel"><div class="orders-panel-heading"><h2>Listado de insumos</h2><p><span id="insumos-visible-count"><%= insumos.length %></span> de <%= insumos.length %> materiales · Ordenados por fecha de carga.</p></div>
 <div class="insumos-filters">
-  <div class="field-group"><label for="filter-category">Categoría</label><select id="filter-category"><option value="">Todas las categorías</option><option value="VINILO">VINILO</option><option value="ACCESORIO">ACCESORIO</option><option value="OTROS">OTROS</option></select></div>
-  <div class="field-group"><label for="filter-provider">Proveedor</label><select id="filter-provider"><option value="">Todos los proveedores</option><% [...new Set(insumos.map((i) => String(i.proveedor || "").trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, "es")).forEach((p) => { %><option value="<%= p %>"><%= p %></option><% }) %></select></div>
-  <button class="secondary-button" id="clear-insumos-filters" type="button">Limpiar filtros</button>
+  <span class="insumos-filter-caption">Filtrar:</span>
+  <select id="filter-category" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option><option value="VINILO">Vinilos</option><option value="ACCESORIO">Accesorios</option><option value="OTROS">Otros</option></select>
+  <select id="filter-provider" aria-label="Filtrar por proveedor"><option value="">Todos los proveedores</option><% [...new Set(insumos.map((i) => String(i.proveedor || "").trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, "es")).forEach((p) => { %><option value="<%= p %>"><%= p %></option><% }) %></select>
+  <button id="clear-insumos-filters" type="button">Limpiar</button>
 </div>
 <% if (!insumos.length) { %><div class="empty-state"><div class="empty-state-icon">▦</div><h3>Todavía no cargaste insumos</h3><p>Agregá vinilos, accesorios y otros materiales para usarlos al cotizar.</p><a class="secondary-button" href="/insumos/nuevo">Agregar primer insumo</a></div><% } else { %>
 <div class="table-scroll"><table class="orders-table"><thead><tr><th>Material</th><th>Categoría</th><th>Cantidad</th><th>Unidad</th><th>Ancho</th><th>Precio total</th><th>Precio por unidad</th><th>Proveedor</th><th>Acciones</th></tr></thead><tbody>
