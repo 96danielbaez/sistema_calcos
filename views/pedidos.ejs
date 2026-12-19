@@ -105,9 +105,10 @@
                 <form action="/pedidos/<%= pedido._id %>/estado" method="POST" class="quick-status-form">
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <label class="sr-only" for="estado-<%= pedido._id %>">Cambiar estado de <%= pedido.nombre %></label>
-                  <select id="estado-<%= pedido._id %>" name="estado" aria-label="Cambiar estado" onchange="this.form.submit()">
+                  <select id="estado-<%= pedido._id %>" name="estado" aria-label="Cambiar estado" >
                     <% estados.forEach((estado) => { %><option value="<%= estado %>" <%= pedido.estado === estado ? "selected" : "" %>><%= estado %></option><% }) %>
                   </select>
+                  <button class="quick-status-submit" type="submit">Guardar estado</button>
                 </form>
                 <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
                 <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="delete-order-form">
