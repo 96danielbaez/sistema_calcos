@@ -135,6 +135,26 @@
       <% } %>
     </section>
     <aside class="delivery-calendar-panel" aria-label="Calendario de entregas">
+      <section class="today-summary" aria-label="Resumen de hoy">
+        <div class="today-summary-heading"><div><h2>Resumen de hoy</h2><p><%= resumenHoy.total %> pedidos con entrega prevista para hoy</p></div><span class="today-summary-icon">▤</span></div>
+        <div class="today-summary-group">
+          <h3>Estado del pedido</h3>
+          <div class="today-summary-grid">
+            <div class="today-summary-item"><span>Pendientes</span><strong><%= resumenHoy.pendientes %></strong></div>
+            <div class="today-summary-item"><span>En curso</span><strong><%= resumenHoy.enCurso %></strong></div>
+            <div class="today-summary-item"><span>Terminados</span><strong><%= resumenHoy.terminados %></strong></div>
+            <div class="today-summary-item"><span>Entregados</span><strong><%= resumenHoy.entregados %></strong></div>
+          </div>
+        </div>
+        <div class="today-summary-group today-summary-payment">
+          <h3>Estado del pago</h3>
+          <div class="today-summary-grid">
+            <div class="today-summary-item"><span>No abonados</span><strong><%= resumenHoy.noAbonados %></strong></div>
+            <div class="today-summary-item"><span>Con seña</span><strong><%= resumenHoy.senas %></strong></div>
+            <div class="today-summary-item"><span>Abonados</span><strong><%= resumenHoy.abonados %></strong></div>
+          </div>
+        </div>
+      </section>
       <div class="delivery-calendar-heading"><div><h2>Calendario</h2><p>Fechas de entrega</p></div><span class="calendar-icon">▦</span></div>
       <div class="delivery-calendar-nav"><button type="button" id="calendar-prev" aria-label="Mes anterior">‹</button><strong id="calendar-month-label"></strong><button type="button" id="calendar-next" aria-label="Mes siguiente">›</button></div>
       <div class="delivery-calendar-grid" id="delivery-calendar-grid" aria-label="Días del mes"></div>
