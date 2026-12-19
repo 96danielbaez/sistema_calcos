@@ -88,7 +88,7 @@ function validar(datos) {
   if (!datos.nombre || datos.nombre.length > 120) return "El nombre es obligatorio y no puede superar los 120 caracteres.";
   if (datos.whatsapp.length > 40) return "El WhatsApp no puede superar los 40 caracteres.";
   if (datos.instagram.length > 60) return "El usuario de Instagram no puede superar los 60 caracteres.";
-  if (datos.correo.length > 254 || (datos.correo && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(datos.correo))) return "Ingresá un correo electrónico válido.";
+  if (datos.correo.length > 254 || (datos.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo))) return "Ingresá un correo electrónico válido.";
   if (datos.informacionAdicional.length > 2000) return "La información adicional no puede superar los 2000 caracteres.";
   if (!MEDIOS_PAGO.includes(datos.medioPago)) return "Seleccioná un medio de pago válido.";
   if (!ESTADOS.includes(datos.estado)) return "Seleccioná un estado del pedido válido.";
