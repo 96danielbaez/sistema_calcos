@@ -4,6 +4,8 @@
 
   const unit = document.getElementById("unidad");
   const unitField = document.getElementById("unidad-field");
+  const widthField = document.getElementById("ancho-cm-field");
+  const widthInput = document.getElementById("anchoCm");
   const quantity = document.getElementById("cantidad");
   const total = document.getElementById("precioTotal");
   const preview = document.getElementById("precioUnitarioPreview");
@@ -18,6 +20,12 @@
   function updateCategory(clearOtherUnit = false) {
     unit.disabled = false;
     unitField.hidden = false;
+    if (widthField && widthInput) {
+      const isVinyl = category.value === "VINILO";
+      widthField.hidden = !isVinyl;
+      widthInput.disabled = !isVinyl;
+      widthInput.required = isVinyl;
+    }
 
     if (category.value === "VINILO") {
       unit.value = "metros";
