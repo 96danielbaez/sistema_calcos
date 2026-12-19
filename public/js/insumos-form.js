@@ -60,10 +60,19 @@
   const scrapeUrl = document.getElementById("scrapeUrl");
   const scrapeButton = document.getElementById("applyScrape");
   const scrapeStatus = document.getElementById("scrapeStatus");
+  const scrapeWidthField = document.getElementById("scrape-width-field");
+  const scrapeWidth = document.getElementById("scrapeWidth");
   const nameInput = document.getElementById("nombre");
   const csrfInput = document.querySelector('input[name="_csrf"]');
 
   if (scrapeButton && scrapeUrl && scrapeStatus && nameInput && csrfInput) {
+    const updateScrapeVariant = () => {
+      let show = false;
+      try { show = ["elea.com.ar", "www.elea.com.ar"].includes(new URL(scrapeUrl.value).hostname.toLowerCase()); } catch {}
+      if (scrapeWidthField) scrapeWidthField.hidden = !show;
+    };
+    scrapeUrl.addEventListener("input", updateScrapeVariant);
+    updateScrapeVariant();
     scrapeButton.addEventListener("click", async () => {
       const url = scrapeUrl.value.trim();
       if (!url) {
@@ -80,6 +89,7 @@
 
       try {
         const body = new URLSearchParams({ url, _csrf: csrfInput.value });
+        if (scrapeWidth && scrapeWidthField && !scrapeWidthField.hidden) body.set("anchoCm", scrapeWidth.value);
         const response = await fetch("/insumos/extraer", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -89,9 +99,10 @@
         if (!response.ok) throw new Error(result.error || "No se pudo extraer el producto.");
 
         nameInput.value = result.nombre;
+        if (result.anchoCm && widthInput) { category.value = "VINILO"; updateCategory(); widthInput.value = String(result.anchoCm); }
         total.value = result.precio.toFixed(2);
         updatePrice();
-        scrapeStatus.textContent = `Datos aplicados: ${result.nombre} · ${money.format(result.precio)} (precio normal).`;
+        scrapeStatus.textContent = `Datos aplicados: ${result.nombre}${result.anchoCm ? " · " + result.anchoCm + " cm" : ""} · ${money.format(result.precio)} (precio normal).`;
         scrapeStatus.dataset.state = "success";
       } catch (error) {
         scrapeStatus.textContent = error.message || "No se pudo consultar el proveedor.";
