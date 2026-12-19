@@ -7,30 +7,16 @@
   if (!list || !template || !addButton || !resetButton || !count) return;
 
   const maxLines = 8;
-  const updateControls = () => {
+
+  function updateControls() {
     const total = list.querySelectorAll("[data-quote-line]").length;
     addButton.disabled = total >= maxLines;
     count.textContent = total + " de " + maxLines + " insumos";
-  };
-
-  addButton.addEventListener("click", () => {
-    const total = list.querySelectorAll("[data-quote-line]").length;
-    if (total >= maxLines) return;
-    const index = total;
-    const html = template.innerHTML
-      .replaceAll("__INDEX__", String(index))
-      .replaceAll("__NUMBER__", String(index + 1));
-    list.insertAdjacentHTML("beforeend", html);
-    updateControls();
-    list.lastElementChild?.querySelector("select")?.focus();
-  });
-
-  list.addEventListener("click", (event) => {
-    const removeButton = event.target.closest(".quote-line-remove");
-    if (!removeButton) return;
-    removeButton.closest("[data-quote-line]")?.remove();
-    renumber();
-  });
+    list.querySelectorAll(".quote-line-duplicate").forEach(button => {
+      button.disabled = total >= maxLines;
+      button.title = total >= maxLines ? "Máximo de 8 insumos" : "Duplicar";
+    });
+  }
 
   function renumber() {
     [...list.querySelectorAll("[data-quote-line]")].forEach((line, index) => {
@@ -43,17 +29,57 @@
       selectLabel.htmlFor = select.id;
       selectLabel.textContent = "Insumo " + (index + 1);
       quantityLabel.htmlFor = quantity.id;
-      line.classList.toggle("has-remove", index > 0);
-      const remove = line.querySelector(".quote-line-remove");
-      if (index === 0 && remove) remove.remove();
     });
     updateControls();
   }
 
+  function createLine(index) {
+    const html = template.innerHTML
+      .replaceAll("__INDEX__", String(index))
+      .replaceAll("__NUMBER__", String(index + 1));
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = html.trim();
+    return wrapper.firstElementChild;
+  }
+
+  addButton.addEventListener("click", () => {
+    const total = list.querySelectorAll("[data-quote-line]").length;
+    if (total >= maxLines) return;
+    list.appendChild(createLine(total));
+    renumber();
+    list.lastElementChild?.querySelector("select")?.focus();
+  });
+
+  list.addEventListener("click", event => {
+    const duplicateButton = event.target.closest(".quote-line-duplicate");
+    if (duplicateButton) {
+      const total = list.querySelectorAll("[data-quote-line]").length;
+      if (total >= maxLines) return;
+      const source = duplicateButton.closest("[data-quote-line]");
+      const copy = source.cloneNode(true);
+      source.after(copy);
+      renumber();
+      copy.querySelector("select")?.focus();
+      return;
+    }
+
+    const removeButton = event.target.closest(".quote-line-remove");
+    if (!removeButton) return;
+    const line = removeButton.closest("[data-quote-line]");
+    const rows = list.querySelectorAll("[data-quote-line]");
+    if (rows.length === 1) {
+      line.querySelector('select[name="insumoId"]').selectedIndex = 0;
+      line.querySelector('input[name="cantidad"]').value = "";
+    } else {
+      line.remove();
+    }
+    renumber();
+  });
+
   resetButton.addEventListener("click", () => {
     const rows = [...list.querySelectorAll("[data-quote-line]")];
     rows.slice(1).forEach(row => row.remove());
-    const first = rows[0];
+    const first = list.querySelector("[data-quote-line]");
     if (first) {
       first.querySelector("select").selectedIndex = 0;
       first.querySelector('input[name="cantidad"]').value = "";
@@ -61,5 +87,5 @@
     renumber();
   });
 
-  updateControls();
+  renumber();
 })();
