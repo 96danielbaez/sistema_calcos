@@ -4,6 +4,7 @@ const pedidoSchema = new mongoose.Schema({
   numero: { type: Number, required: true, unique: true },
   fechaPedido: { type: Date, required: true },
   entregaEstimada: { type: Date, default: null },
+  fechaEntregaReal: { type: Date, default: null },
   descripcion: { type: String, required: true, trim: true, maxlength: 3000 },
   nombre: { type: String, required: true, trim: true, maxlength: 120 },
   whatsapp: { type: String, trim: true, maxlength: 40, default: "" },
@@ -35,5 +36,6 @@ const pedidoSchema = new mongoose.Schema({
 
 pedidoSchema.index({ fechaPedido: -1, numero: -1 });
 pedidoSchema.index({ entregaEstimada: 1, estado: 1 });
+pedidoSchema.index({ fechaEntregaReal: 1, estado: 1 });
 
 module.exports = mongoose.model("Pedido", pedidoSchema);
