@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Iniciar sesión | Sistema Calcos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-layout">
+    <section class="login-card">
+      <div class="brand-mark">SC</div>
+      <p class="eyebrow">GESTIÓN DE TU EMPRENDIMIENTO</p>
+      <h1>Bienvenido</h1>
+      <p class="muted">Ingresá para acceder a tu espacio de trabajo.</p>
+
+      <% if (error) { %>
+        <div class="alert" role="alert"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST" class="login-form">
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" autocomplete="username" value="<%= email %>" placeholder="nombre@correo.com" required autofocus>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+        <button type="submit" class="primary-button">Iniciar sesión <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="login-footnote">Acceso privado · Sistema Calcos</p>
+    </section>
+    <aside class="login-aside">
+      <div class="aside-orb"></div>
+      <p class="eyebrow">TODO EN UN SOLO LUGAR</p>
+      <h2>Tu negocio,<br>más organizado.</h2>
+      <p>Un espacio para administrar pedidos, materiales y números de tu emprendimiento.</p>
+      <span class="aside-caption">SISTEMA CALCOS</span>
+    </aside>
+  </main>
+</body>
+</html>
