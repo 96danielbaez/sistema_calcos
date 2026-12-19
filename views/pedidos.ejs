@@ -51,9 +51,6 @@
       <div class="order-filters" role="group" aria-label="Filtrar pedidos">
         <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
         <button type="button" class="order-filter" data-filter="Pendiente">Pendientes <span><%= resumen.pendientes %></span></button>
-        <button type="button" class="order-filter" data-filter="Pago:Abonado">Abonados</button>
-        <button type="button" class="order-filter" data-filter="Pago:Seña">Con seña</button>
-        <button type="button" class="order-filter" data-filter="Pago:No abonado">No abonados</button>
         <button type="button" class="order-filter" data-filter="En curso">En curso <span><%= resumen.enCurso %></span></button>
         <button type="button" class="order-filter" data-filter="Urgentes">Urgentes</button>
         <button type="button" class="order-filter" data-filter="Terminado">Por entregar <span><%= resumen.porEntregar %></span></button>
@@ -108,11 +105,20 @@
               <div class="order-card-actions">
                 <form action="/pedidos/<%= pedido._id %>/estado" method="POST" class="quick-status-form">
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                  <label class="sr-only" for="estado-<%= pedido._id %>">Cambiar estado de <%= pedido.nombre %></label>
-                  <select id="estado-<%= pedido._id %>" name="estado" aria-label="Cambiar estado" >
+                  <label class="sr-only" for="estado-<%= pedido._id %>">Estado del pedido</label>
+                  <select id="estado-<%= pedido._id %>" name="estado" aria-label="Estado del pedido">
                     <% estados.forEach((estado) => { %><option value="<%= estado %>" <%= pedido.estado === estado ? "selected" : "" %>><%= estado %></option><% }) %>
                   </select>
                   <button class="quick-status-submit" type="submit">Guardar estado</button>
+                </form>
+                <form action="/pedidos/<%= pedido._id %>/pago" method="POST" class="quick-payment-form" data-payment-form>
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <label class="sr-only" for="pago-<%= pedido._id %>">Estado del pago</label>
+                  <select id="pago-<%= pedido._id %>" name="estadoPago" aria-label="Estado del pago" data-payment-select>
+                    <% estadosPago.forEach((estadoPago) => { %><option value="<%= estadoPago %>" <%= pedido.estadoPago === estadoPago ? "selected" : "" %>><%= estadoPago %></option><% }) %>
+                  </select>
+                  <input class="quick-deposit-input" type="number" name="montoAbonado" min="0.01" step="0.01" placeholder="Importe seña" aria-label="Importe de la seña" value="<%= pedido.estadoPago === "Seña" ? pedido.montoAbonado : "" %>" data-deposit-input <%= pedido.estadoPago === "Seña" ? "" : "hidden" %>>
+                  <button class="quick-payment-submit" type="submit">Guardar pago</button>
                 </form>
                 <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
                 <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="delete-order-form">
