@@ -255,17 +255,42 @@ router.post("/:id/estado", async (req, res, next) => {
     const pedido = await Pedido.findById(req.params.id);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
     if (pedido.estado === "Abonado") {
+      pedido.estado = "Pendiente";
       pedido.estadoPago = "Abonado";
       pedido.montoAbonado = pedido.precio;
-    } else if (pedido.estadoPago === "Abonado") {
-      pedido.montoAbonado = pedido.precio;
-    } else if (Number(pedido.montoAbonado || 0) > 0) {
-      pedido.estadoPago = Number(pedido.precio || 0) > 0 && Number(pedido.montoAbonado) >= Number(pedido.precio) ? "Abonado" : "Seña";
-      if (pedido.estadoPago === "Abonado") pedido.montoAbonado = pedido.precio;
-    } else {
-      pedido.estadoPago = "No abonado";
     }
     pedido.estado = req.body.estado;
+    await pedido.save();
+    res.redirect("/pedidos");
+  } catch (error) {
+    next(error);
+  }
+});
+
+
+router.post("/:id/pago", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
+    const estadosPago = ["No abonado", "Seña", "Abonado"];
+    if (!estadosPago.includes(req.body.estadoPago)) return res.status(400).send("Estado de pago no válido.");
+    const pedido = await Pedido.findById(req.params.id);
+    if (!pedido) return res.status(404).send("Pedido no encontrado.");
+
+    const precio = Number(pedido.precio || 0);
+    if (req.body.estadoPago === "Abonado") {
+      pedido.estadoPago = "Abonado";
+      pedido.montoAbonado = precio;
+    } else if (req.body.estadoPago === "No abonado") {
+      pedido.estadoPago = "No abonado";
+      pedido.montoAbonado = 0;
+    } else {
+      const monto = req.body.montoAbonado === undefined || req.body.montoAbonado === "" ? NaN : Number(req.body.montoAbonado);
+      if (!Number.isFinite(monto) || monto <= 0 || monto >= precio) {
+        return res.status(400).send("La seña debe ser mayor a cero y menor que el precio total.");
+      }
+      pedido.estadoPago = "Seña";
+      pedido.montoAbonado = monto;
+    }
     await pedido.save();
     res.redirect("/pedidos");
   } catch (error) {
