@@ -69,7 +69,7 @@
       <% } else { %>
         <div class="orders-card-list" id="orders-list">
           <% pedidos.forEach((pedido) => { %>
-            <article class="order-card <%= pedido.atrasado ? 'order-card-overdue' : '' %>"
+            <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %>"
               data-status="<%= pedido.estado %>"
               data-payment="<%= pedido.estadoPago %>"
               data-priority="<%= pedido.prioridadCalculada %>"
@@ -103,37 +103,7 @@
                 <% if (pedido.saldoPendiente > 0) { %><small class="balance-due">Debe: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.saldoPendiente) %></small><% } %>
               </div>
 
-              <div class="order-card-actions">
-                <form action="/pedidos/<%= pedido._id %>/estado" method="POST" class="quick-status-form">
-                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                  <label class="sr-only" for="estado-<%= pedido._id %>">Estado del pedido</label>
-                  <select id="estado-<%= pedido._id %>" name="estado" aria-label="Estado del pedido">
-                    <% estados.forEach((estado) => { %><option value="<%= estado %>" <%= pedido.estado === estado ? "selected" : "" %>><%= estado %></option><% }) %>
-                  </select>
-                  <button class="quick-status-submit" type="submit">Guardar estado</button>
-                </form>
-                <form action="/pedidos/<%= pedido._id %>/pago" method="POST" class="quick-payment-form" data-payment-form>
-                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                  <input type="hidden" name="estadoPago" value="<%= pedido.estadoPago %>" data-payment-value>
-                  <div class="payment-choice-buttons" role="group" aria-label="Estado del pago">
-                    <button class="payment-choice payment-choice-paid <%= pedido.estadoPago === "Abonado" ? "is-active" : "" %>" type="button" data-payment-choice="Abonado">Abonado</button>
-                    <button class="payment-choice payment-choice-unpaid <%= pedido.estadoPago === "No abonado" ? "is-active" : "" %>" type="button" data-payment-choice="No abonado">No abonado</button>
-                    <button class="payment-choice payment-choice-partial <%= pedido.estadoPago === "Seña" ? "is-active" : "" %>" type="button" data-payment-choice="Seña">Seña</button>
-                  </div>
-                  <div class="deposit-entry" data-deposit-entry <%= pedido.estadoPago === "Seña" ? "" : "hidden" %>>
-                    <input class="quick-deposit-input" type="number" name="montoAbonado" min="0.01" step="0.01" placeholder="Importe de la seña" aria-label="Importe de la seña" value="<%= pedido.estadoPago === "Seña" ? pedido.montoAbonado : "" %>" data-deposit-input <%= pedido.estadoPago === "Seña" ? "" : "disabled" %>>
-                    <button class="quick-payment-confirm" type="submit" data-deposit-confirm>Guardar seña</button>
-                  </div>
-                </form>
-                <div class="order-card-edit-delete">
-                  <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
-                  <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="delete-order-form">
-                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                    <button class="table-action delete-action" type="submit">Eliminar</button>
-                  </form>
-                </div>
-              </div>
-            </article>
+            </a>
           <% }) %>
         </div>
         <div class="empty-filter-state" id="empty-filter-state" hidden>No hay pedidos que coincidan con ese filtro o búsqueda.</div>
