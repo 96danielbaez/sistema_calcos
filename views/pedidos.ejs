@@ -21,6 +21,9 @@
   </header>
 
   <main class="dashboard-main orders-main">
+    <div class="app-shell">
+      <%- include("partials/sidebar", { activeSection: "pedidos" }) %>
+      <div class="app-content">
     <div class="page-heading">
       <div>
         <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
@@ -171,6 +174,8 @@
         </div>
         <div class="calendar-order-modal-content" id="calendar-order-modal-content"></div>
       </section>
+    </div>
+      </div>
     </div>
   </main>
   <script src="/js/pedidos.js" defer></script>
