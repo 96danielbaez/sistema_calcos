@@ -675,3 +675,9 @@ body.delete-confirm-open{overflow:hidden}
 
 .insumos-group-table .insumo-unit-price-heading{background:#f0e9fb!important;color:#8054c7!important;border-left:2px solid #c9cbd3!important;border-right:2px solid #c9cbd3!important}
 .insumos-group-table td.insumo-unit-price{border-left:2px solid #c9cbd3!important;border-right:2px solid #c9cbd3!important}
+
+
+/* Fecha de la última actualización automática de precios */
+.insumos-last-price-update{margin:7px 0 0!important;color:#858b99;font-size:11px!important;line-height:1.5}
+.insumos-last-price-update strong{color:#6d3cc7;font-weight:700}
+.insumos-last-price-update.is-empty span{color:#a0a5af}
