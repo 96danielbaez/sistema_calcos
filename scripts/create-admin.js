@@ -1,8 +1,18 @@
 require("dotenv").config();
 
+const dns = require("node:dns");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
+
+// Mantiene la misma configuración DNS utilizada por server.js.
+if (process.env.DNS_SERVERS) {
+  const dnsServers = process.env.DNS_SERVERS.split(",").map((server) => server.trim()).filter(Boolean);
+  if (dnsServers.length > 0) {
+    dns.setServers(dnsServers);
+    console.log("Servidores DNS configurados:", dnsServers.join(", "));
+  }
+}
 
 async function main() {
   const { MONGODB_URI, ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
