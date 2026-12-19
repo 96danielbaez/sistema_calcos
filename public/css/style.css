@@ -385,9 +385,9 @@ body.calendar-modal-open{overflow:hidden}
   background:#fff6f6;
 }
 .order-card-high-priority:hover{
-  background:#f3eefe;
-  border-left-color:#6d3cc7;
-  box-shadow:0 10px 28px #6d3cc730;
+  background:#ffe1e3;
+  border-left-color:#c6535e;
+  box-shadow:0 10px 28px #c6535e35;
 }
 .priority-alta{
   background:#fde8e9;
