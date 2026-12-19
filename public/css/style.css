@@ -295,3 +295,21 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
   .order-card-link{transition:none}
   .order-card-link:hover{transform:none}
 }
+
+
+/* Datos de contacto visibles en las tarjetas de pedidos */
+.order-contact-details{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  margin-top:9px;
+  color:#687184;
+  font-size:11px;
+  line-height:1.5;
+}
+.order-contact-details span{overflow-wrap:anywhere}
+.order-contact-details strong{
+  color:#6d3cc7;
+  font-weight:700;
+  margin-right:3px;
+}
