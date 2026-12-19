@@ -37,8 +37,16 @@
             <input id="nombre" name="nombre" type="text" maxlength="120" value="<%= pedido.nombre %>" placeholder="Nombre y apellido" required>
           </div>
           <div class="field-group">
-            <label for="contacto">Contacto *</label>
-            <input id="contacto" name="contacto" type="text" maxlength="120" value="<%= pedido.contacto %>" placeholder="Teléfono, WhatsApp o correo" required>
+            <label for="whatsapp">WhatsApp</label>
+            <input id="whatsapp" name="whatsapp" type="tel" maxlength="40" value="<%= pedido.whatsapp %>" placeholder="Ej. 11 1234-5678">
+          </div>
+          <div class="field-group">
+            <label for="instagram">Instagram</label>
+            <input id="instagram" name="instagram" type="text" maxlength="60" value="<%= pedido.instagram %>" placeholder="@usuario">
+          </div>
+          <div class="field-group">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" maxlength="254" value="<%= pedido.correo %>" placeholder="correo@ejemplo.com">
           </div>
         </div>
 
