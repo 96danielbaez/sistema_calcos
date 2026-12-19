@@ -7,20 +7,20 @@ button,input{font:inherit}
 .login-page{display:grid;place-items:center;padding:32px;background:#111827}
 .login-layout{width:min(100%,1040px);min-height:650px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 28px 90px #0005}
 .login-card{padding:64px 58px;display:flex;flex-direction:column;justify-content:center}
-.brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#fce8e8;color:#b42332;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-1px}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.7px;color:#b42332;margin:26px 0 12px}
+.brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#eee5ff;color:#6d3cc7;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-1px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.7px;color:#6d3cc7;margin:26px 0 12px}
 h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .login-card h1{font-size:36px;margin:0 0 8px}
 .muted{color:#7a8292;line-height:1.65;margin-top:0}
 .login-form{display:grid;gap:10px;margin-top:28px}
 .login-form label{font-size:13px;font-weight:600;margin-top:9px}
 .login-form input{width:100%;padding:14px 15px;border:1px solid #e1e5ec;border-radius:10px;outline:none;background:#fff;color:#182033}
-.login-form input:focus{border-color:#bd3542;box-shadow:0 0 0 3px #bd35421a}
-.primary-button{margin-top:18px;padding:15px 17px;border:0;border-radius:10px;background:#b42332;color:#fff;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.primary-button:hover{background:#971c29}
+.login-form input:focus{border-color:#7c3aed;box-shadow:0 0 0 3px #7c3aed1a}
+.primary-button{margin-top:18px;padding:15px 17px;border:0;border-radius:10px;background:#6d3cc7;color:#fff;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.primary-button:hover{background:#5521a8}
 .login-footnote{font-size:12px;color:#a0a6b2;text-align:center;margin-top:34px}
 .alert{padding:12px 14px;margin-top:20px;border-radius:9px;background:#fff0f0;color:#a21f2d;font-size:13px}
-.login-aside{position:relative;overflow:hidden;padding:64px 52px;background:linear-gradient(145deg,#a91e2d,#671522);color:white;display:flex;flex-direction:column;justify-content:flex-end}
+.login-aside{position:relative;overflow:hidden;padding:64px 52px;background:linear-gradient(145deg,#5b21b6,#35145f);color:white;display:flex;flex-direction:column;justify-content:flex-end}
 .login-aside:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff25;border-radius:50%;top:-140px;right:-130px}
 .login-aside:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff25;border-radius:50%;top:-70px;right:-60px}
 .aside-orb{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff45,#ffffff00 68%);top:105px;left:80px}
@@ -39,7 +39,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .dashboard-main{width:min(1100px,90%);margin:54px auto}
 .dashboard-main>.eyebrow{margin:0 0 10px}
 .dashboard-main>h1{font-size:34px;margin:0 0 8px}
-.welcome-panel{margin-top:34px;padding:34px 38px;border-radius:18px;background:linear-gradient(110deg,#751724,#b42332);color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.welcome-panel{margin-top:34px;padding:34px 38px;border-radius:18px;background:linear-gradient(110deg,#751724,#6d3cc7);color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
 .panel-kicker{font-size:10px;letter-spacing:1.5px;color:#f1bfc5;font-weight:700}
 .welcome-panel h2{font-size:27px;margin:13px 0 8px}
 .welcome-panel p{max-width:570px;color:#f4d9dc;line-height:1.6;margin:0}
@@ -48,7 +48,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .section-title{font-size:19px;margin:38px 0 18px}
 .module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .module-card{background:#fff;border:1px solid #eceef2;border-radius:14px;padding:22px;min-height:190px}
-.module-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#fff0f1;color:#b42332;font-size:20px;font-weight:700}
+.module-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#f3eefe;color:#6d3cc7;font-size:20px;font-weight:700}
 .module-card h3{font-size:16px;margin:17px 0 6px}
 .module-card p{font-size:12px;line-height:1.5;color:#858c99;min-height:36px;margin:0 0 14px}
 .module-state{font-size:10px;color:#a1a7b1;background:#f4f5f7;padding:5px 8px;border-radius:20px}
@@ -58,8 +58,8 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 
 /* Módulo de pedidos */
 .module-card-link{display:block;text-decoration:none;color:inherit;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.module-card-link:hover{transform:translateY(-3px);border-color:#e4b8bd;box-shadow:0 12px 28px #1820330d}
-.module-state-active{background:#fff0f1;color:#a92332}
+.module-card-link:hover{transform:translateY(-3px);border-color:#cbb8ef;box-shadow:0 12px 28px #1820330d}
+.module-state-active{background:#f3eefe;color:#6d3cc7}
 .orders-main{margin-top:44px}
 .page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
 .page-heading .eyebrow{margin:0 0 10px}
@@ -75,7 +75,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .orders-table th{background:#fafbfc;color:#858c99;font-size:10px;letter-spacing:.6px;text-transform:uppercase;font-weight:700;padding:14px 16px}
 .orders-table td{padding:16px;border-top:1px solid #f0f1f4;font-size:12px;color:#555e6e;vertical-align:middle}
 .orders-table tbody tr:hover{background:#fdfdfe}
-.order-number{font-weight:700;color:#a92332!important}
+.order-number{font-weight:700;color:#6d3cc7!important}
 .orders-table td strong{display:block;color:#252d3d;font-size:12px}
 .table-subtext{display:block;color:#9299a5;font-size:11px;margin-top:4px}
 .order-description{max-width:230px;overflow:hidden;text-overflow:ellipsis}
@@ -89,11 +89,11 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .status-cancelado{background:#fff0f0;color:#a52a35}
 .order-actions{display:flex;align-items:center;gap:12px}
 .order-actions form{margin:0}
-.table-action{border:0;background:none;padding:0;color:#a92332;text-decoration:none;font-size:11px;font-weight:700;cursor:pointer}
+.table-action{border:0;background:none;padding:0;color:#6d3cc7;text-decoration:none;font-size:11px;font-weight:700;cursor:pointer}
 .table-action:hover{text-decoration:underline}
 .delete-action{color:#8b5360}
 .empty-state{text-align:center;padding:58px 20px}
-.empty-state-icon{margin:0 auto 14px;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#fff0f1;color:#b42332;font-size:23px}
+.empty-state-icon{margin:0 auto 14px;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#f3eefe;color:#6d3cc7;font-size:23px}
 .empty-state h3{font-size:17px;margin:0 0 7px}
 .empty-state p{font-size:12px;color:#858c99;margin:0 0 18px}
 .secondary-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #e0e4eb;background:#fff;color:#535d6e;border-radius:9px;padding:12px 16px;font-size:12px;font-weight:700;cursor:pointer}
@@ -104,7 +104,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .order-form-panel{padding:30px}
 .order-form{display:grid;gap:24px}
 .form-section-title{display:flex;align-items:center;gap:13px;padding-bottom:14px;border-bottom:1px solid #edf0f3}
-.form-section-title>span{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;background:#fff0f1;color:#a92332;font-size:11px;font-weight:800}
+.form-section-title>span{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;background:#f3eefe;color:#6d3cc7;font-size:11px;font-weight:800}
 .form-section-title h2{font:700 15px Manrope,sans-serif;margin:0 0 4px}
 .form-section-title p{font-size:11px;color:#9299a5;margin:0}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -113,12 +113,12 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .field-group label{font-size:12px;font-weight:700;color:#4b5565}
 .field-group input,.field-group textarea,.field-group select{width:100%;font:inherit;font-size:13px;color:#252d3d;background:#fff;border:1px solid #dfe3ea;border-radius:9px;padding:12px 13px;outline:none}
 .field-group textarea{resize:vertical;min-height:88px;line-height:1.5}
-.field-group input:focus,.field-group textarea:focus,.field-group select:focus{border-color:#bd3542;box-shadow:0 0 0 3px #bd35421a}
+.field-group input:focus,.field-group textarea:focus,.field-group select:focus{border-color:#7c3aed;box-shadow:0 0 0 3px #7c3aed1a}
 .form-footer{display:flex;justify-content:flex-end;gap:10px;padding-top:8px;border-top:1px solid #edf0f3}
 .save-order-button{margin:0;border:0;cursor:pointer}
 .form-alert{margin:0}
 .back-link{font-size:12px;color:#7a8292;text-decoration:none}
-.back-link:hover{color:#a92332}
+.back-link:hover{color:#6d3cc7}
 @media(max-width:760px){
   .page-heading{align-items:flex-start;flex-direction:column}
   .new-order-button{width:100%;justify-content:center}
@@ -149,12 +149,12 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .order-filter{border:1px solid transparent;border-radius:8px;background:#f6f7f9;color:#687184;padding:8px 11px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
 .order-filter span{margin-left:4px;color:#9299a5}
 .order-filter:hover{background:#f0f1f4}
-.order-filter.active{background:#fff0f1;border-color:#f2d4d7;color:#a92332}
+.order-filter.active{background:#f3eefe;border-color:#dfd0f7;color:#6d3cc7}
 .orders-card-list{display:grid;gap:0}
 .order-card{display:grid;grid-template-columns:minmax(0,1fr) 165px 185px;align-items:center;gap:20px;padding:20px 22px;border-bottom:1px solid #f0f1f4;border-left:3px solid transparent}
 .order-card:last-child{border-bottom:0}
 .order-card:hover{background:#fdfdfe}
-.order-card-overdue{border-left-color:#c12c3a;background:#fffafa}
+.order-card-overdue{border-left-color:#c12c3a;background:#faf8ff}
 .order-card[hidden]{display:none}
 .order-card-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .order-client{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}
@@ -162,14 +162,14 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .order-contact{font-size:11px;color:#9299a5}
 .order-card-badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .priority-badge{display:inline-flex;align-items:center;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;background:#f1f2f5;color:#626b7a}
-.priority-urgente{background:#fff0f0;color:#b42332}
+.priority-urgente{background:#fff0f0;color:#6d3cc7}
 .priority-alta{background:#fff4e5;color:#a45b08}
 .priority-normal{background:#eaf2ff;color:#315f9e}
 .priority-baja{background:#f1f2f5;color:#687184}
 .order-card-description{font-size:12px;color:#596273;line-height:1.5;margin:11px 0}
 .order-card-meta{display:flex;gap:15px;flex-wrap:wrap;color:#9299a5;font-size:10px}
 .order-card-meta>span:first-child{font-weight:700;color:#687184}
-.order-card-meta .delivery-overdue{color:#b42332}
+.order-card-meta .delivery-overdue{color:#6d3cc7}
 .order-card-finance{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-left:1px solid #edf0f3;padding-left:18px}
 .order-card-finance>strong{font:800 15px Manrope,sans-serif;color:#252d3d}
 .order-card-finance>small{font-size:10px;color:#9299a5}
@@ -177,7 +177,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .payment-state{font-size:10px;font-weight:800}
 .payment-paid{color:#287447}
 .payment-partial{color:#a45b08}
-.payment-unpaid{color:#b42332}
+.payment-unpaid{color:#6d3cc7}
 .order-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:11px;flex-wrap:wrap}
 .order-card-actions form{margin:0}
 .quick-status-form select{max-width:118px;border:1px solid #e1e5ec;border-radius:7px;background:#fff;color:#596273;padding:7px 8px;font:inherit;font-size:10px}
@@ -212,8 +212,8 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 
 .quick-status-form{display:flex;align-items:center;gap:6px}
 .quick-status-form select{max-width:130px;min-width:112px}
-.quick-status-submit{border:0;border-radius:7px;background:#fff0f1;color:#a92332;padding:8px 9px;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
-.quick-status-submit:hover{background:#f9dfe2}
+.quick-status-submit{border:0;border-radius:7px;background:#f3eefe;color:#6d3cc7;padding:8px 9px;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.quick-status-submit:hover{background:#e8ddfa}
 
 
 /* Estados de cobro separados del estado de trabajo */
@@ -261,7 +261,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 
 /* Vista general simplificada: cada tarjeta abre su edición */
 .order-card-link{display:grid;color:inherit;text-decoration:none;cursor:pointer}
-.order-card-link:focus-visible{outline:2px solid #b42332;outline-offset:-3px}
+.order-card-link:focus-visible{outline:2px solid #6d3cc7;outline-offset:-3px}
 .form-footer{align-items:center;justify-content:space-between}
 .form-footer-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .delete-order-button{border:0;background:transparent;color:#a52a35;padding:12px 0;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
@@ -283,11 +283,11 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
   z-index:2;
   transform:translateY(-3px);
   background:#fff1f2;
-  border-left-color:#b42332;
-  box-shadow:0 10px 28px #b4233230;
+  border-left-color:#6d3cc7;
+  box-shadow:0 10px 28px #6d3cc730;
 }
 .order-card-link:focus-visible{
-  outline:2px solid #b42332;
+  outline:2px solid #6d3cc7;
   outline-offset:-2px;
   background:#fff1f2;
 }
