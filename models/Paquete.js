@@ -5,7 +5,8 @@ const paqueteSchema = new mongoose.Schema({
   descripcion: { type: String, trim: true, maxlength: 2000, default: "" },
   unidades: { type: Number, min: 1, default: null },
   caracteristicas: { type: String, trim: true, maxlength: 1000, default: "" },
-  precio: { type: Number, required: true, min: 0 }
+  precio: { type: Number, required: true, min: 0 },
+  orden: { type: Number, default: 0 }
 }, { timestamps: true });
 
 paqueteSchema.index({ nombre: 1 });
