@@ -80,7 +80,13 @@
                   <div class="order-client">
                     <span class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
                     <h3><%= pedido.nombre %></h3>
-                    <% if (pedido.whatsapp || pedido.contacto) { %><span class="order-contact">WhatsApp: <%= pedido.whatsapp || pedido.contacto %></span><% } %>
+                  </div>
+                  <div class="order-contact-details">
+                    <% if (pedido.whatsapp || pedido.contacto) { %><span><strong>WhatsApp</strong> <%= pedido.whatsapp || pedido.contacto %></span><% } %>
+                    <% if (pedido.instagram) { %><span><strong>Instagram</strong> <%= pedido.instagram %></span><% } %>
+                    <% if (pedido.correo) { %><span><strong>Correo</strong> <%= pedido.correo %></span><% } %>
+                  </div>
+                  <div class="order-card-badges">
                   </div>
                   <div class="order-card-badges">
                     <span class="priority-badge priority-<%= pedido.prioridadCalculada.toLowerCase() %>"><%= pedido.prioridadCalculada %></span>
