@@ -40,6 +40,7 @@
 
     <div class="orders-balance-summary">Saldo pendiente de cobro: <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumen.saldoTotal) %></strong></div>
 
+    <div class="orders-workspace">
     <section class="orders-panel">
       <div class="orders-panel-heading orders-toolbar">
         <div>
@@ -74,6 +75,10 @@
               data-payment="<%= pedido.estadoPago %>"
               data-priority="<%= pedido.prioridadCalculada %>"
               data-overdue="<%= pedido.atrasado ? 'true' : 'false' %>"
+              data-delivery="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>"
+              data-order-number="<%= String(pedido.numero).padStart(5, '0') %>"
+              data-order-client="<%= pedido.nombre %>"
+              data-order-url="/pedidos/<%= pedido._id %>/editar"
               data-search="<%= [pedido.numero, pedido.nombre, pedido.whatsapp || pedido.contacto, pedido.instagram, pedido.correo, pedido.descripcion].join(' ').toLowerCase() %>">
               <div class="order-card-main">
                 <div class="order-card-heading">
@@ -115,6 +120,14 @@
         <div class="empty-filter-state" id="empty-filter-state" hidden>No hay pedidos que coincidan con ese filtro o búsqueda.</div>
       <% } %>
     </section>
+    <aside class="delivery-calendar-panel" aria-label="Calendario de entregas">
+      <div class="delivery-calendar-heading"><div><h2>Calendario</h2><p>Fechas de entrega</p></div><span class="calendar-icon">▦</span></div>
+      <div class="delivery-calendar-nav"><button type="button" id="calendar-prev" aria-label="Mes anterior">‹</button><strong id="calendar-month-label"></strong><button type="button" id="calendar-next" aria-label="Mes siguiente">›</button></div>
+      <div class="delivery-calendar-grid" id="delivery-calendar-grid" aria-label="Días del mes"></div>
+      <div class="calendar-legend"><span><i class="calendar-dot calendar-dot-pending"></i> Pendiente / En curso</span><span><i class="calendar-dot calendar-dot-done"></i> Terminado</span></div>
+      <div class="calendar-day-orders"><h3 id="calendar-selected-label">Próximas entregas</h3><div id="calendar-orders-list"><p class="calendar-empty">Seleccioná un día para ver sus entregas.</p></div></div>
+    </aside>
+    </div>
   </main>
   <script src="/js/pedidos.js" defer></script>
 </body>
