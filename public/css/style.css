@@ -602,8 +602,10 @@ body.delete-confirm-open{overflow:hidden}
 
 /* Acciones del encabezado de insumos */
 .insumos-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.insumos-heading-actions form{margin:0}
-.insumos-heading-actions .primary-button{margin-top:18px}
-.insumos-heading-actions .secondary-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 16px;border:1px solid #e3d9f1;border-radius:10px;background:#fff;color:#6d3cc7;font-size:13px;font-weight:700;cursor:pointer}
+.insumos-heading-actions form{display:flex;align-items:center;margin:0}
+.insumos-heading-actions .primary-button,
+.insumos-heading-actions .secondary-button{display:inline-flex;align-items:center;justify-content:center;height:46px;min-height:46px;margin:0;padding:0 16px;box-sizing:border-box;line-height:1;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.insumos-heading-actions .primary-button{gap:10px}
+.insumos-heading-actions .secondary-button{border:1px solid #e3d9f1;background:#fff;color:#6d3cc7;cursor:pointer}
 .insumos-heading-actions .secondary-button:hover{background:#f5f0fc}
 @media(max-width:520px){.insumos-heading-actions{width:100%}.insumos-heading-actions form,.insumos-heading-actions>a{flex:1}.insumos-heading-actions button,.insumos-heading-actions>a{width:100%;justify-content:center}}
