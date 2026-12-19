@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const matchesFilter =
         activeFilter === "Todos" ||
         status === activeFilter ||
-        (activeFilter.startsWith("Pago:") && card.dataset.payment === activeFilter.slice(5)) ||
         (activeFilter === "Urgentes" && ["Urgente", "Alta"].includes(card.dataset.priority)) ||
         (activeFilter === "Atrasados" && card.dataset.overdue === "true") ||
         (activeFilter === "Finalizados" && ["Entregado", "Cancelado"].includes(status));
@@ -50,4 +49,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   search?.addEventListener("input", updateList);
   updateList();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-payment-form]").forEach((form) => {
+    const select = form.querySelector("[data-payment-select]");
+    const deposit = form.querySelector("[data-deposit-input]");
+    if (!select || !deposit) return;
+    const update = () => {
+      const show = select.value === "Seña";
+      deposit.hidden = !show;
+      deposit.required = show;
+      deposit.disabled = !show;
+    };
+    select.addEventListener("change", update);
+    update();
+  });
 });
