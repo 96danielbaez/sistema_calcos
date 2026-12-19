@@ -20,7 +20,7 @@
 <div class="field-group"><label for="proveedor">Proveedor habitual</label><select id="proveedor" name="proveedor"><option value="">Sin proveedor</option><% proveedores.forEach((p) => { %><option value="<%= p.nombre %>" <%= insumo.proveedor === p.nombre ? "selected" : "" %>><%= p.nombre %></option><% }) %><% if (insumo.proveedor && !proveedores.some((p) => p.nombre === insumo.proveedor)) { %><option value="<%= insumo.proveedor %>" selected><%= insumo.proveedor %> (anterior)</option><% } %></select><p class="field-help"><a href="/proveedores">Administrar proveedores</a></p></div>
 <div class="field-group"><label for="notas">Notas</label><input id="notas" name="notas" maxlength="1000" value="<%= insumo.notas || '' %>"></div>
 </div><div class="form-footer"><div class="form-footer-actions"><button class="secondary-button" type="button" data-close-insumo-modal>Cancelar</button><button class="primary-button save-order-button" type="submit">Guardar insumo</button></div></div></form></section>
-<% } %></section></div>
+</section></div>
 
 <section class="orders-panel"><div class="orders-panel-heading"><h2>Listado de insumos</h2><p><span id="insumos-visible-count"><%= insumos.length %></span> de <%= insumos.length %> materiales · Organizá tus grupos y arrastrá los materiales.</p><% if (ultimaActualizacionPrecios) { %><p class="insumos-last-price-update">Última actualización de precios: <strong><%= new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeStyle: "short", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(ultimaActualizacionPrecios)) %> hs</strong></p><% } else { %><p class="insumos-last-price-update is-empty">Última actualización de precios: <span>Aún no se realizó</span></p><% } %></div>
 <div class="insumos-toolbar">
