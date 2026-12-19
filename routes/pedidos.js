@@ -210,6 +210,7 @@ router.get("/:id/editar", async (req, res, next) => {
       pedido: valoresVista(pedido),
       error: null,
       estados: ESTADOS,
+      estadosPago: ESTADOS_PAGO,
       mediosPago: MEDIOS_PAGO,
       prioridades: PRIORIDADES
     });
@@ -253,6 +254,17 @@ router.post("/:id/estado", async (req, res, next) => {
     if (!ESTADOS.includes(req.body.estado)) return res.status(400).send("Estado no válido.");
     const pedido = await Pedido.findById(req.params.id);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
+    if (pedido.estado === "Abonado") {
+      pedido.estadoPago = "Abonado";
+      pedido.montoAbonado = pedido.precio;
+    } else if (pedido.estadoPago === "Abonado") {
+      pedido.montoAbonado = pedido.precio;
+    } else if (Number(pedido.montoAbonado || 0) > 0) {
+      pedido.estadoPago = Number(pedido.precio || 0) > 0 && Number(pedido.montoAbonado) >= Number(pedido.precio) ? "Abonado" : "Seña";
+      if (pedido.estadoPago === "Abonado") pedido.montoAbonado = pedido.precio;
+    } else {
+      pedido.estadoPago = "No abonado";
+    }
     pedido.estado = req.body.estado;
     await pedido.save();
     res.redirect("/pedidos");
