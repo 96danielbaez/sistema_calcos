@@ -1,5 +1,6 @@
 require("dotenv").config();
 
+const dns = require("node:dns");
 const express = require("express");
 const mongoose = require("mongoose");
 const session = require("express-session");
@@ -11,6 +12,21 @@ const requireAuth = require("./middleware/requireAuth");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Opcional: permite usar DNS públicos para resolver registros SRV de MongoDB Atlas.
+// En .env: DNS_SERVERS=1.1.1.1,8.8.8.8
+if (process.env.DNS_SERVERS) {
+  const dnsServers = process.env.DNS_SERVERS.split(",").map((server) => server.trim()).filter(Boolean);
+  if (dnsServers.length > 0) {
+    try {
+      dns.setServers(dnsServers);
+      console.log("Servidores DNS configurados:", dnsServers.join(", "));
+    } catch (error) {
+      console.error("No se pudieron configurar los servidores DNS:", error.message);
+      process.exit(1);
+    }
+  }
+}
 
 if (!process.env.MONGODB_URI || !process.env.SESSION_SECRET) {
   console.error("Faltan MONGODB_URI o SESSION_SECRET en el archivo .env");
