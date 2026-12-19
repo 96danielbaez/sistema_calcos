@@ -1,0 +1,23 @@
+const mongoose = require("mongoose");
+
+const pedidoSchema = new mongoose.Schema({
+  numero: { type: Number, required: true, unique: true },
+  fechaPedido: { type: Date, required: true },
+  entregaEstimada: { type: Date, default: null },
+  descripcion: { type: String, required: true, trim: true, maxlength: 3000 },
+  nombre: { type: String, required: true, trim: true, maxlength: 120 },
+  contacto: { type: String, required: true, trim: true, maxlength: 120 },
+  informacionAdicional: { type: String, trim: true, maxlength: 2000, default: "" },
+  medioPago: { type: String, enum: ["Efectivo", "Transferencia"], required: true },
+  estado: {
+    type: String,
+    enum: ["Pendiente", "En curso", "Abonado", "Terminado", "Entregado", "Cancelado"],
+    default: "Pendiente",
+    required: true
+  },
+  precio: { type: Number, required: true, min: 0 }
+}, { timestamps: true });
+
+pedidoSchema.index({ fechaPedido: -1, numero: -1 });
+
+module.exports = mongoose.model("Pedido", pedidoSchema);
