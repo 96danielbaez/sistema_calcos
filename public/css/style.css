@@ -792,13 +792,17 @@ body.insumo-modal-open{overflow:hidden}
 .insumo-favorite-toggle:focus-visible{outline:2px solid #a98ad8;outline-offset:2px}
 
 /* Controles de renglones dinámicos en Cotizar */
-.quote-line.has-remove{grid-template-columns:minmax(0,2fr) minmax(130px,1fr) 34px;align-items:end}
-.quote-line-remove{width:32px;height:38px;display:grid;place-items:center;padding:0;border:1px solid #eee7f5;border-radius:9px;background:#fff;color:#8b72aa;font-size:21px;cursor:pointer}
-.quote-line-remove:hover{background:#f6f0fc;border-color:#d9c9ed;color:#7548b5}
+.quote-line{grid-template-columns:minmax(0,2fr) minmax(130px,1fr) 76px;align-items:end}
+.quote-line-tools{display:flex;align-items:center;gap:6px}
+.quote-line-remove,.quote-line-duplicate{width:34px;height:38px;display:grid;place-items:center;padding:0;border:1px solid #eee7f5;border-radius:9px;background:#fff;color:#8b72aa;font-size:19px;cursor:pointer}
+.quote-line-remove:hover{background:#fff2f2;border-color:#efd0d0;color:#b65b65}
+.quote-line-duplicate{font-size:17px;color:#7653a6}
+.quote-line-duplicate:hover{background:#f6f0fc;border-color:#d9c9ed;color:#7548b5}
+.quote-line-duplicate:disabled{opacity:.35;cursor:not-allowed}
 .quote-line-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;margin-bottom:22px}
 .quote-add-button{padding:9px 13px;font-size:12px}
 .quote-add-button:disabled{opacity:.45;cursor:not-allowed}
 .quote-reset-button{padding:8px 10px;border:0;background:transparent;color:#858092;font-size:12px;cursor:pointer}
 .quote-reset-button:hover{color:#6d3cc7}
 .quote-line-count{margin-left:auto;color:#9299a5;font-size:11px}
-@media(max-width:760px){.quote-line.has-remove{grid-template-columns:1fr 34px}.quote-line.has-remove .field-group:first-child{grid-column:1/-1}.quote-line.has-remove .quote-line-remove{grid-column:2;grid-row:2}.quote-line-count{width:100%;margin-left:0}}
+@media(max-width:760px){.quote-line{grid-template-columns:1fr 76px}.quote-line .field-group:first-child{grid-column:1/-1}.quote-line-tools{grid-column:2;grid-row:2}.quote-line-count{width:100%;margin-left:0}}
