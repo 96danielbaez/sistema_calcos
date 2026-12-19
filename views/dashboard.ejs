@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Panel | Sistema Calcos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
+    <div class="topbar-right">
+      <span class="user-label"><%= user.name %></span>
+      <form action="/logout" method="POST"><button class="logout-button" type="submit">Cerrar sesión</button></form>
+    </div>
+  </header>
+  <main class="dashboard-main">
+    <p class="eyebrow">PANEL PRINCIPAL</p>
+    <h1>Hola, <%= user.name %>.</h1>
+    <p class="muted">Este es el punto de partida para organizar tu emprendimiento.</p>
+
+    <section class="welcome-panel">
+      <div>
+        <span class="status-dot"></span>
+        <span class="panel-kicker">TU ESPACIO DE TRABAJO</span>
+        <h2>Vamos a poner todo en orden.</h2>
+        <p>La base del sistema ya está lista. Iremos incorporando las herramientas de gestión por etapas.</p>
+      </div>
+      <div class="welcome-symbol" aria-hidden="true">✳</div>
+    </section>
+
+    <h2 class="section-title">Módulos del sistema</h2>
+    <div class="module-grid">
+      <article class="module-card"><span class="module-icon">▤</span><h3>Pedidos</h3><p>Registro y seguimiento de trabajos.</p><span class="module-state">Próximamente</span></article>
+      <article class="module-card"><span class="module-icon">▦</span><h3>Inventario</h3><p>Control de vinilos y materiales.</p><span class="module-state">Próximamente</span></article>
+      <article class="module-card"><span class="module-icon">⇄</span><h3>Compras</h3><p>Proveedores y reposición de insumos.</p><span class="module-state">Próximamente</span></article>
+      <article class="module-card"><span class="module-icon">$</span><h3>Finanzas</h3><p>Costos, ingresos y ganancias.</p><span class="module-state">Próximamente</span></article>
+    </div>
+  </main>
+</body>
+</html>
