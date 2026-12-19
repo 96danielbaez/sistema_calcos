@@ -361,25 +361,45 @@ router.post("/grupos/:id/eliminar", async (req, res, next) => {
 router.post("/organizacion", async (req, res) => {
   try {
     const items = JSON.parse(String(req.body.orden || "[]"));
-    if (!Array.isArray(items) || items.length > 2000) return res.status(400).json({ error: "Orden inválido." });
+    if (!Array.isArray(items) || items.length > 2000) {
+      return res.status(400).json({ ok: false, error: "Orden inválido." });
+    }
+
     const grupos = await GrupoInsumo.find().select("nombre").lean();
     const nombres = new Set(grupos.map((g) => g.nombre));
     const ids = items.map((item) => String(item.id || ""));
+
     if (new Set(ids).size !== ids.length || items.some((item) =>
       !mongoose.isValidObjectId(item.id) ||
       !(item.grupo === "" || nombres.has(String(item.grupo))) ||
-      !Number.isInteger(Number(item.orden)) || Number(item.orden) < 0
-    )) return res.status(400).json({ error: "La organización contiene datos inválidos." });
+      !Number.isInteger(Number(item.orden)) ||
+      Number(item.orden) < 0
+    )) {
+      return res.status(400).json({ ok: false, error: "La organización contiene datos inválidos." });
+    }
+
     const operaciones = items.map((item) => ({
       updateOne: {
         filter: { _id: item.id },
         update: { $set: { grupo: String(item.grupo), orden: Number(item.orden) } }
       }
     }));
-    if (operaciones.length) await Insumo.bulkWrite(operaciones, { ordered: false });
-    res.json({ ok: true });
+
+    if (operaciones.length) {
+      const resultado = await Insumo.bulkWrite(operaciones, { ordered: false });
+      const encontrados = resultado.matchedCount ?? resultado.nMatched ?? 0;
+      if (encontrados !== items.length) {
+        return res.status(409).json({
+          ok: false,
+          error: `Se actualizaron ${encontrados} de ${items.length} materiales. Recargá la página e intentá nuevamente.`
+        });
+      }
+    }
+
+    return res.json({ ok: true, actualizados: items.length });
   } catch (error) {
-    res.status(400).json({ error: "No se pudo guardar el orden." });
+    console.error("Error al guardar la organización de insumos:", error);
+    return res.status(500).json({ ok: false, error: "El servidor no pudo guardar la organización." });
   }
 });
 
