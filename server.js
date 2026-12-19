@@ -9,6 +9,7 @@ const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
 const authRoutes = require("./routes/auth");
 const requireAuth = require("./middleware/requireAuth");
+const csrfProtection = require("./middleware/csrfProtection");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -38,11 +39,17 @@ if (process.env.SESSION_SECRET.length < 32) {
   process.exit(1);
 }
 
+// Si se ejecuta detrás de un proxy HTTPS de confianza, configurar TRUST_PROXY=1.
+// No habilitarlo indiscriminadamente en servidores expuestos directamente.
+if (process.env.TRUST_PROXY === "1") {
+  app.set("trust proxy", 1);
+}
+
 app.set("view engine", "ejs");
 app.set("views", "./views");
 app.disable("x-powered-by");
 app.use(helmet());
-app.use(express.urlencoded({ extended: false }));
+app.use(express.urlencoded({ extended: false, limit: "10kb" }));
 app.use(express.static("public"));
 
 app.use(session({
@@ -62,6 +69,9 @@ app.use(session({
     maxAge: 1000 * 60 * 60 * 8
   }
 }));
+
+// Debe ejecutarse después del parser y del middleware de sesiones.
+app.use(csrfProtection);
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -89,6 +99,17 @@ app.get("/panel", requireAuth, (req, res) => {
 
 app.use((req, res) => {
   res.status(404).send("Página no encontrada.");
+});
+
+// Evita enviar trazas y detalles internos al navegador.
+app.use((error, req, res, next) => {
+  console.error("Error de la aplicación:", error);
+  if (res.headersSent) return next(error);
+  res.status(500).send(
+    process.env.NODE_ENV === "production"
+      ? "Ocurrió un error interno. Intentá nuevamente más tarde."
+      : "Ocurrió un error interno. Revisá la consola del servidor."
+  );
 });
 
 mongoose.connect(process.env.MONGODB_URI)
