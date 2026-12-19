@@ -10,7 +10,8 @@ const insumoSchema = new mongoose.Schema({
   // Precio por unidad de medida; es el valor que utiliza el cotizador.
   precio: { type: Number, required: true, min: 0 },
   proveedor: { type: String, trim: true, maxlength: 120, default: "" },
-  notas: { type: String, trim: true, maxlength: 1000, default: "" }
+  notas: { type: String, trim: true, maxlength: 1000, default: "" },
+  urlProveedor: { type: String, trim: true, maxlength: 500, default: "" }
 }, { timestamps: true });
 
 insumoSchema.index({ nombre: 1 });
