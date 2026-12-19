@@ -271,3 +271,24 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .order-card-link{grid-template-columns:minmax(0,1fr) 165px}
 @media(max-width:900px){.order-card-link{grid-template-columns:minmax(0,1fr) 145px}}
 @media(max-width:760px){.order-card-link{grid-template-columns:1fr}}
+
+
+/* Hover sutil para las tarjetas de la vista general */
+.order-card-link{
+  position:relative;
+  transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.order-card-link:hover{
+  z-index:1;
+  transform:translateY(-2px);
+  background:#fff;
+  box-shadow:0 8px 22px #18203310;
+}
+.order-card-link:focus-visible{
+  outline:2px solid #b42332;
+  outline-offset:-2px;
+}
+@media (prefers-reduced-motion: reduce){
+  .order-card-link{transition:none}
+  .order-card-link:hover{transform:none}
+}
