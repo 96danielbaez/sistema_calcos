@@ -196,8 +196,10 @@ function findEleaVariantId(html, anchoCm) {
       }
       return null;
     }
-    const serialized = JSON.stringify(node);
-    if (widthPattern.test(decodeHtml(serialized))) {
+    const serialized = decodeHtml(JSON.stringify(node));
+    const otherWidthPattern = new RegExp("\\b" + (Number(anchoCm) === 61 ? 122 : 61) + "\\s*cm\\b", "i");
+    // No tomar el ID del producto padre cuando contiene ambas variantes.
+    if (widthPattern.test(serialized) && !otherWidthPattern.test(serialized)) {
       const id = node.id ?? node.variant_id ?? node.variantId ?? node.product_variant_id;
       if (id != null && /^\d+$/.test(String(id))) return String(id);
     }
