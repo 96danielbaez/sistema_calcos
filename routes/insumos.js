@@ -4,6 +4,7 @@ const Insumo = require("../models/Insumo");
 const Proveedor = require("../models/Proveedor");
 const GrupoInsumo = require("../models/GrupoInsumo");
 const UltimaActualizacionPrecios = require("../models/UltimaActualizacionPrecios");
+const PreferenciasInsumos = require("../models/PreferenciasInsumos");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -140,14 +141,37 @@ async function render(req, res, insumo = null, error = null, status = 200) {
   for (const proveedor of iniciales) {
     await Proveedor.findOneAndUpdate({ extractor: proveedor.extractor }, { $setOnInsert: proveedor }, { upsert: true, setDefaultsOnInsert: true });
   }
-  const [insumos, proveedores, grupos, ultimaActualizacionPrecios] = await Promise.all([
+  const [insumos, proveedores, grupos, ultimaActualizacionPrecios, preferencias] = await Promise.all([
     Insumo.find().sort({ grupo: 1, orden: 1, createdAt: 1, _id: 1 }).lean(),
     Proveedor.find({ activo: true }).sort({ nombre: 1 }).lean(),
     GrupoInsumo.find().sort({ orden: 1, nombre: 1 }).lean(),
-    UltimaActualizacionPrecios.findById("global").lean()
+    UltimaActualizacionPrecios.findById("global").lean(),
+    PreferenciasInsumos.findOne({ userId: String(req.session.user.id) }).lean()
   ]);
-  res.status(status).render("insumos", { insumos, proveedores, grupos, ultimaActualizacionPrecios: ultimaActualizacionPrecios?.fecha || null, insumo: insumo || {}, mostrarFormulario: insumo !== null, error });
+  res.status(status).render("insumos", { insumos, proveedores, grupos, ultimaActualizacionPrecios: ultimaActualizacionPrecios?.fecha || null, preferenciasInsumos: preferencias || { categoria: "", proveedor: "", orden: "manual" }, insumo: insumo || {}, mostrarFormulario: insumo !== null, error });
 }
+router.post("/preferencias", async (req, res) => {
+  try {
+    const categoria = String(req.body.categoria || "");
+    const proveedor = String(req.body.proveedor || "").trim();
+    const orden = String(req.body.orden || "manual");
+    const categoriasValidas = ["", "VINILO", "ACCESORIO", "OTROS"];
+    const ordenesValidos = ["manual", "precio-asc", "precio-desc", "nombre", "proveedor", "fecha"];
+    if (!categoriasValidas.includes(categoria) || !ordenesValidos.includes(orden) || proveedor.length > 120) {
+      return res.status(400).json({ ok: false, error: "Las preferencias recibidas no son válidas." });
+    }
+    await PreferenciasInsumos.findOneAndUpdate(
+      { userId: String(req.session.user.id) },
+      { $set: { categoria, proveedor, orden } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true, runValidators: true }
+    );
+    return res.json({ ok: true });
+  } catch (error) {
+    console.error("Error al guardar preferencias de insumos:", error);
+    return res.status(500).json({ ok: false, error: "No se pudieron guardar las preferencias." });
+  }
+});
+
 router.get("/", async (req, res, next) => {
   try { await render(req, res); } catch (e) { next(e); }
 });
