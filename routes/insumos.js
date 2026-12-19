@@ -149,62 +149,48 @@ router.get("/", async (req, res, next) => {
 });
 router.get("/nuevo", (req, res, next) => render(req, res, { categoria: "VINILO", unidad: "metros", cantidad: 1 }).catch(next));
 
-function findEleaVariantId(html, anchoCm) {
-  const widthPattern = new RegExp("\\b" + anchoCm + "\\s*cm\\b", "i");
-  const idFromTag = (tag) => {
-    const attrs = [
-      /\bdata-variant-id=["'](\d+)["']/i,
-      /\bdata-variant=["'](\d+)["']/i,
-      /\bdata-value=["'](\d+)["']/i,
-      /\bvalue=["'](\d+)["']/i
-    ];
-    for (const pattern of attrs) {
-      const match = tag.match(pattern);
-      if (match) return match[1];
-    }
-    return null;
+function findEleaVariant(html, anchoCm) {
+  const targetWidth = Number(anchoCm);
+  const scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) || [];
+
+  const getVariantWidth = (variant) => {
+    const option = Array.isArray(variant.options)
+      ? variant.options.find((item) => /ancho/i.test(String(item?.name || "")))
+      : null;
+    const optionValue = option?.value ?? variant.values?.[0]?.es ?? variant.values?.[0];
+    const fromOption = String(optionValue || "").match(/\d+/);
+    if (fromOption) return Number(fromOption[0]);
+    const height = Number.parseFloat(String(variant.height || "").replace(",", "."));
+    return Number.isFinite(height) ? height : null;
   };
 
-  // Selectores HTML clásicos.
-  const options = html.match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
-  for (const option of options) {
-    if (widthPattern.test(cleanText(option))) {
-      const id = idFromTag(option);
-      if (id) return id;
-    }
-  }
-
-  // Algunos temas de Tiendanube representan las variantes como inputs o botones.
-  const tags = html.match(/<(?:input|button|a|label|div|span)\b[^>]*>/gi) || [];
-  for (let i = 0; i < tags.length; i++) {
-    const tag = tags[i];
-    const nearby = tags.slice(Math.max(0, i - 2), Math.min(tags.length, i + 3)).join(" ");
-    if (widthPattern.test(cleanText(tag + " " + nearby))) {
-      const id = idFromTag(tag);
-      if (id) return id;
-    }
-  }
-
-  // Tiendanube también puede entregar las variantes dentro de JSON embebido.
-  const scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) || [];
-  const findInJson = (node) => {
+  const findVariants = (node) => {
     if (!node || typeof node !== "object") return null;
     if (Array.isArray(node)) {
       for (const item of node) {
-        const found = findInJson(item);
+        const found = findVariants(item);
         if (found) return found;
       }
       return null;
     }
-    const serialized = decodeHtml(JSON.stringify(node));
-    const otherWidthPattern = new RegExp("\\b" + (Number(anchoCm) === 61 ? 122 : 61) + "\\s*cm\\b", "i");
-    // No tomar el ID del producto padre cuando contiene ambas variantes.
-    if (widthPattern.test(serialized) && !otherWidthPattern.test(serialized)) {
-      const id = node.id ?? node.variant_id ?? node.variantId ?? node.product_variant_id;
-      if (id != null && /^\d+$/.test(String(id))) return String(id);
+
+    if (Array.isArray(node.variants)) {
+      const variant = node.variants.find((item) =>
+        item && typeof item === "object" &&
+        /^\d+$/.test(String(item.id ?? "")) &&
+        getVariantWidth(item) === targetWidth
+      );
+      if (variant) {
+        const price = Number(String(variant.price ?? "").replace(",", "."));
+        return {
+          id: String(variant.id),
+          price: Number.isFinite(price) && price > 0 ? price : null
+        };
+      }
     }
+
     for (const value of Object.values(node)) {
-      const found = findInJson(value);
+      const found = findVariants(value);
       if (found) return found;
     }
     return null;
@@ -212,19 +198,21 @@ function findEleaVariantId(html, anchoCm) {
 
   for (const script of scripts) {
     const source = script.replace(/^<script[^>]*>/i, "").replace(/<\/script>$/i, "").trim();
-    if (!source || source.length > 2000000) continue;
+    if (!source || source.length > 5000000) continue;
     try {
-      const found = findInJson(JSON.parse(decodeHtml(source)));
-      if (found) return found;
+      const result = findVariants(JSON.parse(decodeHtml(source)));
+      if (result) return result;
     } catch {}
   }
 
-  // Último recurso: atributos JSON guardados directamente en el HTML.
-  const dataAttrs = html.match(/\bdata-[\w-]+=["'][^"']{1,50000}["']/gi) || [];
+  // Algunos temas incluyen el objeto de producto dentro de un atributo JSON.
+  const dataAttrs = html.match(/\bdata-[\w-]+=["'][^"']{1,500000}["']/gi) || [];
   for (const attr of dataAttrs) {
-    if (!widthPattern.test(decodeHtml(attr))) continue;
-    const id = attr.match(/"(?:id|variant_id|variantId)"\s*:\s*"?(\d+)"?/i);
-    if (id) return id[1];
+    const jsonText = decodeHtml(attr.slice(attr.indexOf("=") + 1).replace(/^["']|["']$/g, ""));
+    try {
+      const result = findVariants(JSON.parse(jsonText));
+      if (result) return result;
+    } catch {}
   }
   return null;
 }
@@ -253,20 +241,18 @@ async function consultarProducto(rawUrl, anchoCm = null) {
   }
 
   let html = await descargarHtml(productUrl);
+  let precioVariante = null;
   if (extractor === "elea") {
     if (![61, 122].includes(Number(anchoCm))) throw new Error("Para ELEA seleccioná el ancho de 61 o 122 cm.");
-    const variantId = findEleaVariantId(html, Number(anchoCm));
-    if (variantId) {
-      const variantUrl = new URL(productUrl);
-      variantUrl.searchParams.set("variant", variantId);
-      html = await descargarHtml(variantUrl);
-    } else {
-      throw new Error("ELEA no expuso el identificador de la variante de " + anchoCm + " cm. No se actualizó ningún precio para evitar guardar el valor del otro ancho.");
+    const variante = findEleaVariant(html, Number(anchoCm));
+    if (!variante) {
+      throw new Error("ELEA no publicó una variante identificable de " + anchoCm + " cm. No se actualizó ningún precio para evitar guardar el valor de otro ancho.");
     }
+    precioVariante = variante.price;
   }
 
   const nombre = findProductName(html);
-  const precio = findProductPrice(html);
+  const precio = precioVariante ?? findProductPrice(html);
   if (!nombre || precio == null) throw new Error("No se pudo identificar el nombre o el precio normal publicado.");
   return { nombre, precio, anchoCm: extractor === "elea" ? Number(anchoCm) : null };
 }
