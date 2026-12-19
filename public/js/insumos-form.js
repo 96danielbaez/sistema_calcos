@@ -64,8 +64,31 @@
   const scrapeWidth = document.getElementById("scrapeWidth");
   const nameInput = document.getElementById("nombre");
   const csrfInput = document.querySelector('input[name="_csrf"]');
+  const providerSelect = document.getElementById("proveedor");
 
   if (scrapeButton && scrapeUrl && scrapeStatus && nameInput && csrfInput) {
+
+    const detectProvider = (value) => {
+      try {
+        const parsed = new URL(String(value || "").trim());
+        if (parsed.protocol !== "https:") return null;
+        const host = parsed.hostname.toLowerCase();
+        if (host === "insumospolgraf.com.ar") return "INSUMOS POLGRAF";
+        if (host === "elea.com.ar" || host === "www.elea.com.ar") return "ELEA";
+        if (host === "capta.com.ar" || host === "www.capta.com.ar") return "CAPTA";
+      } catch {}
+      return null;
+    };
+
+    const selectDetectedProvider = (value) => {
+      const detected = detectProvider(value);
+      if (!detected || !providerSelect) return;
+      const option = Array.from(providerSelect.options).find((item) =>
+        item.textContent.trim().toUpperCase().replace(/\s+/g, " ") === detected
+      );
+      if (option) providerSelect.value = option.value;
+    };
+
     const isEleaProductUrl = (value) => {
       try {
         const parsed = new URL(String(value || "").trim());
@@ -85,12 +108,20 @@
       }
     };
 
-    scrapeUrl.addEventListener("input", updateScrapeVariant);
-    scrapeUrl.addEventListener("change", updateScrapeVariant);
+    scrapeUrl.addEventListener("input", () => {
+      updateScrapeVariant();
+      selectDetectedProvider(scrapeUrl.value);
+    });
+    scrapeUrl.addEventListener("change", () => {
+      updateScrapeVariant();
+      selectDetectedProvider(scrapeUrl.value);
+    });
     updateScrapeVariant();
+    selectDetectedProvider(scrapeUrl.value);
     scrapeButton.addEventListener("click", async () => {
       const url = scrapeUrl.value.trim();
       updateScrapeVariant();
+      selectDetectedProvider(url);
       if (!url) {
         scrapeStatus.textContent = "Pegá primero el enlace del producto.";
         scrapeStatus.dataset.state = "error";
