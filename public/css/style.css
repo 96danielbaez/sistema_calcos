@@ -804,3 +804,12 @@ body.insumo-modal-open{overflow:hidden}
   .dashboard-menu-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:420px){.dashboard-menu-list{grid-template-columns:1fr}}
+
+
+/* Favoritos en el listado de insumos */
+.insumos-group-table tbody tr.is-favorite>td{background:#faf7ff}
+.insumos-group-table tbody tr.is-favorite:hover>td{background:#f5efff}
+.insumo-favorite-toggle{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:5px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:#a49ab4;font:20px/1 Arial,sans-serif;cursor:pointer;vertical-align:middle;transition:background .16s ease,color .16s ease,transform .16s ease}
+.insumo-favorite-toggle:hover{background:#f1eafd;color:#8054c7;transform:scale(1.08)}
+.insumo-favorite-toggle[aria-pressed="true"]{background:#eee5fb;color:#8054c7}
+.insumo-favorite-toggle:focus-visible{outline:2px solid #a98ad8;outline-offset:2px}
