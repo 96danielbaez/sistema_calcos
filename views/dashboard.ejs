@@ -12,7 +12,10 @@
     <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
     <div class="topbar-right">
       <span class="user-label"><%= user.name %></span>
-      <form action="/logout" method="POST"><button class="logout-button" type="submit">Cerrar sesión</button></form>
+      <form action="/logout" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="logout-button" type="submit">Cerrar sesión</button>
+      </form>
     </div>
   </header>
   <main class="dashboard-main">

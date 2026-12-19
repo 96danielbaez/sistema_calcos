@@ -20,10 +20,11 @@
       <% } %>
 
       <form action="/login" method="POST" class="login-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <label for="email">Correo electrónico</label>
-        <input id="email" name="email" type="email" autocomplete="username" value="<%= email %>" placeholder="nombre@correo.com" required autofocus>
+        <input id="email" name="email" type="email" autocomplete="username" value="<%= email %>" placeholder="nombre@correo.com" maxlength="254" required autofocus>
         <label for="password">Contraseña</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" maxlength="128" required>
         <button type="submit" class="primary-button">Iniciar sesión <span aria-hidden="true">→</span></button>
       </form>
       <p class="login-footnote">Acceso privado · Sistema Calcos</p>
