@@ -78,7 +78,18 @@
               data-delivery="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>"
               data-order-number="<%= String(pedido.numero).padStart(5, '0') %>"
               data-order-client="<%= pedido.nombre %>"
-              data-order-url="/pedidos/<%= pedido._id %>/editar"
+              data-order-description="<%= pedido.descripcion %>"
+              data-order-whatsapp="<%= pedido.whatsapp || pedido.contacto || '' %>"
+              data-order-instagram="<%= pedido.instagram || '' %>"
+              data-order-email="<%= pedido.correo || '' %>"
+              data-order-created="<%= new Date(pedido.fechaPedido).toLocaleDateString('es-AR', { timeZone: 'UTC' }) %>"
+              data-order-delivery-label="<%= pedido.etiquetaEntrega %>"
+              data-order-payment="<%= pedido.estadoPago %>"
+              data-order-method="<%= pedido.medioPago %>"
+              data-order-price="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(pedido.precio) %>"
+              data-order-paid="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(pedido.montoAbonado) %>"
+              data-order-balance="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(pedido.saldoPendiente) %>"
+              data-order-priority="<%= pedido.prioridadCalculada %>"
               data-search="<%= [pedido.numero, pedido.nombre, pedido.whatsapp || pedido.contacto, pedido.instagram, pedido.correo, pedido.descripcion].join(' ').toLowerCase() %>">
               <div class="order-card-main">
                 <div class="order-card-heading">
@@ -127,6 +138,16 @@
       <div class="calendar-legend"><span><i class="calendar-dot calendar-dot-pending"></i> Pendiente / En curso</span><span><i class="calendar-dot calendar-dot-done"></i> Terminado</span></div>
       <div class="calendar-day-orders"><h3 id="calendar-selected-label">Próximas entregas</h3><div id="calendar-orders-list"><p class="calendar-empty">Seleccioná un día para ver sus entregas.</p></div></div>
     </aside>
+    </div>
+    <div class="calendar-order-modal" id="calendar-order-modal" hidden>
+      <div class="calendar-order-modal-backdrop" data-modal-close></div>
+      <section class="calendar-order-dialog" role="dialog" aria-modal="true" aria-labelledby="calendar-order-modal-title">
+        <div class="calendar-order-dialog-heading">
+          <div><p class="eyebrow">DETALLE DEL PEDIDO</p><h2 id="calendar-order-modal-title">Pedido</h2></div>
+          <button type="button" class="calendar-order-modal-close" data-modal-close aria-label="Cerrar">×</button>
+        </div>
+        <div class="calendar-order-modal-content" id="calendar-order-modal-content"></div>
+      </section>
     </div>
   </main>
   <script src="/js/pedidos.js" defer></script>
