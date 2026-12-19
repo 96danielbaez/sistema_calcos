@@ -139,7 +139,7 @@ async function render(req, res, insumo = null, error = null, status = 200) {
     await Proveedor.findOneAndUpdate({ extractor: proveedor.extractor }, { $setOnInsert: proveedor }, { upsert: true, setDefaultsOnInsert: true });
   }
   const [insumos, proveedores] = await Promise.all([
-    Insumo.find().sort({ nombre: 1 }).lean(),
+    Insumo.find().sort({ createdAt: 1, _id: 1 }).lean(),
     Proveedor.find({ activo: true }).sort({ nombre: 1 }).lean()
   ]);
   res.status(status).render("insumos", { insumos, proveedores, insumo: insumo || {}, mostrarFormulario: insumo !== null, error });
