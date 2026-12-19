@@ -661,3 +661,8 @@ body.delete-confirm-open{overflow:hidden}
 @media(max-width:760px){.insumos-toolbar{align-items:stretch;padding:10px 14px}.insumos-toolbar .insumos-filters{justify-content:flex-start;flex-wrap:wrap}.insumos-new-group{width:100%}.insumos-new-group input{flex:1}.insumos-group-heading{padding-left:14px;padding-right:14px}}
 
 .insumos-drop-placeholder td{height:42px;text-align:center!important;color:#aaa1b5!important;font-size:10px;background:#fbf9fe;border:1px dashed #e6dcef}
+
+
+/* Separación visual entre grupos de insumos */
+.insumos-group{margin-bottom:18px;padding-bottom:14px}
+.insumos-group:last-of-type{margin-bottom:0}
