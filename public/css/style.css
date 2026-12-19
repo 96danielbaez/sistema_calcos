@@ -720,3 +720,17 @@ body.paquete-modal-open{overflow:hidden}
 @keyframes paquete-modal-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.paquete-modal{padding:12px}.paquete-modal-dialog{padding:21px 17px;border-radius:15px;max-height:92vh}.paquete-modal-dialog .form-grid{grid-template-columns:1fr}.paquete-modal-heading h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.paquete-modal-dialog{animation:none}}
+
+
+/* Ventana modal para crear y editar insumos y materiales */
+.insumo-modal[hidden]{display:none}
+.insumo-modal{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:20px}
+.insumo-modal-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,18,30,.58);backdrop-filter:blur(3px);cursor:default}
+.insumo-modal-dialog{position:relative;z-index:1;width:min(100%,900px);max-height:min(90vh,900px);overflow:auto;padding:27px 30px 25px;background:#fff;border:1px solid #ece8f2;border-radius:18px;box-shadow:0 24px 80px rgba(20,18,30,.25);animation:paquete-modal-in .18s ease-out}
+.insumo-modal-dialog .paquete-modal-heading{margin-bottom:20px}
+.insumo-modal-dialog .order-form{margin:0}
+.insumo-modal-dialog .form-grid{gap:13px}
+.insumo-modal-dialog .form-footer{margin-top:22px}
+body.insumo-modal-open{overflow:hidden}
+@media(max-width:760px){.insumo-modal{padding:12px}.insumo-modal-dialog{padding:21px 17px;border-radius:15px;max-height:94vh}.insumo-modal-dialog .form-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.insumo-modal-dialog{animation:none}}
