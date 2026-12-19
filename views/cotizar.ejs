@@ -1,21 +1,43 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f6fa"><title>Calculadora de corte | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css"></head>
-<body class="dashboard-page"><%- include("partials/toast") %><header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link" href="/panel">Volver al panel</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f6fa"><title>Calculadora de corte | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="dashboard-page"><%- include("partials/toast") %>
+<header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link" href="/panel">Volver al panel</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "cotizar" }) %><div class="app-content">
-<div class="page-heading"><div><p class="eyebrow">HERRAMIENTAS DE PRODUCCIÓN</p><h1>Calculadora de corte</h1><p class="muted">La configuración se guarda automáticamente para que solo tengas que cambiar el vinilo y las medidas.</p></div></div>
+<div class="page-heading"><div><p class="eyebrow">HERRAMIENTAS DE PRODUCCIÓN</p><h1>Calculadora de corte</h1><p class="muted">Agregá los materiales de cada trabajo y calculá el costo con envío y mano de obra.</p></div></div>
 <% if (error) { %><div class="alert form-alert"><%= error %></div><% } %>
-<% if (!insumos.length) { %><section class="empty-state orders-panel"><div class="empty-state-icon">▦</div><h3>Primero necesitás cargar insumos</h3><p>Agregá tus materiales para poder calcular el costo por cm².</p><a class="secondary-button" href="/insumos/nuevo">Agregar primer insumo</a></section><% } else { %>
-<section class="cut-simple" id="cut-calculator">
-  <div class="cut-simple-materials">
-    <div class="field-group"><label for="cut-vinyl">Vinilo</label><select id="cut-vinyl"><option value="">Seleccionar vinilo</option><% insumos.forEach((i) => { %><option value="<%= i._id %>" data-nombre="<%= i.nombre %>" data-precio="<%= i.precio %>" data-precio-total="<%= i.precioTotal ?? i.precio %>" data-cantidad="<%= i.cantidad ?? 1 %>" data-ancho="<%= i.anchoCm ?? '' %>"><%= i.nombre %> · <%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precio) %> / <%= i.unidad %></option><% }) %></select></div>
-    <div class="field-group"><label for="cut-transfer">Transfer</label><select id="cut-transfer"><option value="">Seleccionar transfer</option><% insumos.forEach((i) => { %><option value="<%= i._id %>" data-nombre="<%= i.nombre %>" data-precio="<%= i.precio %>" data-precio-total="<%= i.precioTotal ?? i.precio %>" data-cantidad="<%= i.cantidad ?? 1 %>" data-ancho="<%= i.anchoCm ?? '' %>"><%= i.nombre %> · <%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precio) %> / <%= i.unidad %></option><% }) %></select></div>
+<% if (!insumos.length) { %><section class="empty-state orders-panel"><div class="empty-state-icon">▦</div><h3>Primero necesitás cargar insumos</h3><p>Agregá tus vinilos y papel transfer para poder calcular los costos.</p><a class="secondary-button" href="/insumos/nuevo">Agregar primer insumo</a></section><% } else { %>
+<section class="cut-builder" id="cut-calculator">
+  <div class="cut-builder-columns">
+    <section class="cut-builder-panel">
+      <div class="cut-builder-heading"><div><span class="cut-builder-icon">V</span><div><h2>Vinilos</h2><p>Agregá uno o varios vinilos utilizados.</p></div></div><button type="button" class="cut-add-button" data-add-row="vinyl">＋ Agregar insumo</button></div>
+      <div class="cut-rows" id="vinyl-rows"></div>
+      <p class="cut-panel-subtotal">Subtotal vinilos <strong id="vinyl-subtotal">$ 0,00</strong></p>
+    </section>
+    <section class="cut-builder-panel transfer-panel">
+      <div class="cut-builder-heading"><div><span class="cut-builder-icon">T</span><div><h2>Transfer</h2><p>Papel transfer y otros materiales de aplicación.</p></div></div><button type="button" class="cut-add-button" data-add-row="transfer">＋ Agregar insumo</button></div>
+      <div class="cut-rows" id="transfer-rows"></div>
+      <p class="cut-panel-subtotal">Subtotal transfer <strong id="transfer-subtotal">$ 0,00</strong></p>
+    </section>
   </div>
-  <div class="cut-simple-dimensions">
-    <div class="cut-simple-dimension-group"><h3>Medida del corte</h3><div class="cut-simple-inputs"><div class="field-group"><label for="vinyl-width">Ancho (cm)</label><input id="vinyl-width" type="number" min="0" step="any" placeholder="Ancho"></div><div class="field-group"><label for="vinyl-height">Alto (cm)</label><input id="vinyl-height" type="number" min="0" step="any" placeholder="Alto"></div></div><p class="cut-simple-line" id="vinyl-info">Elegí un vinilo.</p></div>
-    <div class="cut-simple-dimension-group"><h3>Medida del transfer</h3><div class="cut-simple-inputs"><div class="field-group"><label for="transfer-width">Ancho (cm)</label><input id="transfer-width" type="number" min="0" step="any" placeholder="Ancho"></div><div class="field-group"><label for="transfer-height">Alto (cm)</label><input id="transfer-height" type="number" min="0" step="any" placeholder="Alto"></div></div><p class="cut-simple-line" id="transfer-info">Elegí un transfer.</p></div>
-  </div>
-  <div class="cut-simple-total"><span>Costo total del corte</span><strong id="summary-total">$ 0,00</strong></div>
-  <p class="cut-simple-saved" id="cut-saved-status">Configuración guardada automáticamente en este navegador.</p>
-  <button type="button" class="text-button cut-reset" id="reset-cut-calculator">Restablecer medidas</button>
-</section><% } %>
-</div></div></main><script src="/js/quote-lines.js" defer></script><script src="/js/toast.js" defer></script></body></html>
+  <section class="cut-cost-panel">
+    <div class="cut-cost-heading"><div><p class="eyebrow">RESUMEN DEL TRABAJO</p><h2>Costos adicionales y total</h2></div><span class="cut-saved-indicator" id="cut-saved-status">Guardado automáticamente</span></div>
+    <div class="cut-cost-fields">
+      <div class="field-group"><label for="cut-shipping">Envío ($)</label><input id="cut-shipping" type="number" min="0" step="any" placeholder="0"></div>
+      <div class="field-group"><label for="cut-labor">Mano de obra (%)</label><input id="cut-labor" type="number" min="0" step="any" placeholder="0"></div>
+    </div>
+    <div class="cut-cost-breakdown">
+      <div><span>Vinilos utilizados</span><strong id="summary-vinyl">$ 0,00</strong></div>
+      <div><span>Transfer y otros</span><strong id="summary-transfer">$ 0,00</strong></div>
+      <div><span>Materiales</span><strong id="summary-materials">$ 0,00</strong></div>
+      <div><span>Envío</span><strong id="summary-shipping">$ 0,00</strong></div>
+      <div><span>Mano de obra</span><strong id="summary-labor">$ 0,00</strong></div>
+      <div class="cut-cost-grand"><span>COSTO TOTAL</span><strong id="summary-total">$ 0,00</strong></div>
+    </div>
+    <div class="cut-builder-footer"><p>La mano de obra se calcula como porcentaje del costo de los materiales. El envío se suma aparte.</p><button type="button" class="text-button" id="reset-cut-calculator">Restablecer calculadora</button></div>
+  </section>
+</section>
+<% } %>
+</div></div></main>
+<% if (insumos.length) { %><script id="cut-material-options" type="application/json"><%- JSON.stringify(insumos.map(i => ({ id: String(i._id), nombre: i.nombre, precio: i.precio, precioTotal: i.precioTotal ?? i.precio, cantidad: i.cantidad ?? 1, ancho: i.anchoCm ?? null, unidad: i.unidad }))).replace(/</g, "\\u003c") %></script><% } %>
+<script src="/js/quote-lines.js" defer></script><script src="/js/toast.js" defer></script></body></html>
