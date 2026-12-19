@@ -137,42 +137,75 @@ router.get("/", async (req, res, next) => {
 });
 router.get("/nuevo", (req, res, next) => render(req, res, { categoria: "VINILO", unidad: "metros", cantidad: 1 }).catch(next));
 
+async function consultarProducto(rawUrl) {
+  let productUrl;
+  try { productUrl = new URL(String(rawUrl || "").trim()); }
+  catch { throw new Error("URL inválida."); }
+
+  if (
+    productUrl.protocol !== "https:" ||
+    productUrl.hostname !== "insumospolgraf.com.ar" ||
+    !productUrl.pathname.startsWith("/productos/") ||
+    productUrl.username || productUrl.password
+  ) throw new Error("URL no permitida: debe ser un producto de Insumos Polgraf.");
+
+  const response = await fetch(productUrl.toString(), {
+    headers: { "User-Agent": "SistemaCalcosPriceLookup/1.0", "Accept": "text/html" },
+    redirect: "manual",
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw new Error("El proveedor no permitió consultar la página.");
+  if (!/^text\/html\b/i.test(response.headers.get("content-type") || "")) {
+    throw new Error("La dirección no devolvió una página de producto válida.");
+  }
+
+  const html = await response.text();
+  const nombre = findProductName(html);
+  const precio = findProductPrice(html);
+  if (!nombre || precio == null) throw new Error("No se pudo identificar el nombre o el precio normal.");
+  return { nombre, precio };
+}
+
 router.post("/extraer", async (req, res) => {
   try {
-    const rawUrl = String(req.body.url || "").trim();
-    let productUrl;
-    try { productUrl = new URL(rawUrl); } catch { return res.status(400).json({ error: "Ingresá una URL válida del producto." }); }
-
-    if (
-      productUrl.protocol !== "https:" ||
-      productUrl.hostname !== "insumospolgraf.com.ar" ||
-      !productUrl.pathname.startsWith("/productos/") ||
-      productUrl.username || productUrl.password
-    ) {
-      return res.status(400).json({ error: "Por ahora solo se permiten enlaces de productos de Insumos Polgraf." });
-    }
-
-    const response = await fetch(productUrl.toString(), {
-      headers: { "User-Agent": "SistemaCalcosPriceLookup/1.0", "Accept": "text/html" },
-      redirect: "manual",
-      signal: AbortSignal.timeout(12000)
-    });
-    if (!response.ok) return res.status(502).json({ error: "El proveedor no permitió consultar esa página. Probá nuevamente más tarde." });
-    if (!/^text\/html\b/i.test(response.headers.get("content-type") || "")) {
-      return res.status(422).json({ error: "La dirección no devolvió una página de producto válida." });
-    }
-
-    const html = await response.text();
-    const nombre = findProductName(html);
-    const precio = findProductPrice(html);
-    if (!nombre || precio == null) {
-      return res.status(422).json({ error: "No pude identificar el nombre o el precio normal en esa página." });
-    }
-    res.json({ nombre, precio });
+    const producto = await consultarProducto(req.body.url);
+    res.json(producto);
   } catch (error) {
-    console.error("Error al extraer precio del proveedor:", error.message);
-    res.status(502).json({ error: "No se pudo consultar el proveedor. Revisá tu conexión e intentá nuevamente." });
+    res.status(422).json({ error: error.message || "No se pudo consultar el proveedor." });
   }
+});
+
+router.post("/actualizar", async (req, res, next) => {
+  try {
+    const insumos = await Insumo.find({ urlProveedor: { $exists: true, $ne: "" } }).sort({ nombre: 1 });
+    if (!insumos.length) {
+      req.session.toast = { type: "error", message: "No hay insumos con una URL de proveedor guardada." };
+      return res.redirect("/insumos");
+    }
+
+    let actualizados = 0;
+    const fallidos = [];
+    for (const insumo of insumos) {
+      try {
+        const producto = await consultarProducto(insumo.urlProveedor);
+        insumo.precioTotal = producto.precio;
+        insumo.precio = producto.precio / insumo.cantidad;
+        await insumo.save();
+        actualizados++;
+      } catch (error) {
+        fallidos.push(insumo.nombre);
+        console.error("No se pudo actualizar el precio de", insumo.nombre, error.message);
+      }
+    }
+
+    const detalleFallidos = fallidos.length
+      ? " No se pudieron actualizar: " + fallidos.join(", ") + "."
+      : "";
+    req.session.toast = actualizados
+      ? { type: "success", message: "Precios actualizados: " + actualizados + " de " + insumos.length + "." + detalleFallidos }
+      : { type: "error", message: "No se pudo actualizar ningún precio." + detalleFallidos };
+    res.redirect("/insumos");
+  } catch (error) { next(error); }
 });
 
 router.post("/", async (req, res, next) => {
