@@ -14,7 +14,7 @@ function numero(v) {
 }
 async function render(req, res, error = null, status = 200) {
   const [insumos, cotizaciones] = await Promise.all([
-    Insumo.find().sort({ nombre: 1 }).lean(),
+    Insumo.find().sort({ precio: 1, nombre: 1, _id: 1 }).lean(),
     Cotizacion.find().sort({ createdAt: -1 }).limit(30).lean()
   ]);
   res.status(status).render("cotizar", { insumos, cotizaciones, error });
