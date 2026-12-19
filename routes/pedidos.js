@@ -173,6 +173,7 @@ router.get("/", async (req, res, next) => {
 router.get("/nuevo", (req, res) => {
   res.render("pedido-form", {
     titulo: "Nuevo pedido",
+    pedidoId: null,
     accion: "/pedidos",
     pedido: valoresVista({ fechaPedido: new Date() }),
     error: null,
@@ -189,7 +190,7 @@ router.post("/", async (req, res, next) => {
     const errorValidacion = validar(datos);
     if (errorValidacion) {
       return res.status(400).render("pedido-form", {
-        titulo: "Nuevo pedido", accion: "/pedidos", pedido: valoresVista(datos),
+        titulo: "Nuevo pedido", pedidoId: null, accion: "/pedidos", pedido: valoresVista(datos),
         error: errorValidacion, estados: ESTADOS, estadosPago: ESTADOS_PAGO, mediosPago: MEDIOS_PAGO, prioridades: PRIORIDADES
       });
     }
