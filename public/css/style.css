@@ -933,3 +933,11 @@ body.insumo-modal-open{overflow:hidden}
 .cut-builder-footer .text-button:hover{color:#6d3cc7}
 @media(max-width:950px){.cut-builder-columns{grid-template-columns:1fr}}
 @media(max-width:600px){.cut-builder-panel,.cut-cost-panel{padding:15px}.cut-builder-heading{align-items:flex-start;flex-wrap:wrap}.cut-builder-heading>div{flex:1 1 100%}.cut-add-button{width:100%}.cut-row-main{grid-template-columns:minmax(0,1fr) minmax(65px,.7fr) minmax(65px,.7fr)}.cut-cost-fields,.cut-cost-breakdown{grid-template-columns:1fr}.cut-cost-breakdown .cut-cost-grand{grid-column:auto}.cut-cost-heading{align-items:flex-start;flex-direction:column}.cut-builder-footer{align-items:flex-start;flex-direction:column}.cut-cost-breakdown .cut-cost-grand strong{font-size:20px}}
+
+
+/* Mantener cada material en una única línea con medidas y acciones */
+.cut-material-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 10px}
+.cut-row-main{grid-template-columns:minmax(120px,1.6fr) minmax(66px,.7fr) minmax(66px,.7fr)}
+.cut-row-tools{margin-top:0}
+.cut-row-note{grid-column:1/-1;margin-top:-1px}
+@media(max-width:520px){.cut-material-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.cut-row-main{grid-template-columns:minmax(100px,1.3fr) minmax(58px,.7fr) minmax(58px,.7fr);gap:5px}.cut-row-tools{gap:4px}.cut-row-cost{font-size:10px}.cut-row-duplicate,.cut-row-remove{width:24px;height:25px}}
