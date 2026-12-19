@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const Insumo = require("../models/Insumo");
 const Proveedor = require("../models/Proveedor");
 const GrupoInsumo = require("../models/GrupoInsumo");
+const UltimaActualizacionPrecios = require("../models/UltimaActualizacionPrecios");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -139,12 +140,13 @@ async function render(req, res, insumo = null, error = null, status = 200) {
   for (const proveedor of iniciales) {
     await Proveedor.findOneAndUpdate({ extractor: proveedor.extractor }, { $setOnInsert: proveedor }, { upsert: true, setDefaultsOnInsert: true });
   }
-  const [insumos, proveedores, grupos] = await Promise.all([
+  const [insumos, proveedores, grupos, ultimaActualizacionPrecios] = await Promise.all([
     Insumo.find().sort({ grupo: 1, orden: 1, createdAt: 1, _id: 1 }).lean(),
     Proveedor.find({ activo: true }).sort({ nombre: 1 }).lean(),
-    GrupoInsumo.find().sort({ orden: 1, nombre: 1 }).lean()
+    GrupoInsumo.find().sort({ orden: 1, nombre: 1 }).lean(),
+    UltimaActualizacionPrecios.findById("global").lean()
   ]);
-  res.status(status).render("insumos", { insumos, proveedores, grupos, insumo: insumo || {}, mostrarFormulario: insumo !== null, error });
+  res.status(status).render("insumos", { insumos, proveedores, grupos, ultimaActualizacionPrecios: ultimaActualizacionPrecios?.fecha || null, insumo: insumo || {}, mostrarFormulario: insumo !== null, error });
 }
 router.get("/", async (req, res, next) => {
   try { await render(req, res); } catch (e) { next(e); }
@@ -433,6 +435,14 @@ async function actualizarPrecios() {
       fallidos.push(insumo.nombre);
       console.error("No se pudo actualizar el precio de", insumo.nombre, error.message);
     }
+  }
+
+  if (actualizados > 0) {
+    await UltimaActualizacionPrecios.findByIdAndUpdate(
+      "global",
+      { $set: { fecha: new Date() } },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    );
   }
 
   return { total: insumos.length, actualizados, fallidos };
