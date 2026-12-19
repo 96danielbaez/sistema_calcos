@@ -25,8 +25,8 @@ const pedidoSchema = new mongoose.Schema({
   },
   prioridad: {
     type: String,
-    enum: ["Automática", "Baja", "Normal", "Alta", "Urgente"],
-    default: "Automática",
+    enum: ["Normal", "Alta"],
+    default: "Normal",
     required: true
   },
   precio: { type: Number, required: true, min: 0 },
