@@ -422,3 +422,40 @@ body.calendar-modal-open{overflow:hidden}
   box-shadow:none;
 }
 .order-card-delivered .order-number{color:#858c99!important}
+
+
+/* Alineación de ID, cliente y datos de contacto en las tarjetas */
+.order-card-heading{
+  align-items:flex-start;
+}
+.order-card-identity{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  min-width:0;
+  flex:1 1 auto;
+}
+.order-card-identity .order-client{
+  align-items:center;
+}
+.order-card-identity .order-contact-details{
+  margin-top:0;
+  justify-content:flex-start;
+  width:100%;
+}
+.order-card-heading>.order-card-badges{
+  flex:0 0 auto;
+  justify-content:flex-end;
+}
+@media(max-width:760px){
+  .order-card-heading{
+    align-items:flex-start;
+  }
+  .order-card-identity{
+    width:100%;
+  }
+  .order-card-heading>.order-card-badges{
+    justify-content:flex-start;
+  }
+}
