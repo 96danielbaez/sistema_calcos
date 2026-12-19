@@ -534,3 +534,22 @@ a.module-nav-link:hover{background:#f7f3fd;color:#6d3cc7}
   .dashboard-main{width:90%;margin:36px auto}
   .orders-main,.order-form-main{margin-top:26px}
 }
+
+ 
+/* Notificaciones toast para acciones del sistema */
+.toast-notification{position:fixed;z-index:1200;top:22px;right:24px;display:flex;align-items:center;gap:12px;width:min(420px,calc(100vw - 32px));min-height:66px;padding:14px 42px 14px 15px;overflow:hidden;border:1px solid #cce9d7;border-radius:13px;background:#fff;box-shadow:0 14px 38px #18203320;animation:toastEnter .28s cubic-bezier(.2,.8,.2,1) both}
+.toast-success{border-color:#cce9d7}
+.toast-error{border-color:#f0c9cc}
+.toast-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#e8f7ee;color:#25834c;font-size:17px;font-weight:800}
+.toast-error .toast-icon{background:#fff0f0;color:#b42332}
+.toast-message{margin:0;color:#30394a;font-size:12px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.toast-close{position:absolute;top:8px;right:9px;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:#9299a5;font-size:20px;line-height:1;cursor:pointer}
+.toast-close:hover{background:#f3f4f6;color:#454d5d}
+.toast-progress{position:absolute;right:0;bottom:0;left:0;height:3px;background:#35a66a;transform-origin:left;animation:toastProgress 3.8s linear forwards}
+.toast-error .toast-progress{background:#d45b65}
+.toast-hiding{animation:toastExit .2s ease-in forwards}
+@keyframes toastEnter{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastExit{to{opacity:0;transform:translateY(-8px) scale(.98)}}
+@keyframes toastProgress{to{transform:scaleX(0)}}
+@media(max-width:520px){.toast-notification{top:12px;right:12px;width:calc(100vw - 24px)}}
+@media(prefers-reduced-motion:reduce){.toast-notification,.toast-hiding,.toast-progress{animation:none}}
