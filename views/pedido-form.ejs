@@ -23,7 +23,7 @@
   <main class="dashboard-main order-form-main">
     <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
     <h1><%= titulo %></h1>
-    <p class="muted">Completá los datos del trabajo, su prioridad y el estado del pago.</p>
+    <p class="muted">Completá los datos del trabajo, su prioridad y la información de cobro.</p>
 
     <section class="order-form-panel">
       <% if (error) { %><div class="alert form-alert" role="alert"><%= error %></div><% } %>
@@ -72,29 +72,36 @@
           </div>
         </div>
 
-        <div class="form-section-title"><span>04</span><div><h2>Precio y pago</h2><p>Registrá el total y cuánto te entregó el cliente hasta ahora.</p></div></div>
+        <div class="form-section-title"><span>04</span><div><h2>Estado del pedido</h2><p>Indica en qué etapa de trabajo se encuentra, independientemente del pago.</p></div></div>
+        <div class="field-group">
+          <label for="estado">Estado del pedido *</label>
+          <select id="estado" name="estado" required>
+            <% estados.forEach((estado) => { %><option value="<%= estado %>" <%= pedido.estado === estado ? "selected" : "" %>><%= estado %></option><% }) %>
+          </select>
+        </div>
+
+        <div class="form-section-title"><span>05</span><div><h2>Precio y pago</h2><p>El estado del cobro no modifica la etapa de trabajo.</p></div></div>
         <div class="form-grid form-grid-three">
           <div class="field-group">
             <label for="precio">Precio total (ARS) *</label>
             <input id="precio" name="precio" type="number" min="0" step="0.01" value="<%= pedido.precio %>" placeholder="0,00" required>
           </div>
           <div class="field-group">
-            <label for="montoAbonado">Seña / monto abonado (ARS)</label>
-            <input id="montoAbonado" name="montoAbonado" type="number" min="0" step="0.01" value="<%= pedido.montoAbonado %>" placeholder="0,00">
+            <label for="estadoPago">Estado del pago *</label>
+            <select id="estadoPago" name="estadoPago" required>
+              <% estadosPago.forEach((estadoPago) => { %><option value="<%= estadoPago %>" <%= pedido.estadoPago === estadoPago ? "selected" : "" %>><%= estadoPago %></option><% }) %>
+            </select>
+          </div>
+          <div class="field-group" id="deposit-amount-group">
+            <label for="montoAbonado">Importe de la seña (ARS)</label>
+            <input id="montoAbonado" name="montoAbonado" type="number" min="0.01" step="0.01" value="<%= pedido.montoAbonado %>" placeholder="Importe entregado">
+            <small class="field-help">Solo se solicita cuando el estado del pago es Seña.</small>
           </div>
           <div class="field-group">
             <label for="medioPago">Medio de pago *</label>
             <select id="medioPago" name="medioPago" required>
               <% mediosPago.forEach((medio) => { %>
                 <option value="<%= medio %>" <%= pedido.medioPago === medio ? "selected" : "" %>><%= medio %></option>
-              <% }) %>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="estado">Estado del pedido *</label>
-            <select id="estado" name="estado" required>
-              <% estados.forEach((estado) => { %>
-                <option value="<%= estado %>" <%= pedido.estado === estado ? "selected" : "" %>><%= estado %></option>
               <% }) %>
             </select>
           </div>
@@ -107,5 +114,6 @@
       </form>
     </section>
   </main>
+  <script src="/js/pedido-form.js" defer></script>
 </body>
 </html>
