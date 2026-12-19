@@ -107,7 +107,8 @@ function datos(body) {
     precioTotal,
     precio: cantidad > 0 ? precioTotal / cantidad : NaN,
     proveedor: String(body.proveedor || "").trim(),
-    notas: String(body.notas || "").trim()
+    notas: String(body.notas || "").trim(),
+    urlProveedor: String(body.urlProveedor || "").trim()
   };
 }
 function validar(d) {
@@ -119,6 +120,12 @@ function validar(d) {
   if (!d.unidad || d.unidad.length > 30) return "Ingresá una unidad de medida válida.";
   if (!Number.isFinite(d.precioTotal) || d.precioTotal < 0 || !Number.isFinite(d.precio)) return "Ingresá un precio total válido.";
   if (d.proveedor.length > 120 || d.notas.length > 1000) return "Revisá la longitud de los campos.";
+  if (d.urlProveedor.length > 500) return "La URL del proveedor es demasiado larga.";
+  if (d.urlProveedor) {
+    let url;
+    try { url = new URL(d.urlProveedor); } catch { return "Ingresá una URL válida del producto."; }
+    if (url.protocol !== "https:" || url.hostname !== "insumospolgraf.com.ar" || !url.pathname.startsWith("/productos/") || url.username || url.password) return "La URL debe ser un enlace HTTPS de un producto de Insumos Polgraf.";
+  }
   return null;
 }
 async function render(req, res, insumo = null, error = null, status = 200) {
