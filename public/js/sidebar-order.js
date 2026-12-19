@@ -54,6 +54,10 @@
     }
   });
 
+  nav.addEventListener("click", (event) => {
+    if (nav.classList.contains("is-reordering")) event.preventDefault();
+  });
+
   nav.addEventListener("dragstart", (event) => {
     const item = event.target.closest("[data-menu-id]");
     if (!nav.classList.contains("is-reordering") || !item) return;
