@@ -613,3 +613,7 @@ body.delete-confirm-open{overflow:hidden}
 
 /* Separación entre el listado de insumos y el acceso a proveedores */
 .provider-shortcut{margin-top:24px}
+
+
+/* Separación entre proveedores registrados y extractores disponibles */
+.extractors-panel{margin-top:24px}
