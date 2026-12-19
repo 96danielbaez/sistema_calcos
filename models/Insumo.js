@@ -12,6 +12,7 @@ const insumoSchema = new mongoose.Schema({
   proveedor: { type: String, trim: true, maxlength: 120, default: "" },
   grupo: { type: String, trim: true, maxlength: 80, default: "" },
   orden: { type: Number, default: 0 },
+  favorito: { type: Boolean, default: false },
   notas: { type: String, trim: true, maxlength: 1000, default: "" },
   urlProveedor: { type: String, trim: true, maxlength: 500, default: "" }
 }, { timestamps: true });
