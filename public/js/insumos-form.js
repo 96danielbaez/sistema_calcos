@@ -66,15 +66,31 @@
   const csrfInput = document.querySelector('input[name="_csrf"]');
 
   if (scrapeButton && scrapeUrl && scrapeStatus && nameInput && csrfInput) {
-    const updateScrapeVariant = () => {
-      let show = false;
-      try { show = ["elea.com.ar", "www.elea.com.ar"].includes(new URL(scrapeUrl.value).hostname.toLowerCase()); } catch {}
-      if (scrapeWidthField) scrapeWidthField.hidden = !show;
+    const isEleaProductUrl = (value) => {
+      try {
+        const parsed = new URL(String(value || "").trim());
+        return parsed.protocol === "https:" &&
+          ["elea.com.ar", "www.elea.com.ar"].includes(parsed.hostname.toLowerCase()) &&
+          parsed.pathname.startsWith("/productos/");
+      } catch {
+        return false;
+      }
     };
+
+    const updateScrapeVariant = () => {
+      const show = isEleaProductUrl(scrapeUrl.value);
+      if (scrapeWidthField) {
+        scrapeWidthField.hidden = !show;
+        scrapeWidthField.style.display = show ? "" : "none";
+      }
+    };
+
     scrapeUrl.addEventListener("input", updateScrapeVariant);
+    scrapeUrl.addEventListener("change", updateScrapeVariant);
     updateScrapeVariant();
     scrapeButton.addEventListener("click", async () => {
       const url = scrapeUrl.value.trim();
+      updateScrapeVariant();
       if (!url) {
         scrapeStatus.textContent = "Pegá primero el enlace del producto.";
         scrapeStatus.dataset.state = "error";
@@ -89,7 +105,7 @@
 
       try {
         const body = new URLSearchParams({ url, _csrf: csrfInput.value });
-        if (scrapeWidth && scrapeWidthField && !scrapeWidthField.hidden) body.set("anchoCm", scrapeWidth.value);
+        if (scrapeWidth && isEleaProductUrl(url)) body.set("anchoCm", scrapeWidth.value);
         const response = await fetch("/insumos/extraer", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
