@@ -67,7 +67,9 @@ function datosFormulario(body) {
     entregaEstimada: body.entregaEstimada || null,
     descripcion: String(body.descripcion || "").trim(),
     nombre: String(body.nombre || "").trim(),
-    contacto: String(body.contacto || "").trim(),
+    whatsapp: String(body.whatsapp || "").trim(),
+    instagram: String(body.instagram || "").trim(),
+    correo: String(body.correo || "").trim().toLowerCase(),
     informacionAdicional: String(body.informacionAdicional || "").trim(),
     medioPago: body.medioPago,
     estado,
@@ -84,7 +86,9 @@ function validar(datos) {
   if (datos.entregaEstimada && new Date(datos.entregaEstimada) < new Date(datos.fechaPedido)) return "La entrega estimada no puede ser anterior a la fecha del pedido.";
   if (!datos.descripcion || datos.descripcion.length > 3000) return "El detalle es obligatorio y no puede superar los 3000 caracteres.";
   if (!datos.nombre || datos.nombre.length > 120) return "El nombre es obligatorio y no puede superar los 120 caracteres.";
-  if (!datos.contacto || datos.contacto.length > 120) return "El contacto es obligatorio y no puede superar los 120 caracteres.";
+  if (datos.whatsapp.length > 40) return "El WhatsApp no puede superar los 40 caracteres.";
+  if (datos.instagram.length > 60) return "El usuario de Instagram no puede superar los 60 caracteres.";
+  if (datos.correo.length > 254 || (datos.correo && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(datos.correo))) return "Ingresá un correo electrónico válido.";
   if (datos.informacionAdicional.length > 2000) return "La información adicional no puede superar los 2000 caracteres.";
   if (!MEDIOS_PAGO.includes(datos.medioPago)) return "Seleccioná un medio de pago válido.";
   if (!ESTADOS.includes(datos.estado)) return "Seleccioná un estado del pedido válido.";
@@ -103,7 +107,9 @@ function valoresVista(pedido = {}) {
     entregaEstimada: fechaInput(pedido.entregaEstimada),
     descripcion: pedido.descripcion || "",
     nombre: pedido.nombre || "",
-    contacto: pedido.contacto || "",
+    whatsapp: pedido.whatsapp || pedido.contacto || "",
+    instagram: pedido.instagram || "",
+    correo: pedido.correo || "",
     informacionAdicional: pedido.informacionAdicional || "",
     medioPago: pedido.medioPago || "Efectivo",
     estado: pedido.estado === "Abonado" ? "Pendiente" : (pedido.estado || "Pendiente"),
