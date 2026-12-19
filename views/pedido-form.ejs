@@ -108,8 +108,16 @@
         </div>
 
         <div class="form-footer">
-          <a class="secondary-button" href="/pedidos">Cancelar</a>
-          <button class="primary-button save-order-button" type="submit">Guardar pedido</button>
+          <% if (pedidoId) { %>
+            <form action="/pedidos/<%= pedidoId %>/eliminar" method="POST" onsubmit="return confirm('¿Eliminar este pedido? Esta acción no se puede deshacer.');">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="delete-order-button" type="submit">Eliminar pedido</button>
+            </form>
+          <% } %>
+          <div class="form-footer-actions">
+            <a class="secondary-button" href="/pedidos">Cancelar</a>
+            <button class="primary-button save-order-button" type="submit">Guardar pedido</button>
+          </div>
         </div>
       </form>
     </section>
