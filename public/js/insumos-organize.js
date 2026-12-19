@@ -58,6 +58,8 @@
         return event.clientY < rect.top + rect.height / 2;
       });
       tbody.insertBefore(dragged, after || null);
+      const placeholder = tbody.querySelector(".insumos-drop-placeholder");
+      if (placeholder) tbody.appendChild(placeholder);
       tbody.classList.add("is-drag-over");
     });
     tbody.addEventListener("dragleave", event => {
