@@ -70,12 +70,13 @@
       <% } else { %>
         <div class="orders-card-list" id="orders-list">
           <% pedidos.forEach((pedido) => { %>
+            <% const fechaCalendario = pedido.estado === "Entregado" ? pedido.fechaEntregaReal : pedido.entregaEstimada; %>
             <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %> <%= pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-high-priority' : '' %> <%= pedido.estado === 'Entregado' ? 'order-card-delivered' : '' %>"
               data-status="<%= pedido.estado %>"
               data-payment="<%= pedido.estadoPago %>"
               data-priority="<%= pedido.prioridadCalculada %>"
               data-overdue="<%= pedido.atrasado ? 'true' : 'false' %>"
-              data-delivery="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>"
+              data-delivery="<%= fechaCalendario ? new Date(fechaCalendario).toISOString().slice(0, 10) : '' %>"
               data-order-number="<%= String(pedido.numero).padStart(5, '0') %>"
               data-order-client="<%= pedido.nombre %>"
               data-order-description="<%= pedido.descripcion %>"
@@ -83,7 +84,9 @@
               data-order-instagram="<%= pedido.instagram || '' %>"
               data-order-email="<%= pedido.correo || '' %>"
               data-order-created="<%= new Date(pedido.fechaPedido).toLocaleDateString('es-AR', { timeZone: 'UTC' }) %>"
-              data-order-delivery-label="<%= pedido.etiquetaEntrega %>"
+              data-order-delivery-label="<%= pedido.estado === 'Entregado' ? 'Entregado' : pedido.etiquetaEntrega %>"
+              data-order-estimated-delivery="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : '' %>"
+              data-order-real-delivery="<%= pedido.fechaEntregaReal ? new Date(pedido.fechaEntregaReal).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : '' %>"
               data-order-payment="<%= pedido.estadoPago %>"
               data-order-method="<%= pedido.medioPago %>"
               data-order-price="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(pedido.precio) %>"
@@ -112,7 +115,7 @@
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
                 <div class="order-card-meta">
-                  <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %></span>
+                  <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <% if (pedido.estado === "Entregado") { %>Entregado<% if (pedido.fechaEntregaReal) { %> · <%= new Date(pedido.fechaEntregaReal).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } else { %> · Fecha real sin registrar<% } %><% } else { %><%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %><% } %></span>
                   <span>Pedido: <%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></span>
                   <span><%= pedido.medioPago %></span>
                 </div>
