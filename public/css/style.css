@@ -248,3 +248,12 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .quick-payment-confirm:hover{background:#dcefe2}
 @media(max-width:900px){.order-card{grid-template-columns:minmax(0,1fr) 145px 1fr}}
 @media(max-width:760px){.order-card{grid-template-columns:1fr}.order-card-actions{width:100%}.quick-payment-form{max-width:360px}}
+
+
+/* Ajustes visuales del resumen y acciones de cada pedido */
+.order-summary-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.summary-card.summary-success>strong{color:#287447}
+.order-card-edit-delete{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:32px;white-space:nowrap}
+.order-card-edit-delete .delete-order-form{display:flex;align-items:center;margin:0}
+.order-card-edit-delete .table-action{display:inline-flex;align-items:center;justify-content:center;min-height:28px;line-height:1}
+@media(max-width:760px){.order-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
