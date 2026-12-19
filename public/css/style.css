@@ -506,7 +506,7 @@ body.calendar-modal-open{overflow:hidden}
 
 
 /* Navegación lateral de los módulos */
-.dashboard-main{width:min(1440px,96%);margin:36px auto}
+.dashboard-main{width:min(1100px,90%);margin:54px auto}
 .orders-main,.order-form-main{margin-top:36px}
 .app-shell{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;align-items:start}
 .app-content{min-width:0}
@@ -530,6 +530,6 @@ a.module-nav-link:hover{background:#f7f3fd;color:#6d3cc7}
   .module-nav-link small{display:none}
 }
 @media(max-width:760px){
-  .dashboard-main{width:94%;margin:26px auto}
+  .dashboard-main{width:90%;margin:36px auto}
   .orders-main,.order-form-main{margin-top:26px}
 }
