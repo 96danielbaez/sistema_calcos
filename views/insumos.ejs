@@ -22,7 +22,7 @@
 </div><div class="form-footer"><div class="form-footer-actions"><a class="secondary-button" href="/insumos">Cancelar</a><button class="primary-button save-order-button" type="submit">Guardar insumo</button></div></div></form></section>
 <% } %>
 
-<section class="orders-panel"><div class="orders-panel-heading"><h2>Listado de insumos</h2><p><span id="insumos-visible-count"><%= insumos.length %></span> de <%= insumos.length %> materiales · Organizá tus grupos y arrastrá los materiales.</p></div>
+<section class="orders-panel"><div class="orders-panel-heading"><h2>Listado de insumos</h2><p><span id="insumos-visible-count"><%= insumos.length %></span> de <%= insumos.length %> materiales · Organizá tus grupos y arrastrá los materiales.</p><% if (ultimaActualizacionPrecios) { %><p class="insumos-last-price-update">Última actualización de precios: <strong><%= new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeStyle: "short", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(ultimaActualizacionPrecios)) %> hs</strong></p><% } else { %><p class="insumos-last-price-update is-empty">Última actualización de precios: <span>Aún no se realizó</span></p><% } %></div>
 <div class="insumos-toolbar">
   <div class="insumos-filters">
     <span class="insumos-filter-caption">Filtrar:</span>
