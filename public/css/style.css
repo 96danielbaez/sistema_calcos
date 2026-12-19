@@ -222,4 +222,12 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .payment-badge-seña{background:#fff4e5;color:#a45b08}
 .payment-badge-no-abonado{background:#fff0f0;color:#a52a35}
 .field-help{font-size:11px;color:#9299a5;line-height:1.4}
-\n[hidden]{display:none!important}\n
+
+[hidden]{display:none!important}
+
+.quick-payment-form{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.quick-payment-form select{max-width:130px;min-width:112px}
+.quick-deposit-input{width:115px;min-width:0;border:1px solid #e5e7ed;border-radius:7px;padding:8px 9px;font:500 11px 'DM Sans',sans-serif}
+.quick-payment-submit{border:0;border-radius:7px;background:#edf6f0;color:#287447;padding:8px 9px;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.quick-payment-submit:hover{background:#dcefe2}
+[hidden]{display:none!important}
