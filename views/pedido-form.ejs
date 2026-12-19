@@ -60,7 +60,7 @@
           <textarea id="informacionAdicional" name="informacionAdicional" rows="3" maxlength="2000" placeholder="Notas internas, indicaciones especiales, referencias..."><%= pedido.informacionAdicional %></textarea>
         </div>
 
-        <div class="form-section-title"><span>03</span><div><h2>Fechas y prioridad</h2><p>La prioridad automática se calcula con la fecha de entrega; podés reemplazarla manualmente.</p></div></div>
+        <div class="form-section-title"><span>03</span><div><h2>Fechas y prioridad</h2><p>Elegí prioridad normal o alta según la importancia del pedido.</p></div></div>
         <div class="form-grid form-grid-three">
           <div class="field-group">
             <label for="fechaPedido">Fecha del pedido *</label>
@@ -74,7 +74,7 @@
             <label for="prioridad">Prioridad</label>
             <select id="prioridad" name="prioridad">
               <% prioridades.forEach((prioridad) => { %>
-                <option value="<%= prioridad %>" <%= pedido.prioridad === prioridad ? "selected" : "" %>><%= prioridad %><%= prioridad === "Automática" ? " (según fecha)" : "" %></option>
+                <option value="<%= prioridad %>" <%= pedido.prioridad === prioridad ? "selected" : "" %>><%= prioridad %></option>
               <% }) %>
             </select>
           </div>
