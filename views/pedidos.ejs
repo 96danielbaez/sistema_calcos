@@ -51,7 +51,9 @@
       <div class="order-filters" role="group" aria-label="Filtrar pedidos">
         <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
         <button type="button" class="order-filter" data-filter="Pendiente">Pendientes <span><%= resumen.pendientes %></span></button>
-        <button type="button" class="order-filter" data-filter="Abonado">Abonados</button>
+        <button type="button" class="order-filter" data-filter="Pago:Abonado">Abonados</button>
+        <button type="button" class="order-filter" data-filter="Pago:Seña">Con seña</button>
+        <button type="button" class="order-filter" data-filter="Pago:No abonado">No abonados</button>
         <button type="button" class="order-filter" data-filter="En curso">En curso <span><%= resumen.enCurso %></span></button>
         <button type="button" class="order-filter" data-filter="Urgentes">Urgentes</button>
         <button type="button" class="order-filter" data-filter="Terminado">Por entregar <span><%= resumen.porEntregar %></span></button>
@@ -71,6 +73,7 @@
           <% pedidos.forEach((pedido) => { %>
             <article class="order-card <%= pedido.atrasado ? 'order-card-overdue' : '' %>"
               data-status="<%= pedido.estado %>"
+              data-payment="<%= pedido.estadoPago %>"
               data-priority="<%= pedido.prioridadCalculada %>"
               data-overdue="<%= pedido.atrasado ? 'true' : 'false' %>"
               data-search="<%= [pedido.numero, pedido.nombre, pedido.contacto, pedido.descripcion].join(' ').toLowerCase() %>">
@@ -84,6 +87,7 @@
                   <div class="order-card-badges">
                     <span class="priority-badge priority-<%= pedido.prioridadCalculada.toLowerCase() %>"><%= pedido.prioridadCalculada %></span>
                     <span class="order-status status-<%= pedido.estado.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estado %></span>
+                    <span class="payment-badge payment-badge-<%= pedido.estadoPago.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estadoPago %></span>
                   </div>
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
@@ -96,7 +100,7 @@
 
               <div class="order-card-finance">
                 <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.precio) %></strong>
-                <span class="payment-state <%= pedido.saldoPendiente === 0 ? 'payment-paid' : pedido.montoAbonado > 0 ? 'payment-partial' : 'payment-unpaid' %>"><%= pedido.estadoPago %></span>
+                <span class="payment-state <%= pedido.estadoPago === 'Abonado' ? 'payment-paid' : pedido.estadoPago === 'Seña' ? 'payment-partial' : 'payment-unpaid' %>"><%= pedido.estadoPago %></span>
                 <small>Abonado: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.montoAbonado) %></small>
                 <% if (pedido.saldoPendiente > 0) { %><small class="balance-due">Debe: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.saldoPendiente) %></small><% } %>
               </div>
