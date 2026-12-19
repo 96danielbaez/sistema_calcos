@@ -719,7 +719,6 @@ body.delete-confirm-open{overflow:hidden}
 body.paquete-modal-open{overflow:hidden}
 @keyframes paquete-modal-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.paquete-modal{padding:12px}.paquete-modal-dialog{padding:21px 17px;border-radius:15px;max-height:92vh}.paquete-modal-dialog .form-grid{grid-template-columns:1fr}.paquete-modal-heading h2{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.paquete-modal-dialog{animation:none}}
 
 
 /* Ventana modal para crear y editar insumos y materiales */
@@ -733,51 +732,27 @@ body.paquete-modal-open{overflow:hidden}
 .insumo-modal-dialog .form-footer{margin-top:22px}
 body.insumo-modal-open{overflow:hidden}
 @media(max-width:760px){.insumo-modal{padding:12px}.insumo-modal-dialog{padding:21px 17px;border-radius:15px;max-height:94vh}.insumo-modal-dialog .form-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.insumo-modal-dialog{animation:none}}
 
-/* Entrada suave de los modales de paquetes e insumos */
+
+/* Entrada visible de los modales de paquetes e insumos */
 .paquete-modal-backdrop,
 .insumo-modal-backdrop{
-  animation:modal-backdrop-in .22s ease-out both;
+  animation: modal-overlay-enter .42s ease-out both !important;
 }
 .paquete-modal-dialog,
 .insumo-modal-dialog{
-  animation:modal-dialog-in .24s cubic-bezier(.2,.8,.2,1) both;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: modal-window-enter .62s cubic-bezier(.18,.89,.32,1.28) both !important;
 }
-@keyframes modal-backdrop-in{
-  from{opacity:0}
-  to{opacity:1}
-}
-@keyframes modal-dialog-in{
-  from{opacity:0;transform:translateY(12px) scale(.96)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-@media(prefers-reduced-motion:reduce){
-  .paquete-modal-backdrop,.insumo-modal-backdrop,
-  .paquete-modal-dialog,.insumo-modal-dialog{animation:none}
-}
-
-/* Rebote más visible al abrir los modales */
-.paquete-modal-backdrop,
-.insumo-modal-backdrop{
-  animation:modal-backdrop-bounce-in .32s ease-out both;
-}
-.paquete-modal-dialog,
-.insumo-modal-dialog{
-  transform-origin:center center;
-  animation:modal-dialog-bounce-in .48s cubic-bezier(.2,.9,.25,1.25) both;
-}
-@keyframes modal-backdrop-bounce-in{
+@keyframes modal-overlay-enter{
   from{opacity:0;backdrop-filter:blur(0)}
-  to{opacity:1;backdrop-filter:blur(4px)}
+  to{opacity:1;backdrop-filter:blur(3px)}
 }
-@keyframes modal-dialog-bounce-in{
-  0%{opacity:0;transform:translateY(28px) scale(.86)}
-  58%{opacity:1;transform:translateY(-5px) scale(1.035)}
-  78%{transform:translateY(2px) scale(.99)}
+@keyframes modal-window-enter{
+  0%{opacity:0;transform:translateY(42px) scale(.78)}
+  52%{opacity:1;transform:translateY(-9px) scale(1.045)}
+  72%{transform:translateY(4px) scale(.985)}
+  88%{transform:translateY(-2px) scale(1.008)}
   100%{opacity:1;transform:translateY(0) scale(1)}
-}
-@media(prefers-reduced-motion:reduce){
-  .paquete-modal-backdrop,.insumo-modal-backdrop,
-  .paquete-modal-dialog,.insumo-modal-dialog{animation:none}
 }
