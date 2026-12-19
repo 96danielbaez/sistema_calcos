@@ -20,28 +20,56 @@
   </header>
   <main class="dashboard-main">
     <div class="app-content">
-    <p class="eyebrow">PANEL PRINCIPAL</p>
-    <h1>Hola, <%= user.name %>.</h1>
-    <p class="muted">Este es el punto de partida para organizar tu emprendimiento.</p>
+      <p class="eyebrow">PANEL PRINCIPAL</p>
+      <h1>Hola, <%= user.name %>.</h1>
+      <p class="muted">Este es el punto de partida para organizar tu emprendimiento.</p>
 
-    <section class="welcome-panel">
-      <div>
-        <span class="status-dot"></span>
-        <span class="panel-kicker">TU ESPACIO DE TRABAJO</span>
-        <h2>Vamos a poner todo en orden.</h2>
-        <p>La base del sistema ya está lista. Iremos incorporando las herramientas de gestión por etapas.</p>
+      <section class="welcome-panel">
+        <div>
+          <span class="status-dot"></span>
+          <span class="panel-kicker">TU ESPACIO DE TRABAJO</span>
+          <h2>Vamos a poner todo en orden.</h2>
+          <p>Accedé rápidamente a las herramientas para gestionar tu emprendimiento.</p>
+        </div>
+        <div class="welcome-symbol" aria-hidden="true">✳</div>
+      </section>
+
+      <div class="dashboard-modules-heading">
+        <div>
+          <h2 class="section-title">Módulos del sistema</h2>
+          <p class="muted">Los accesos mantienen el mismo orden que el menú lateral.</p>
+        </div>
+        <div class="module-sidebar-editor dashboard-menu-editor" data-menu-editor data-csrf="<%= csrfToken %>">
+          <button class="module-menu-edit" type="button" data-menu-edit>↕ Organizar accesos</button>
+          <div class="module-menu-edit-actions">
+            <button class="module-menu-save" type="button" data-menu-save hidden>Guardar posición</button>
+            <button class="module-menu-cancel" type="button" data-menu-cancel hidden>Cancelar</button>
+          </div>
+          <p class="module-menu-status" data-menu-status role="status" aria-live="polite"></p>
+        </div>
       </div>
-      <div class="welcome-symbol" aria-hidden="true">✳</div>
-    </section>
-
-    <h2 class="section-title">Módulos del sistema</h2>
-    <div class="module-grid">
-      <a class="module-card module-card-link" href="/pedidos"><span class="module-icon">▤</span><h3>Pedidos</h3><p>Registro y seguimiento de trabajos.</p><span class="module-state module-state-active">Administrar pedidos →</span></a>
-      <a class="module-card module-card-link" href="/insumos"><span class="module-icon">▦</span><h3>Insumos y materiales</h3><p>Costos, unidades y proveedores de tus materiales.</p><span class="module-state module-state-active">Administrar insumos →</span></a>
-      <a class="module-card module-card-link" href="/paquetes"><span class="module-icon">◇</span><h3>Paquetes y servicios</h3><p>Catálogo manual de lo que ofrecés y sus precios.</p><span class="module-state module-state-active">Administrar paquetes →</span></a>
-      <a class="module-card module-card-link" href="/cotizar"><span class="module-icon">$</span><h3>Cotizar</h3><p>Calculá costos, mano de obra y ganancia.</p><span class="module-state module-state-active">Crear cotización →</span></a>
-    </div>
+      <div class="module-grid dashboard-menu-list" data-menu-list>
+        <% (menuItems || []).forEach((item) => { %>
+          <a class="module-card module-card-link dashboard-module-card" href="<%= item.href %>" data-menu-id="<%= item.id %>">
+            <span class="module-icon"><%= item.icon %></span>
+            <h3><%= item.label %></h3>
+            <% if (item.id === "pedidos") { %>
+              <p>Registro y seguimiento de trabajos.</p><span class="module-state module-state-active">Administrar pedidos →</span>
+            <% } else if (item.id === "insumos") { %>
+              <p>Costos, unidades y materiales de tu negocio.</p><span class="module-state module-state-active">Administrar insumos →</span>
+            <% } else if (item.id === "proveedores") { %>
+              <p>Gestioná tus proveedores y sus datos.</p><span class="module-state module-state-active">Ver proveedores →</span>
+            <% } else if (item.id === "paquetes") { %>
+              <p>Catálogo de servicios y precios.</p><span class="module-state module-state-active">Administrar paquetes →</span>
+            <% } else if (item.id === "cotizar") { %>
+              <p>Calculá costos, mano de obra y ganancia.</p><span class="module-state module-state-active">Crear cotización →</span>
+            <% } %>
+            <span class="module-card-drag" aria-hidden="true">⠿</span>
+          </a>
+        <% }); %>
+      </div>
     </div>
   </main>
+  <script src="/js/sidebar-order.js" defer></script>
 </body>
 </html>
