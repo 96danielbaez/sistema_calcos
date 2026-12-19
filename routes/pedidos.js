@@ -154,6 +154,7 @@ router.get("/", async (req, res, next) => {
       enCurso: pedidos.filter((pedido) => pedido.estado === "En curso").length,
       porEntregar: pedidos.filter((pedido) => pedido.estado === "Terminado").length,
       atrasados: activos.filter((pedido) => pedido.atrasado).length,
+      finalizados: pedidos.filter((pedido) => ["Entregado", "Cancelado"].includes(pedido.estado)).length,
       saldoTotal: pedidos.reduce((total, pedido) => total + pedido.saldoPendiente, 0)
     };
 
