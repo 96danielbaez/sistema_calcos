@@ -267,3 +267,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .delete-order-button{border:0;background:transparent;color:#a52a35;padding:12px 0;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
 .delete-order-button:hover{text-decoration:underline}
 @media(max-width:480px){.form-footer-actions{flex-direction:column-reverse;width:100%}.form-footer-actions>*{width:100%}.form-footer>form{width:100%}.delete-order-button{width:100%;text-align:left}}
+
+.order-card-link{grid-template-columns:minmax(0,1fr) 165px}
+@media(max-width:900px){.order-card-link{grid-template-columns:minmax(0,1fr) 145px}}
+@media(max-width:760px){.order-card-link{grid-template-columns:1fr}}
