@@ -150,11 +150,11 @@ router.get("/", async (req, res, next) => {
 router.get("/nuevo", (req, res, next) => render(req, res, { categoria: "VINILO", unidad: "metros", cantidad: 1 }).catch(next));
 
 function findEleaVariantId(html, anchoCm) {
-  const options = html.match(/<option\\b[^>]*>[\\s\\S]*?<\\/option>/gi) || [];
+  const options = html.match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
   for (const option of options) {
     const label = cleanText(option);
-    if (!new RegExp("\\\\b" + anchoCm + "\\\\s*cm\\\\b", "i").test(label)) continue;
-    const value = option.match(/\\bvalue=["'](\\d+)["']/i);
+    if (!new RegExp("\\b" + anchoCm + "\\s*cm\\b", "i").test(label)) continue;
+    const value = option.match(/\bvalue=["'](\d+)["']/i);
     if (value) return value[1];
   }
   return null;
@@ -167,7 +167,7 @@ async function descargarHtml(url) {
     signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error("El proveedor no permitió consultar la página.");
-  if (!/^text\\/html\\b/i.test(response.headers.get("content-type") || "")) throw new Error("La dirección no devolvió una página de producto válida.");
+  if (!/^text\/html\b/i.test(response.headers.get("content-type") || "")) throw new Error("La dirección no devolvió una página de producto válida.");
   return response.text();
 }
 
@@ -191,7 +191,7 @@ async function consultarProducto(rawUrl, anchoCm = null) {
       const variantUrl = new URL(productUrl);
       variantUrl.searchParams.set("variant", variantId);
       html = await descargarHtml(variantUrl);
-    } else if (!new RegExp("Ancho.{0,100}" + anchoCm + "\\\\s*cm", "i").test(cleanText(html))) {
+    } else if (!new RegExp("Ancho.{0,100}" + anchoCm + "\\s*cm", "i").test(cleanText(html))) {
       throw new Error("No se encontró la variante de " + anchoCm + " cm en la página de ELEA.");
     }
   }
