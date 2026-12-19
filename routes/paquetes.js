@@ -24,16 +24,36 @@ function validar(d) {
   return null;
 }
 async function render(req, res, paquete = null, error = null, status = 200) {
-  const paquetes = await Paquete.find().sort({ nombre: 1 }).lean();
+  const paquetes = await Paquete.find().sort({ orden: 1, createdAt: 1, _id: 1 }).lean();
   res.status(status).render("paquetes", { paquetes, paquete: paquete || {}, mostrarFormulario: paquete !== null, error });
 }
+router.post("/orden", async (req, res, next) => {
+  try {
+    let orden;
+    try { orden = JSON.parse(String(req.body.orden || "[]")); } catch { return res.status(400).json({ ok: false, error: "El orden recibido no es válido." }); }
+    if (!Array.isArray(orden) || orden.length > 1000 || orden.some((item) => !mongoose.isValidObjectId(item.id) || !Number.isInteger(item.orden) || item.orden < 0)) {
+      return res.status(400).json({ ok: false, error: "La lista de orden es inválida." });
+    }
+    const ids = orden.map(item => String(item.id));
+    if (new Set(ids).size !== ids.length) return res.status(400).json({ ok: false, error: "Hay paquetes repetidos en el orden." });
+    const existentes = await Paquete.countDocuments({ _id: { $in: ids } });
+    if (existentes !== ids.length) return res.status(400).json({ ok: false, error: "Uno o más paquetes ya no existen." });
+    if (orden.length) {
+      await Paquete.bulkWrite(orden.map(item => ({
+        updateOne: { filter: { _id: item.id }, update: { $set: { orden: item.orden } } }
+      })));
+    }
+    res.json({ ok: true, actualizados: orden.length });
+  } catch (e) { next(e); }
+});
 router.get("/", async (req, res, next) => { try { await render(req, res); } catch (e) { next(e); } });
 router.get("/nuevo", (req, res, next) => render(req, res, {}).catch(next));
 router.post("/", async (req, res, next) => {
   try {
     const d = datos(req.body), error = validar(d);
     if (error) return render(req, res, d, error, 400);
-    await Paquete.create(d);
+    const ultimo = await Paquete.findOne().sort({ orden: -1 }).select("orden").lean();
+    await Paquete.create({ ...d, orden: (ultimo?.orden ?? -1) + 1 });
     req.session.toast = { type: "success", message: "Paquete o servicio agregado correctamente." };
     res.redirect("/paquetes");
   } catch (e) { next(e); }
@@ -44,7 +64,9 @@ router.get("/:id/duplicar", async (req, res, next) => {
     const original = await Paquete.findById(req.params.id).lean();
     if (!original) return res.status(404).send("Paquete no encontrado.");
 
+    const ultimo = await Paquete.findOne().sort({ orden: -1 }).select("orden").lean();
     await Paquete.create({
+      orden: (ultimo?.orden ?? -1) + 1,
       nombre: `Copia de ${original.nombre}`.slice(0, 140),
       descripcion: original.descripcion || "",
       unidades: original.unidades ?? null,
