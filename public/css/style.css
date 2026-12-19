@@ -257,3 +257,13 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .order-card-edit-delete .delete-order-form{display:flex;align-items:center;margin:0}
 .order-card-edit-delete .table-action{display:inline-flex;align-items:center;justify-content:center;min-height:28px;line-height:1}
 @media(max-width:760px){.order-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Vista general simplificada: cada tarjeta abre su edición */
+.order-card-link{display:grid;color:inherit;text-decoration:none;cursor:pointer}
+.order-card-link:focus-visible{outline:2px solid #b42332;outline-offset:-3px}
+.form-footer{align-items:center;justify-content:space-between}
+.form-footer-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.delete-order-button{border:0;background:transparent;color:#a52a35;padding:12px 0;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+.delete-order-button:hover{text-decoration:underline}
+@media(max-width:480px){.form-footer-actions{flex-direction:column-reverse;width:100%}.form-footer-actions>*{width:100%}.form-footer>form{width:100%}.delete-order-button{width:100%;text-align:left}}
