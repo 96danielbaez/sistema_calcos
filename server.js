@@ -11,6 +11,9 @@ const authRoutes = require("./routes/auth");
 const requireAuth = require("./middleware/requireAuth");
 const csrfProtection = require("./middleware/csrfProtection");
 const pedidosRoutes = require("./routes/pedidos");
+const insumosRoutes = require("./routes/insumos");
+const paquetesRoutes = require("./routes/paquetes");
+const cotizarRoutes = require("./routes/cotizar");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -107,6 +110,9 @@ app.get("/panel", requireAuth, (req, res) => {
 });
 
 app.use("/pedidos", pedidosRoutes);
+app.use("/insumos", insumosRoutes);
+app.use("/paquetes", paquetesRoutes);
+app.use("/cotizar", cotizarRoutes);
 
 app.use((req, res) => {
   res.status(404).send("Página no encontrada.");

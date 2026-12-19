@@ -553,3 +553,17 @@ a.module-nav-link:hover{background:#f7f3fd;color:#6d3cc7}
 @keyframes toastProgress{to{transform:scaleX(0)}}
 @media(max-width:520px){.toast-notification{top:12px;right:12px;width:calc(100vw - 24px)}}
 @media(prefers-reduced-motion:reduce){.toast-notification,.toast-hiding,.toast-progress{animation:none}}
+
+/* Módulos de insumos, paquetes y cotizaciones */
+.module-nav-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:#687184}
+.module-nav-link.is-active{background:#f3eefe;color:#6d3cc7;font-weight:700}
+.module-edit-panel{margin-bottom:20px}
+.module-edit-panel .form-section-title{margin-bottom:22px}
+.quote-lines{display:grid;gap:12px}
+.quote-line{display:grid;grid-template-columns:minmax(0,2fr) minmax(130px,1fr);gap:14px;padding:12px;background:#fafbfc;border:1px solid #edf0f3;border-radius:10px}
+.quote-note{padding:15px 17px;border-radius:10px;background:#f6f2fc;color:#5e4a7c;font-size:12px;line-height:1.6}
+.quote-history{margin-top:22px}
+.quote-history .orders-table{min-width:760px}
+.module-sidebar-nav .module-nav-link{min-width:0}
+.module-sidebar-nav .module-nav-link span:nth-child(2){line-height:1.35}
+@media(max-width:760px){.quote-line{grid-template-columns:1fr}.module-sidebar-nav .module-nav-link{font-size:11px}}

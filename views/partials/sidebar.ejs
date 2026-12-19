@@ -1,17 +1,9 @@
 <aside class="module-sidebar" aria-label="Navegación principal">
   <p class="module-sidebar-label">MENÚ PRINCIPAL</p>
   <nav class="module-sidebar-nav">
-    <a class="module-nav-link <%= activeSection === 'pedidos' ? 'is-active' : '' %>" href="/pedidos" <%= activeSection === 'pedidos' ? 'aria-current="page"' : '' %>>
-      <span class="module-nav-icon">▤</span><span>Pedidos</span>
-    </a>
-    <span class="module-nav-link is-disabled" aria-disabled="true" title="Módulo próximamente">
-      <span class="module-nav-icon">▦</span><span>Inventario</span><small>Próximamente</small>
-    </span>
-    <span class="module-nav-link is-disabled" aria-disabled="true" title="Módulo próximamente">
-      <span class="module-nav-icon">⇄</span><span>Compras</span><small>Próximamente</small>
-    </span>
-    <span class="module-nav-link is-disabled" aria-disabled="true" title="Módulo próximamente">
-      <span class="module-nav-icon">$</span><span>Finanzas</span><small>Próximamente</small>
-    </span>
+    <a class="module-nav-link <%= activeSection === 'pedidos' ? 'is-active' : '' %>" href="/pedidos" <%= activeSection === 'pedidos' ? 'aria-current="page"' : '' %>><span class="module-nav-icon">▤</span><span>Pedidos</span></a>
+    <a class="module-nav-link <%= activeSection === 'insumos' ? 'is-active' : '' %>" href="/insumos" <%= activeSection === 'insumos' ? 'aria-current="page"' : '' %>><span class="module-nav-icon">▦</span><span>Insumos y materiales</span></a>
+    <a class="module-nav-link <%= activeSection === 'paquetes' ? 'is-active' : '' %>" href="/paquetes" <%= activeSection === 'paquetes' ? 'aria-current="page"' : '' %>><span class="module-nav-icon">◇</span><span>Paquetes y servicios</span></a>
+    <a class="module-nav-link <%= activeSection === 'cotizar' ? 'is-active' : '' %>" href="/cotizar" <%= activeSection === 'cotizar' ? 'aria-current="page"' : '' %>><span class="module-nav-icon">$</span><span>Cotizar</span></a>
   </nav>
 </aside>
