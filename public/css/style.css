@@ -231,3 +231,20 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .quick-payment-submit{border:0;border-radius:7px;background:#edf6f0;color:#287447;padding:8px 9px;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
 .quick-payment-submit:hover{background:#dcefe2}
 [hidden]{display:none!important}
+
+
+/* Acciones rápidas de pago en cada pedido */
+.order-card{grid-template-columns:minmax(0,1fr) 165px 250px}
+.quick-payment-form{display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%}
+.payment-choice-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%}
+.payment-choice{border:1px solid #e3e6ec;border-radius:7px;background:#fff;color:#596273;padding:8px 5px;font:700 10px 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.payment-choice:hover{background:#f7f8fa;border-color:#cfd4dd}
+.payment-choice-paid.is-active{background:#e9f7ef;border-color:#c9e8d4;color:#287447}
+.payment-choice-unpaid.is-active{background:#fff0f0;border-color:#f0d0d3;color:#a52a35}
+.payment-choice-partial.is-active{background:#fff4e5;border-color:#f0dfc2;color:#a45b08}
+.deposit-entry{display:flex;align-items:center;gap:5px;width:100%}
+.deposit-entry .quick-deposit-input{flex:1;width:0}
+.quick-payment-confirm{border:0;border-radius:7px;background:#edf6f0;color:#287447;padding:8px 9px;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.quick-payment-confirm:hover{background:#dcefe2}
+@media(max-width:900px){.order-card{grid-template-columns:minmax(0,1fr) 145px 1fr}}
+@media(max-width:760px){.order-card{grid-template-columns:1fr}.order-card-actions{width:100%}.quick-payment-form{max-width:360px}}
