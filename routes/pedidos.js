@@ -57,7 +57,10 @@ function etiquetaEntrega(pedido, hoy) {
 
 function datosFormulario(body) {
   const precio = body.precio === undefined || body.precio === "" ? NaN : Number(body.precio);
-  const montoAbonado = body.montoAbonado === undefined || body.montoAbonado === "" ? 0 : Number(body.montoAbonado);
+  const montoAbonadoIngresado = body.montoAbonado === undefined || body.montoAbonado === "" ? 0 : Number(body.montoAbonado);
+  const estado = body.estado;
+  const precioIngresado = body.precio === undefined || body.precio === "" ? NaN : Number(body.precio);
+  const montoAbonado = estado === "Abonado" ? precioIngresado : montoAbonadoIngresado;
   return {
     fechaPedido: body.fechaPedido,
     entregaEstimada: body.entregaEstimada || null,
@@ -66,9 +69,9 @@ function datosFormulario(body) {
     contacto: String(body.contacto || "").trim(),
     informacionAdicional: String(body.informacionAdicional || "").trim(),
     medioPago: body.medioPago,
-    estado: body.estado,
+    estado,
     prioridad: PRIORIDADES.includes(body.prioridad) ? body.prioridad : "Automática",
-    precio,
+    precio: precioIngresado,
     montoAbonado
   };
 }
@@ -108,7 +111,7 @@ function valoresVista(pedido = {}) {
 
 function prepararPedido(pedido, hoy) {
   const precio = Number(pedido.precio || 0);
-  const abonado = Number(pedido.montoAbonado || 0);
+  const abonado = pedido.estado === "Abonado" ? precio : Number(pedido.montoAbonado || 0);
   const dias = diferenciaDias(pedido.entregaEstimada, hoy);
   const activo = !["Entregado", "Cancelado"].includes(pedido.estado);
   return {
@@ -238,8 +241,11 @@ router.post("/:id/estado", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
     if (!ESTADOS.includes(req.body.estado)) return res.status(400).send("Estado no válido.");
-    const pedido = await Pedido.findByIdAndUpdate(req.params.id, { estado: req.body.estado }, { runValidators: true });
+    const pedido = await Pedido.findById(req.params.id);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
+    pedido.estado = req.body.estado;
+    if (req.body.estado === "Abonado") pedido.montoAbonado = pedido.precio;
+    await pedido.save();
     res.redirect("/pedidos");
   } catch (error) {
     next(error);
