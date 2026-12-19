@@ -664,8 +664,10 @@ body.delete-confirm-open{overflow:hidden}
 
 
 /* Separación visual entre grupos de insumos */
-.insumos-group{margin-bottom:18px;padding-bottom:14px}
+.insumos-group{margin:14px 16px 18px;padding:0 0 12px;background:#fff;border:1px solid #e9ebf0;border-radius:16px;overflow:hidden}
 .insumos-group:last-of-type{margin-bottom:0}
+.insumos-group .insumos-group-heading{padding-top:16px;padding-bottom:14px}
+.insumos-group .table-scroll{border-top:1px solid #edf0f3}
 
 
 /* Precio por unidad destacado en violeta en la tabla de insumos */
