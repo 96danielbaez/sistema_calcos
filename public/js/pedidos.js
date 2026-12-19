@@ -100,6 +100,8 @@ document.addEventListener("DOMContentLoaded", () => {
       email: card.dataset.orderEmail || "",
       created: card.dataset.orderCreated || "",
       deliveryLabel: card.dataset.orderDeliveryLabel || "",
+      estimatedDelivery: card.dataset.orderEstimatedDelivery || "",
+      realDelivery: card.dataset.orderRealDelivery || "",
       status: card.dataset.status || "Pendiente",
       payment: card.dataset.orderPayment || "",
       method: card.dataset.orderMethod || "",
@@ -139,7 +141,9 @@ document.addEventListener("DOMContentLoaded", () => {
     addDetail("Instagram", order.instagram);
     addDetail("Correo", order.email);
     addDetail("Fecha del pedido", order.created);
-    addDetail("Entrega estimada", order.deliveryLabel + " · " + parseDate(order.date).toLocaleDateString("es-AR"));
+    if (order.estimatedDelivery) addDetail("Entrega estimada", order.estimatedDelivery);
+    if (order.realDelivery) addDetail("Fecha real de entrega", order.realDelivery);
+    if (order.status === "Entregado" && !order.realDelivery) addDetail("Fecha real de entrega", "Sin registrar");
     addDetail("Medio de pago", order.method);
     addDetail("Precio total", order.price);
     addDetail("Monto abonado", order.paid);
