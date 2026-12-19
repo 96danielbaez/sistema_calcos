@@ -507,6 +507,7 @@ body.calendar-modal-open{overflow:hidden}
 
 /* Navegación lateral de los módulos */
 .dashboard-main{width:min(1100px,90%);margin:54px auto}
+.dashboard-main.orders-main{width:min(1440px,96%);margin:36px auto}
 .orders-main,.order-form-main{margin-top:36px}
 .app-shell{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;align-items:start}
 .app-content{min-width:0}
