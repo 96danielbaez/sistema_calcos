@@ -16,6 +16,10 @@ const insumosRoutes = require("./routes/insumos");
 const proveedoresRoutes = require("./routes/proveedores");
 const paquetesRoutes = require("./routes/paquetes");
 const cotizarRoutes = require("./routes/cotizar");
+const menuRoutes = require("./routes/menu");
+const PreferenciasMenu = require("./models/PreferenciasMenu");
+const menuRoutes = require("./routes/menu");
+const PreferenciasMenu = require("./models/PreferenciasMenu");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -100,6 +104,36 @@ app.use((req, res, next) => {
   next();
 });
 
+
+
+// Orden personalizado del menú lateral, guardado por usuario.
+const MENU_ITEMS = [
+  { id: "pedidos", label: "Pedidos", icon: "▤", href: "/pedidos" },
+  { id: "insumos", label: "Insumos y materiales", icon: "▦", href: "/insumos" },
+  { id: "proveedores", label: "Proveedores", icon: "♧", href: "/proveedores" },
+  { id: "paquetes", label: "Paquetes y servicios", icon: "◇", href: "/paquetes" },
+  { id: "cotizar", label: "Cotizar", icon: "$", href: "/cotizar" }
+];
+
+app.use(async (req, res, next) => {
+  if (!req.session.user) {
+    res.locals.menuItems = MENU_ITEMS;
+    return next();
+  }
+  try {
+    const preferencias = await PreferenciasMenu.findOne({ userId: req.session.user.id }).lean();
+    const orden = preferencias?.orden || [];
+    const porId = new Map(MENU_ITEMS.map((item) => [item.id, item]));
+    res.locals.menuItems = [
+      ...orden.map((id) => porId.get(id)).filter(Boolean),
+      ...MENU_ITEMS.filter((item) => !orden.includes(item.id))
+    ];
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.get("/", (req, res) => {
   if (req.session.user) return res.redirect("/panel");
   res.redirect("/login");
@@ -116,6 +150,7 @@ app.use("/insumos", insumosRoutes);
 app.use("/proveedores", proveedoresRoutes);
 app.use("/paquetes", paquetesRoutes);
 app.use("/cotizar", cotizarRoutes);
+app.use("/menu", menuRoutes);
 
 app.use((req, res) => {
   res.status(404).send("Página no encontrada.");
