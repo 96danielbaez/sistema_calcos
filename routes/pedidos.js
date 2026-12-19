@@ -152,6 +152,21 @@ router.get("/", async (req, res, next) => {
     );
 
     const activos = pedidos.filter((pedido) => !["Entregado", "Cancelado"].includes(pedido.estado));
+    const pedidosDeHoy = pedidos.filter((pedido) => {
+      if (pedido.estado === "Cancelado") return false;
+      const fecha = pedido.estado === "Entregado" ? pedido.fechaEntregaReal : pedido.entregaEstimada;
+      return fecha && new Date(fecha).toISOString().slice(0, 10) === hoy;
+    });
+    const resumenHoy = {
+      total: pedidosDeHoy.length,
+      pendientes: pedidosDeHoy.filter((pedido) => pedido.estado === "Pendiente").length,
+      enCurso: pedidosDeHoy.filter((pedido) => pedido.estado === "En curso").length,
+      terminados: pedidosDeHoy.filter((pedido) => pedido.estado === "Terminado").length,
+      entregados: pedidosDeHoy.filter((pedido) => pedido.estado === "Entregado").length,
+      noAbonados: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "No abonado").length,
+      senas: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "Seña").length,
+      abonados: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "Abonado").length
+    };
     const resumen = {
       total: pedidos.length,
       pendientes: pedidos.filter((pedido) => pedido.estado === "Pendiente").length,
@@ -162,7 +177,7 @@ router.get("/", async (req, res, next) => {
       saldoTotal: pedidos.reduce((total, pedido) => total + pedido.saldoPendiente, 0)
     };
 
-    res.render("pedidos", { pedidos, resumen, estados: ESTADOS, estadosPago: ESTADOS_PAGO });
+    res.render("pedidos", { pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO });
   } catch (error) {
     next(error);
   }
