@@ -1,0 +1,45 @@
+(() => {
+  const modal = document.getElementById("delete-confirm-modal");
+  if (!modal) return;
+  const message = modal.querySelector("#delete-confirm-message");
+  const cancelButtons = modal.querySelectorAll("[data-delete-cancel]");
+  const acceptButton = modal.querySelector("[data-delete-accept]");
+  let pendingForm = null;
+  let previousFocus = null;
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("delete-confirm-open");
+    pendingForm = null;
+    if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+  }
+  function openModal(form) {
+    pendingForm = form;
+    previousFocus = document.activeElement;
+    message.textContent = form.dataset.confirmMessage || "¿Estás seguro de que querés eliminar este elemento? Esta acción no se puede deshacer.";
+    modal.hidden = false;
+    document.body.classList.add("delete-confirm-open");
+    acceptButton.focus();
+  }
+  document.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    const action = form.getAttribute("action") || "";
+    const isDelete = form.hasAttribute("data-confirm-delete") || form.classList.contains("delete-order-form") || /\/eliminar(?:[/?#]|$)/i.test(action);
+    if (!isDelete || form.dataset.confirmed === "true") return;
+    event.preventDefault();
+    openModal(form);
+  });
+  cancelButtons.forEach((button) => button.addEventListener("click", closeModal));
+  acceptButton.addEventListener("click", () => {
+    if (!pendingForm) return;
+    const form = pendingForm;
+    form.dataset.confirmed = "true";
+    closeModal();
+    HTMLFormElement.prototype.submit.call(form);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (modal.hidden) return;
+    if (event.key === "Escape") { event.preventDefault(); closeModal(); }
+    else if (event.key === "Tab") { event.preventDefault(); acceptButton.focus(); }
+  });
+})();
