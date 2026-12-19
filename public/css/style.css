@@ -681,3 +681,8 @@ body.delete-confirm-open{overflow:hidden}
 .insumos-last-price-update{margin:7px 0 0!important;color:#858b99;font-size:11px!important;line-height:1.5}
 .insumos-last-price-update strong{color:#6d3cc7;font-weight:700}
 .insumos-last-price-update.is-empty span{color:#a0a5af}
+
+
+/* Evitar que nombres largos de materiales ensanchen la tabla de insumos */
+.insumos-group-table td:nth-child(2){min-width:180px;max-width:260px;white-space:normal;overflow-wrap:anywhere}
+.insumos-group-table td:nth-child(2) strong{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
