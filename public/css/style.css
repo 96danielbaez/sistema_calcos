@@ -628,3 +628,34 @@ body.delete-confirm-open{overflow:hidden}
 .insumos-filters button:hover{color:#6d3cc7;text-decoration:underline}
 .insumos-filter-empty td{text-align:center;color:#9299a5;padding:28px 16px}
 @media(max-width:520px){.insumos-filters{justify-content:flex-start;flex-wrap:wrap;padding:10px 16px}.insumos-filters select{flex:1;min-width:125px;max-width:none}}
+
+/* Organización por grupos y arrastrar/soltar en insumos */
+.insumos-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid #edf0f3}
+.insumos-toolbar .insumos-filters{padding:0;border:0;justify-content:flex-start;flex:1 1 auto}
+.insumos-filters select{max-width:180px}
+.insumos-new-group{display:flex;align-items:center;gap:7px;margin:0}
+.insumos-new-group input{width:190px;min-width:0;padding:8px 10px;border:1px solid #e6e8ee;border-radius:7px;font:11px 'DM Sans',sans-serif}
+.insumos-new-group .secondary-button{padding:8px 11px;font-size:11px;white-space:nowrap}
+.insumos-groups{padding:4px 0 14px}
+.insumos-group{padding:12px 0 2px}
+.insumos-group-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 24px 10px}
+.insumos-group-heading>div:first-child{display:flex;align-items:baseline;gap:9px;min-width:0}
+.insumos-group-heading h3{margin:0;color:#343b4b;font:800 12px Manrope,sans-serif;letter-spacing:.035em;text-transform:uppercase}
+.insumos-group-heading span{color:#9aa1ad;font-size:10px}
+.insumos-group-actions{display:flex;align-items:center;gap:10px}
+.insumos-group-actions form{margin:0}
+.insumos-group-actions button{border:0;padding:3px;background:transparent;color:#8b70b3;font:600 10px 'DM Sans',sans-serif;cursor:pointer}
+.insumos-group-actions button:hover{text-decoration:underline;color:#6d3cc7}
+.insumos-group-table{min-width:900px}
+.insumos-group-table tbody tr[draggable=true]{cursor:grab}
+.insumos-group-table tbody tr.is-dragging{opacity:.35}
+.insumos-group-table tbody tr[hidden]{display:none}
+.insumos-drag-cell{width:28px!important;padding-left:12px!important;padding-right:4px!important}
+.insumos-drag-handle{color:#b2a8c2;font-size:19px;cursor:grab;user-select:none}
+.insumos-group tbody.is-drag-over{background:#f8f4ff}
+.insumos-group[hidden]{display:none}
+.insumos-drag-help{margin:12px 24px 0;color:#9aa1ad;font-size:10px}
+.insumos-save-status{display:block;margin:8px 24px 0;color:#287447;font-size:11px}
+.insumos-save-status[data-state=error]{color:#b42332}
+.insumos-groups.is-sorted .insumos-drag-handle{opacity:.25;cursor:not-allowed}
+@media(max-width:760px){.insumos-toolbar{align-items:stretch;padding:10px 14px}.insumos-toolbar .insumos-filters{justify-content:flex-start;flex-wrap:wrap}.insumos-new-group{width:100%}.insumos-new-group input{flex:1}.insumos-group-heading{padding-left:14px;padding-right:14px}}
