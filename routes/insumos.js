@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Insumo = require("../models/Insumo");
+const Proveedor = require("../models/Proveedor");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -124,51 +125,86 @@ function validar(d) {
   if (d.urlProveedor) {
     let url;
     try { url = new URL(d.urlProveedor); } catch { return "Ingresá una URL válida del producto."; }
-    if (url.protocol !== "https:" || url.hostname !== "insumospolgraf.com.ar" || !url.pathname.startsWith("/productos/") || url.username || url.password) return "La URL debe ser un enlace HTTPS de un producto de Insumos Polgraf.";
+    if (url.protocol !== "https:" || !["insumospolgraf.com.ar", "elea.com.ar", "www.elea.com.ar", "capta.com.ar", "www.capta.com.ar"].includes(url.hostname.toLowerCase()) || !url.pathname.startsWith("/productos/") || url.username || url.password) return "La URL debe pertenecer a un producto de Polgraf, ELEA o CAPTA.";
   }
   return null;
 }
 async function render(req, res, insumo = null, error = null, status = 200) {
-  const insumos = await Insumo.find().sort({ nombre: 1 }).lean();
-  res.status(status).render("insumos", { insumos, insumo: insumo || {}, mostrarFormulario: insumo !== null, error });
+  const iniciales = [
+    { nombre: "INSUMOS POLGRAF", sitioWeb: "https://insumospolgraf.com.ar", extractor: "polgraf" },
+    { nombre: "ELEA", sitioWeb: "https://www.elea.com.ar", extractor: "elea" },
+    { nombre: "CAPTA", sitioWeb: "https://www.capta.com.ar", extractor: "capta" }
+  ];
+  for (const proveedor of iniciales) {
+    await Proveedor.findOneAndUpdate({ extractor: proveedor.extractor }, { $setOnInsert: proveedor }, { upsert: true, setDefaultsOnInsert: true });
+  }
+  const [insumos, proveedores] = await Promise.all([
+    Insumo.find().sort({ nombre: 1 }).lean(),
+    Proveedor.find({ activo: true }).sort({ nombre: 1 }).lean()
+  ]);
+  res.status(status).render("insumos", { insumos, proveedores, insumo: insumo || {}, mostrarFormulario: insumo !== null, error });
 }
 router.get("/", async (req, res, next) => {
   try { await render(req, res); } catch (e) { next(e); }
 });
 router.get("/nuevo", (req, res, next) => render(req, res, { categoria: "VINILO", unidad: "metros", cantidad: 1 }).catch(next));
 
-async function consultarProducto(rawUrl) {
+function findEleaVariantId(html, anchoCm) {
+  const options = html.match(/<option\\b[^>]*>[\\s\\S]*?<\\/option>/gi) || [];
+  for (const option of options) {
+    const label = cleanText(option);
+    if (!new RegExp("\\\\b" + anchoCm + "\\\\s*cm\\\\b", "i").test(label)) continue;
+    const value = option.match(/\\bvalue=["'](\\d+)["']/i);
+    if (value) return value[1];
+  }
+  return null;
+}
+
+async function descargarHtml(url) {
+  const response = await fetch(url.toString(), {
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; SistemaCalcosPriceLookup/1.0)", "Accept": "text/html" },
+    redirect: "manual",
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error("El proveedor no permitió consultar la página.");
+  if (!/^text\\/html\\b/i.test(response.headers.get("content-type") || "")) throw new Error("La dirección no devolvió una página de producto válida.");
+  return response.text();
+}
+
+async function consultarProducto(rawUrl, anchoCm = null) {
   let productUrl;
   try { productUrl = new URL(String(rawUrl || "").trim()); }
   catch { throw new Error("URL inválida."); }
-
-  if (
-    productUrl.protocol !== "https:" ||
-    productUrl.hostname !== "insumospolgraf.com.ar" ||
-    !productUrl.pathname.startsWith("/productos/") ||
-    productUrl.username || productUrl.password
-  ) throw new Error("URL no permitida: debe ser un producto de Insumos Polgraf.");
-
-  const response = await fetch(productUrl.toString(), {
-    headers: { "User-Agent": "SistemaCalcosPriceLookup/1.0", "Accept": "text/html" },
-    redirect: "manual",
-    signal: AbortSignal.timeout(12000)
-  });
-  if (!response.ok) throw new Error("El proveedor no permitió consultar la página.");
-  if (!/^text\/html\b/i.test(response.headers.get("content-type") || "")) {
-    throw new Error("La dirección no devolvió una página de producto válida.");
+  const host = productUrl.hostname.toLowerCase();
+  const extractor = host === "insumospolgraf.com.ar" ? "polgraf"
+    : ["elea.com.ar", "www.elea.com.ar"].includes(host) ? "elea"
+    : ["capta.com.ar", "www.capta.com.ar"].includes(host) ? "capta" : "";
+  if (productUrl.protocol !== "https:" || !extractor || !productUrl.pathname.startsWith("/productos/") || productUrl.username || productUrl.password) {
+    throw new Error("URL no permitida: utilizá un producto de Polgraf, ELEA o CAPTA.");
   }
 
-  const html = await response.text();
+  let html = await descargarHtml(productUrl);
+  if (extractor === "elea") {
+    if (![61, 122].includes(Number(anchoCm))) throw new Error("Para ELEA seleccioná el ancho de 61 o 122 cm.");
+    const variantId = findEleaVariantId(html, Number(anchoCm));
+    if (variantId) {
+      const variantUrl = new URL(productUrl);
+      variantUrl.searchParams.set("variant", variantId);
+      html = await descargarHtml(variantUrl);
+    } else if (!new RegExp("Ancho.{0,100}" + anchoCm + "\\\\s*cm", "i").test(cleanText(html))) {
+      throw new Error("No se encontró la variante de " + anchoCm + " cm en la página de ELEA.");
+    }
+  }
+
   const nombre = findProductName(html);
   const precio = findProductPrice(html);
-  if (!nombre || precio == null) throw new Error("No se pudo identificar el nombre o el precio normal.");
-  return { nombre, precio };
+  if (!nombre || precio == null) throw new Error("No se pudo identificar el nombre o el precio normal publicado.");
+  return { nombre, precio, anchoCm: extractor === "elea" ? Number(anchoCm) : null };
 }
 
 router.post("/extraer", async (req, res) => {
   try {
-    const producto = await consultarProducto(req.body.url);
+    const producto = await consultarProducto(req.body.url, req.body.anchoCm ? Number(req.body.anchoCm) : null);
     res.json(producto);
   } catch (error) {
     res.status(422).json({ error: error.message || "No se pudo consultar el proveedor." });
@@ -182,7 +218,7 @@ async function actualizarPrecios() {
 
   for (const insumo of insumos) {
     try {
-      const producto = await consultarProducto(insumo.urlProveedor);
+      const producto = await consultarProducto(insumo.urlProveedor, insumo.anchoCm);
       insumo.precioTotal = producto.precio;
       insumo.precio = producto.precio / insumo.cantidad;
       await insumo.save();
