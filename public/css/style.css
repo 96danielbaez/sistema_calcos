@@ -700,3 +700,23 @@ body.delete-confirm-open{overflow:hidden}
 .paquetes-save-status{display:block;padding:9px 24px;color:#287447;font-size:11px}
 .paquetes-save-status[data-state=error]{color:#b42332}
 @media(max-width:520px){.paquetes-toolbar{justify-content:flex-start;flex-wrap:wrap;padding:10px 16px}.paquetes-toolbar select{flex:1;min-width:150px}}
+
+
+/* Ventana modal para crear y editar paquetes y servicios */
+.paquete-modal[hidden]{display:none}
+.paquete-modal{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:20px}
+.paquete-modal-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,18,30,.58);backdrop-filter:blur(3px);cursor:default}
+.paquete-modal-dialog{position:relative;z-index:1;width:min(100%,680px);max-height:min(88vh,820px);overflow:auto;padding:27px 30px 25px;background:#fff;border:1px solid #ece8f2;border-radius:18px;box-shadow:0 24px 80px rgba(20,18,30,.25);animation:paquete-modal-in .18s ease-out}
+.paquete-modal-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;padding-bottom:17px;border-bottom:1px solid #edf0f3}
+.paquete-modal-heading .eyebrow{margin:0 0 7px;font-size:9px}
+.paquete-modal-heading h2{margin:0 0 6px;color:#252d3d;font:800 20px Manrope,sans-serif}
+.paquete-modal-heading p:last-child{margin:0;color:#858b99;font-size:11px;line-height:1.5}
+.paquete-modal-close{width:34px;height:34px;flex:none;border:1px solid #e9e5f1;border-radius:9px;background:#fff;color:#6d3cc7;font-size:23px;line-height:1;cursor:pointer}
+.paquete-modal-close:hover{background:#f3eefe}
+.paquete-modal-dialog .order-form{margin:0}
+.paquete-modal-dialog .form-grid{gap:13px}
+.paquete-modal-dialog .form-footer{margin-top:22px}
+body.paquete-modal-open{overflow:hidden}
+@keyframes paquete-modal-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.paquete-modal{padding:12px}.paquete-modal-dialog{padding:21px 17px;border-radius:15px;max-height:92vh}.paquete-modal-dialog .form-grid{grid-template-columns:1fr}.paquete-modal-heading h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.paquete-modal-dialog{animation:none}}
