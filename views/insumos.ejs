@@ -42,7 +42,6 @@
     } else if (category.value === "ACCESORIO") {
       unit.value = "unidad"; unit.readOnly = true; unitField.hidden = false;
       quantity.step = "1"; quantity.min = "1";
-      if (quantity.value && Number(quantity.value) % 1 !== 0) quantity.value = Math.ceil(Number(quantity.value));
     } else {
       unit.readOnly = false; unitField.hidden = false;
       unit.placeholder = "Ej. paquete, litro, caja";
