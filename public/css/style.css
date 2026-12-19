@@ -496,3 +496,10 @@ body.calendar-modal-open{overflow:hidden}
 .today-summary-item strong{font:800 14px Manrope,sans-serif;color:#6d3cc7;flex-shrink:0}
 .today-summary-payment{border-top:1px solid #eeeaf4;margin-top:13px;padding-top:12px}
 .today-summary-payment .today-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.today-summary-delivered{
+  background:#f5f0fd;
+  border-color:#e5d8fa;
+}
+.today-summary-delivered span{color:#7050a5}
+.today-summary-delivered strong{color:#6d3cc7}
