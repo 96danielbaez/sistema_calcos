@@ -441,7 +441,7 @@ async function actualizarPrecios() {
     await UltimaActualizacionPrecios.findByIdAndUpdate(
       "global",
       { $set: { fecha: new Date() } },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     );
   }
 
