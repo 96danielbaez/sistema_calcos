@@ -475,3 +475,24 @@ body.calendar-modal-open{overflow:hidden}
   color:#b42332;
   font-weight:800;
 }
+
+
+/* Resumen diario encima del calendario */
+.today-summary{
+  padding:15px;
+  margin-bottom:18px;
+  border:1px solid #e9e5f1;
+  border-radius:13px;
+  background:linear-gradient(145deg,#fbf9ff,#fff);
+}
+.today-summary-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.today-summary-heading h2{font:800 15px Manrope,sans-serif;color:#252d3d;margin:0 0 4px}
+.today-summary-heading p{font-size:10px;color:#9299a5;margin:0}
+.today-summary-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#f0e9fc;color:#6d3cc7;font-size:17px}
+.today-summary-group h3{font-size:10px;font-weight:800;color:#858b99;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.today-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.today-summary-item{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 9px;border-radius:8px;background:#fff;border:1px solid #eeeaf4;min-width:0}
+.today-summary-item span{font-size:10px;color:#687184;min-width:0}
+.today-summary-item strong{font:800 14px Manrope,sans-serif;color:#6d3cc7;flex-shrink:0}
+.today-summary-payment{border-top:1px solid #eeeaf4;margin-top:13px;padding-top:12px}
+.today-summary-payment .today-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
