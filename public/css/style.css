@@ -459,3 +459,19 @@ body.calendar-modal-open{overflow:hidden}
     justify-content:flex-start;
   }
 }
+
+
+/* Los pedidos vencidos se destacan sin modificar su prioridad guardada. */
+.order-card-overdue{
+  border-left:4px solid #c12c3a !important;
+  background:#fff4f4;
+}
+.order-card-overdue:hover{
+  background:#f3eefe;
+  border-left-color:#6d3cc7 !important;
+  box-shadow:0 10px 28px #6d3cc730;
+}
+.order-card-overdue .delivery-overdue{
+  color:#b42332;
+  font-weight:800;
+}
