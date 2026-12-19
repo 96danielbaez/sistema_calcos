@@ -5,7 +5,7 @@
 <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "insumos" }) %><div class="app-content">
 <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Insumos y materiales</h1><p class="muted">Mantené actualizados los materiales, sus unidades y precios de compra.</p></div><a class="primary-button new-order-button" href="/insumos/nuevo">＋ Agregar insumo</a></div>
 <% if (error) { %><div class="alert form-alert"><%= error %></div><% } %>
-<% if (insumo && (insumo._id || !insumo.nombre)) { %>
+<% if (mostrarFormulario) { %>
 <section class="order-form-panel module-edit-panel"><div class="form-section-title"><span>＋</span><div><h2><%= insumo._id ? "Editar insumo" : "Nuevo insumo" %></h2><p>El precio se utiliza en la calculadora de cotizaciones.</p></div></div>
 <form class="order-form" method="POST" action="<%= insumo._id ? '/insumos/' + insumo._id + '/editar' : '/insumos' %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
 <div class="form-grid form-grid-three">
