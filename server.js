@@ -18,8 +18,6 @@ const paquetesRoutes = require("./routes/paquetes");
 const cotizarRoutes = require("./routes/cotizar");
 const menuRoutes = require("./routes/menu");
 const PreferenciasMenu = require("./models/PreferenciasMenu");
-const menuRoutes = require("./routes/menu");
-const PreferenciasMenu = require("./models/PreferenciasMenu");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
