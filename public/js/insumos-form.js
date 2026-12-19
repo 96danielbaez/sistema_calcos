@@ -49,6 +49,52 @@
         : "";
   }
 
+  const scrapeUrl = document.getElementById("scrapeUrl");
+  const scrapeButton = document.getElementById("applyScrape");
+  const scrapeStatus = document.getElementById("scrapeStatus");
+  const nameInput = document.getElementById("nombre");
+  const csrfInput = document.querySelector('input[name="_csrf"]');
+
+  if (scrapeButton && scrapeUrl && scrapeStatus && nameInput && csrfInput) {
+    scrapeButton.addEventListener("click", async () => {
+      const url = scrapeUrl.value.trim();
+      if (!url) {
+        scrapeStatus.textContent = "Pegá primero el enlace del producto.";
+        scrapeStatus.dataset.state = "error";
+        scrapeUrl.focus();
+        return;
+      }
+
+      scrapeButton.disabled = true;
+      scrapeButton.textContent = "Consultando...";
+      scrapeStatus.textContent = "Consultando el precio normal publicado por el proveedor...";
+      scrapeStatus.dataset.state = "loading";
+
+      try {
+        const body = new URLSearchParams({ url, _csrf: csrfInput.value });
+        const response = await fetch("/insumos/extraer", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "No se pudo extraer el producto.");
+
+        nameInput.value = result.nombre;
+        total.value = result.precio.toFixed(2);
+        updatePrice();
+        scrapeStatus.textContent = `Datos aplicados: ${result.nombre} · ${money.format(result.precio)} (precio normal).`;
+        scrapeStatus.dataset.state = "success";
+      } catch (error) {
+        scrapeStatus.textContent = error.message || "No se pudo consultar el proveedor.";
+        scrapeStatus.dataset.state = "error";
+      } finally {
+        scrapeButton.disabled = false;
+        scrapeButton.textContent = "Aplicar scrap";
+      }
+    });
+  }
+
   category.addEventListener("change", () => updateCategory(true));
   quantity.addEventListener("input", updatePrice);
   total.addEventListener("input", updatePrice);
