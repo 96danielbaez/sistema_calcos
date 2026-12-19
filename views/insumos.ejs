@@ -3,23 +3,61 @@
 <body class="dashboard-page"><%- include("partials/toast") %>
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link" href="/panel">Volver al panel</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "insumos" }) %><div class="app-content">
-<div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Insumos y materiales</h1><p class="muted">Mantené actualizados los materiales, sus unidades y precios de compra.</p></div><a class="primary-button new-order-button" href="/insumos/nuevo">＋ Agregar insumo</a></div>
+<div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Insumos y materiales</h1><p class="muted">Cargá cantidades y precios totales de compra. El sistema calcula el precio por unidad.</p></div><a class="primary-button new-order-button" href="/insumos/nuevo">＋ Agregar insumo</a></div>
 <% if (error) { %><div class="alert form-alert"><%= error %></div><% } %>
 <% if (mostrarFormulario) { %>
-<section class="order-form-panel module-edit-panel"><div class="form-section-title"><span>＋</span><div><h2><%= insumo._id ? "Editar insumo" : "Nuevo insumo" %></h2><p>El precio se utiliza en la calculadora de cotizaciones.</p></div></div>
+<section class="order-form-panel module-edit-panel"><div class="form-section-title"><span>＋</span><div><h2><%= insumo._id ? "Editar insumo" : "Nuevo insumo" %></h2><p>Ingresá la cantidad comprada y el precio total de esa cantidad.</p></div></div>
 <form class="order-form" method="POST" action="<%= insumo._id ? '/insumos/' + insumo._id + '/editar' : '/insumos' %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
 <div class="form-grid form-grid-three">
 <div class="field-group"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" maxlength="120" required value="<%= insumo.nombre || '' %>" placeholder="Vinilo holográfico"></div>
-<div class="field-group"><label for="categoria">Categoría</label><input id="categoria" name="categoria" maxlength="80" value="<%= insumo.categoria || '' %>" placeholder="Vinilos, accesorios..."></div>
-<div class="field-group"><label for="unidad">Unidad de medida *</label><input id="unidad" name="unidad" maxlength="30" required value="<%= insumo.unidad || '' %>" placeholder="metro, unidad, rollo..."></div>
-<div class="field-group"><label for="precio">Precio de compra por unidad (ARS) *</label><input id="precio" name="precio" type="number" min="0" step="0.01" required value="<%= insumo.precio ?? '' %>"></div>
+<div class="field-group"><label for="categoria">Categoría *</label><select id="categoria" name="categoria" required><option value="VINILO" <%= insumo.categoria === "VINILO" ? "selected" : "" %>>VINILO</option><option value="ACCESORIO" <%= insumo.categoria === "ACCESORIO" ? "selected" : "" %>>ACCESORIO</option><option value="OTROS" <%= !["VINILO","ACCESORIO"].includes(insumo.categoria) ? "selected" : "" %>>OTROS</option></select></div>
+<div class="field-group" id="unidad-field"><label for="unidad">Unidad de medida *</label><input id="unidad" name="unidad" maxlength="30" required value="<%= insumo.unidad || '' %>" placeholder="Ej. paquete, litro, caja"></div>
+<div class="field-group"><label for="cantidad">Cantidad *</label><input id="cantidad" name="cantidad" type="number" min="0.01" step="any" required value="<%= insumo.cantidad ?? 1 %>" placeholder="Ej. 30"></div>
+<div class="field-group"><label for="precioTotal">Precio total de compra (ARS) *</label><input id="precioTotal" name="precioTotal" type="number" min="0" step="0.01" required value="<%= insumo.precioTotal ?? insumo.precio ?? '' %>"></div>
+<div class="field-group"><label for="precioUnitarioPreview">Precio por unidad (calculado)</label><input id="precioUnitarioPreview" type="text" readonly value="<%= insumo.precio != null ? new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(insumo.precio) : "" %>"></div>
 <div class="field-group"><label for="proveedor">Proveedor habitual</label><input id="proveedor" name="proveedor" maxlength="120" value="<%= insumo.proveedor || '' %>"></div>
 <div class="field-group"><label for="notas">Notas</label><input id="notas" name="notas" maxlength="1000" value="<%= insumo.notas || '' %>"></div>
 </div><div class="form-footer"><div class="form-footer-actions"><a class="secondary-button" href="/insumos">Cancelar</a><button class="primary-button save-order-button" type="submit">Guardar insumo</button></div></div></form></section>
 <% } %>
-<section class="orders-panel"><div class="orders-panel-heading"><h2>Listado de insumos</h2><p><%= insumos.length %> materiales cargados · Los precios se actualizan desde esta sección.</p></div>
+<section class="orders-panel"><div class="orders-panel-heading"><h2>Listado de insumos</h2><p><%= insumos.length %> materiales cargados · El precio unitario se calcula a partir del precio total.</p></div>
 <% if (!insumos.length) { %><div class="empty-state"><div class="empty-state-icon">▦</div><h3>Todavía no cargaste insumos</h3><p>Agregá vinilos, accesorios y otros materiales para usarlos al cotizar.</p><a class="secondary-button" href="/insumos/nuevo">Agregar primer insumo</a></div><% } else { %>
-<div class="table-scroll"><table class="orders-table"><thead><tr><th>Material</th><th>Categoría</th><th>Unidad</th><th>Precio unitario</th><th>Proveedor</th><th>Acciones</th></tr></thead><tbody>
-<% insumos.forEach((i) => { %><tr><td><strong><%= i.nombre %></strong><% if (i.notas) { %><span class="table-subtext"><%= i.notas %></span><% } %></td><td><%= i.categoria || "General" %></td><td><%= i.unidad %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precio) %></td><td><%= i.proveedor || "—" %></td><td><div class="order-actions"><a class="table-action" href="/insumos/<%= i._id %>/editar">Editar</a><form method="POST" action="/insumos/<%= i._id %>/eliminar" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este insumo? Esta acción no se puede deshacer."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="table-action delete-action" type="submit">Eliminar</button></form></div></td></tr><% }) %>
+<div class="table-scroll"><table class="orders-table"><thead><tr><th>Material</th><th>Categoría</th><th>Cantidad</th><th>Unidad</th><th>Precio total</th><th>Precio por unidad</th><th>Proveedor</th><th>Acciones</th></tr></thead><tbody>
+<% insumos.forEach((i) => { %><tr><td><strong><%= i.nombre %></strong><% if (i.notas) { %><span class="table-subtext"><%= i.notas %></span><% } %></td><td><%= i.categoria || "OTROS" %></td><td><%= i.cantidad ?? 1 %></td><td><%= i.unidad %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precioTotal ?? i.precio) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precio) %></td><td><%= i.proveedor || "—" %></td><td><div class="order-actions"><a class="table-action" href="/insumos/<%= i._id %>/editar">Editar</a><form method="POST" action="/insumos/<%= i._id %>/eliminar" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este insumo? Esta acción no se puede deshacer."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="table-action delete-action" type="submit">Eliminar</button></form></div></td></tr><% }) %>
 </tbody></table></div><% } %></section>
-</div></div></main><script src="/js/toast.js" defer></script></body></html>
+</div></div></main>
+<script>
+(() => {
+  const category = document.getElementById("categoria");
+  if (!category) return;
+  const unit = document.getElementById("unidad");
+  const unitField = document.getElementById("unidad-field");
+  const quantity = document.getElementById("cantidad");
+  const total = document.getElementById("precioTotal");
+  const preview = document.getElementById("precioUnitarioPreview");
+  const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 });
+  function updateCategory() {
+    if (category.value === "VINILO") {
+      unit.value = "metros"; unit.readOnly = true; unitField.hidden = false;
+      quantity.step = "any"; quantity.min = "0.01";
+    } else if (category.value === "ACCESORIO") {
+      unit.value = "unidad"; unit.readOnly = true; unitField.hidden = false;
+      quantity.step = "1"; quantity.min = "1";
+      if (quantity.value && Number(quantity.value) % 1 !== 0) quantity.value = Math.ceil(Number(quantity.value));
+    } else {
+      unit.readOnly = false; unitField.hidden = false;
+      unit.placeholder = "Ej. paquete, litro, caja";
+      quantity.step = "any"; quantity.min = "0.01";
+    }
+    if (category.value !== "OTROS") unit.placeholder = "";
+  }
+  function updatePrice() {
+    const q = Number(quantity.value), p = Number(total.value);
+    preview.value = quantity.value !== "" && total.value !== "" && q > 0 && p >= 0 ? money.format(p / q) : "";
+  }
+  category.addEventListener("change", updateCategory);
+  quantity.addEventListener("input", updatePrice);
+  total.addEventListener("input", updatePrice);
+  updateCategory(); updatePrice();
+})();
+</script>
+<script src="/js/toast.js" defer></script></body></html>
