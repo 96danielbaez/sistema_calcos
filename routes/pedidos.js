@@ -5,7 +5,7 @@ const Counter = require("../models/Counter");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
-const ESTADOS = ["Pendiente", "En curso", "Abonado", "Terminado", "Entregado", "Cancelado"];
+const ESTADOS = ["Pendiente", "Abonado", "En curso", "Terminado", "Entregado", "Cancelado"];
 const MEDIOS_PAGO = ["Efectivo", "Transferencia"];
 const PRIORIDADES = ["Automática", "Baja", "Normal", "Alta", "Urgente"];
 
