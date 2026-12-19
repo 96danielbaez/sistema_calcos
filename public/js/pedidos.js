@@ -53,16 +53,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-payment-form]").forEach((form) => {
-    const select = form.querySelector("[data-payment-select]");
+    const paymentValue = form.querySelector("[data-payment-value]");
+    const depositEntry = form.querySelector("[data-deposit-entry]");
     const deposit = form.querySelector("[data-deposit-input]");
-    if (!select || !deposit) return;
-    const update = () => {
-      const show = select.value === "Seña";
-      deposit.hidden = !show;
-      deposit.required = show;
-      deposit.disabled = !show;
-    };
-    select.addEventListener("change", update);
-    update();
+    const choiceButtons = Array.from(form.querySelectorAll("[data-payment-choice]"));
+    if (!paymentValue || !depositEntry || !deposit) return;
+
+    choiceButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const choice = button.dataset.paymentChoice;
+        paymentValue.value = choice;
+        choiceButtons.forEach((item) => item.classList.toggle("is-active", item === button));
+
+        const isDeposit = choice === "Seña";
+        depositEntry.hidden = !isDeposit;
+        deposit.disabled = !isDeposit;
+        deposit.required = isDeposit;
+
+        if (!isDeposit) {
+          form.requestSubmit();
+        } else {
+          deposit.focus();
+        }
+      });
+    });
   });
 });
