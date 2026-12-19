@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Pedidos | Sistema Calcos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
+    <div class="topbar-right">
+      <a class="back-link" href="/panel">Volver al panel</a>
+      <span class="user-label"><%= currentUser.name %></span>
+      <form action="/logout" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="logout-button" type="submit">Cerrar sesión</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="dashboard-main orders-main">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
+        <h1>Pedidos</h1>
+        <p class="muted">Registrá trabajos, fechas de entrega, pagos y estados.</p>
+      </div>
+      <a class="primary-button new-order-button" href="/pedidos/nuevo">＋ Nuevo pedido</a>
+    </div>
+
+    <section class="orders-panel">
+      <div class="orders-panel-heading">
+        <div>
+          <h2>Todos los pedidos</h2>
+          <p><%= pedidos.length %> <%= pedidos.length === 1 ? "pedido registrado" : "pedidos registrados" %></p>
+        </div>
+      </div>
+
+      <% if (pedidos.length === 0) { %>
+        <div class="empty-state">
+          <div class="empty-state-icon">▤</div>
+          <h3Todavía no hay pedidos</h3Todavía>
+          <p>Cuando cargues un pedido, va a aparecer en esta lista.</p>
+          <a class="secondary-button" href="/pedidos/nuevo">Agregar el primer pedido</a>
+        </div>
+      <% } else { %>
+        <div class="table-scroll">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Detalle</th>
+                <th>Fecha pedido</th>
+                <th>Entrega estimada</th>
+                <th>Estado</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% pedidos.forEach((pedido) => { %>
+                <tr>
+                  <td class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></td>
+                  <td><strong><%= pedido.nombre %></strong><span class="table-subtext"><%= pedido.contacto %></span></td>
+                  <td class="order-description"><%= pedido.descripcion %></td>
+                  <td><%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></td>
+                  <td><%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) : "—" %></td>
+                  <td><span class="order-status status-<%= pedido.estado.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estado %></span></td>
+                  <td class="order-price"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.precio) %></td>
+                  <td>
+                    <div class="order-actions">
+                      <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
+                      <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button class="table-action delete-action" type="submit">Eliminar</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>
