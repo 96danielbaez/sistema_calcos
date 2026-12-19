@@ -18,7 +18,7 @@ function fechaInput(fecha) {
 }
 
 function datosFormulario(body) {
-  const precio = Number(body.precio);
+  const precio = body.precio === undefined || body.precio === "" ? NaN : Number(body.precio);
   return {
     fechaPedido: body.fechaPedido,
     entregaEstimada: body.entregaEstimada || null,
