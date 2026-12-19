@@ -25,17 +25,34 @@
       <div>
         <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
         <h1>Pedidos</h1>
-        <p class="muted">Registrá trabajos, fechas de entrega, pagos y estados.</p>
+        <p class="muted">Tu lista de trabajo, ordenada por urgencia y fecha de entrega.</p>
       </div>
       <a class="primary-button new-order-button" href="/pedidos/nuevo">＋ Nuevo pedido</a>
     </div>
 
+    <section class="order-summary-grid" aria-label="Resumen de pedidos">
+      <article class="summary-card"><span>PENDIENTES</span><strong><%= resumen.pendientes %></strong><small>Esperando comenzar</small></article>
+      <article class="summary-card"><span>EN PRODUCCIÓN</span><strong><%= resumen.enCurso %></strong><small>Trabajos en curso</small></article>
+      <article class="summary-card"><span>POR ENTREGAR</span><strong><%= resumen.porEntregar %></strong><small>Terminados</small></article>
+      <article class="summary-card summary-danger"><span>ATRASADOS</span><strong><%= resumen.atrasados %></strong><small>Fecha de entrega vencida</small></article>
+    </section>
+
     <section class="orders-panel">
-      <div class="orders-panel-heading">
+      <div class="orders-panel-heading orders-toolbar">
         <div>
-          <h2>Todos los pedidos</h2>
-          <p><%= pedidos.length %> <%= pedidos.length === 1 ? "pedido registrado" : "pedidos registrados" %></p>
+          <h2>Listado de pedidos</h2>
+          <p><span id="visible-count"><%= pedidos.length %></span> de <%= resumen.total %> pedidos · Ordenados por urgencia</p>
         </div>
+        <label class="orders-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Buscar por ID, cliente o contacto..." autocomplete="off"></label>
+      </div>
+
+      <div class="order-filters" role="group" aria-label="Filtrar pedidos">
+        <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
+        <button type="button" class="order-filter" data-filter="Pendiente">Pendientes <span><%= resumen.pendientes %></span></button>
+        <button type="button" class="order-filter" data-filter="En curso">En curso <span><%= resumen.enCurso %></span></button>
+        <button type="button" class="order-filter" data-filter="Terminado">Por entregar <span><%= resumen.porEntregar %></span></button>
+        <button type="button" class="order-filter" data-filter="Atrasados">Atrasados <span><%= resumen.atrasados %></span></button>
+        <button type="button" class="order-filter" data-filter="Finalizados">Finalizados</button>
       </div>
 
       <% if (pedidos.length === 0) { %>
@@ -46,44 +63,58 @@
           <a class="secondary-button" href="/pedidos/nuevo">Agregar el primer pedido</a>
         </div>
       <% } else { %>
-        <div class="table-scroll">
-          <table class="orders-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Cliente</th>
-                <th>Detalle</th>
-                <th>Fecha pedido</th>
-                <th>Entrega estimada</th>
-                <th>Estado</th>
-                <th>Precio</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody>
-              <% pedidos.forEach((pedido) => { %>
-                <tr>
-                  <td class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></td>
-                  <td><strong><%= pedido.nombre %></strong><span class="table-subtext"><%= pedido.contacto %></span></td>
-                  <td class="order-description"><%= pedido.descripcion %></td>
-                  <td><%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></td>
-                  <td><%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) : "—" %></td>
-                  <td><span class="order-status status-<%= pedido.estado.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estado %></span></td>
-                  <td class="order-price"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.precio) %></td>
-                  <td>
-                    <div class="order-actions">
-                      <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
-                      <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="delete-order-form">
-                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                        <button class="table-action delete-action" type="submit">Eliminar</button>
-                      </form>
-                    </div>
-                  </td>
-                </tr>
-              <% }) %>
-            </tbody>
-          </table>
+        <div class="orders-card-list" id="orders-list">
+          <% pedidos.forEach((pedido) => { %>
+            <article class="order-card <%= pedido.atrasado ? 'order-card-overdue' : '' %>"
+              data-status="<%= pedido.estado %>"
+              data-priority="<%= pedido.prioridadCalculada %>"
+              data-overdue="<%= pedido.atrasado ? 'true' : 'false' %>"
+              data-search="<%= [pedido.numero, pedido.nombre, pedido.contacto, pedido.descripcion].join(' ').toLowerCase() %>">
+              <div class="order-card-main">
+                <div class="order-card-heading">
+                  <div class="order-client">
+                    <span class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
+                    <h3><%= pedido.nombre %></h3>
+                    <span class="order-contact"><%= pedido.contacto %></span>
+                  </div>
+                  <div class="order-card-badges">
+                    <span class="priority-badge priority-<%= pedido.prioridadCalculada.toLowerCase() %>"><%= pedido.prioridadCalculada %></span>
+                    <span class="order-status status-<%= pedido.estado.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estado %></span>
+                  </div>
+                </div>
+                <p class="order-card-description"><%= pedido.descripcion %></p>
+                <div class="order-card-meta">
+                  <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %></span>
+                  <span>Pedido: <%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></span>
+                  <span><%= pedido.medioPago %></span>
+                </div>
+              </div>
+
+              <div class="order-card-finance">
+                <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.precio) %></strong>
+                <span class="payment-state <%= pedido.saldoPendiente === 0 ? 'payment-paid' : pedido.montoAbonado > 0 ? 'payment-partial' : 'payment-unpaid' %>"><%= pedido.estadoPago %></span>
+                <small>Abonado: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.montoAbonado) %></small>
+                <% if (pedido.saldoPendiente > 0) { %><small class="balance-due">Debe: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.saldoPendiente) %></small><% } %>
+              </div>
+
+              <div class="order-card-actions">
+                <form action="/pedidos/<%= pedido._id %>/estado" method="POST" class="quick-status-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <label class="sr-only" for="estado-<%= pedido._id %>">Cambiar estado de <%= pedido.nombre %></label>
+                  <select id="estado-<%= pedido._id %>" name="estado" aria-label="Cambiar estado" onchange="this.form.submit()">
+                    <% estados.forEach((estado) => { %><option value="<%= estado %>" <%= pedido.estado === estado ? "selected" : "" %>><%= estado %></option><% }) %>
+                  </select>
+                </form>
+                <a class="table-action" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
+                <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="delete-order-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="table-action delete-action" type="submit">Eliminar</button>
+                </form>
+              </div>
+            </article>
+          <% }) %>
         </div>
+        <div class="empty-filter-state" id="empty-filter-state" hidden>No hay pedidos que coincidan con ese filtro o búsqueda.</div>
       <% } %>
     </section>
   </main>
