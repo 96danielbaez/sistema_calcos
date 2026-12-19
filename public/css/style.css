@@ -617,3 +617,14 @@ body.delete-confirm-open{overflow:hidden}
 
 /* Separación entre proveedores registrados y extractores disponibles */
 .extractors-panel{margin-top:24px}
+
+
+/* Filtros compactos del listado de insumos */
+.insumos-filters{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 24px;border-bottom:1px solid #edf0f3}
+.insumos-filter-caption{margin-right:2px;color:#9299a5;font-size:11px;font-weight:600}
+.insumos-filters select{width:auto;max-width:190px;min-width:145px;padding:7px 28px 7px 10px;border:1px solid #e6e8ee;border-radius:7px;background:#fff;color:#596273;font:500 11px 'DM Sans',sans-serif;outline:none}
+.insumos-filters select:focus{border-color:#bba5df;box-shadow:0 0 0 2px #7c3aed12}
+.insumos-filters button{padding:7px 4px;border:0;background:transparent;color:#8b70b3;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.insumos-filters button:hover{color:#6d3cc7;text-decoration:underline}
+.insumos-filter-empty td{text-align:center;color:#9299a5;padding:28px 16px}
+@media(max-width:520px){.insumos-filters{justify-content:flex-start;flex-wrap:wrap;padding:10px 16px}.insumos-filters select{flex:1;min-width:125px;max-width:none}}
