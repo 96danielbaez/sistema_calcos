@@ -25,48 +25,6 @@
 <% insumos.forEach((i) => { %><tr><td><strong><%= i.nombre %></strong><% if (i.notas) { %><span class="table-subtext"><%= i.notas %></span><% } %></td><td><%= i.categoria || "OTROS" %></td><td><%= i.cantidad ?? 1 %></td><td><%= i.unidad %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precioTotal ?? i.precio) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precio) %></td><td><%= i.proveedor || "—" %></td><td><div class="order-actions"><a class="table-action" href="/insumos/<%= i._id %>/editar">Editar</a><form method="POST" action="/insumos/<%= i._id %>/eliminar" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este insumo? Esta acción no se puede deshacer."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="table-action delete-action" type="submit">Eliminar</button></form></div></td></tr><% }) %>
 </tbody></table></div><% } %></section>
 </div></div></main>
-<script>
-(() => {
-  const category = document.getElementById("categoria");
-  if (!category) return;
-  const unit = document.getElementById("unidad");
-  const unitField = document.getElementById("unidad-field");
-  const quantity = document.getElementById("cantidad");
-  const total = document.getElementById("precioTotal");
-  const preview = document.getElementById("precioUnitarioPreview");
-  const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 });
-  function updateCategory(clearOtherUnit = false) {
-    unit.disabled = false;
-    unitField.hidden = false;
+<script src="/js/insumos-form.js" defer></script>
 
-    if (category.value === "VINILO") {
-      unit.value = "metros";
-      unit.readOnly = true;
-      quantity.step = "any";
-      quantity.min = "0.01";
-      unit.placeholder = "";
-    } else if (category.value === "ACCESORIO") {
-      unit.value = "unidad";
-      unit.readOnly = true;
-      quantity.step = "1";
-      quantity.min = "1";
-      unit.placeholder = "";
-    } else {
-      unit.readOnly = false;
-      if (clearOtherUnit) unit.value = "";
-      unit.placeholder = "Ej. paquete, litro, caja";
-      quantity.step = "any";
-      quantity.min = "0.01";
-    }
-  }
-  function updatePrice() {
-    const q = Number(quantity.value), p = Number(total.value);
-    preview.value = quantity.value !== "" && total.value !== "" && q > 0 && p >= 0 ? money.format(p / q) : "";
-  }
-  category.addEventListener("change", () => updateCategory(true));
-  quantity.addEventListener("input", updatePrice);
-  total.addEventListener("input", updatePrice);
-  updateCategory(); updatePrice();
-})();
-</script>
 <script src="/js/toast.js" defer></script></body></html>
