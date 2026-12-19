@@ -21,6 +21,9 @@
   </header>
 
   <main class="dashboard-main order-form-main">
+    <div class="app-shell">
+      <%- include("partials/sidebar", { activeSection: "pedidos" }) %>
+      <div class="app-content">
     <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
     <h1><%= titulo %></h1>
     <p class="muted">Completá los datos del trabajo, su prioridad y la información de cobro.</p>
@@ -136,6 +139,8 @@
         </form>
       <% } %>
     </section>
+      </div>
+    </div>
   </main>
   <script src="/js/pedido-form.js" defer></script>
 </body>
