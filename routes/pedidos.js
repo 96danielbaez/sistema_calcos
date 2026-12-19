@@ -193,7 +193,7 @@ router.post("/", async (req, res, next) => {
     const counter = await Counter.findOneAndUpdate(
       { _id: "pedidos" },
       { $inc: { seq: 1 } },
-      { new: true, upsert: true, setDefaultsOnInsert: false }
+      { returnDocument: 'after', upsert: true, setDefaultsOnInsert: false }
     );
     await Pedido.create({ ...datos, numero: counter.seq });
     res.redirect("/pedidos");
