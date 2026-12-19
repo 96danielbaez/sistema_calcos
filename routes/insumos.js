@@ -6,6 +6,91 @@ const requireAuth = require("../middleware/requireAuth");
 const router = express.Router();
 router.use(requireAuth);
 
+function decodeHtml(value) {
+  return String(value || "")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)));
+}
+
+function cleanText(value) {
+  return decodeHtml(String(value || "").replace(/<[^>]*>/g, " "))
+    .replace(/\s+/g, " ").trim();
+}
+
+function findProductName(html) {
+  const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  if (h1) return cleanText(h1[1]).slice(0, 120);
+
+  const og = html.match(/<meta\b[^>]*property=["']og:title["'][^>]*content=["']([^"']+)["'][^>]*>/i)
+    || html.match(/<meta\b[^>]*content=["']([^"']+)["'][^>]*property=["']og:title["'][^>]*>/i);
+  return og ? cleanText(og[1]).replace(/\s*[|–-]\s*Polgraf.*$/i, "").slice(0, 120) : "";
+}
+
+function findJsonLdPrice(html) {
+  const scripts = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi) || [];
+  const visit = (node) => {
+    if (!node || typeof node !== "object") return null;
+    if (Array.isArray(node)) {
+      for (const item of node) { const found = visit(item); if (found != null) return found; }
+      return null;
+    }
+    const type = node["@type"];
+    const isProduct = type === "Product" || (Array.isArray(type) && type.includes("Product"));
+    if (isProduct && node.offers) {
+      const offers = Array.isArray(node.offers) ? node.offers : [node.offers];
+      for (const offer of offers) {
+        const price = Number(String(offer.price ?? offer.lowPrice ?? "").replace(",", "."));
+        if (Number.isFinite(price) && price > 0) return price;
+      }
+    }
+    for (const value of Object.values(node)) {
+      const found = visit(value);
+      if (found != null) return found;
+    }
+    return null;
+  };
+
+  for (const script of scripts) {
+    const json = script.replace(/^<script[^>]*>/i, "").replace(/<\/script>$/i, "");
+    try { const price = visit(JSON.parse(decodeHtml(json))); if (price != null) return price; } catch {}
+  }
+  return null;
+}
+
+function findProductPrice(html) {
+  const metaPatterns = [
+    /<meta\b(?=[^>]*(?:itemprop|property)=["'](?:price|product:price:amount)["'])(?=[^>]*content=["']([\d.,]+)["'])[^>]*>/i,
+    /<meta\b(?=[^>]*content=["']([\d.,]+)["'])(?=[^>]*(?:itemprop|property)=["'](?:price|product:price:amount)["'])[^>]*>/i
+  ];
+  for (const pattern of metaPatterns) {
+    const match = html.match(pattern);
+    if (match) {
+      const price = Number(match[1].replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", "."));
+      if (Number.isFinite(price) && price > 0) return price;
+    }
+  }
+
+  const jsonLdPrice = findJsonLdPrice(html);
+  if (jsonLdPrice != null) return jsonLdPrice;
+
+  const priceMarkup = html.match(/<(?:span|div|strong)[^>]*class=["'][^"']*(?:js-price-display|price-tag|product-price|price)[^"']*["'][^>]*>([\s\S]{0,350}?)<\/(?:span|div|strong)>/i);
+  if (priceMarkup) {
+    const text = cleanText(priceMarkup[1]);
+    const amount = text.match(/\$\s*([\d.]+(?:,\d{1,2})?)/);
+    if (amount) {
+      const price = Number(amount[1].replace(/\./g, "").replace(",", "."));
+      if (Number.isFinite(price) && price > 0) return price;
+    }
+  }
+  return null;
+}
+
 function datos(body) {
   const categoria = String(body.categoria || "OTROS").trim().toUpperCase();
   const cantidad = Number(body.cantidad);
@@ -41,6 +126,45 @@ router.get("/", async (req, res, next) => {
   try { await render(req, res); } catch (e) { next(e); }
 });
 router.get("/nuevo", (req, res, next) => render(req, res, { categoria: "VINILO", unidad: "metros", cantidad: 1 }).catch(next));
+
+router.post("/extraer", async (req, res) => {
+  try {
+    const rawUrl = String(req.body.url || "").trim();
+    let productUrl;
+    try { productUrl = new URL(rawUrl); } catch { return res.status(400).json({ error: "Ingresá una URL válida del producto." }); }
+
+    if (
+      productUrl.protocol !== "https:" ||
+      productUrl.hostname !== "insumospolgraf.com.ar" ||
+      !productUrl.pathname.startsWith("/productos/") ||
+      productUrl.username || productUrl.password
+    ) {
+      return res.status(400).json({ error: "Por ahora solo se permiten enlaces de productos de Insumos Polgraf." });
+    }
+
+    const response = await fetch(productUrl.toString(), {
+      headers: { "User-Agent": "SistemaCalcosPriceLookup/1.0", "Accept": "text/html" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!response.ok) return res.status(502).json({ error: "El proveedor no permitió consultar esa página. Probá nuevamente más tarde." });
+    if (!/^text\/html\b/i.test(response.headers.get("content-type") || "")) {
+      return res.status(422).json({ error: "La dirección no devolvió una página de producto válida." });
+    }
+
+    const html = await response.text();
+    const nombre = findProductName(html);
+    const precio = findProductPrice(html);
+    if (!nombre || precio == null) {
+      return res.status(422).json({ error: "No pude identificar el nombre o el precio normal en esa página." });
+    }
+    res.json({ nombre, precio });
+  } catch (error) {
+    console.error("Error al extraer precio del proveedor:", error.message);
+    res.status(502).json({ error: "No se pudo consultar el proveedor. Revisá tu conexión e intentá nuevamente." });
+  }
+});
+
 router.post("/", async (req, res, next) => {
   try {
     const d = datos(req.body), error = validar(d);
