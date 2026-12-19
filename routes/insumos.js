@@ -205,6 +205,50 @@ function findEleaVariant(html, anchoCm) {
     } catch {}
   }
 
+  // Leer directamente cada arreglo "variants", incluso si el script lo envuelve
+  // en una asignación JavaScript y no es JSON válido como documento completo.
+  for (const script of scripts) {
+    const source = decodeHtml(script);
+    const marker = /"variants"\s*:\s*\[/g;
+    let match;
+    while ((match = marker.exec(source))) {
+      const start = source.indexOf("[", match.index);
+      let depth = 0;
+      let inString = false;
+      let escaped = false;
+      let end = -1;
+      for (let i = start; i < source.length; i++) {
+        const char = source[i];
+        if (inString) {
+          if (escaped) escaped = false;
+          else if (char === "\\") escaped = true;
+          else if (char === '"') inString = false;
+          continue;
+        }
+        if (char === '"') inString = true;
+        else if (char === "[") depth++;
+        else if (char === "]" && --depth === 0) { end = i; break; }
+      }
+      if (end < 0) continue;
+      try {
+        const variants = JSON.parse(source.slice(start, end + 1));
+        const variant = variants.find((item) =>
+          item && typeof item === "object" &&
+          /^\d+$/.test(String(item.id ?? "")) &&
+          getVariantWidth(item) === targetWidth
+        );
+        if (variant) {
+          const price = Number(String(variant.price ?? "").replace(",", "."));
+          return {
+            id: String(variant.id),
+            price: Number.isFinite(price) && price > 0 ? price : null
+          };
+        }
+      } catch {}
+      marker.lastIndex = end + 1;
+    }
+  }
+
   // Algunos temas incluyen el objeto de producto dentro de un atributo JSON.
   const dataAttrs = html.match(/\bdata-[\w-]+=["'][^"']{1,500000}["']/gi) || [];
   for (const attr of dataAttrs) {
