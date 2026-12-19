@@ -214,3 +214,11 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .quick-status-form select{max-width:130px;min-width:112px}
 .quick-status-submit{border:0;border-radius:7px;background:#fff0f1;color:#a92332;padding:8px 9px;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
 .quick-status-submit:hover{background:#f9dfe2}
+
+
+/* Estados de cobro separados del estado de trabajo */
+.payment-badge{display:inline-flex;align-items:center;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;background:#f1f2f5;color:#626b7a}
+.payment-badge-abonado{background:#e9f7ef;color:#287447}
+.payment-badge-seña{background:#fff4e5;color:#a45b08}
+.payment-badge-no-abonado{background:#fff0f0;color:#a52a35}
+.field-help{font-size:11px;color:#9299a5;line-height:1.4}
