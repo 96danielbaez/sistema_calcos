@@ -10,6 +10,7 @@ const { rateLimit } = require("express-rate-limit");
 const authRoutes = require("./routes/auth");
 const requireAuth = require("./middleware/requireAuth");
 const csrfProtection = require("./middleware/csrfProtection");
+const pedidosRoutes = require("./routes/pedidos");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -96,6 +97,8 @@ app.use("/", authRoutes(loginLimiter));
 app.get("/panel", requireAuth, (req, res) => {
   res.render("dashboard", { user: req.session.user });
 });
+
+app.use("/pedidos", pedidosRoutes);
 
 app.use((req, res) => {
   res.status(404).send("Página no encontrada.");
