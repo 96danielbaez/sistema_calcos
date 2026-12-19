@@ -313,3 +313,43 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
   font-weight:700;
   margin-right:3px;
 }
+
+
+/* Calendario lateral de entregas */
+.orders-workspace{display:grid;grid-template-columns:minmax(0,1fr) 292px;align-items:start;gap:18px}
+.delivery-calendar-panel{position:sticky;top:20px;background:#fff;border:1px solid #e9ebf0;border-radius:16px;padding:19px;min-width:0}
+.delivery-calendar-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.delivery-calendar-heading h2{font:700 17px Manrope,sans-serif;margin:0 0 4px;color:#252d3d}
+.delivery-calendar-heading p{font-size:11px;color:#9299a5;margin:0}
+.calendar-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#f3eefe;color:#6d3cc7;font-size:19px}
+.delivery-calendar-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.delivery-calendar-nav strong{font:700 13px Manrope,sans-serif;color:#343b4b;text-transform:capitalize}
+.delivery-calendar-nav button{width:29px;height:29px;border:1px solid #e9e5f1;border-radius:8px;background:#fff;color:#6d3cc7;font-size:20px;line-height:1;cursor:pointer}
+.delivery-calendar-nav button:hover{background:#f3eefe}
+.delivery-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calendar-weekday{height:25px;display:grid;place-items:center;color:#9299a5;font-size:9px;font-weight:800}
+.calendar-day{position:relative;min-width:0;height:38px;border:1px solid transparent;border-radius:8px;background:#f8f8fb;color:#596273;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.calendar-day:hover{border-color:#d9c9f1;background:#f5f0fd}
+.calendar-day.is-today{font-weight:800;color:#6d3cc7;border-color:#d9c9f1}
+.calendar-day.is-selected{background:#6d3cc7;color:#fff;border-color:#6d3cc7}
+.calendar-day.is-outside{visibility:hidden}
+.calendar-day-dots{height:4px;display:flex;align-items:center;gap:3px}
+.calendar-day-dots i,.calendar-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#6d3cc7}
+.calendar-day-dots .dot-done,.calendar-dot-done{background:#32a477}
+.calendar-day-dots .dot-overdue,.calendar-dot-overdue{background:#d65a65}
+.calendar-day.is-selected .calendar-day-dots i{background:#fff}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:8px 12px;padding:14px 0;border-bottom:1px solid #edf0f3;color:#858c99;font-size:9px}
+.calendar-legend span{display:flex;align-items:center;gap:5px}
+.calendar-day-orders{padding-top:15px}
+.calendar-day-orders h3{font:700 12px Manrope,sans-serif;margin:0 0 10px;color:#343b4b}
+.calendar-order-item{display:block;padding:10px 0;border-top:1px solid #f0f1f4;color:inherit;text-decoration:none}
+.calendar-order-item:first-child{border-top:0}
+.calendar-order-item:hover .calendar-order-title{color:#6d3cc7}
+.calendar-order-title{display:block;font-size:10px;font-weight:700;color:#454d5d;line-height:1.4}
+.calendar-order-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;color:#9299a5;font-size:9px}
+.calendar-order-status{font-weight:700;color:#6d3cc7}
+.calendar-order-status.status-done{color:#287447}
+.calendar-order-status.status-overdue{color:#bd3542}
+.calendar-empty{font-size:10px;color:#9299a5;line-height:1.5;margin:0;padding:4px 0}
+@media(max-width:1050px){.orders-workspace{grid-template-columns:minmax(0,1fr) 270px;gap:13px}.delivery-calendar-panel{padding:15px}}
+@media(max-width:900px){.orders-workspace{grid-template-columns:1fr}.delivery-calendar-panel{position:static;grid-row:1}.orders-panel{grid-row:2}.delivery-calendar-grid{max-width:430px}.calendar-day{height:42px}}
