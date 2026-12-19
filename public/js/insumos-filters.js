@@ -7,6 +7,9 @@
   const visibleCount = document.getElementById("insumos-visible-count");
   if (!category || !provider || !clear || !groups) return;
   const rows = Array.from(groups.querySelectorAll("tr[data-id]"));
+  const token = groups.dataset.csrf;
+  const preferencesUrl = groups.dataset.preferencesUrl;
+  let saveTimer;
 
   function applyFilters() {
     let visible = 0;
@@ -38,9 +41,36 @@
     });
     groups.classList.toggle("is-sorted", mode !== "manual");
   }
-  category.addEventListener("change", applyFilters);
-  provider.addEventListener("change", applyFilters);
-  sort?.addEventListener("change", () => { applySort(); applyFilters(); });
-  clear.addEventListener("click", () => { category.value=""; provider.value=""; applyFilters(); });
+  async function savePreferences() {
+    if (!preferencesUrl) return;
+    const body = new URLSearchParams({
+      _csrf: token,
+      categoria: category.value,
+      proveedor: provider.value,
+      orden: sort?.value || "manual"
+    });
+    const response = await fetch(preferencesUrl, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "Accept": "application/json" },
+      body
+    });
+    if (!response.ok) throw new Error("No se pudieron guardar los filtros.");
+  }
+  function queueSave() {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(() => savePreferences().catch(error => console.error(error)), 180);
+  }
+
+  category.addEventListener("change", () => { applyFilters(); queueSave(); });
+  provider.addEventListener("change", () => { applyFilters(); queueSave(); });
+  sort?.addEventListener("change", () => { applySort(); applyFilters(); queueSave(); });
+  clear.addEventListener("click", () => {
+    category.value = "";
+    provider.value = "";
+    applyFilters();
+    queueSave();
+  });
   applySort();
+  applyFilters();
 })();
