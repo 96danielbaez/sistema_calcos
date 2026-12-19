@@ -74,13 +74,13 @@
               data-payment="<%= pedido.estadoPago %>"
               data-priority="<%= pedido.prioridadCalculada %>"
               data-overdue="<%= pedido.atrasado ? 'true' : 'false' %>"
-              data-search="<%= [pedido.numero, pedido.nombre, pedido.contacto, pedido.descripcion].join(' ').toLowerCase() %>">
+              data-search="<%= [pedido.numero, pedido.nombre, pedido.whatsapp || pedido.contacto, pedido.instagram, pedido.correo, pedido.descripcion].join(' ').toLowerCase() %>">
               <div class="order-card-main">
                 <div class="order-card-heading">
                   <div class="order-client">
                     <span class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
                     <h3><%= pedido.nombre %></h3>
-                    <span class="order-contact"><%= pedido.contacto %></span>
+                    <% if (pedido.whatsapp || pedido.contacto) { %><span class="order-contact">WhatsApp: <%= pedido.whatsapp || pedido.contacto %></span><% } %>
                   </div>
                   <div class="order-card-badges">
                     <span class="priority-badge priority-<%= pedido.prioridadCalculada.toLowerCase() %>"><%= pedido.prioridadCalculada %></span>
