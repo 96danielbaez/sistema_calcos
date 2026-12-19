@@ -135,7 +135,7 @@
         </div>
       </form>
       <% if (pedidoId) { %>
-        <form id="delete-order-form" action="/pedidos/<%= pedidoId %>/eliminar" method="POST" onsubmit="return confirm('¿Eliminar este pedido? Esta acción no se puede deshacer.');">
+        <form id="delete-order-form" action="/pedidos/<%= pedidoId %>/eliminar" method="POST" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este pedido? Esta acción no se puede deshacer.">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         </form>
       <% } %>
