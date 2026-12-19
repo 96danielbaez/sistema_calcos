@@ -379,29 +379,29 @@ body.calendar-modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.calendar-order-dialog{animation:none}}
 
 
-/* Prioridades simplificadas y pedidos finalizados */
+/* Prioridades y pedidos finalizados */
 .order-card-high-priority{
-  border-left:4px solid #d97706;
-  background:#fffaf1;
+  border-left:4px solid #d97777;
+  background:#fff6f6;
 }
 .order-card-high-priority:hover{
-  background:#fff4df;
-  border-left-color:#b45309;
-  box-shadow:0 10px 26px #d9770626;
+  background:#ffeded;
+  border-left-color:#c96b72;
+  box-shadow:0 10px 26px #c96b7220;
 }
 .priority-alta{
-  background:#fff0d6;
-  color:#9a4d08;
-  border:1px solid #f3d19a;
+  background:#fde8e9;
+  color:#a34850;
+  border:1px solid #efc4c7;
 }
 .priority-normal{
   background:#f1f2f5;
   color:#687184;
 }
 .order-card-delivered{
-  background:#f3f4f6;
-  border-left:4px solid #9ca3af;
-  filter:saturate(.45);
+  border-left:0;
+  background:#f0f1f3;
+  filter:grayscale(1);
 }
 .order-card-delivered .order-card-heading h3,
 .order-card-delivered .order-card-description,
@@ -414,11 +414,11 @@ body.calendar-modal-open{overflow:hidden}
 .order-card-delivered .payment-badge{
   background:#e5e7eb;
   color:#687184;
-  border-color:#d1d5db;
+  border-color:transparent;
 }
 .order-card-delivered:hover{
-  background:#eceff2;
-  border-left-color:#9ca3af;
-  box-shadow:0 8px 20px #37415112;
+  background:#e9eaed;
+  border-left:0;
+  box-shadow:none;
 }
 .order-card-delivered .order-number{color:#858c99!important}
