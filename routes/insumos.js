@@ -191,8 +191,8 @@ async function consultarProducto(rawUrl, anchoCm = null) {
       const variantUrl = new URL(productUrl);
       variantUrl.searchParams.set("variant", variantId);
       html = await descargarHtml(variantUrl);
-    } else if (!new RegExp("Ancho.{0,100}" + anchoCm + "\\s*cm", "i").test(cleanText(html))) {
-      throw new Error("No se encontró la variante de " + anchoCm + " cm en la página de ELEA.");
+    } else {
+      throw new Error("ELEA no expuso el identificador de la variante de " + anchoCm + " cm. No se actualizó ningún precio para evitar guardar el valor del otro ancho.");
     }
   }
 
