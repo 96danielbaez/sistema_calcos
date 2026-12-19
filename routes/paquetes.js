@@ -44,14 +44,16 @@ router.get("/:id/duplicar", async (req, res, next) => {
     const original = await Paquete.findById(req.params.id).lean();
     if (!original) return res.status(404).send("Paquete no encontrado.");
 
-    const copia = {
+    await Paquete.create({
       nombre: `Copia de ${original.nombre}`.slice(0, 140),
       descripcion: original.descripcion || "",
       unidades: original.unidades ?? null,
       caracteristicas: original.caracteristicas || "",
       precio: original.precio
-    };
-    await render(req, res, copia);
+    });
+
+    req.session.toast = { type: "success", message: "Paquete duplicado correctamente. Ya podés editar la copia." };
+    res.redirect("/paquetes");
   } catch (e) { next(e); }
 });
 router.get("/:id/editar", async (req, res, next) => {
