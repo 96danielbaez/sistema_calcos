@@ -18,7 +18,7 @@ async function asegurarIniciales() {
     await Proveedor.findOneAndUpdate(
       { extractor: proveedor.extractor },
       { $setOnInsert: proveedor },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     );
   }
 }
