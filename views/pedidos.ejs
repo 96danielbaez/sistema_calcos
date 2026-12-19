@@ -37,6 +37,8 @@
       <article class="summary-card summary-danger"><span>ATRASADOS</span><strong><%= resumen.atrasados %></strong><small>Fecha de entrega vencida</small></article>
     </section>
 
+    <div class="orders-balance-summary">Saldo pendiente de cobro: <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumen.saldoTotal) %></strong></div>
+
     <section class="orders-panel">
       <div class="orders-panel-heading orders-toolbar">
         <div>
