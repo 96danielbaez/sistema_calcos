@@ -1,41 +1,51 @@
 (() => {
-  const nav = document.querySelector("[data-sidebar-nav]");
-  const editor = document.querySelector("[data-sidebar-editor]");
-  if (!nav || !editor) return;
+  const lists = [...document.querySelectorAll("[data-menu-list]")];
+  const editors = [...document.querySelectorAll("[data-menu-editor]")];
+  if (!lists.length || !editors.length) return;
 
-  const editButton = editor.querySelector("[data-menu-edit]");
-  const saveButton = editor.querySelector("[data-menu-save]");
-  const cancelButton = editor.querySelector("[data-menu-cancel]");
-  const status = editor.querySelector("[data-menu-status]");
-  const csrf = editor.dataset.csrf;
+  const primaryList = lists[0];
+  const primaryEditor = editors[0];
+  const editButtons = editors.map(editor => editor.querySelector("[data-menu-edit]")).filter(Boolean);
+  const saveButtons = editors.map(editor => editor.querySelector("[data-menu-save]")).filter(Boolean);
+  const cancelButtons = editors.map(editor => editor.querySelector("[data-menu-cancel]")).filter(Boolean);
+  const statuses = editors.map(editor => editor.querySelector("[data-menu-status]")).filter(Boolean);
+  const csrf = primaryEditor.dataset.csrf;
   let originalOrder = [];
   let dragging = null;
 
-  const items = () => [...nav.querySelectorAll("[data-menu-id]")];
-  const currentOrder = () => items().map((item) => item.dataset.menuId);
+  const items = (list) => [...list.querySelectorAll("[data-menu-id]")];
+  const currentOrder = () => items(primaryList).map(item => item.dataset.menuId);
+  const syncLists = (order) => {
+    lists.forEach(list => {
+      const byId = new Map(items(list).map(item => [item.dataset.menuId, item]));
+      order.forEach(id => { if (byId.has(id)) list.appendChild(byId.get(id)); });
+    });
+  };
+  const setStatus = (message) => statuses.forEach(node => { node.textContent = message; });
   const setEditing = (enabled) => {
-    nav.classList.toggle("is-reordering", enabled);
-    editButton.hidden = enabled;
-    saveButton.hidden = !enabled;
-    cancelButton.hidden = !enabled;
-    items().forEach((item) => { item.draggable = enabled; });
-    status.textContent = enabled ? "Arrastrá las opciones para cambiar su posición." : "";
+    lists.forEach(list => {
+      list.classList.toggle("is-reordering", enabled);
+      items(list).forEach(item => { item.draggable = enabled; });
+    });
+    editButtons.forEach(button => { button.hidden = enabled; });
+    saveButtons.forEach(button => { button.hidden = !enabled; });
+    cancelButtons.forEach(button => { button.hidden = !enabled; });
+    setStatus(enabled ? "Arrastrá las opciones para cambiar su posición." : "");
   };
 
-  editButton.addEventListener("click", () => {
+  editButtons.forEach(button => button.addEventListener("click", () => {
     originalOrder = currentOrder();
     setEditing(true);
-  });
+  }));
 
-  cancelButton.addEventListener("click", () => {
-    const byId = new Map(items().map((item) => [item.dataset.menuId, item]));
-    originalOrder.forEach((id) => { if (byId.has(id)) nav.appendChild(byId.get(id)); });
+  cancelButtons.forEach(button => button.addEventListener("click", () => {
+    syncLists(originalOrder);
     setEditing(false);
-  });
+  }));
 
-  saveButton.addEventListener("click", async () => {
-    saveButton.disabled = true;
-    status.textContent = "Guardando orden…";
+  saveButtons.forEach(button => button.addEventListener("click", async () => {
+    saveButtons.forEach(control => { control.disabled = true; });
+    setStatus("Guardando orden…");
     try {
       const body = new URLSearchParams({ _csrf: csrf, orden: JSON.stringify(currentOrder()) });
       const response = await fetch("/menu/orden", {
@@ -46,39 +56,40 @@
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || "No se pudo guardar el orden.");
       setEditing(false);
-      status.textContent = "Orden guardado.";
+      setStatus("Orden guardado.");
     } catch (error) {
-      status.textContent = error.message || "No se pudo guardar el orden.";
+      setStatus(error.message || "No se pudo guardar el orden.");
     } finally {
-      saveButton.disabled = false;
+      saveButtons.forEach(control => { control.disabled = false; });
     }
-  });
+  }));
 
-  nav.addEventListener("click", (event) => {
-    if (nav.classList.contains("is-reordering")) event.preventDefault();
-  });
-
-  nav.addEventListener("dragstart", (event) => {
-    const item = event.target.closest("[data-menu-id]");
-    if (!nav.classList.contains("is-reordering") || !item) return;
-    dragging = item;
-    item.classList.add("is-dragging");
-    event.dataTransfer.effectAllowed = "move";
-    event.dataTransfer.setData("text/plain", item.dataset.menuId);
-  });
-
-  nav.addEventListener("dragover", (event) => {
-    if (!dragging) return;
-    event.preventDefault();
-    const target = event.target.closest("[data-menu-id]");
-    if (!target || target === dragging) return;
-    const rect = target.getBoundingClientRect();
-    const after = event.clientY > rect.top + rect.height / 2;
-    nav.insertBefore(dragging, after ? target.nextSibling : target);
-  });
-
-  nav.addEventListener("dragend", () => {
-    dragging?.classList.remove("is-dragging");
-    dragging = null;
+  lists.forEach(list => {
+    list.addEventListener("click", event => {
+      if (list.classList.contains("is-reordering")) event.preventDefault();
+    });
+    list.addEventListener("dragstart", event => {
+      const item = event.target.closest("[data-menu-id]");
+      if (!list.classList.contains("is-reordering") || !item) return;
+      dragging = { item, list };
+      item.classList.add("is-dragging");
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", item.dataset.menuId);
+    });
+    list.addEventListener("dragover", event => {
+      if (!dragging || dragging.list !== list) return;
+      event.preventDefault();
+      const target = event.target.closest("[data-menu-id]");
+      if (!target || target === dragging.item) return;
+      const rect = target.getBoundingClientRect();
+      const after = event.clientY > rect.top + rect.height / 2 ||
+        (Math.abs(event.clientY - (rect.top + rect.height / 2)) < rect.height * .2 &&
+         event.clientX > rect.left + rect.width / 2);
+      list.insertBefore(dragging.item, after ? target.nextSibling : target);
+    });
+    list.addEventListener("dragend", () => {
+      dragging?.item.classList.remove("is-dragging");
+      dragging = null;
+    });
   });
 })();
