@@ -1,0 +1,17 @@
+<aside class="module-sidebar" aria-label="Navegación principal">
+  <p class="module-sidebar-label">MENÚ PRINCIPAL</p>
+  <nav class="module-sidebar-nav">
+    <a class="module-nav-link <%= activeSection === 'pedidos' ? 'is-active' : '' %>" href="/pedidos" <%= activeSection === 'pedidos' ? 'aria-current="page"' : '' %>>
+      <span class="module-nav-icon">▤</span><span>Pedidos</span>
+    </a>
+    <span class="module-nav-link is-disabled" aria-disabled="true" title="Módulo próximamente">
+      <span class="module-nav-icon">▦</span><span>Inventario</span><small>Próximamente</small>
+    </span>
+    <span class="module-nav-link is-disabled" aria-disabled="true" title="Módulo próximamente">
+      <span class="module-nav-icon">⇄</span><span>Compras</span><small>Próximamente</small>
+    </span>
+    <span class="module-nav-link is-disabled" aria-disabled="true" title="Módulo próximamente">
+      <span class="module-nav-icon">$</span><span>Finanzas</span><small>Próximamente</small>
+    </span>
+  </nav>
+</aside>
