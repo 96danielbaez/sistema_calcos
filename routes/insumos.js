@@ -150,12 +150,79 @@ router.get("/", async (req, res, next) => {
 router.get("/nuevo", (req, res, next) => render(req, res, { categoria: "VINILO", unidad: "metros", cantidad: 1 }).catch(next));
 
 function findEleaVariantId(html, anchoCm) {
+  const widthPattern = new RegExp("\\b" + anchoCm + "\\s*cm\\b", "i");
+  const idFromTag = (tag) => {
+    const attrs = [
+      /\bdata-variant-id=["'](\d+)["']/i,
+      /\bdata-variant=["'](\d+)["']/i,
+      /\bdata-value=["'](\d+)["']/i,
+      /\bvalue=["'](\d+)["']/i
+    ];
+    for (const pattern of attrs) {
+      const match = tag.match(pattern);
+      if (match) return match[1];
+    }
+    return null;
+  };
+
+  // Selectores HTML clásicos.
   const options = html.match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
   for (const option of options) {
-    const label = cleanText(option);
-    if (!new RegExp("\\b" + anchoCm + "\\s*cm\\b", "i").test(label)) continue;
-    const value = option.match(/\bvalue=["'](\d+)["']/i);
-    if (value) return value[1];
+    if (widthPattern.test(cleanText(option))) {
+      const id = idFromTag(option);
+      if (id) return id;
+    }
+  }
+
+  // Algunos temas de Tiendanube representan las variantes como inputs o botones.
+  const tags = html.match(/<(?:input|button|a|label|div|span)\b[^>]*>/gi) || [];
+  for (let i = 0; i < tags.length; i++) {
+    const tag = tags[i];
+    const nearby = tags.slice(Math.max(0, i - 2), Math.min(tags.length, i + 3)).join(" ");
+    if (widthPattern.test(cleanText(tag + " " + nearby))) {
+      const id = idFromTag(tag);
+      if (id) return id;
+    }
+  }
+
+  // Tiendanube también puede entregar las variantes dentro de JSON embebido.
+  const scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) || [];
+  const findInJson = (node) => {
+    if (!node || typeof node !== "object") return null;
+    if (Array.isArray(node)) {
+      for (const item of node) {
+        const found = findInJson(item);
+        if (found) return found;
+      }
+      return null;
+    }
+    const serialized = JSON.stringify(node);
+    if (widthPattern.test(decodeHtml(serialized))) {
+      const id = node.id ?? node.variant_id ?? node.variantId ?? node.product_variant_id;
+      if (id != null && /^\d+$/.test(String(id))) return String(id);
+    }
+    for (const value of Object.values(node)) {
+      const found = findInJson(value);
+      if (found) return found;
+    }
+    return null;
+  };
+
+  for (const script of scripts) {
+    const source = script.replace(/^<script[^>]*>/i, "").replace(/<\/script>$/i, "").trim();
+    if (!source || source.length > 2000000) continue;
+    try {
+      const found = findInJson(JSON.parse(decodeHtml(source)));
+      if (found) return found;
+    } catch {}
+  }
+
+  // Último recurso: atributos JSON guardados directamente en el HTML.
+  const dataAttrs = html.match(/\bdata-[\w-]+=["'][^"']{1,50000}["']/gi) || [];
+  for (const attr of dataAttrs) {
+    if (!widthPattern.test(decodeHtml(attr))) continue;
+    const id = attr.match(/"(?:id|variant_id|variantId)"\s*:\s*"?(\d+)"?/i);
+    if (id) return id[1];
   }
   return null;
 }
