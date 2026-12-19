@@ -756,3 +756,28 @@ body.insumo-modal-open{overflow:hidden}
   .paquete-modal-backdrop,.insumo-modal-backdrop,
   .paquete-modal-dialog,.insumo-modal-dialog{animation:none}
 }
+
+/* Rebote más visible al abrir los modales */
+.paquete-modal-backdrop,
+.insumo-modal-backdrop{
+  animation:modal-backdrop-bounce-in .32s ease-out both;
+}
+.paquete-modal-dialog,
+.insumo-modal-dialog{
+  transform-origin:center center;
+  animation:modal-dialog-bounce-in .48s cubic-bezier(.2,.9,.25,1.25) both;
+}
+@keyframes modal-backdrop-bounce-in{
+  from{opacity:0;backdrop-filter:blur(0)}
+  to{opacity:1;backdrop-filter:blur(4px)}
+}
+@keyframes modal-dialog-bounce-in{
+  0%{opacity:0;transform:translateY(28px) scale(.86)}
+  58%{opacity:1;transform:translateY(-5px) scale(1.035)}
+  78%{transform:translateY(2px) scale(.99)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .paquete-modal-backdrop,.insumo-modal-backdrop,
+  .paquete-modal-dialog,.insumo-modal-dialog{animation:none}
+}
