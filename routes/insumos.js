@@ -475,6 +475,22 @@ router.post("/", async (req, res, next) => {
     res.redirect("/insumos");
   } catch (e) { next(e); }
 });
+
+router.post("/:id/favorito", async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ ok: false, error: "Insumo no encontrado." });
+    }
+    const insumo = await Insumo.findById(req.params.id);
+    if (!insumo) return res.status(404).json({ ok: false, error: "Insumo no encontrado." });
+    insumo.favorito = !insumo.favorito;
+    await insumo.save();
+    return res.json({ ok: true, favorito: insumo.favorito });
+  } catch (error) {
+    console.error("Error al actualizar favorito del insumo:", error);
+    return res.status(500).json({ ok: false, error: "No se pudo actualizar el favorito." });
+  }
+});
 router.get("/:id/editar", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Insumo no encontrado.");
