@@ -145,8 +145,8 @@ router.get("/", async (req, res, next) => {
     const prioridadPeso = { Alta: 0, Normal: 1 };
     pedidos.sort((a, b) =>
       Number(["Entregado", "Cancelado"].includes(a.estado)) - Number(["Entregado", "Cancelado"].includes(b.estado)) ||
-      prioridadPeso[a.prioridadCalculada] - prioridadPeso[b.prioridadCalculada] ||
       Number(b.atrasado) - Number(a.atrasado) ||
+      prioridadPeso[a.prioridadCalculada] - prioridadPeso[b.prioridadCalculada] ||
       (a.diasEntrega ?? 99999) - (b.diasEntrega ?? 99999) ||
       b.numero - a.numero
     );
