@@ -54,7 +54,7 @@
         <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
         <button type="button" class="order-filter" data-filter="Pendiente">Pendientes <span><%= resumen.pendientes %></span></button>
         <button type="button" class="order-filter" data-filter="En curso">En curso <span><%= resumen.enCurso %></span></button>
-        <button type="button" class="order-filter" data-filter="Urgentes">Urgentes</button>
+        <button type="button" class="order-filter" data-filter="Alta">Prioridad alta</button>
         <button type="button" class="order-filter" data-filter="Terminado">Por entregar <span><%= resumen.porEntregar %></span></button>
         <button type="button" class="order-filter" data-filter="Atrasados">Atrasados <span><%= resumen.atrasados %></span></button>
         <button type="button" class="order-filter" data-filter="Finalizados">Finalizados</button>
@@ -70,7 +70,7 @@
       <% } else { %>
         <div class="orders-card-list" id="orders-list">
           <% pedidos.forEach((pedido) => { %>
-            <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %>"
+            <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %> <%= pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-high-priority' : '' %> <%= pedido.estado === 'Entregado' ? 'order-card-delivered' : '' %>"
               data-status="<%= pedido.estado %>"
               data-payment="<%= pedido.estadoPago %>"
               data-priority="<%= pedido.prioridadCalculada %>"
