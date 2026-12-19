@@ -15,9 +15,17 @@ const pedidoSchema = new mongoose.Schema({
     default: "Pendiente",
     required: true
   },
-  precio: { type: Number, required: true, min: 0 }
+  prioridad: {
+    type: String,
+    enum: ["Automática", "Baja", "Normal", "Alta", "Urgente"],
+    default: "Automática",
+    required: true
+  },
+  precio: { type: Number, required: true, min: 0 },
+  montoAbonado: { type: Number, default: 0, min: 0 }
 }, { timestamps: true });
 
 pedidoSchema.index({ fechaPedido: -1, numero: -1 });
+pedidoSchema.index({ entregaEstimada: 1, estado: 1 });
 
 module.exports = mongoose.model("Pedido", pedidoSchema);
