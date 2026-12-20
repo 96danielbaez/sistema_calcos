@@ -49,6 +49,7 @@
     row.className = "cut-price-row";
     row.innerHTML = [
       '<label class="cut-price-cell"><span>Ganancia (%)</span><input class="cut-price-profit" type="number" min="0" step="any" placeholder="Ej. 100" value="' + escapeHtml(data.profit ?? "") + '"></label>',
+      '<div class="cut-price-cell cut-price-value"><span>Precio unitario</span><strong class="cut-price-unit">$ 0,00</strong></div>',
       '<label class="cut-price-cell"><span>Cantidad</span><input class="cut-price-quantity" type="number" min="1" step="1" placeholder="Unidades" value="' + escapeHtml(data.quantity ?? "") + '"></label>',
       '<div class="cut-price-cell cut-price-value"><span>Precio final</span><strong class="cut-price-calculated">$ 0,00</strong></div>',
       '<div class="cut-price-actions"><button type="button" class="cut-price-duplicate" title="Duplicar" aria-label="Duplicar fila">⧉</button><button type="button" class="cut-price-remove" title="Eliminar" aria-label="Eliminar fila">×</button></div>'
@@ -146,7 +147,9 @@
     document.querySelectorAll("#cut-price-rows .cut-price-row").forEach(row => {
       const profitPercent = numeric(row.querySelector(".cut-price-profit").value);
       const quantity = numeric(row.querySelector(".cut-price-quantity").value);
-      const finalPrice = total * (1 + profitPercent / 100) * quantity;
+      const unitPrice = total * (1 + profitPercent / 100);
+      const finalPrice = unitPrice * quantity;
+      row.querySelector(".cut-price-unit").textContent = money(unitPrice);
       row.querySelector(".cut-price-calculated").textContent = money(finalPrice);
     });
     document.getElementById("summary-vinyl").textContent = money(vinyl);
