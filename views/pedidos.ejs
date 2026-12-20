@@ -37,9 +37,9 @@
     <section class="order-summary-grid" aria-label="Resumen de pedidos">
       <article class="summary-card summary-pending"><span>PENDIENTES</span><strong><%= resumen.pendientes %></strong><small>Esperando comenzar</small></article>
       <article class="summary-card summary-production"><span>EN PRODUCCIÓN</span><strong><%= resumen.enCurso %></strong><small>Trabajos en curso</small></article>
-      <article class="summary-card"><span>POR ENTREGAR</span><strong><%= resumen.porEntregar %></strong><small>Terminados</small></article>
+      <article class="summary-card summary-success"><span>POR ENTREGAR</span><strong><%= resumen.porEntregar %></strong><small>Terminados</small></article>
       <article class="summary-card summary-danger"><span>ATRASADOS</span><strong><%= resumen.atrasados %></strong><small>Fecha de entrega vencida</small></article>
-      <article class="summary-card summary-success"><span>FINALIZADOS</span><strong><%= resumen.finalizados %></strong><small>Entregados o cancelados</small></article>
+      <article class="summary-card summary-finished"><span>FINALIZADOS</span><strong><%= resumen.finalizados %></strong><small>Entregados o cancelados</small></article>
     </section>
 
     <div class="orders-balance-summary">Saldo pendiente de cobro: <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumen.saldoTotal) %></strong></div>
