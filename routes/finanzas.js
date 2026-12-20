@@ -228,6 +228,7 @@ router.post("/pedidos/:id", async (req, res, next) => {
         return res.redirect("/finanzas/pedidos/" + pedido._id);
       }
       const items = (cotizacion.items || []).map(item => ({
+        insumoId: item.insumoId || null,
         nombre: item.nombre,
         cantidad: money(item.cantidad),
         unidad: item.unidad || "",
@@ -252,22 +253,25 @@ router.post("/pedidos/:id", async (req, res, next) => {
       const cantidades = asArray(req.body.itemCantidad);
       const unidades = asArray(req.body.itemUnidad);
       const precios = asArray(req.body.itemPrecioUnitario);
+      const insumoIds = asArray(req.body.itemInsumoId);
       if (nombres.length > 50) return res.status(400).send("No podés cargar más de 50 conceptos por pedido.");
       const items = [];
       for (let i = 0; i < nombres.length; i++) {
         const nombre = String(nombres[i] || "").trim();
         const cantidadRaw = cantidades[i] === undefined ? "" : String(cantidades[i]).trim();
         const precioRaw = precios[i] === undefined ? "" : String(precios[i]).trim();
-        if (!nombre && !cantidadRaw && !precioRaw) continue;
+        const insumoId = String(insumoIds[i] || "").trim();
+        if (!nombre && !cantidadRaw && !precioRaw && !insumoId) continue;
         const cantidad = Number(cantidadRaw);
         const precioUnitario = Number(precioRaw);
         const unidad = String(unidades[i] || "").trim();
-        if (!nombre || nombre.length > 160 || !Number.isFinite(cantidad) || cantidad <= 0 ||
-            !Number.isFinite(precioUnitario) || precioUnitario < 0 || unidad.length > 30) {
+        if ((!nombre && !insumoId) || nombre.length > 160 || !Number.isFinite(cantidad) || cantidad <= 0 ||
+            !Number.isFinite(precioUnitario) || precioUnitario < 0 || unidad.length > 30 ||
+            (insumoId && !mongoose.isValidObjectId(insumoId))) {
           req.session.toast = { type: "error", message: "Revisá los conceptos: nombre, cantidad y precio unitario deben ser válidos." };
           return res.redirect("/finanzas/pedidos/" + pedido._id);
         }
-        items.push({ nombre, cantidad, unidad, precioUnitario, subtotal: cantidad * precioUnitario });
+        items.push({ insumoId: insumoId || null, nombre, cantidad, unidad, precioUnitario, subtotal: cantidad * precioUnitario });
       }
       const manoObra = Number(req.body.manoObra || 0);
       const otros = Number(req.body.otros || 0);
@@ -295,8 +299,67 @@ router.post("/pedidos/:id", async (req, res, next) => {
       return res.status(400).send("El origen del costeo no es válido.");
     }
 
+    // Revertir el consumo anterior para que editar el costeo no descuente stock dos veces.
+    const consumosAnteriores = (pedido.costeo?.items || []).filter(item => item.stockDescontado && item.insumoId);
+    const idsInventario = [...new Set([
+      ...consumosAnteriores.map(item => String(item.insumoId)),
+      ...costeo.items.filter(item => item.insumoId).map(item => String(item.insumoId))
+    ])];
+    const materialesInventario = idsInventario.length ? await Insumo.find({ _id: { $in: idsInventario } }) : [];
+    const inventarioPorId = new Map(materialesInventario.map(insumo => [String(insumo._id), insumo]));
+    if (idsInventario.some(id => !inventarioPorId.has(id))) {
+      req.session.toast = { type: "error", message: "No se encontró un material vinculado al inventario. No se modificó el pedido." };
+      return res.redirect("/finanzas/pedidos/" + pedido._id);
+    }
+    const estadosStock = new Map(materialesInventario.map(insumo => [String(insumo._id), {
+      insumo, cantidad: money(insumo.stockActual), valor: money(insumo.valorStock)
+    }]));
+    for (const item of consumosAnteriores) {
+      const estado = estadosStock.get(String(item.insumoId));
+      estado.cantidad += money(item.stockCantidad);
+      estado.valor += money(item.stockValorDescontado);
+    }
+    for (const item of costeo.items) {
+      if (!item.insumoId) continue;
+      const estado = estadosStock.get(String(item.insumoId));
+      const insumo = estado.insumo;
+      let cantidadStock;
+      if (insumo.categoria === "VINILO" && item.unidad.toLowerCase().includes("cm")) {
+        if (!Number(insumo.anchoCm) || Number(insumo.anchoCm) <= 0) {
+          req.session.toast = { type: "error", message: "El insumo " + insumo.nombre + " no tiene un ancho de rollo válido." };
+          return res.redirect("/finanzas/pedidos/" + pedido._id);
+        }
+        cantidadStock = money(item.cantidad) / (Number(insumo.anchoCm) * 100);
+      } else if (item.unidad.toLowerCase() === String(insumo.unidad || "").toLowerCase()) {
+        cantidadStock = money(item.cantidad);
+      } else {
+        req.session.toast = { type: "error", message: "La unidad de " + item.nombre + " no coincide con el inventario (" + insumo.unidad + ")." };
+        return res.redirect("/finanzas/pedidos/" + pedido._id);
+      }
+      if (estado.cantidad + 0.0000001 < cantidadStock) {
+        req.session.toast = { type: "error", message: "Stock insuficiente de " + insumo.nombre + ". Disponible: " + estado.cantidad.toFixed(3) + " " + insumo.unidad + "; necesario: " + cantidadStock.toFixed(3) + " " + insumo.unidad + "." };
+        return res.redirect("/finanzas/pedidos/" + pedido._id);
+      }
+      const costoPromedio = estado.cantidad > 0 ? estado.valor / estado.cantidad : money(insumo.costoPromedio || insumo.precio);
+      const costoConsumido = cantidadStock * costoPromedio;
+      item.nombre = item.nombre || insumo.nombre;
+      item.stockDescontado = true;
+      item.stockCantidad = cantidadStock;
+      item.stockUnidad = insumo.unidad;
+      item.stockValorDescontado = costoConsumido;
+      item.subtotal = costoConsumido;
+      item.precioUnitario = item.cantidad > 0 ? costoConsumido / item.cantidad : 0;
+      estado.cantidad = Math.max(0, estado.cantidad - cantidadStock);
+      estado.valor = Math.max(0, estado.valor - costoConsumido);
+    }
+    costeo.costoTotal = costeo.items.reduce((sum, item) => sum + money(item.subtotal), 0) + money(costeo.manoObra) + money(costeo.otros);
+    for (const estado of estadosStock.values()) {
+      estado.insumo.stockActual = estado.cantidad;
+      estado.insumo.valorStock = estado.valor;
+      if (estado.cantidad > 0) estado.insumo.costoPromedio = estado.valor / estado.cantidad;
+    }
     pedido.costeo = costeo;
-    await pedido.save();
+    await Promise.all([pedido.save(), ...materialesInventario.map(insumo => insumo.save())]);
     req.session.toast = { type: "success", message: "Costos del pedido #" + String(pedido.numero).padStart(5, "0") + " guardados." };
     res.redirect("/finanzas");
   } catch (error) { next(error); }
