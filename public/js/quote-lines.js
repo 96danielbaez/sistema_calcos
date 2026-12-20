@@ -63,10 +63,14 @@
     } catch { return []; }
   }
   function refreshTemplateSelect(selectedId = "") {
-    const select = document.getElementById("cut-template-select");
+    const container = document.getElementById("cut-template-list");
     const templates = readTemplates();
-    select.innerHTML = '<option value="">Elegir plantilla guardada</option>' + templates.map((item, index) => '<option value="' + index + '">' + escapeHtml(item.name) + '</option>').join("");
-    if (selectedId !== "") select.value = String(selectedId);
+    container.innerHTML = templates.length ? templates.map((item, index) =>
+      '<div class="cut-template-chip' + (String(selectedId) === String(index) ? ' is-active' : '') + '">' +
+        '<button type="button" class="cut-template-chip-load" data-load-template="' + index + '" title="Cargar ' + escapeHtml(item.name) + '">' +
+          '<span class="cut-template-chip-mark">▦</span><span class="cut-template-chip-name">' + escapeHtml(item.name) + '</span>' +
+        '</button><button type="button" class="cut-template-chip-delete" data-delete-template="' + index + '" aria-label="Eliminar plantilla ' + escapeHtml(item.name) + '" title="Eliminar">×</button></div>'
+    ).join("") : '<span class="cut-template-empty">Todavía no guardaste plantillas.</span>';
   }
   function calculateGroup(type) {
     const container = document.getElementById(type === "vinyl" ? "vinyl-rows" : "transfer-rows");
@@ -139,21 +143,28 @@
       } catch { status.textContent = "No se pudo guardar la plantilla en este navegador."; }
       return;
     }
-    if (event.target.closest("#load-cut-template")) {
-      const selected = document.getElementById("cut-template-select").value;
+    const loadTemplate = event.target.closest("[data-load-template]");
+    if (loadTemplate) {
+      const index = Number(loadTemplate.dataset.loadTemplate);
       const templates = readTemplates();
-      if (selected === "" || !templates[Number(selected)]) { status.textContent = "Elegí una plantilla para cargar."; return; }
-      applyData(templates[Number(selected)].data);
-      status.textContent = "Plantilla cargada. Se reemplazó la configuración actual.";
+      if (!templates[index]) return;
+      applyData(templates[index].data);
+      refreshTemplateSelect(index);
+      status.textContent = 'Plantilla "' + templates[index].name + '" cargada.';
       return;
     }
-    if (event.target.closest("#delete-cut-template")) {
-      const select = document.getElementById("cut-template-select");
+    const deleteTemplate = event.target.closest("[data-delete-template]");
+    if (deleteTemplate) {
+      const index = Number(deleteTemplate.dataset.deleteTemplate);
       const templates = readTemplates();
-      if (select.value === "" || !templates[Number(select.value)]) { status.textContent = "Elegí una plantilla para eliminar."; return; }
-      templates.splice(Number(select.value), 1);
-      try { localStorage.setItem(TEMPLATES_KEY, JSON.stringify(templates)); refreshTemplateSelect(); status.textContent = "Plantilla eliminada."; }
-      catch { status.textContent = "No se pudo actualizar la lista de plantillas."; }
+      if (!templates[index]) return;
+      const removed = templates[index].name;
+      templates.splice(index, 1);
+      try {
+        localStorage.setItem(TEMPLATES_KEY, JSON.stringify(templates));
+        refreshTemplateSelect();
+        status.textContent = 'Plantilla "' + removed + '" eliminada.';
+      } catch { status.textContent = "No se pudo actualizar la lista de plantillas."; }
       return;
     }
     const add = event.target.closest("[data-add-row]");
