@@ -1175,3 +1175,230 @@ body[data-theme=dark] .insumo-modal-dialog .paquete-modal-close{
 body[data-theme=dark] .insumo-modal-dialog .paquete-modal-close:hover{
   background:#382d49;
 }
+
+ 
+/* Refinamiento visual del modo nocturno: grafito suave, superficies elevadas y acento lavanda */
+html:has(body[data-theme=dark]){
+  background:#141720;
+  scrollbar-color:#465064 #1b202b;
+}
+body[data-theme=dark],
+body[data-theme=dark].dashboard-page{
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(91,105,145,.12), transparent 34%),
+    #171b25;
+  color:#e8ebf3;
+  color-scheme:dark;
+}
+body[data-theme=dark] .topbar{
+  background:rgba(27,32,44,.94);
+  border-bottom-color:#303849;
+  box-shadow:0 4px 18px rgba(0,0,0,.12);
+}
+body[data-theme=dark] .orders-panel,
+body[data-theme=dark] .order-form-panel,
+body[data-theme=dark] .module-card,
+body[data-theme=dark] .summary-card,
+body[data-theme=dark] .orders-balance-summary,
+body[data-theme=dark] .cut-builder-panel,
+body[data-theme=dark] .cut-cost-panel,
+body[data-theme=dark] .cut-simple,
+body[data-theme=dark] .cut-material-card,
+body[data-theme=dark] .cut-total-panel,
+body[data-theme=dark] .paquete-modal-dialog,
+body[data-theme=dark] .insumo-modal-dialog,
+body[data-theme=dark] .delivery-calendar-panel,
+body[data-theme=dark] .today-summary{
+  background:#202633!important;
+  border-color:#343e50!important;
+  color:#e8ebf3;
+  box-shadow:0 8px 26px rgba(0,0,0,.16);
+}
+body[data-theme=dark] .module-sidebar{
+  background:#1d2330;
+  border-color:#343e50;
+}
+body[data-theme=dark] .module-sidebar-label{color:#929db1}
+body[data-theme=dark] .module-nav-link{color:#c0c8d7}
+body[data-theme=dark] .module-nav-link:hover{background:#2a3343}
+body[data-theme=dark] .module-nav-link.is-active{
+  background:#303b52;
+  color:#c8d5ff;
+  box-shadow:inset 3px 0 #91a8e8;
+}
+body[data-theme=dark] .orders-panel-heading,
+body[data-theme=dark] .form-section-title,
+body[data-theme=dark] .cut-simple-dimensions,
+body[data-theme=dark] .cut-panel-subtotal,
+body[data-theme=dark] .cut-cost-breakdown,
+body[data-theme=dark] .cut-cost-breakdown>div,
+body[data-theme=dark] .module-sidebar-editor,
+body[data-theme=dark] .calendar-legend,
+body[data-theme=dark] .today-summary-payment{
+  border-color:#343e50!important;
+}
+body[data-theme=dark] .orders-panel-heading h2,
+body[data-theme=dark] .form-section-title h2,
+body[data-theme=dark] .module-card h3,
+body[data-theme=dark] .summary-card>strong,
+body[data-theme=dark] .orders-table td strong,
+body[data-theme=dark] .order-client h3,
+body[data-theme=dark] .order-card-finance>strong,
+body[data-theme=dark] .cut-builder-heading h2,
+body[data-theme=dark] .cut-cost-heading h2,
+body[data-theme=dark] .cut-simple-dimension-group h3,
+body[data-theme=dark] .cut-panel-subtotal strong,
+body[data-theme=dark] .cut-cost-breakdown strong,
+body[data-theme=dark] .delivery-calendar-heading h2,
+body[data-theme=dark] .today-summary-heading h2,
+body[data-theme=dark] .calendar-order-title{
+  color:#f0f2f8;
+}
+body[data-theme=dark] .muted,
+body[data-theme=dark] .orders-panel-heading p,
+body[data-theme=dark] .form-section-title p,
+body[data-theme=dark] .module-card p,
+body[data-theme=dark] .summary-card>small,
+body[data-theme=dark] .cut-builder-heading p,
+body[data-theme=dark] .cut-row-note,
+body[data-theme=dark] .cut-builder-footer p,
+body[data-theme=dark] .cut-simple-line,
+body[data-theme=dark] .cut-simple-saved,
+body[data-theme=dark] .cut-cost-breakdown span,
+body[data-theme=dark] .delivery-calendar-heading p,
+body[data-theme=dark] .today-summary-heading p,
+body[data-theme=dark] .today-summary-group h3,
+body[data-theme=dark] .calendar-weekday,
+body[data-theme=dark] .calendar-legend,
+body[data-theme=dark] .calendar-order-meta,
+body[data-theme=dark] .calendar-empty{
+  color:#aab4c6;
+}
+body[data-theme=dark] .field-group label,
+body[data-theme=dark] .cut-row-main label span{color:#c1cada}
+body[data-theme=dark] .field-group input,
+body[data-theme=dark] .field-group textarea,
+body[data-theme=dark] .field-group select,
+body[data-theme=dark] .orders-search,
+body[data-theme=dark] .orders-search input,
+body[data-theme=dark] .quick-status-form select,
+body[data-theme=dark] .quick-payment-form select,
+body[data-theme=dark] .quick-deposit-input,
+body[data-theme=dark] .paquetes-toolbar select,
+body[data-theme=dark] .cut-row-material,
+body[data-theme=dark] .cut-row-main input,
+body[data-theme=dark] .cut-row-main select,
+body[data-theme=dark] select{
+  background:#191f2a!important;
+  border-color:#3b465a!important;
+  color:#edf0f7!important;
+}
+body[data-theme=dark] select option,
+body[data-theme=dark] select optgroup{background:#202633;color:#edf0f7}
+body[data-theme=dark] .orders-table th,
+body[data-theme=dark] .insumos-group-table th{
+  background:#293243;
+  color:#c4ccda;
+}
+body[data-theme=dark] .orders-table td,
+body[data-theme=dark] .insumos-group-table td{
+  border-color:#343e50;
+  color:#c9d0dd;
+}
+body[data-theme=dark] .orders-table tbody tr:hover,
+body[data-theme=dark] .order-card:hover,
+body[data-theme=dark] .insumos-group-table tbody tr:hover>td{
+  background:#293243;
+}
+body[data-theme=dark] .order-card,
+body[data-theme=dark] .order-card-finance{border-color:#343e50}
+body[data-theme=dark] .insumos-group,
+body[data-theme=dark] .insumos-group-heading,
+body[data-theme=dark] .quote-insumo-info,
+body[data-theme=dark] .insumos-toolbar,
+body[data-theme=dark] .paquetes-toolbar{
+  background:#202633;
+  border-color:#343e50;
+  color:#e8ebf3;
+}
+body[data-theme=dark] .insumos-group-heading h3,
+body[data-theme=dark] .quote-insumo-info-title,
+body[data-theme=dark] .quote-info-row strong{color:#e7ecf6}
+body[data-theme=dark] .insumos-group-table tbody tr>td{background:#202633;color:#c9d0dd}
+body[data-theme=dark] .insumos-group-table tbody tr.is-favorite>td{background:#303247}
+body[data-theme=dark] .insumos-group-table .insumo-unit-price-heading{
+  background:#35415a!important;color:#d5def5!important;
+}
+body[data-theme=dark] .theme-toggle,
+body[data-theme=dark] .logout-button,
+body[data-theme=dark] .secondary-button,
+body[data-theme=dark] .order-filter{
+  background:#293243;
+  border-color:#414d62;
+  color:#d5dceb;
+}
+body[data-theme=dark] .theme-toggle:hover,
+body[data-theme=dark] .secondary-button:hover,
+body[data-theme=dark] .order-filter.active{
+  background:#35415a;
+  border-color:#64779d;
+  color:#e5ebff;
+}
+body[data-theme=dark] .cut-material-row,
+body[data-theme=dark] .today-summary-item,
+body[data-theme=dark] .calendar-day{
+  background:#252d3b;
+  border-color:#3a4558;
+}
+body[data-theme=dark] .cut-row-duplicate,
+body[data-theme=dark] .cut-row-remove,
+body[data-theme=dark] .delivery-calendar-nav button,
+body[data-theme=dark] .calendar-order-modal-close{
+  background:#2b3444;
+  border-color:#465269;
+  color:#d0dcf5;
+}
+body[data-theme=dark] .cut-row-cost{color:#b9c9f6}
+body[data-theme=dark] .cut-add-button{
+  background:#303b52;
+  border-color:#4b5b7a;
+  color:#d5def5;
+}
+body[data-theme=dark] .cut-add-button:hover{background:#3a4862}
+body[data-theme=dark] .cut-cost-grand,
+body[data-theme=dark] .cut-simple-total,
+body[data-theme=dark] .today-summary-delivered{
+  background:#303b52!important;
+  border-color:#465a7c!important;
+}
+body[data-theme=dark] .cut-simple-total span,
+body[data-theme=dark] .cut-cost-breakdown .cut-cost-grand span,
+body[data-theme=dark] .today-summary-delivered span,
+body[data-theme=dark] .today-summary-delivered strong{color:#d3defb}
+body[data-theme=dark] .cut-simple-total strong,
+body[data-theme=dark] .cut-cost-breakdown .cut-cost-grand strong{color:#e4eaff}
+body[data-theme=dark] .calendar-icon,
+body[data-theme=dark] .today-summary-icon{
+  background:#35415a;
+  color:#d3defb;
+}
+body[data-theme=dark] .calendar-day.is-selected{background:#647cae;border-color:#8197c4;color:#fff}
+body[data-theme=dark] .calendar-day.is-today{color:#d3defb;border-color:#8197c4}
+body[data-theme=dark] .toast-notification{background:#293243;border-color:#465269;color:#f0f2f8}
+body[data-theme=dark] .empty-state h3{color:#f0f2f8}
+body[data-theme=dark] .empty-state p,
+body[data-theme=dark] .field-help{color:#aab4c6}
+body[data-theme=dark] .form-footer{border-color:#343e50}
+body[data-theme=dark] .module-state{background:#2b3444;color:#c8d2e4}
+body[data-theme=dark] .welcome-panel{box-shadow:0 14px 34px rgba(0,0,0,.2)}
+body[data-theme=dark] .insumo-modal-dialog .paquete-modal-heading h2{color:#f0f2f8!important}
+body[data-theme=dark]::-webkit-scrollbar-track,
+body[data-theme=dark] *::-webkit-scrollbar-track{background:#1b202b}
+body[data-theme=dark]::-webkit-scrollbar-thumb,
+body[data-theme=dark] *::-webkit-scrollbar-thumb{
+  background:#465064;
+  border:2px solid #1b202b;
+  border-radius:10px;
+}
+body[data-theme=dark]::-webkit-scrollbar-thumb:hover,
+body[data-theme=dark] *::-webkit-scrollbar-thumb:hover{background:#687894}
