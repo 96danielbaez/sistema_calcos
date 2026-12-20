@@ -36,6 +36,7 @@ const pedidoSchema = new mongoose.Schema({
     origen: { type: String, enum: ["cotizacion", "manual"], default: "manual" },
     cotizacionId: { type: mongoose.Schema.Types.ObjectId, ref: "Cotizacion", default: null },
     cotizacionNumero: { type: Number, default: null },
+    cantidadUnidades: { type: Number, min: 1, default: 1 },
     items: [{
       insumoId: { type: mongoose.Schema.Types.ObjectId, ref: "Insumo", default: null },
       nombre: { type: String, trim: true, maxlength: 160, default: "" },
