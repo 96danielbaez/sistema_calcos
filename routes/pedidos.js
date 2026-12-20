@@ -80,7 +80,7 @@ function validar(datos) {
   if (!datos.fechaPedido || Number.isNaN(new Date(datos.fechaPedido).getTime())) return "Ingresá una fecha de pedido válida.";
   if (datos.entregaEstimada && Number.isNaN(new Date(datos.entregaEstimada).getTime())) return "Ingresá una fecha de entrega válida.";
   if (datos.entregaEstimada && new Date(datos.entregaEstimada) < new Date(datos.fechaPedido)) return "La entrega estimada no puede ser anterior a la fecha del pedido.";
-  if ((!datos.descripcion && !datos.paqueteNombre) || datos.descripcion.length > 3000) return "Seleccioná un paquete o servicio, o completá el detalle del trabajo.";
+  if (datos.descripcion.length > 3000) return "El detalle del trabajo no puede superar los 3000 caracteres.";
   if (!datos.nombre || datos.nombre.length > 120) return "El nombre es obligatorio y no puede superar los 120 caracteres.";
   if (datos.whatsapp.length > 40) return "El WhatsApp no puede superar los 40 caracteres.";
   if (datos.instagram.length > 60) return "El usuario de Instagram no puede superar los 60 caracteres.";
