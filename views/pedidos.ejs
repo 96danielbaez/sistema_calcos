@@ -74,6 +74,7 @@
       <% } else { %>
         <div class="orders-card-list" id="orders-list">
           <% pedidos.forEach((pedido) => { %>
+            <div class="order-card-wrapper">
             <% const fechaCalendario = pedido.entregaEstimada; %>
             <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %> <%= pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-high-priority' : '' %> <%= pedido.estado === 'Entregado' ? 'order-card-delivered' : '' %>"
               data-status="<%= pedido.estado %>"
@@ -143,6 +144,17 @@
               </div>
 
             </a>
+              <div class="order-card-quick-actions">
+                <form method="POST" action="/pedidos/<%= pedido._id %>/prioridad" class="order-priority-toggle-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit" class="order-priority-toggle <%= pedido.prioridadCalculada === 'Alta' ? 'is-active' : '' %>" aria-label="<%= pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta' %>" aria-pressed="<%= pedido.prioridadCalculada === 'Alta' ? 'true' : 'false' %>" title="<%= pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta' %>">!</button>
+                </form>
+                <form method="POST" action="/pedidos/<%= pedido._id %>/eliminar" class="order-delete-form" data-confirm-delete="<%= String(pedido.numero).padStart(5, '0') %>">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit" class="order-delete-button" aria-label="Eliminar pedido" title="Eliminar pedido">×</button>
+                </form>
+              </div>
+            </div>
           <% }) %>
         </div>
         <div class="empty-filter-state" id="empty-filter-state" hidden>No hay pedidos que coincidan con ese filtro o búsqueda.</div>
