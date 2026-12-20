@@ -1595,3 +1595,13 @@ body.new-order-modal-open{overflow:hidden}
 .summary-card.summary-success>span,
 .summary-card.summary-success>strong{color:#287447}
 .summary-card.summary-success>small{color:#6d9b7c}
+
+
+/* Finalizados en gris; el verde queda para Por entregar */
+.summary-card.summary-finished{
+  background:#f1f2f4;
+  border-color:#dfe2e7;
+}
+.summary-card.summary-finished>span,
+.summary-card.summary-finished>strong{color:#626b78}
+.summary-card.summary-finished>small{color:#89919d}
