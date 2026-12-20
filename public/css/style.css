@@ -1196,3 +1196,36 @@ body.insumo-modal-open{overflow:hidden}
 @media(max-width:760px){
   .cut-builder-panels{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Precios por cantidad: filas horizontales configurables */
+.cut-price-panel{gap:12px}
+.cut-price-table-wrap{display:grid;gap:9px;min-width:0}
+.cut-price-table-head,.cut-price-row{
+  display:grid;
+  grid-template-columns:minmax(115px,.85fr) minmax(105px,.75fr) minmax(150px,1.2fr) 76px;
+  align-items:center;
+  gap:10px;
+}
+.cut-price-table-head{padding:0 12px;color:#858092;font-size:9px;font-weight:800;letter-spacing:.35px}
+.cut-price-row{min-width:0;padding:10px 12px;border:1px solid #e9ebf0;border-radius:10px;background:#fdfcfe}
+.cut-price-cell{display:grid;gap:5px;min-width:0}
+.cut-price-cell>span{color:#858092;font-size:9px;font-weight:700}
+.cut-price-cell input{width:100%;min-width:0;height:36px;padding:7px 9px;border:1px solid #e1e4eb;border-radius:7px;background:#fff;color:#343044;font:500 11px 'DM Sans',sans-serif;outline:none}
+.cut-price-cell input:focus{border-color:#9873c9;box-shadow:0 0 0 2px #7c3aed17}
+.cut-price-value strong{color:#7046a7;font:800 15px Manrope,sans-serif;overflow-wrap:anywhere}
+.cut-price-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+.cut-price-duplicate,.cut-price-remove{width:30px;height:30px;display:grid;place-items:center;border:1px solid #e9e4ef;border-radius:7px;background:#fff;color:#7959a0;font-size:16px;line-height:1;cursor:pointer}
+.cut-price-duplicate:hover{background:#f3eefe}
+.cut-price-remove{color:#a36c73;font-size:19px}
+.cut-price-remove:hover{background:#fff1f1;border-color:#f0dada;color:#b34c59}
+.cut-price-add{justify-self:start;padding:8px 12px;border:1px solid #e6def1;border-radius:8px;background:#faf8fd;color:#7046a7;font-size:10px;font-weight:700;cursor:pointer}
+.cut-price-add:hover{background:#f1eafd}
+.cut-price-help{margin:0;color:#9299a5;font-size:10px;line-height:1.45}
+@media(max-width:620px){
+  .cut-price-table-head{display:none}
+  .cut-price-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cut-price-actions{justify-content:flex-start}
+  .cut-price-value strong{font-size:14px}
+}
+@media(max-width:360px){.cut-price-row{grid-template-columns:minmax(0,1fr)}}
