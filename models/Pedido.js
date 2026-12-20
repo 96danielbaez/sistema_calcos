@@ -6,6 +6,7 @@ const pedidoSchema = new mongoose.Schema({
   entregaEstimada: { type: Date, default: null },
   fechaEntregaReal: { type: Date, default: null },
   descripcion: { type: String, required: true, trim: true, maxlength: 3000 },
+  paqueteNombre: { type: String, trim: true, maxlength: 140, default: "" },
   nombre: { type: String, required: true, trim: true, maxlength: 120 },
   whatsapp: { type: String, trim: true, maxlength: 40, default: "" },
   instagram: { type: String, trim: true, maxlength: 60, default: "" },
