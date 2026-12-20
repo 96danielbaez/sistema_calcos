@@ -1376,3 +1376,46 @@ body.insumo-modal-open{overflow:hidden}
     font-size:9px;
   }
 }
+
+/* Modal compacto para crear pedidos */
+.new-order-modal[hidden]{display:none!important}
+.new-order-modal{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:18px}
+.new-order-modal-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,18,30,.58);backdrop-filter:blur(4px);cursor:pointer}
+.new-order-dialog{position:relative;z-index:1;width:min(100%,650px);max-height:min(90vh,760px);overflow:auto;padding:27px 29px 23px;border:1px solid #ece6f4;border-radius:19px;background:#fff;box-shadow:0 26px 85px rgba(20,18,30,.28);animation:newOrderModalIn .18s ease-out}
+.new-order-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:19px;border-bottom:1px solid #f0edf4}
+.new-order-dialog-heading>div{display:grid;grid-template-columns:38px 1fr;column-gap:11px;align-items:center}
+.new-order-dialog-icon{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#f1eafd;color:#7046a7;font-size:23px;font-weight:500}
+.new-order-dialog-heading .eyebrow{margin:0 0 3px;color:#8b70ad;font-size:8px;letter-spacing:1.2px}
+.new-order-dialog-heading h2{margin:0;color:#29253a;font:800 20px Manrope,sans-serif}
+.new-order-subtitle{grid-column:2;margin:5px 0 0;color:#92909e;font-size:11px;line-height:1.45}
+.new-order-modal-close{width:32px;height:32px;flex:none;border:1px solid #ece7f1;border-radius:9px;background:#fff;color:#77638e;font-size:22px;line-height:1;cursor:pointer}
+.new-order-modal-close:hover{background:#f6f1fb}
+.new-order-quick-form{display:grid;gap:20px;padding-top:19px}
+.new-order-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.new-order-field{display:grid;gap:6px;min-width:0}
+.new-order-field>span{color:#555064;font-size:10px;font-weight:700}
+.new-order-field>span b{color:#a34c62}
+.new-order-field input,.new-order-field select,.new-order-field textarea{width:100%;min-width:0;border:1px solid #e5e1eb;border-radius:9px;background:#fdfcfe;color:#343044;font:500 12px 'DM Sans',sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.new-order-field input,.new-order-field select{height:40px;padding:0 11px}
+.new-order-field textarea{min-height:78px;padding:10px 11px;resize:vertical;line-height:1.5}
+.new-order-field input:focus,.new-order-field select:focus,.new-order-field textarea:focus{border-color:#9871c7;background:#fff;box-shadow:0 0 0 3px #9871c71a}
+.new-order-field-wide{grid-column:1/-1}
+.new-order-deposit-field[hidden]{display:none}
+.new-order-form-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;border-top:1px solid #f0edf4}
+.new-order-form-footer>span{color:#92909e;font-size:10px;line-height:1.5}
+.new-order-form-footer>span strong{color:#65527e}
+.new-order-form-footer>div{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none}
+.new-order-form-footer .secondary-button,.new-order-form-footer .primary-button{min-height:37px;margin:0;padding:0 14px;border-radius:8px;font-size:11px}
+.new-order-form-footer .primary-button{justify-content:center}
+body.new-order-modal-open{overflow:hidden}
+@keyframes newOrderModalIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){
+  .new-order-modal{padding:10px}
+  .new-order-dialog{max-height:94vh;padding:21px 17px 17px;border-radius:16px}
+  .new-order-form-grid{grid-template-columns:1fr;gap:12px}
+  .new-order-field-wide{grid-column:auto}
+  .new-order-form-footer{align-items:stretch;flex-direction:column}
+  .new-order-form-footer>div{width:100%}
+  .new-order-form-footer>div button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){.new-order-dialog{animation:none}}
