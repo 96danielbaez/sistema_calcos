@@ -38,17 +38,11 @@ const pedidoSchema = new mongoose.Schema({
     cotizacionNumero: { type: Number, default: null },
     cantidadUnidades: { type: Number, min: 1, default: 1 },
     items: [{
-      insumoId: { type: mongoose.Schema.Types.ObjectId, ref: "Insumo", default: null },
       nombre: { type: String, trim: true, maxlength: 160, default: "" },
       cantidad: { type: Number, min: 0, default: 0 },
       unidad: { type: String, trim: true, maxlength: 30, default: "" },
       precioUnitario: { type: Number, min: 0, default: 0 },
-      subtotal: { type: Number, min: 0, default: 0 },
-      stockDescontado: { type: Boolean, default: false },
-      stockCantidadPrevista: { type: Number, min: 0, default: 0 },
-      stockCantidad: { type: Number, min: 0, default: 0 },
-      stockUnidad: { type: String, trim: true, maxlength: 30, default: "" },
-      stockValorDescontado: { type: Number, min: 0, default: 0 }
+      subtotal: { type: Number, min: 0, default: 0 }
     }],
     manoObra: { type: Number, min: 0, default: 0 },
     otros: { type: Number, min: 0, default: 0 },
