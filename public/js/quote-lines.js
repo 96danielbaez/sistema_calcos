@@ -72,7 +72,16 @@
   }
   function save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData()));
+      const data = currentData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      if (selectedTemplateIndex !== "") {
+        const templates = readTemplates();
+        const index = Number(selectedTemplateIndex);
+        if (templates[index]) {
+          templates[index].data = data;
+          saveTemplates(templates);
+        }
+      }
       const status = document.getElementById("cut-saved-status");
       status.textContent = "Guardado automáticamente";
       status.dataset.state = "saved";
@@ -215,17 +224,6 @@
     document.getElementById("cut-template-status").textContent = 'Plantilla "' + templates[Number(index)].name + '" cargada.';
   });
 
-  document.getElementById("cut-template-select").addEventListener("change", event => {
-    const index = event.target.value;
-    selectedTemplateIndex = index;
-    if (index === "") return;
-    const templates = readTemplates();
-    if (!templates[Number(index)]) return;
-    applyData(templates[Number(index)].data);
-    refreshTemplateSelect(index);
-    document.getElementById("cut-template-status").textContent = 'Plantilla "' + templates[Number(index)].name + '" cargada.';
-  });
-
   document.getElementById("cut-template-rename-input").addEventListener("keydown", event => {
     if (event.key === "Enter") document.getElementById("confirm-template-rename").click();
     if (event.key === "Escape") closeRenameModal();
@@ -239,11 +237,18 @@
     if (event.target.closest("#new-cut-template")) {
       const templates = readTemplates();
       const name = uniqueTemplateName(templates, "Nueva plantilla");
-      templates.push({ name, data: currentData() });
+      const emptyData = {
+        vinyl: [{}],
+        transfer: [{}],
+        labor: "",
+        pricingRows: [{ profit: "", quantity: "" }, { profit: "", quantity: "" }]
+      };
+      templates.push({ name, data: emptyData });
       try {
         saveTemplates(templates);
         refreshTemplateSelect(templates.length - 1);
-        status.textContent = 'Plantilla "' + name + '" creada con la configuración actual.';
+        applyData(emptyData);
+        status.textContent = 'Plantilla "' + name + '" creada vacía.';
       } catch { status.textContent = "No se pudo guardar la plantilla en este navegador."; }
       return;
     }
@@ -253,11 +258,12 @@
       if (!templates[index]) { status.textContent = "Seleccioná una plantilla para duplicar."; return; }
       const source = templates[index];
       const name = uniqueTemplateName(templates, source.name + " - copia");
-      templates.push({ name, data: JSON.parse(JSON.stringify(source.data)) });
+      const activeData = JSON.parse(JSON.stringify(currentData()));
+      templates.push({ name, data: activeData });
       try {
         saveTemplates(templates);
         refreshTemplateSelect(templates.length - 1);
-        status.textContent = 'Plantilla "' + name + '" duplicada.';
+        status.textContent = 'Plantilla "' + name + '" duplicada con la configuración actual.';
       } catch { status.textContent = "No se pudo duplicar la plantilla."; }
       return;
     }
