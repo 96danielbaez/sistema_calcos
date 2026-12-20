@@ -5,11 +5,13 @@
   const cancelButtons = modal.querySelectorAll("[data-delete-cancel]");
   const acceptButton = modal.querySelector("[data-delete-accept]");
   let pendingForm = null;
+  let pendingAction = null;
   let previousFocus = null;
   function closeModal() {
     modal.hidden = true;
     document.body.classList.remove("delete-confirm-open");
     pendingForm = null;
+    pendingAction = null;
     if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
   }
   function openModal(form) {
@@ -20,6 +22,15 @@
     document.body.classList.add("delete-confirm-open");
     acceptButton.focus();
   }
+  window.showDeleteConfirm = (text, onConfirm) => {
+    pendingForm = null;
+    pendingAction = typeof onConfirm === "function" ? onConfirm : null;
+    previousFocus = document.activeElement;
+    message.textContent = text || "¿Estás seguro de que querés eliminar este elemento? Esta acción no se puede deshacer.";
+    modal.hidden = false;
+    document.body.classList.add("delete-confirm-open");
+    acceptButton.focus();
+  };
   document.addEventListener("submit", (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
@@ -31,6 +42,12 @@
   });
   cancelButtons.forEach((button) => button.addEventListener("click", closeModal));
   acceptButton.addEventListener("click", () => {
+    if (pendingAction) {
+      const action = pendingAction;
+      closeModal();
+      action();
+      return;
+    }
     if (!pendingForm) return;
     const form = pendingForm;
     form.dataset.confirmed = "true";
