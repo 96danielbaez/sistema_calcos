@@ -77,6 +77,7 @@
               <small>Actualizado el <%= new Date(pedido.costeo.actualizadoEn).toLocaleString("es-AR") %>. Al guardar un nuevo cálculo, se reemplazará el anterior.</small>
             </section>
           <% } %>
+          <label class="finance-stock-consumption"><input type="checkbox" name="descontarStock" <%= pedido.costeo?.items?.some(item => item.stockDescontado) ? "checked" : "" %>><span><strong>Descontar materiales del inventario ahora</strong><small>Marcá esta opción cuando ya hayas utilizado los materiales. Si no, el sistema los reserva como consumo previsto para planificar compras.</small></span></label>
           <div class="finance-costing-actions"><a href="/finanzas" class="secondary-button">Cancelar</a><button type="submit" class="primary-button">Guardar costos del pedido</button></div>
         </form>
       </div>
