@@ -1156,3 +1156,22 @@ html:has(body[data-theme=dark])::-webkit-scrollbar{width:10px;height:10px}
 html:has(body[data-theme=dark])::-webkit-scrollbar-track{background:#211e29}
 html:has(body[data-theme=dark])::-webkit-scrollbar-thumb{background:#51495e;border:2px solid #211e29;border-radius:10px}
 html:has(body[data-theme=dark])::-webkit-scrollbar-thumb:hover{background:#706480}
+
+/* Contraste y render inicial del modal de insumos en modo nocturno */
+body[data-theme=dark] .insumo-modal-dialog .paquete-modal-heading h2{
+  color:#f5f2fa!important;
+}
+body[data-theme=dark] .insumo-modal-dialog .paquete-modal-heading p:last-child{
+  color:#aaa2b5!important;
+}
+body[data-theme=dark] .insumo-modal-dialog .paquete-modal-heading{
+  border-color:#393342!important;
+}
+body[data-theme=dark] .insumo-modal-dialog .paquete-modal-close{
+  background:#292532;
+  border-color:#41394d;
+  color:#d8bfff;
+}
+body[data-theme=dark] .insumo-modal-dialog .paquete-modal-close:hover{
+  background:#382d49;
+}
