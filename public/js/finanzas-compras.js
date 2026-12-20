@@ -35,6 +35,26 @@
     const price = row.querySelector('[name="precioUnitario"]');
     if (option?.dataset.price && !price.value) price.value = option.dataset.price;
   });
+  document.getElementById("finance-reorder-list")?.addEventListener("click", event => {
+    const button = event.target.closest("[data-add-reorder]");
+    if (!button) return;
+    const recommendation = button.closest("[data-reorder-item]");
+    const id = recommendation?.dataset.insumoId;
+    const quantity = recommendation?.dataset.suggestedQuantity;
+    if (!id || !(Number(quantity) > 0)) return;
+    let row = [...rows.querySelectorAll(".finance-purchase-item")].find(item => item.querySelector('select[name="insumoId"]').value === id);
+    if (!row) {
+      row = createRow();
+      rows.appendChild(row);
+      row.querySelector('select[name="insumoId"]').value = id;
+    }
+    row.querySelector('[name="cantidad"]').value = quantity;
+    const price = row.querySelector('[name="precioUnitario"]');
+    if (!price.value) price.value = row.querySelector('select[name="insumoId"]').selectedOptions[0]?.dataset.price || "";
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    row.querySelector('[name="cantidad"]').focus();
+  });
+
   form.addEventListener("submit", event => {
     const selected = [...rows.querySelectorAll('select[name="insumoId"]')].map(s => s.value).filter(Boolean);
     if (new Set(selected).size !== selected.length) {
