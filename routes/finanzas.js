@@ -85,7 +85,7 @@ router.get("/compras", async (req, res, next) => {
       Compra.find().sort({ fechaCompra: -1, numero: -1 }).limit(100).lean(),
       Insumo.find().sort({ categoria: 1, nombre: 1 }).lean(),
       Proveedor.find({ activo: true }).sort({ nombre: 1 }).lean(),
-      Pedido.find({ estado: { $nin: ["Entregado", "Cancelado"] } }).select("costeo").lean()
+      Pedido.find({ estado: { $ne: "Cancelado" } }).select("costeo").lean()
     ]);
     const demanda = new Map();
     pedidosActivos.forEach(pedido => (pedido.costeo?.items || []).forEach(item => {
@@ -357,10 +357,11 @@ router.post("/pedidos/:id", async (req, res, next) => {
       if (!item.insumoId) continue;
       const estado = estadosStock.get(String(item.insumoId));
       const insumo = estado.insumo;
+      if (!item.unidad) item.unidad = insumo.unidad;
       let cantidadStock;
-      if (insumo.categoria === "VINILO" && item.unidad.toLowerCase().includes("cm")) {
+      if (/cm(?:²|2)/i.test(item.unidad)) {
         if (!Number(insumo.anchoCm) || Number(insumo.anchoCm) <= 0) {
-          req.session.toast = { type: "error", message: "El insumo " + insumo.nombre + " no tiene un ancho de rollo válido." };
+          req.session.toast = { type: "error", message: "El insumo " + insumo.nombre + " no tiene un ancho de rollo válido para convertir cm² a metros." };
           return res.redirect("/finanzas/pedidos/" + pedido._id);
         }
         cantidadStock = money(item.cantidad) / (Number(insumo.anchoCm) * 100);
