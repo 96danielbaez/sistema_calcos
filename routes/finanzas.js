@@ -71,12 +71,29 @@ router.get("/", async (req, res, next) => {
 
 router.get("/compras", async (req, res, next) => {
   try {
-    const [compras, insumos, proveedores] = await Promise.all([
+    const [compras, insumos, proveedores, pedidosActivos] = await Promise.all([
       Compra.find().sort({ fechaCompra: -1, numero: -1 }).limit(100).lean(),
       Insumo.find().sort({ categoria: 1, nombre: 1 }).lean(),
-      Proveedor.find({ activo: true }).sort({ nombre: 1 }).lean()
+      Proveedor.find({ activo: true }).sort({ nombre: 1 }).lean(),
+      Pedido.find({ estado: { $nin: ["Entregado", "Cancelado"] } }).select("costeo").lean()
     ]);
-    const stockBajo = insumos.filter(insumo => money(insumo.stockMinimo) > 0 && money(insumo.stockActual) <= money(insumo.stockMinimo));
+    const demanda = new Map();
+    pedidosActivos.forEach(pedido => (pedido.costeo?.items || []).forEach(item => {
+      if (!item.insumoId || item.stockDescontado || money(item.stockCantidadPrevista) <= 0) return;
+      const id = String(item.insumoId);
+      demanda.set(id, (demanda.get(id) || 0) + money(item.stockCantidadPrevista));
+    }));
+    const insumosPlanificados = insumos.map(insumo => {
+      const demandaPendiente = demanda.get(String(insumo._id)) || 0;
+      const stockActual = money(insumo.stockActual);
+      const stockMinimo = money(insumo.stockMinimo);
+      const stockProyectado = stockActual - demandaPendiente;
+      const objetivo = Math.max(stockMinimo, demandaPendiente);
+      return { ...insumo, demandaPendiente, stockProyectado, sugeridoCompra: Math.max(0, objetivo - stockActual) };
+    });
+    const stockBajo = insumosPlanificados.filter(insumo =>
+      (insumo.stockMinimo > 0 || insumo.demandaPendiente > 0) && insumo.stockProyectado <= insumo.stockMinimo
+    );
     res.render("finanzas-compras", { compras, insumos, proveedores, stockBajo, currency });
   } catch (error) { next(error); }
 });
