@@ -37,7 +37,7 @@
           <% if (!stockBajo.length) { %>
             <div class="finance-empty-inline"><strong>Todo en orden por ahora.</strong><span>Configurá un stock mínimo desde Insumos y materiales para recibir alertas de reposición.</span></div>
           <% } else { %>
-            <div class="finance-reorder-list">
+            <div class="finance-reorder-list" id="finance-reorder-list">
               <% stockBajo.forEach(insumo => { %>
                 <div class="finance-reorder-row" data-reorder-item data-insumo-id="<%= insumo._id %>" data-suggested-quantity="<%= insumo.sugeridoCompra %>"><div><strong><%= insumo.nombre %></strong><small><%= insumo.proveedor || "Sin proveedor habitual" %></small></div><div><span>Stock físico</span><strong><%= Number(insumo.stockActual||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div><div><span>Reservado para pedidos</span><strong><%= Number(insumo.demandaPendiente||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div><div class="finance-reorder-amount"><span>Comprar para cubrir demanda y mínimo</span><strong><%= Number(insumo.sugeridoCompra||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div><% if (Number(insumo.sugeridoCompra||0)>0) { %><button type="button" class="secondary-button finance-add-reorder" data-add-reorder>＋ Agregar</button><% } %></div>
               <% }) %>
