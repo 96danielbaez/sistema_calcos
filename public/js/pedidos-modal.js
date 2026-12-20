@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const fields = {
       date: edit("edit-order-date"), name: edit("edit-order-name"), whatsapp: edit("edit-order-whatsapp"),
       instagram: edit("edit-order-instagram"), email: edit("edit-order-email"), description: edit("edit-order-description"),
-      notes: edit("edit-order-notes"), delivery: edit("edit-order-delivery"), realDelivery: edit("edit-order-real-delivery"),
+      notes: edit("edit-order-notes"), delivery: edit("edit-order-delivery"),
       status: edit("edit-order-status"), priority: edit("edit-order-priority"), price: edit("edit-order-price"),
       payment: edit("edit-order-payment"), method: edit("edit-order-method"), deposit: edit("edit-order-deposit"),
       depositField: edit("edit-order-deposit-field"), subtitle: edit("edit-order-subtitle")
@@ -139,7 +139,6 @@ document.addEventListener("DOMContentLoaded", () => {
       fields.description.value = card.dataset.orderDescription || "";
       fields.notes.value = card.dataset.orderNotes || "";
       fields.delivery.value = card.dataset.orderDeliveryDate || "";
-      fields.realDelivery.value = card.dataset.orderRealDeliveryDate || "";
       fields.status.value = card.dataset.orderStatusValue || "Pendiente";
       fields.priority.value = card.dataset.orderPriorityValue || "Normal";
       fields.price.value = card.dataset.orderAmountTotal || "";
