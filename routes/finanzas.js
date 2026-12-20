@@ -23,9 +23,14 @@ function sumar(pedidos, selector) {
 
 router.get("/", async (req, res, next) => {
   try {
-    const periodo = periodoValido(req.query.mes)
-      ? req.query.mes
-      : new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit" }).format(new Date());
+    const partesMes = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Argentina/Buenos_Aires",
+      year: "numeric",
+      month: "2-digit"
+    }).formatToParts(new Date());
+    const valoresMes = Object.fromEntries(partesMes.map(parte => [parte.type, parte.value]));
+    const periodoActual = valoresMes.year + "-" + valoresMes.month;
+    const periodo = periodoValido(req.query.mes) ? req.query.mes : periodoActual;
     const [year, month] = periodo.split("-").map(Number);
     const desde = new Date(Date.UTC(year, month - 1, 1));
     const hasta = new Date(Date.UTC(year, month, 1));
