@@ -1283,3 +1283,10 @@ body.insumo-modal-open{overflow:hidden}
   white-space:normal;
   overflow-wrap:anywhere;
 }
+
+
+/* Separación entre filas de precios por cantidad */
+#cut-price-rows{
+  display:grid;
+  gap:8px;
+}
