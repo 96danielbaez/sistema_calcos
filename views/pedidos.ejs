@@ -206,8 +206,21 @@
               <input name="whatsapp" type="tel" maxlength="40" placeholder="11 1234-5678" autocomplete="tel">
             </label>
             <label class="new-order-field new-order-field-wide">
-              <span>Detalle del trabajo <b>*</b></span>
-              <textarea name="descripcion" rows="3" maxlength="3000" placeholder="Qué hay que hacer, cantidad, medidas, colores..." required></textarea>
+              <span>Paquete o servicio</span>
+              <div class="quick-order-package-row">
+                <select name="paqueteId" id="quick-order-package">
+                  <option value="">Elegir un paquete o servicio (opcional)</option>
+                  <% paquetes.forEach((paquete) => { %>
+                    <option value="<%= paquete._id %>" data-price="<%= paquete.precio %>"><%= paquete.nombre %> · <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(paquete.precio) %></option>
+                  <% }) %>
+                </select>
+                <button type="button" class="secondary-button quick-order-package-clear" id="quick-order-package-clear" hidden>Quitar</button>
+              </div>
+              <small class="quick-order-package-help">Al elegir uno, el precio se completa automáticamente.</small>
+            </label>
+            <label class="new-order-field new-order-field-wide">
+              <span>Detalle del trabajo <small>(opcional si elegís un paquete)</small></span>
+              <textarea name="descripcion" id="quick-order-description" rows="3" maxlength="3000" placeholder="Qué hay que hacer, cantidad, medidas, colores..."></textarea>
             </label>
             <label class="new-order-field">
               <span>Fecha de entrega</span>
