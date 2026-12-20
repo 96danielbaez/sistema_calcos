@@ -31,7 +31,7 @@
         <h1>Pedidos</h1>
         <p class="muted">Tu lista de trabajo, ordenada por urgencia y fecha de entrega.</p>
       </div>
-      <a class="primary-button new-order-button" href="/pedidos/nuevo">＋ Nuevo pedido</a>
+      <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
     </div>
 
     <section class="order-summary-grid" aria-label="Resumen de pedidos">
@@ -69,7 +69,7 @@
           <div class="empty-state-icon">▤</div>
           <h3>Todavía no hay pedidos</h3>
           <p>Cuando cargues un pedido, va a aparecer en esta lista.</p>
-          <a class="secondary-button" href="/pedidos/nuevo">Agregar el primer pedido</a>
+          <button type="button" class="secondary-button" data-open-new-order>Agregar el primer pedido</button>
         </div>
       <% } else { %>
         <div class="orders-card-list" id="orders-list">
@@ -166,6 +166,76 @@
       <div class="calendar-day-orders"><h3 id="calendar-selected-label">Próximas entregas</h3><div id="calendar-orders-list"><p class="calendar-empty">Seleccioná un día para ver sus entregas.</p></div></div>
     </aside>
     </div>
+
+    <div class="new-order-modal" id="new-order-modal" hidden>
+      <button type="button" class="new-order-modal-backdrop" data-close-new-order aria-label="Cerrar ventana"></button>
+      <section class="new-order-dialog" role="dialog" aria-modal="true" aria-labelledby="new-order-title">
+        <div class="new-order-dialog-heading">
+          <div>
+            <span class="new-order-dialog-icon">＋</span>
+            <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
+            <h2 id="new-order-title">Nuevo pedido</h2>
+            <p class="new-order-subtitle">Cargá los datos principales para registrar el trabajo.</p>
+          </div>
+          <button type="button" class="new-order-modal-close" data-close-new-order aria-label="Cerrar">×</button>
+        </div>
+        <form action="/pedidos" method="POST" class="new-order-quick-form" id="new-order-quick-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="fechaPedido" value="<%= new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) %>">
+          <input type="hidden" name="estado" value="Pendiente">
+          <input type="hidden" name="prioridad" value="Normal">
+          <div class="new-order-form-grid">
+            <label class="new-order-field">
+              <span>Nombre del cliente <b>*</b></span>
+              <input name="nombre" type="text" maxlength="120" placeholder="Nombre y apellido" autocomplete="name" required>
+            </label>
+            <label class="new-order-field">
+              <span>WhatsApp</span>
+              <input name="whatsapp" type="tel" maxlength="40" placeholder="11 1234-5678" autocomplete="tel">
+            </label>
+            <label class="new-order-field new-order-field-wide">
+              <span>Detalle del trabajo <b>*</b></span>
+              <textarea name="descripcion" rows="3" maxlength="3000" placeholder="Qué hay que hacer, cantidad, medidas, colores..." required></textarea>
+            </label>
+            <label class="new-order-field">
+              <span>Fecha de entrega</span>
+              <input name="entregaEstimada" type="date">
+            </label>
+            <label class="new-order-field">
+              <span>Precio total (ARS) <b>*</b></span>
+              <input name="precio" type="number" min="0" step="0.01" placeholder="0,00" required>
+            </label>
+            <label class="new-order-field">
+              <span>Estado del pago</span>
+              <select name="estadoPago" id="quick-order-payment">
+                <option value="No abonado">No abonado</option>
+                <option value="Seña">Seña</option>
+                <option value="Abonado">Abonado</option>
+              </select>
+            </label>
+            <label class="new-order-field">
+              <span>Medio de pago</span>
+              <select name="medioPago">
+                <option value="Efectivo">Efectivo</option>
+                <option value="Transferencia">Transferencia</option>
+              </select>
+            </label>
+            <label class="new-order-field new-order-deposit-field" id="quick-order-deposit-field" hidden>
+              <span>Importe de la seña (ARS) <b>*</b></span>
+              <input name="montoAbonado" id="quick-order-deposit" type="number" min="0.01" step="0.01" placeholder="Importe recibido" disabled>
+            </label>
+          </div>
+          <div class="new-order-form-footer">
+            <span>El pedido se crea como <strong>Pendiente</strong> y prioridad <strong>Normal</strong>.</span>
+            <div>
+              <button type="button" class="secondary-button" data-close-new-order>Cancelar</button>
+              <button type="submit" class="primary-button">Guardar pedido</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
     <div class="calendar-order-modal" id="calendar-order-modal" hidden>
       <div class="calendar-order-modal-backdrop" data-modal-close></div>
       <section class="calendar-order-dialog" role="dialog" aria-modal="true" aria-labelledby="calendar-order-modal-title">
@@ -180,6 +250,7 @@
     </div>
   </main>
   <script src="/js/pedidos.js" defer></script>
+  <script src="/js/pedidos-modal.js" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
 </html>
