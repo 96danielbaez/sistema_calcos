@@ -19,46 +19,45 @@
     <p class="cut-template-status" id="cut-template-status" aria-live="polite"></p>
   </div>
   <div class="cut-builder-columns">
-    <div class="cut-size-heading"><h2>TAMAÑO DEL CORTE</h2></div>
-    <section class="cut-builder-panel">
-      <div class="cut-builder-heading"><div><span class="cut-builder-icon">V</span><div><h2>Vinilos</h2><p>Vinilos utilizados.</p></div></div><button type="button" class="cut-add-button" data-add-row="vinyl">＋ Agregar insumo</button></div>
-      <div class="cut-rows" id="vinyl-rows"></div>
-      <p class="cut-panel-subtotal">Subtotal vinilos <strong id="vinyl-subtotal">$ 0,00</strong></p>
-    </section>
-    <section class="cut-builder-panel transfer-panel">
-      <div class="cut-builder-heading"><div><span class="cut-builder-icon">T</span><div><h2>Transfer</h2><p>Transfer utilizado.</p></div></div><button type="button" class="cut-add-button" data-add-row="transfer">＋ Agregar insumo</button></div>
-      <div class="cut-rows" id="transfer-rows"></div>
-      <p class="cut-panel-subtotal">Subtotal transfer <strong id="transfer-subtotal">$ 0,00</strong></p>
-    </section>
-    <section class="cut-calculated-costs">
-      <div class="cut-size-heading"><h2>COSTO</h2></div>
-      <div class="cut-calculated-cost-card">
-        <span>Costo de vinilos</span>
-        <strong id="calculated-vinyl-cost">$ 0,00</strong>
-        <small>Solo los vinilos seleccionados y sus medidas.</small>
+    <div class="cut-builder-left">
+      <div class="cut-size-heading"><h2>TAMAÑO DEL CORTE</h2></div>
+      <div class="cut-builder-panels">
+        <section class="cut-builder-panel">
+          <div class="cut-builder-heading"><div><span class="cut-builder-icon">V</span><div><h2>Vinilos</h2><p>Vinilos utilizados.</p></div></div><button type="button" class="cut-add-button" data-add-row="vinyl">＋ Agregar insumo</button></div>
+          <div class="cut-rows" id="vinyl-rows"></div>
+          <p class="cut-panel-subtotal">Subtotal vinilos <strong id="vinyl-subtotal">$ 0,00</strong></p>
+        </section>
+        <section class="cut-builder-panel transfer-panel">
+          <div class="cut-builder-heading"><div><span class="cut-builder-icon">T</span><div><h2>Transfer</h2><p>Transfer utilizado.</p></div></div><button type="button" class="cut-add-button" data-add-row="transfer">＋ Agregar insumo</button></div>
+          <div class="cut-rows" id="transfer-rows"></div>
+          <p class="cut-panel-subtotal">Subtotal transfer <strong id="transfer-subtotal">$ 0,00</strong></p>
+        </section>
       </div>
-      <div class="cut-calculated-cost-card cut-calculated-cost-main">
-        <span>Vinilo + transfer + mano de obra</span>
-        <strong id="calculated-combined-cost">$ 0,00</strong>
-        <small>Sin incluir el envío.</small>
+      <section class="cut-calculated-costs">
+        <div class="cut-size-heading"><h2>COSTO</h2></div>
+        <div class="cut-calculated-cost-table">
+          <div class="cut-calculated-cost-row cut-calculated-cost-quantity"><span>CANTIDAD × METRO</span><strong id="calculated-quantity-per-meter">—</strong></div>
+          <div class="cut-calculated-cost-row"><span>COSTO VINILO</span><strong id="calculated-vinyl-cost">$ 0,00</strong></div>
+          <div class="cut-calculated-cost-row"><span>COSTO VINILO + TRANSFER</span><strong id="calculated-combined-cost">$ 0,00</strong></div>
+          <div class="cut-calculated-cost-row cut-calculated-cost-highlight"><span>COSTO V + T + M.O</span><strong id="calculated-total-with-labor">$ 0,00</strong></div>
+        </div>
+        <p class="cut-calculated-cost-note">La cantidad por metro es una estimación según el área del calco y el ancho del rollo del primer vinilo seleccionado.</p>
+      </section>
+    </div>
+    <section class="cut-cost-panel">
+      <div class="cut-cost-heading"><div><p class="eyebrow">RESUMEN DEL TRABAJO</p><h2>Costos y total</h2></div><span class="cut-saved-indicator" id="cut-saved-status">Guardado automáticamente</span></div>
+      <div class="cut-cost-fields">
+        <div class="field-group"><label for="cut-labor">Mano de obra (%)</label><input id="cut-labor" type="number" min="0" step="any" placeholder="0"></div>
       </div>
+      <div class="cut-cost-breakdown">
+        <div><span>Vinilos utilizados</span><strong id="summary-vinyl">$ 0,00</strong></div>
+        <div><span>Transfer y otros</span><strong id="summary-transfer">$ 0,00</strong></div>
+        <div><span>Materiales</span><strong id="summary-materials">$ 0,00</strong></div>
+        <div><span>Mano de obra</span><strong id="summary-labor">$ 0,00</strong></div>
+        <div class="cut-cost-grand"><span>COSTO TOTAL</span><strong id="summary-total">$ 0,00</strong></div>
+      </div>
+      <div class="cut-builder-footer"><p>La mano de obra se calcula como porcentaje del costo de los materiales.</p><button type="button" class="text-button" id="reset-cut-calculator">Restablecer calculadora</button></div>
     </section>
-  <section class="cut-cost-panel">
-    <div class="cut-cost-heading"><div><p class="eyebrow">RESUMEN DEL TRABAJO</p><h2>Costos y total</h2></div><span class="cut-saved-indicator" id="cut-saved-status">Guardado automáticamente</span></div>
-    <div class="cut-cost-fields">
-      <div class="field-group"><label for="cut-shipping">Envío ($)</label><input id="cut-shipping" type="number" min="0" step="any" placeholder="0"></div>
-      <div class="field-group"><label for="cut-labor">Mano de obra (%)</label><input id="cut-labor" type="number" min="0" step="any" placeholder="0"></div>
-    </div>
-    <div class="cut-cost-breakdown">
-      <div><span>Vinilos utilizados</span><strong id="summary-vinyl">$ 0,00</strong></div>
-      <div><span>Transfer y otros</span><strong id="summary-transfer">$ 0,00</strong></div>
-      <div><span>Materiales</span><strong id="summary-materials">$ 0,00</strong></div>
-      <div><span>Envío</span><strong id="summary-shipping">$ 0,00</strong></div>
-      <div><span>Mano de obra</span><strong id="summary-labor">$ 0,00</strong></div>
-      <div class="cut-cost-grand"><span>COSTO TOTAL</span><strong id="summary-total">$ 0,00</strong></div>
-    </div>
-    <div class="cut-builder-footer"><p>La mano de obra se calcula como porcentaje del costo de los materiales. El envío se suma aparte.</p><button type="button" class="text-button" id="reset-cut-calculator">Restablecer calculadora</button></div>
-  </section>
   </div>
 </section>
 <% } %>
