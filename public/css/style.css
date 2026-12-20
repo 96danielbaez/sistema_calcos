@@ -1123,3 +1123,49 @@ body.insumo-modal-open{overflow:hidden}
   .cut-calculated-cost-row{min-height:0;border-right:0;border-bottom:1px solid #f0eff3}
   .cut-calculated-cost-row:last-child{border-bottom:0}
 }
+
+/* Cotizador: paneles de precio final por cantidad */
+.cut-price-panel{
+  display:grid;
+  gap:14px;
+  min-width:0;
+  padding:17px;
+  border:1px solid #e9ebf0;
+  border-radius:13px;
+  background:#fff;
+}
+.cut-price-heading .eyebrow{margin:0 0 4px;font-size:9px}
+.cut-price-heading h2{margin:0;color:#293044;font:800 15px Manrope,sans-serif}
+.cut-price-controls{
+  display:grid;
+  grid-template-columns:minmax(150px,220px) minmax(0,1fr);
+  align-items:end;
+  gap:14px;
+}
+.cut-price-controls .field-group{gap:6px}
+.cut-price-controls .field-group label{font-size:10px}
+.cut-price-controls input{height:39px}
+.cut-price-controls>p{margin:0 0 3px;color:#9299a5;font-size:10px;line-height:1.45}
+.cut-price-results{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.cut-price-result{
+  display:grid;
+  gap:9px;
+  min-width:0;
+  padding:15px;
+  border:1px solid #e9ebf0;
+  border-radius:10px;
+  background:#fbfafd;
+}
+.cut-price-result>span{color:#5f6070;font-size:10px;font-weight:800;letter-spacing:.25px}
+.cut-price-result>strong{color:#343044;font:800 20px Manrope,sans-serif;overflow-wrap:anywhere}
+.cut-price-result-featured{border-color:#e8ddf5;background:#f5f0fb}
+.cut-price-result-featured>strong{color:#7046a7;font-size:22px}
+@media(max-width:600px){
+  .cut-price-controls,.cut-price-results{grid-template-columns:1fr}
+  .cut-price-controls{gap:8px}
+  .cut-price-result>strong,.cut-price-result-featured>strong{font-size:19px}
+}
