@@ -9,13 +9,16 @@
 <% if (!insumos.length) { %><section class="empty-state orders-panel"><div class="empty-state-icon">▦</div><h3>Primero necesitás cargar insumos</h3><p>Agregá tus vinilos y papel transfer para poder calcular los costos.</p><a class="secondary-button" href="/insumos/nuevo">Agregar primer insumo</a></section><% } else { %>
 <section class="cut-builder" id="cut-calculator">
   <div class="cut-template-toolbar">
-    <div class="cut-template-title"><strong>Plantillas</strong><span>Guardá combinaciones para reutilizarlas en otros trabajos.</span></div>
+    <div class="cut-template-title"><strong>Plantillas</strong><span>Guardá y reutilizá configuraciones de trabajo.</span></div>
     <div class="cut-template-controls">
-      <input id="cut-template-name" type="text" maxlength="50" placeholder="Nombre de la plantilla" aria-label="Nombre de la plantilla">
-      <button type="button" class="cut-template-save" id="save-cut-template">Guardar plantilla</button>
-      
+      <select id="cut-template-select" aria-label="Seleccionar plantilla">
+        <option value="">Seleccionar plantilla...</option>
+      </select>
+      <button type="button" id="new-cut-template">＋ Nueva</button>
+      <button type="button" id="duplicate-cut-template">Duplicar</button>
+      <button type="button" id="rename-cut-template">Renombrar</button>
+      <button type="button" class="cut-template-delete" id="delete-cut-template">Eliminar</button>
     </div>
-    <div class="cut-template-list" id="cut-template-list" aria-label="Plantillas guardadas"></div>
     <p class="cut-template-status" id="cut-template-status" aria-live="polite"></p>
   </div>
   <div class="cut-builder-columns">
