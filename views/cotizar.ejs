@@ -8,6 +8,16 @@
 <% if (error) { %><div class="alert form-alert"><%= error %></div><% } %>
 <% if (!insumos.length) { %><section class="empty-state orders-panel"><div class="empty-state-icon">▦</div><h3>Primero necesitás cargar insumos</h3><p>Agregá tus vinilos y papel transfer para poder calcular los costos.</p><a class="secondary-button" href="/insumos/nuevo">Agregar primer insumo</a></section><% } else { %>
 <section class="cut-builder" id="cut-calculator">
+  <div class="cut-template-toolbar">
+    <div class="cut-template-title"><strong>Plantillas</strong><span>Guardá combinaciones para reutilizarlas en otros trabajos.</span></div>
+    <div class="cut-template-controls">
+      <input id="cut-template-name" type="text" maxlength="50" placeholder="Nombre de la plantilla" aria-label="Nombre de la plantilla">
+      <button type="button" class="cut-template-save" id="save-cut-template">Guardar plantilla</button>
+      <select id="cut-template-select" aria-label="Plantillas guardadas"><option value="">Elegir plantilla guardada</option></select>
+      <button type="button" class="cut-template-load" id="load-cut-template">Cargar</button>
+      <button type="button" class="cut-template-delete" id="delete-cut-template">Eliminar</button>
+    </div><p class="cut-template-status" id="cut-template-status" aria-live="polite"></p>
+  </div>
   <div class="cut-builder-columns">
     <section class="cut-builder-panel">
       <div class="cut-builder-heading"><div><span class="cut-builder-icon">V</span><div><h2>Vinilos</h2><p>Agregá uno o varios vinilos utilizados.</p></div></div><button type="button" class="cut-add-button" data-add-row="vinyl">＋ Agregar insumo</button></div>
@@ -19,7 +29,6 @@
       <div class="cut-rows" id="transfer-rows"></div>
       <p class="cut-panel-subtotal">Subtotal transfer <strong id="transfer-subtotal">$ 0,00</strong></p>
     </section>
-  </div>
   <section class="cut-cost-panel">
     <div class="cut-cost-heading"><div><p class="eyebrow">RESUMEN DEL TRABAJO</p><h2>Costos adicionales y total</h2></div><span class="cut-saved-indicator" id="cut-saved-status">Guardado automáticamente</span></div>
     <div class="cut-cost-fields">
@@ -36,6 +45,7 @@
     </div>
     <div class="cut-builder-footer"><p>La mano de obra se calcula como porcentaje del costo de los materiales. El envío se suma aparte.</p><button type="button" class="text-button" id="reset-cut-calculator">Restablecer calculadora</button></div>
   </section>
+  </div>
 </section>
 <% } %>
 </div></div></main>
