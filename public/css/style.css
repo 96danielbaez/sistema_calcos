@@ -1605,3 +1605,42 @@ body.new-order-modal-open{overflow:hidden}
 .summary-card.summary-finished>span,
 .summary-card.summary-finished>strong{color:#626b78}
 .summary-card.summary-finished>small{color:#89919d}
+
+
+/* Referencia cromática de estados en las tarjetas de pedidos */
+.order-card-wrapper>.order-card.order-card-pending{
+  background:#fff9e8;
+  border-left:4px solid #f2dfaa;
+}
+.order-card-wrapper>.order-card.order-card-pending .order-card-heading h3,
+.order-card-wrapper>.order-card.order-card-pending .order-status{color:#a8750a}
+.order-card-wrapper>.order-card.order-card-production{
+  background:#f6f0ff;
+  border-left:4px solid #e2d3fa;
+}
+.order-card-wrapper>.order-card.order-card-production .order-card-heading h3,
+.order-card-wrapper>.order-card.order-card-production .order-status{color:#7042ad}
+.order-card-wrapper>.order-card.order-card-ready{
+  background:#eef8f1;
+  border-left:4px solid #cce8d4;
+}
+.order-card-wrapper>.order-card.order-card-ready .order-card-heading h3,
+.order-card-wrapper>.order-card.order-card-ready .order-status{color:#287447}
+.order-card-wrapper>.order-card.order-card-finished{
+  background:#f1f2f4;
+  border-left:4px solid #dfe2e7;
+}
+.order-card-wrapper>.order-card.order-card-finished .order-card-heading h3,
+.order-card-wrapper>.order-card.order-card-finished .order-status{color:#626b78}
+.order-card-wrapper>.order-card.order-card-overdue{
+  background:#fff1f1;
+  border-left:4px solid #f2caca!important;
+}
+.order-card-wrapper>.order-card.order-card-overdue .order-card-heading h3,
+.order-card-wrapper>.order-card.order-card-overdue .order-status,
+.order-card-wrapper>.order-card.order-card-overdue .delivery-overdue{color:#c12c3a}
+.order-card-wrapper>.order-card.order-card-pending:hover{background:#fff4d8}
+.order-card-wrapper>.order-card.order-card-production:hover{background:#eee4ff}
+.order-card-wrapper>.order-card.order-card-ready:hover{background:#e2f2e7}
+.order-card-wrapper>.order-card.order-card-finished:hover{background:#e8eaed}
+.order-card-wrapper>.order-card.order-card-overdue:hover{background:#ffe4e4}
