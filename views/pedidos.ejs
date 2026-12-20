@@ -81,6 +81,17 @@
               data-priority="<%= pedido.prioridadCalculada %>"
               data-overdue="<%= pedido.atrasado ? 'true' : 'false' %>"
               data-delivery="<%= fechaCalendario ? new Date(fechaCalendario).toISOString().slice(0, 10) : '' %>"
+              data-order-edit-url="/pedidos/<%= pedido._id %>/editar"
+              data-order-id="<%= pedido._id %>"
+              data-order-date="<%= new Date(pedido.fechaPedido).toISOString().slice(0, 10) %>"
+              data-order-delivery-date="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>"
+              data-order-real-delivery-date="<%= pedido.fechaEntregaReal ? new Date(pedido.fechaEntregaReal).toISOString().slice(0, 10) : '' %>"
+              data-order-priority-value="<%= pedido.prioridadCalculada %>"
+              data-order-status-value="<%= pedido.estado %>"
+              data-order-instagram-value="<%= pedido.instagram || '' %>"
+              data-order-email-value="<%= pedido.correo || '' %>"
+              data-order-notes="<%= pedido.informacionAdicional || '' %>"
+              data-order-amount="<%= pedido.montoAbonado %>"
               data-order-number="<%= String(pedido.numero).padStart(5, '0') %>"
               data-order-client="<%= pedido.nombre %>"
               data-order-description="<%= pedido.descripcion %>"
@@ -232,6 +243,37 @@
               <button type="submit" class="primary-button">Guardar pedido</button>
             </div>
           </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="new-order-modal" id="edit-order-modal" hidden>
+      <button type="button" class="new-order-modal-backdrop" data-close-edit-order aria-label="Cerrar ventana"></button>
+      <section class="new-order-dialog edit-order-dialog" role="dialog" aria-modal="true" aria-labelledby="edit-order-title">
+        <div class="new-order-dialog-heading">
+          <div><span class="new-order-dialog-icon">✎</span><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h2 id="edit-order-title">Editar pedido</h2><p class="new-order-subtitle" id="edit-order-subtitle">Modificá los datos del trabajo.</p></div>
+          <button type="button" class="new-order-modal-close" data-close-edit-order aria-label="Cerrar">×</button>
+        </div>
+        <form method="POST" class="new-order-quick-form" id="edit-order-quick-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="fechaPedido" id="edit-order-date">
+          <div class="new-order-form-grid">
+            <label class="new-order-field"><span>Nombre del cliente <b>*</b></span><input name="nombre" id="edit-order-name" maxlength="120" required></label>
+            <label class="new-order-field"><span>WhatsApp</span><input name="whatsapp" id="edit-order-whatsapp" maxlength="40"></label>
+            <label class="new-order-field"><span>Instagram</span><input name="instagram" id="edit-order-instagram" maxlength="60"></label>
+            <label class="new-order-field"><span>Correo electrónico</span><input name="correo" id="edit-order-email" type="email" maxlength="254"></label>
+            <label class="new-order-field new-order-field-wide"><span>Detalle del trabajo <b>*</b></span><textarea name="descripcion" id="edit-order-description" rows="3" maxlength="3000" required></textarea></label>
+            <label class="new-order-field new-order-field-wide"><span>Información adicional</span><textarea name="informacionAdicional" id="edit-order-notes" rows="2" maxlength="2000"></textarea></label>
+            <label class="new-order-field"><span>Fecha de entrega</span><input name="entregaEstimada" id="edit-order-delivery" type="date"></label>
+            <label class="new-order-field"><span>Fecha real de entrega</span><input name="fechaEntregaReal" id="edit-order-real-delivery" type="date"></label>
+            <label class="new-order-field"><span>Estado del pedido</span><select name="estado" id="edit-order-status"><option>Pendiente</option><option>En curso</option><option>Terminado</option><option>Entregado</option><option>Cancelado</option></select></label>
+            <label class="new-order-field"><span>Prioridad</span><select name="prioridad" id="edit-order-priority"><option>Normal</option><option>Alta</option></select></label>
+            <label class="new-order-field"><span>Precio total (ARS) <b>*</b></span><input name="precio" id="edit-order-price" type="number" min="0" step="0.01" required></label>
+            <label class="new-order-field"><span>Estado del pago</span><select name="estadoPago" id="edit-order-payment"><option>No abonado</option><option>Seña</option><option>Abonado</option></select></label>
+            <label class="new-order-field"><span>Medio de pago</span><select name="medioPago" id="edit-order-method"><option>Efectivo</option><option>Transferencia</option></select></label>
+            <label class="new-order-field new-order-deposit-field" id="edit-order-deposit-field" hidden><span>Importe abonado / seña (ARS) <b>*</b></span><input name="montoAbonado" id="edit-order-deposit" type="number" min="0.01" step="0.01"></label>
+          </div>
+          <div class="new-order-form-footer"><span>Los cambios se reflejan en el listado y calendario.</span><div><button type="button" class="secondary-button" data-close-edit-order>Cancelar</button><button type="submit" class="primary-button">Guardar cambios</button></div></div>
         </form>
       </section>
     </div>
