@@ -1644,3 +1644,55 @@ body.new-order-modal-open{overflow:hidden}
 .order-card-wrapper>.order-card.order-card-ready:hover{background:#e2f2e7}
 .order-card-wrapper>.order-card.order-card-finished:hover{background:#e8eaed}
 .order-card-wrapper>.order-card.order-card-overdue:hover{background:#ffe4e4}
+
+
+/* Las acciones laterales acompañan el color de cada tarjeta */
+.order-card-wrapper:has(>.order-card.order-card-pending)>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-pending) .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-pending) .order-delete-button{
+  background:#fff9e8;
+}
+.order-card-wrapper:has(>.order-card.order-card-production)>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-production) .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-production) .order-delete-button{
+  background:#f6f0ff;
+}
+.order-card-wrapper:has(>.order-card.order-card-ready)>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-ready) .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-ready) .order-delete-button{
+  background:#eef8f1;
+}
+.order-card-wrapper:has(>.order-card.order-card-finished)>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-finished) .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-finished) .order-delete-button{
+  background:#f1f2f4;
+}
+.order-card-wrapper:has(>.order-card.order-card-overdue)>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-overdue) .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-overdue) .order-delete-button{
+  background:#fff1f1;
+}
+/* La prioridad alta conserva su fondo rojizo característico */
+.order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-high-priority) .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-high-priority) .order-delete-button{
+  background:#fff6f6;
+}
+.order-card-wrapper:has(>.order-card.order-card-pending):hover>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-pending):hover .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-pending):hover .order-delete-button{background:#fff4d8}
+.order-card-wrapper:has(>.order-card.order-card-production):hover>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-production):hover .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-production):hover .order-delete-button{background:#eee4ff}
+.order-card-wrapper:has(>.order-card.order-card-ready):hover>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-ready):hover .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-ready):hover .order-delete-button{background:#e2f2e7}
+.order-card-wrapper:has(>.order-card.order-card-finished):hover>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-finished):hover .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-finished):hover .order-delete-button{background:#e8eaed}
+.order-card-wrapper:has(>.order-card.order-card-overdue):hover>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-overdue):hover .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-overdue):hover .order-delete-button{background:#ffe4e4}
+.order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card-quick-actions,
+.order-card-wrapper:has(>.order-card.order-card-high-priority):hover .order-priority-toggle,
+.order-card-wrapper:has(>.order-card.order-card-high-priority):hover .order-delete-button{background:#fde8e9}
