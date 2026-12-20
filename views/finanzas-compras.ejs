@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Compras e inventario | Finanzas</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+  <%- include("partials/toast") %>
+  <header class="topbar">
+    <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
+    <div class="topbar-right"><a class="back-link" href="/finanzas">Volver a Finanzas</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div>
+  </header>
+  <main class="dashboard-main orders-main">
+    <div class="app-shell">
+      <%- include("partials/sidebar", { activeSection: "finanzas" }) %>
+      <div class="app-content">
+        <div class="page-heading finance-costing-heading">
+          <div><p class="eyebrow">ABASTECIMIENTO DEL NEGOCIO</p><h1>Compras e inventario</h1><p class="muted">Registrá compras, distribuí el envío y actualizá el stock al recibir los materiales.</p></div>
+          <a class="secondary-button" href="/finanzas">Volver a Finanzas</a>
+        </div>
+        <section class="finance-summary-grid finance-inventory-summary">
+          <article class="finance-summary-card"><span>MATERIALES REGISTRADOS</span><strong><%= insumos.length %></strong><small>Insumos del catálogo</small></article>
+          <article class="finance-summary-card finance-received"><span>VALOR DEL INVENTARIO</span><strong><%= currency(insumos.reduce((s,i)=>s+Number(i.valorStock||0),0)) %></strong><small>Valuado al costo promedio con envío</small></article>
+          <article class="finance-summary-card finance-pending"><span>POR REPONER</span><strong><%= stockBajo.length %></strong><small>Alcanzaron su stock mínimo</small></article>
+        </section>
+
+        <section class="orders-panel finance-buying-panel">
+          <div class="orders-panel-heading"><div><h2>Plan de reposición</h2><p>El sistema marca los materiales que llegaron al mínimo configurado.</p></div></div>
+          <% if (!stockBajo.length) { %>
+            <div class="finance-empty-inline"><strong>Todo en orden por ahora.</strong><span>Configurá un stock mínimo desde Insumos y materiales para recibir alertas de reposición.</span></div>
+          <% } else { %>
+            <div class="finance-reorder-list">
+              <% stockBajo.forEach(insumo => { const falta = Math.max(0, Number(insumo.stockMinimo||0)-Number(insumo.stockActual||0)); %>
+                <div class="finance-reorder-row"><div><strong><%= insumo.nombre %></strong><small><%= insumo.proveedor || "Sin proveedor habitual" %></small></div><div><span>Disponible</span><strong><%= Number(insumo.stockActual||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div><div><span>Stock mínimo</span><strong><%= Number(insumo.stockMinimo||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div><div class="finance-reorder-amount"><span>Para llegar al mínimo</span><strong><%= falta.toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div></div>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+
+        <section class="orders-panel finance-buying-panel">
+          <div class="orders-panel-heading"><div><h2>Registrar compra</h2><p>Una compra puede incluir varios materiales del mismo proveedor. El envío se distribuye proporcionalmente según el valor de cada material.</p></div></div>
+          <form action="/finanzas/compras" method="POST" class="finance-purchase-form" id="finance-purchase-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="finance-purchase-head">
+              <label class="finance-field"><span>Proveedor</span><select name="proveedor" required><option value="">Seleccionar proveedor...</option><% proveedores.forEach(p=>{ %><option value="<%= p.nombre %>"><%= p.nombre %></option><% }) %><% [...new Set(insumos.map(i=>i.proveedor).filter(Boolean))].filter(n=>!proveedores.some(p=>p.nombre===n)).forEach(n=>{ %><option value="<%= n %>"><%= n %></option><% }) %></select></label>
+              <label class="finance-field"><span>Fecha de compra</span><input type="date" name="fechaCompra" value="<%= new Date().toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}) %>" required></label>
+              <label class="finance-field"><span>Envío (ARS)</span><input name="envio" type="number" min="0" step="0.01" value="8000" required></label>
+            </div>
+            <div class="finance-purchase-items-heading"><div><h3>Materiales comprados</h3><p>El precio unitario puede cambiar respecto al precio habitual del catálogo.</p></div><button type="button" class="secondary-button" id="finance-purchase-add">＋ Agregar material</button></div>
+            <datalist id="finance-purchase-materials"><% insumos.forEach(i=>{ %><option value="<%= i.nombre %>"></option><% }) %></datalist>
+            <div class="finance-purchase-items" id="finance-purchase-items">
+              <div class="finance-purchase-item">
+                <label class="finance-field"><span>Material</span><select name="insumoId" required><option value="">Seleccionar material...</option><% insumos.forEach(i=>{ %><option value="<%= i._id %>" data-price="<%= Number(i.costoPromedio||i.precio||0) %>" data-unit="<%= i.unidad %>"><%= i.nombre %> · stock <%= Number(i.stockActual||0) %> <%= i.unidad %></option><% }) %></select></label>
+                <label class="finance-field"><span>Cantidad</span><input name="cantidad" type="number" min="0.001" step="any" placeholder="1" required></label>
+                <label class="finance-field"><span>Precio por unidad (ARS)</span><input name="precioUnitario" type="number" min="0" step="0.01" placeholder="0,00" required></label>
+                <button type="button" class="finance-remove-item" aria-label="Eliminar material">×</button>
+              </div>
+            </div>
+            <div class="finance-purchase-bottom">
+              <label class="finance-field"><span>Notas</span><input name="notas" maxlength="1000" placeholder="Número de comprobante, detalle del pedido, etc."></label>
+              <label class="finance-purchase-paid"><input type="checkbox" name="pagada" checked><span><strong>Compra pagada</strong><small>Desmarcá si todavía queda pendiente el pago.</small></span></label>
+            </div>
+            <div class="finance-purchase-actions"><p>Al guardar, la compra queda pendiente de recepción. El stock se actualiza cuando confirmes que llegó.</p><button type="submit" class="primary-button">Registrar compra</button></div>
+          </form>
+        </section>
+
+        <section class="orders-panel finance-buying-panel">
+          <div class="orders-panel-heading"><div><h2>Historial de compras</h2><p>Las compras recibidas ya están sumadas al inventario.</p></div></div>
+          <% if (!compras.length) { %>
+            <div class="finance-empty-inline"><strong>Todavía no registraste compras.</strong><span>La primera compra que cargues va a quedar guardada acá.</span></div>
+          <% } else { %>
+            <div class="finance-purchase-history">
+              <% compras.forEach(compra=>{ %>
+                <article class="finance-purchase-history-row">
+                  <div class="finance-purchase-history-title"><span>COMPRA #<%= String(compra.numero).padStart(5,"0") %></span><strong><%= compra.proveedor %></strong><small><%= new Date(compra.fechaCompra).toLocaleDateString("es-AR",{timeZone:"UTC"}) %> · <%= compra.items.length %> materiales</small></div>
+                  <div class="finance-purchase-history-detail"><% compra.items.forEach(item=>{ %><span><%= item.nombre %> · <%= Number(item.cantidad).toLocaleString("es-AR") %> <%= item.unidad %></span><% }) %></div>
+                  <div class="finance-purchase-history-total"><span><%= compra.estado === "Recibida" ? "Recibida" : "Pendiente de recepción" %></span><strong><%= currency(compra.total) %></strong><small>Envío: <%= currency(compra.envio) %> · <%= compra.pagada ? "Pagada" : "Pago pendiente" %></small></div>
+                  <% if (compra.estado !== "Recibida") { %><form method="POST" action="/finanzas/compras/<%= compra._id %>/recibir"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="secondary-button finance-receive-button" type="submit">Marcar recibida</button></form><% } %>
+                </article>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="/js/finanzas-compras.js" defer></script>
+  <script src="/js/toast.js" defer></script>
+</body>
+</html>
