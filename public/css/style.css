@@ -1308,3 +1308,28 @@ body.insumo-modal-open{overflow:hidden}
   white-space:normal;
   overflow-wrap:anywhere;
 }
+
+
+/* COSTO TOTAL: mismo estilo visual que COMPRA DE VINILOS + ENVÍO */
+.cut-cost-breakdown .cut-cost-grand{
+  gap:8px;
+  margin-top:18px;
+  padding:15px;
+  border:1px solid #e8ddf5;
+  border-radius:11px;
+  background:#f8f4fc;
+}
+.cut-cost-breakdown .cut-cost-grand span{
+  color:#594276;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.35px;
+  line-height:1.4;
+}
+.cut-cost-breakdown .cut-cost-grand strong{
+  color:#7046a7;
+  font:800 19px Manrope,sans-serif;
+  text-align:left;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
