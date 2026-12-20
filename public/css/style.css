@@ -445,9 +445,9 @@ body.calendar-modal-open{overflow:hidden}
   justify-content:flex-start;
   width:100%;
 }
-.order-card-heading>.order-card-badges{
-  flex:0 0 auto;
-  justify-content:flex-end;
+.order-card-identity>.order-card-badges{
+  justify-content:flex-start;
+  align-self:flex-start;
 }
 @media(max-width:760px){
   .order-card-heading{
@@ -455,9 +455,6 @@ body.calendar-modal-open{overflow:hidden}
   }
   .order-card-identity{
     width:100%;
-  }
-  .order-card-heading>.order-card-badges{
-    justify-content:flex-start;
   }
 }
 
