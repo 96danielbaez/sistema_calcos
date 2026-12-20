@@ -103,6 +103,8 @@
     const shipping = numeric(document.getElementById("cut-shipping").value);
     const labor = materialsTotal * numeric(document.getElementById("cut-labor").value) / 100;
     const total = materialsTotal + shipping + labor;
+    document.getElementById("calculated-vinyl-cost").textContent = money(vinyl);
+    document.getElementById("calculated-combined-cost").textContent = money(materialsTotal + labor);
     document.getElementById("summary-vinyl").textContent = money(vinyl);
     document.getElementById("summary-transfer").textContent = money(transfer);
     document.getElementById("summary-materials").textContent = money(materialsTotal);
