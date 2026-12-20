@@ -34,6 +34,7 @@
           <article class="finance-summary-card finance-profit"><span>GANANCIA ESTIMADA</span><strong><%= currency(resumen.ganancia) %></strong><small>Solo pedidos con costos cargados</small></article>
           <article class="finance-summary-card finance-loss"><span>PÉRDIDAS</span><strong><%= currency(resumen.perdidas) %></strong><small>Costos superiores al precio</small></article>
           <article class="finance-summary-card"><span>COMPRAS DEL MES</span><strong><%= currency(resumen.compras) %></strong><small>Compras marcadas como pagadas</small></article>
+          <article class="finance-summary-card finance-pending"><span>A PAGAR A PROVEEDORES</span><strong><%= currency(resumen.comprasPendientesPago) %></strong><small>Compras registradas sin pagar</small></article>
           <article class="finance-summary-card finance-received"><span>VALOR DEL INVENTARIO</span><strong><%= currency(resumen.valorInventario) %></strong><small>Stock disponible valuado al costo promedio</small></article>
           <article class="finance-summary-card finance-pending"><span>MATERIALES POR REPONER</span><strong><%= resumen.materialesBajos %></strong><small>Alcanzaron su stock mínimo</small></article>
         </section>
