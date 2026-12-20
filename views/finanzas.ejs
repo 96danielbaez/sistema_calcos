@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Finanzas | Sistema Calcos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+  <%- include("partials/toast") %>
+  <header class="topbar">
+    <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
+    <div class="topbar-right"><a class="back-link" href="/panel">Volver al panel</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div>
+  </header>
+  <main class="dashboard-main orders-main">
+    <div class="app-shell">
+      <%- include("partials/sidebar", { activeSection: "finanzas" }) %>
+      <div class="app-content">
+        <div class="page-heading">
+          <div><p class="eyebrow">CONTROL DEL NEGOCIO</p><h1>Finanzas</h1><p class="muted">Ingresos, costos y rentabilidad de tus pedidos.</p></div>
+        </div>
+        <form class="finance-period-filter" method="GET" action="/finanzas">
+          <label for="finance-month">Período</label>
+          <input id="finance-month" type="month" name="mes" value="<%= periodo %>">
+          <button type="submit" class="secondary-button">Aplicar</button>
+        </form>
+        <section class="finance-summary-grid">
+          <article class="finance-summary-card finance-income"><span>VENTAS REGISTRADAS</span><strong><%= currency(resumen.ventas) %></strong><small><%= resumen.pedidos %> pedidos no cancelados</small></article>
+          <article class="finance-summary-card finance-received"><span>DINERO RECIBIDO</span><strong><%= currency(resumen.cobrado) %></strong><small>Pagos y señas registrados</small></article>
+          <article class="finance-summary-card finance-pending"><span>PENDIENTE DE COBRO</span><strong><%= currency(resumen.pendiente) %></strong><small>Saldo de pedidos</small></article>
+          <article class="finance-summary-card finance-cost"><span>COSTOS CALCULADOS</span><strong><%= currency(resumen.costos) %></strong><small><%= resumen.pedidosCosteados %> pedidos con costeo</small></article>
+          <article class="finance-summary-card finance-profit"><span>GANANCIA ESTIMADA</span><strong><%= currency(resumen.ganancia) %></strong><small>Solo pedidos con costos cargados</small></article>
+          <article class="finance-summary-card finance-loss"><span>PÉRDIDAS</span><strong><%= currency(resumen.perdidas) %></strong><small>Costos superiores al precio</small></article>
+        </section>
+        <div class="finance-coverage-note"><strong><%= resumen.pedidosSinCostear %> pedidos</strong> todavía no tienen sus costos calculados. La ganancia se calcula únicamente sobre los pedidos costeados.</div>
+        <section class="orders-panel finance-orders-panel">
+          <div class="orders-panel-heading"><div><h2>Rentabilidad por pedido</h2><p>Vinculá una cotización guardada o cargá los costos manualmente.</p></div></div>
+          <% if (!pedidos.length) { %>
+            <div class="empty-state"><div class="empty-state-icon">▣</div><h3>No hay pedidos en este período</h3><p>Probá seleccionar otro mes o registrá un pedido.</p><a href="/pedidos" class="secondary-button">Ir a pedidos</a></div>
+          <% } else { %>
+            <div class="finance-order-list">
+              <% pedidos.forEach(pedido => { const costeo = pedido.costeo && pedido.costeo.actualizadoEn ? pedido.costeo : null; const diferencia = costeo ? Number(pedido.precio || 0) - Number(costeo.costoTotal || 0) : null; %>
+                <article class="finance-order-row">
+                  <div class="finance-order-identity"><span>#<%= String(pedido.numero).padStart(5, "0") %></span><strong><%= pedido.nombre %></strong><small><%= pedido.estado %> · <%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></small></div>
+                  <div class="finance-order-numbers"><span>Venta <strong><%= currency(pedido.precio) %></strong></span><span>Costo <strong><%= costeo ? currency(costeo.costoTotal) : "Sin calcular" %></strong></span></div>
+                  <div class="finance-order-result <%= diferencia === null ? '' : diferencia >= 0 ? 'is-profit' : 'is-loss' %>"><small><%= diferencia === null ? "Pendiente de costeo" : diferencia >= 0 ? "Ganancia estimada" : "Pérdida estimada" %></small><strong><%= diferencia === null ? "—" : currency(Math.abs(diferencia)) %></strong></div>
+                  <a class="secondary-button finance-order-action" href="/finanzas/pedidos/<%= pedido._id %>"><%= costeo ? "Editar costos" : "Calcular costo" %></a>
+                </article>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+        <p class="finance-disclaimer">Los importes son estimaciones basadas en los costos registrados. Las compras de materiales se administrarán por separado para no duplicar el consumo como gasto.</p>
+      </div>
+    </div>
+  </main>
+  <script src="/js/toast.js" defer></script>
+</body>
+</html>
