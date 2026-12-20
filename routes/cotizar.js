@@ -20,6 +20,46 @@ async function render(req, res, error = null, status = 200) {
   res.status(status).render("cotizar", { insumos, cotizaciones, error });
 }
 router.get("/", async (req, res, next) => { try { await render(req, res); } catch (e) { next(e); } });
+router.post("/guardar-calculo", async (req, res, next) => {
+  try {
+    let filas;
+    try { filas = JSON.parse(String(req.body.items || "[]")); }
+    catch { return res.status(400).send("Los datos del cálculo no son válidos."); }
+    const manoObraPct = numero(req.body.manoObraPct);
+    if (!Array.isArray(filas) || !filas.length || filas.length > 50 || !Number.isFinite(manoObraPct) || manoObraPct < 0 || manoObraPct > 500) {
+      req.session.toast = { type: "error", message: "Completá al menos un material con medidas válidas." };
+      return res.redirect("/cotizar");
+    }
+    const ids = [...new Set(filas.map(fila => String(fila.materialId || "")))];
+    if (ids.some(id => !mongoose.isValidObjectId(id))) {
+      req.session.toast = { type: "error", message: "Uno de los materiales seleccionados no es válido." };
+      return res.redirect("/cotizar");
+    }
+    const insumos = await Insumo.find({ _id: { $in: ids } }).lean();
+    const porId = new Map(insumos.map(insumo => [String(insumo._id), insumo]));
+    const items = [];
+    for (const fila of filas) {
+      const insumo = porId.get(String(fila.materialId));
+      const ancho = numero(fila.width);
+      const alto = numero(fila.height);
+      if (!insumo || !Number.isFinite(ancho) || !Number.isFinite(alto) || ancho <= 0 || alto <= 0 || !Number.isFinite(insumo.anchoCm) || insumo.anchoCm <= 0 || !Number.isFinite(insumo.cantidad) || insumo.cantidad <= 0 || !Number.isFinite(insumo.precioTotal) || insumo.precioTotal < 0) {
+        req.session.toast = { type: "error", message: "Revisá los materiales y sus medidas. No se guardó el cálculo." };
+        return res.redirect("/cotizar");
+      }
+      const cantidad = ancho * alto;
+      const precioUnitario = insumo.precioTotal / (insumo.anchoCm * 100 * insumo.cantidad);
+      items.push({ insumoId: insumo._id, nombre: insumo.nombre + (fila.type === "transfer" ? " (transfer)" : ""), cantidad, unidad: "cm²", precioUnitario, subtotal: cantidad * precioUnitario });
+    }
+    const materialesTotal = items.reduce((total, item) => total + item.subtotal, 0);
+    const manoObra = materialesTotal * manoObraPct / 100;
+    const costoTotal = materialesTotal + manoObra;
+    const counter = await Counter.findOneAndUpdate({ _id: "cotizaciones" }, { $inc: { seq: 1 } }, { returnDocument: "after", upsert: true, setDefaultsOnInsert: false });
+    await Cotizacion.create({ numero: counter.seq, cliente: "Cotizador de corte", descripcion: "Cálculo guardado desde la calculadora de corte.", items, materialesTotal, manoObraPct, manoObra, envio: 0, otros: 0, costoTotal, gananciaPct: 0, ganancia: 0, precioFinal: costoTotal });
+    req.session.toast = { type: "success", message: "Cálculo guardado como cotización #" + String(counter.seq).padStart(5, "0") + ". Ya podés vincularlo a un pedido desde Finanzas." };
+    res.redirect("/cotizar");
+  } catch (error) { next(error); }
+});
+
 router.post("/:id/eliminar", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
