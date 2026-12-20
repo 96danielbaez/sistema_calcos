@@ -1435,15 +1435,63 @@ body.new-order-modal-open{overflow:hidden}
 .quick-order-package-help{color:#92909e;font-size:10px;line-height:1.4}
 
 
-/* Acciones rápidas en las tarjetas de pedidos */
-.order-card-wrapper{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:stretch;border-bottom:1px solid #f0f1f4}
+/* Acciones rápidas integradas y alineadas con las tarjetas de pedidos */
+.order-card-wrapper{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 44px;
+  align-items:stretch;
+  border-bottom:1px solid #f0f1f4;
+  transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
 .order-card-wrapper:last-child{border-bottom:0}
-.order-card-wrapper>.order-card{border-bottom:0;min-width:0}
-.order-card-quick-actions{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px 5px}
-.order-card-quick-actions form{margin:0}
-.order-priority-toggle,.order-delete-button{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border:1px solid #e5e8ee;border-radius:8px;background:#fff;color:#87909e;font:800 17px/1 'DM Sans',sans-serif;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.order-card-wrapper>.order-card{width:100%;min-width:0;border-bottom:0;transform:none!important}
+.order-card-wrapper>.order-card:hover{
+  z-index:auto;
+  transform:none!important;
+  box-shadow:none;
+  background:#f3eefe;
+}
+.order-card-quick-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:44px;
+  padding:10px 6px;
+  background:transparent;
+}
+.order-card-quick-actions form{display:flex;align-items:center;justify-content:center;margin:0}
+.order-priority-toggle,.order-delete-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:30px;
+  height:30px;
+  padding:0;
+  border:1px solid #e5e8ee;
+  border-radius:8px;
+  background:#fff;
+  color:#87909e;
+  font:800 17px/1 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
 .order-priority-toggle:hover{border-color:#e7a23b;color:#b56a0b;background:#fff8eb}
 .order-priority-toggle.is-active{border-color:#e7a23b;background:#fff1d9;color:#a85e00}
 .order-delete-button{font-size:21px;color:#a52a35}
 .order-delete-button:hover{border-color:#e6a5aa;background:#fff1f2;color:#8d1722}
-@media(max-width:760px){.order-card-wrapper{grid-template-columns:minmax(0,1fr) 32px}.order-card-quick-actions{gap:7px;padding:8px 2px}}
+.order-card-wrapper:hover{
+  transform:translateY(-2px);
+  background:#f3eefe;
+  box-shadow:0 8px 22px #6d3cc71c;
+  z-index:2;
+}
+.order-card-wrapper:hover>.order-card,
+.order-card-wrapper:hover>.order-card-quick-actions{background:#f3eefe}
+@media(max-width:760px){
+  .order-card-wrapper{grid-template-columns:minmax(0,1fr) 42px}
+  .order-card-quick-actions{min-width:42px;gap:7px;padding:8px 4px}
+  .order-priority-toggle,.order-delete-button{width:29px;height:29px}
+}
+@media(prefers-reduced-motion:reduce){.order-card-wrapper{transition:none}.order-card-wrapper:hover{transform:none}}
