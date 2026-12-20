@@ -42,7 +42,7 @@
     }));
   }
   function currentData() {
-    return { vinyl: collectRows("vinyl"), transfer: collectRows("transfer"), labor: document.getElementById("cut-labor").value };
+    return { vinyl: collectRows("vinyl"), transfer: collectRows("transfer"), labor: document.getElementById("cut-labor").value, profit: document.getElementById("cut-profit").value };
   }
   function save() {
     try {
@@ -118,6 +118,10 @@
     document.getElementById("calculated-vinyl-cost").textContent = money(vinyl);
     document.getElementById("calculated-combined-cost").textContent = money(materialsTotal);
     document.getElementById("calculated-total-with-labor").textContent = money(total);
+    const profitPercent = numeric(document.getElementById("cut-profit").value);
+    const saleUnitPrice = total * (1 + profitPercent / 100);
+    document.getElementById("cut-price-50").textContent = money(saleUnitPrice * 50);
+    document.getElementById("cut-price-100").textContent = money(saleUnitPrice * 100);
     document.getElementById("summary-vinyl").textContent = money(vinyl);
     document.getElementById("summary-transfer").textContent = money(transfer);
     document.getElementById("summary-materials").textContent = money(materialsTotal);
@@ -128,7 +132,7 @@
   function applyData(data) {
     renderRows("vinyl", Array.isArray(data.vinyl) ? data.vinyl : [{}]);
     renderRows("transfer", Array.isArray(data.transfer) ? data.transfer : [{}]);
-    document.getElementById("cut-labor").value = data.labor ?? "";
+    document.getElementById("cut-labor").value = data.labor ?? "";\n    document.getElementById("cut-profit").value = data.profit ?? "";
     calculate();
   }
   function restore() {
