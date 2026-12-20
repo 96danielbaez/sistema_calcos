@@ -227,20 +227,26 @@ router.post("/pedidos/:id", async (req, res, next) => {
         req.session.toast = { type: "error", message: "La cotización seleccionada ya no existe." };
         return res.redirect("/finanzas/pedidos/" + pedido._id);
       }
+      const cantidadUnidades = Number(req.body.cantidadUnidades || 1);
+      if (!Number.isInteger(cantidadUnidades) || cantidadUnidades < 1 || cantidadUnidades > 1000000) {
+        req.session.toast = { type: "error", message: "Ingresá una cantidad de unidades válida." };
+        return res.redirect("/finanzas/pedidos/" + pedido._id);
+      }
       const items = (cotizacion.items || []).map(item => ({
         insumoId: item.insumoId || null,
         nombre: item.nombre,
-        cantidad: money(item.cantidad),
+        cantidad: money(item.cantidad) * cantidadUnidades,
         unidad: item.unidad || "",
         precioUnitario: money(item.precioUnitario),
-        subtotal: money(item.subtotal)
+        subtotal: money(item.subtotal) * cantidadUnidades
       }));
-      const manoObra = money(cotizacion.manoObra);
+      const manoObra = money(cotizacion.manoObra) * cantidadUnidades;
       const otros = money(cotizacion.otros) + money(cotizacion.envio);
       costeo = {
         origen: "cotizacion",
         cotizacionId: cotizacion._id,
         cotizacionNumero: cotizacion.numero,
+        cantidadUnidades,
         items,
         manoObra,
         otros,
@@ -289,6 +295,7 @@ router.post("/pedidos/:id", async (req, res, next) => {
         origen: "manual",
         cotizacionId: null,
         cotizacionNumero: null,
+        cantidadUnidades: 1,
         items,
         manoObra,
         otros,
