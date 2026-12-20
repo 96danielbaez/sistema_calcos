@@ -68,7 +68,7 @@
     }));
   }
   function currentData() {
-    return { vinyl: collectRows("vinyl"), transfer: collectRows("transfer"), labor: document.getElementById("cut-labor").value, shipping: document.getElementById("cut-shipping").value, pricingRows: collectPriceRows() };
+    return { vinyl: collectRows("vinyl"), transfer: collectRows("transfer"), labor: document.getElementById("cut-labor").value, pricingRows: collectPriceRows() };
   }
   function save() {
     try {
@@ -126,13 +126,6 @@
     const vinyl = calculateGroup("vinyl");
     const transfer = calculateGroup("transfer");
     const materialsTotal = vinyl + transfer;
-    const shipping = numeric(document.getElementById("cut-shipping").value);
-    const vinylPurchase = [...document.querySelectorAll("#vinyl-rows .cut-material-row")].reduce((sum, row) => {
-      const selectedId = row.querySelector(".cut-row-material").value;
-      const item = materials.find(material => material.id === selectedId);
-      return sum + (item ? numeric(item.precio) : 0);
-    }, 0);
-    document.getElementById("cut-vinyl-purchase-total").textContent = money(vinylPurchase + shipping);
     const labor = materialsTotal * numeric(document.getElementById("cut-labor").value) / 100;
     const total = materialsTotal + labor;
     const firstVinylRow = [...document.querySelectorAll("#vinyl-rows .cut-material-row")].find(row =>
@@ -170,7 +163,6 @@
     renderRows("vinyl", Array.isArray(data.vinyl) ? data.vinyl : [{}]);
     renderRows("transfer", Array.isArray(data.transfer) ? data.transfer : [{}]);
     document.getElementById("cut-labor").value = data.labor ?? "";
-    document.getElementById("cut-shipping").value = data.shipping ?? "";
     const legacyProfit = data.profit ?? "";
     const pricingRows = Array.isArray(data.pricingRows)
       ? data.pricingRows
@@ -286,7 +278,6 @@
     renderRows("vinyl", [{}]);
     renderRows("transfer", [{}]);
     document.getElementById("cut-labor").value = "";
-    document.getElementById("cut-shipping").value = "";
     renderPriceRows(defaultPricingRows());
     calculate();
   });
