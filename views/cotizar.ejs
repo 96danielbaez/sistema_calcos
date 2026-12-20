@@ -21,6 +21,20 @@
     </div>
     <p class="cut-template-status" id="cut-template-status" aria-live="polite"></p>
   </div>
+  <div class="cut-template-modal" id="cut-template-rename-modal" hidden>
+    <button type="button" class="cut-template-modal-backdrop" data-template-rename-cancel aria-label="Cerrar"></button>
+    <section class="cut-template-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cut-template-rename-title">
+      <div class="cut-template-modal-icon">✎</div>
+      <h2 id="cut-template-rename-title">Renombrar plantilla</h2>
+      <p>Elegí un nombre para identificar esta plantilla.</p>
+      <label for="cut-template-rename-input">Nombre</label>
+      <input id="cut-template-rename-input" type="text" maxlength="50" placeholder="Nombre de la plantilla">
+      <div class="cut-template-modal-actions">
+        <button type="button" class="cut-template-modal-cancel" data-template-rename-cancel>Cancelar</button>
+        <button type="button" class="cut-template-modal-save" id="confirm-template-rename">Guardar nombre</button>
+      </div>
+    </section>
+  </div>
   <div class="cut-builder-columns">
     <div class="cut-builder-left">
       <div class="cut-builder-panels">
