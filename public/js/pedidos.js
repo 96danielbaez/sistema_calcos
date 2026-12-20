@@ -294,13 +294,3 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".order-delete-form").forEach((form) => {
-    form.addEventListener("submit", (event) => {
-      const number = form.dataset.confirmDelete || "";
-      if (!window.confirm("¿Eliminar definitivamente el pedido #" + number + "? Esta acción no se puede deshacer.")) {
-        event.preventDefault();
-      }
-    });
-  });
-});
