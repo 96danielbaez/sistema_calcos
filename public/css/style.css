@@ -887,6 +887,14 @@ body.insumo-modal-open{overflow:hidden}
 .cut-builder-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .cut-size-heading{grid-column:1/-1;margin-bottom:-5px;padding:0 2px}
 .cut-size-heading h2{margin:0;color:#293044;font:800 12px Manrope,sans-serif;letter-spacing:.8px}
+.cut-calculated-costs{grid-column:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-self:start}
+.cut-calculated-cost-card{display:grid;gap:7px;min-width:0;padding:17px 18px;border:1px solid #e9ebf0;border-radius:12px;background:#fff}
+.cut-calculated-cost-card>span{color:#777183;font-size:11px;font-weight:700}
+.cut-calculated-cost-card>strong{color:#7046a7;font:800 22px Manrope,sans-serif}
+.cut-calculated-cost-card>small{color:#9299a5;font-size:10px;line-height:1.4}
+.cut-calculated-cost-main{background:#f8f4fc;border-color:#e8ddf5}
+.cut-calculated-cost-main>strong{font-size:24px}
+@media(max-width:760px){.cut-calculated-costs{grid-column:1;grid-template-columns:1fr}.cut-calculated-cost-card{padding:15px}.cut-calculated-cost-card>strong,.cut-calculated-cost-main>strong{font-size:20px}}
 .cut-builder-panel,.cut-cost-panel{min-width:0;padding:20px;background:#fff;border:1px solid #e9ebf0;border-radius:15px}
 .cut-builder-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
 .cut-builder-heading>div{display:flex;align-items:center;gap:10px;min-width:0}
