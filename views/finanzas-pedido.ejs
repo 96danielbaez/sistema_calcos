@@ -51,7 +51,7 @@
                 <% insumos.forEach(insumo => { %><option value="<%= insumo.nombre %>" data-price="<%= insumo.precio %>" data-unit="<%= insumo.unidad %>"></option><% }) %>
               </datalist>
               <div class="finance-manual-items" id="finance-manual-items">
-                <% const itemsActuales = pedido.costeo?.origen === "manual" && pedido.costeo.items?.length ? pedido.costeo.items : [{ nombre: "", cantidad: 1, unidad: "", precioUnitario: "" }]; %>
+                <% const itemsActuales = pedido.costeo?.origen === "manual" && pedido.costeo.items?.length ? pedido.costeo.items : [{ nombre: "", cantidad: "", unidad: "", precioUnitario: "" }]; %>
                 <% itemsActuales.forEach(item => { %>
                   <div class="finance-manual-item">
                     <label class="finance-field finance-item-name"><span>Insumo / concepto</span><input name="itemNombre" list="finance-material-options" maxlength="160" value="<%= item.nombre %>" placeholder="Ej. Vinilo holográfico"></label>
