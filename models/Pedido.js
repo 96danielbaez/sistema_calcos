@@ -45,6 +45,7 @@ const pedidoSchema = new mongoose.Schema({
       precioUnitario: { type: Number, min: 0, default: 0 },
       subtotal: { type: Number, min: 0, default: 0 },
       stockDescontado: { type: Boolean, default: false },
+      stockCantidadPrevista: { type: Number, min: 0, default: 0 },
       stockCantidad: { type: Number, min: 0, default: 0 },
       stockUnidad: { type: String, trim: true, maxlength: 30, default: "" },
       stockValorDescontado: { type: Number, min: 0, default: 0 }
