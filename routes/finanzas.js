@@ -41,7 +41,7 @@ router.get("/", async (req, res, next) => {
       Pedido.find({ fechaPedido: { $gte: desde, $lt: hasta } }).sort({ fechaPedido: -1, numero: -1 }).lean(),
       Insumo.find().lean(),
       Compra.find({ fechaCompra: { $gte: desde, $lt: hasta }, pagada: true }).lean(),
-      Pedido.find({ estado: { $nin: ["Entregado", "Cancelado"] } }).select("costeo").lean()
+      Pedido.find({ estado: { $ne: "Cancelado" } }).select("costeo").lean()
     ]);
     const demandaInventario = new Map();
     pedidosActivos.forEach(pedido => (pedido.costeo?.items || []).forEach(item => {
