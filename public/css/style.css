@@ -1758,3 +1758,29 @@ body.new-order-modal-open{overflow:hidden}
 .order-card-wrapper .order-delete-button{
   background:#fff!important;
 }
+
+
+/* Hover unificado: tarjeta, columna y botones de acciones */
+.order-card-wrapper>.order-card,
+.order-card-wrapper>.order-card-quick-actions{
+  transition:background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.order-card-wrapper:hover>.order-card,
+.order-card-wrapper:hover>.order-card-quick-actions{
+  background:#f8f9fb!important;
+}
+.order-card-wrapper:has(>.order-card.order-card-delivered):hover>.order-card,
+.order-card-wrapper:has(>.order-card.order-card-delivered):hover>.order-card-quick-actions{
+  background:#f1f2f4!important;
+}
+.order-card-wrapper .order-priority-toggle:hover,
+.order-card-wrapper .order-delete-button:hover{
+  background:inherit!important;
+  border-color:#dfe2e7!important;
+  color:#626b78;
+}
+.order-card-wrapper .order-priority-toggle.is-active:hover{
+  background:inherit!important;
+  border-color:#dfe2e7!important;
+  color:#626b78;
+}
