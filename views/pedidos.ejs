@@ -268,7 +268,7 @@
         </div>
         <form method="POST" class="new-order-quick-form" id="edit-order-quick-form">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-          <input type="hidden" name="fechaPedido" id="edit-order-date">
+          <div class="new-order-field"><span>Fecha de pedido</span><input type="date" id="edit-order-date" readonly></div>
           <div class="new-order-form-grid">
             <label class="new-order-field"><span>Nombre del cliente <b>*</b></span><input name="nombre" id="edit-order-name" maxlength="120" required></label>
             <label class="new-order-field"><span>WhatsApp</span><input name="whatsapp" id="edit-order-whatsapp" maxlength="40"></label>
