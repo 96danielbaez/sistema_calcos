@@ -1564,3 +1564,34 @@ body.new-order-modal-open{overflow:hidden}
   .order-card-wrapper{grid-template-columns:minmax(0,1fr) 56px}
   .order-card-quick-actions{min-width:56px;padding-right:14px}
 }
+
+
+/* Colores de estado para las tarjetas de resumen */
+.summary-card.summary-pending{
+  background:#fff9e8;
+  border-color:#f2dfaa;
+}
+.summary-card.summary-pending>span,
+.summary-card.summary-pending>strong{color:#a8750a}
+.summary-card.summary-pending>small{color:#a88b4b}
+.summary-card.summary-production{
+  background:#f6f0ff;
+  border-color:#e2d3fa;
+}
+.summary-card.summary-production>span,
+.summary-card.summary-production>strong{color:#7042ad}
+.summary-card.summary-production>small{color:#9274b7}
+.summary-card.summary-danger{
+  background:#fff1f1;
+  border-color:#f2caca;
+}
+.summary-card.summary-danger>span,
+.summary-card.summary-danger>strong{color:#c12c3a}
+.summary-card.summary-danger>small{color:#bd777e}
+.summary-card.summary-success{
+  background:#eef8f1;
+  border-color:#cce8d4;
+}
+.summary-card.summary-success>span,
+.summary-card.summary-success>strong{color:#287447}
+.summary-card.summary-success>small{color:#6d9b7c}
