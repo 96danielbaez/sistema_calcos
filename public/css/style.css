@@ -1152,3 +1152,7 @@ body[data-theme=dark] .insumos-filters{
   border-color:#393342;
 }
 
+html:has(body[data-theme=dark])::-webkit-scrollbar{width:10px;height:10px}
+html:has(body[data-theme=dark])::-webkit-scrollbar-track{background:#211e29}
+html:has(body[data-theme=dark])::-webkit-scrollbar-thumb{background:#51495e;border:2px solid #211e29;border-radius:10px}
+html:has(body[data-theme=dark])::-webkit-scrollbar-thumb:hover{background:#706480}
