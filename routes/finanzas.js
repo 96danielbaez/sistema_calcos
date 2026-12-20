@@ -106,6 +106,11 @@ router.post("/compras", async (req, res, next) => {
       return res.redirect("/finanzas/compras");
     }
     const items = [];
+    const idsNormalizados = ids.map(id => String(id || ""));
+    if (new Set(idsNormalizados).size !== idsNormalizados.length) {
+      req.session.toast = { type: "error", message: "No repitas un material en varias filas; agrupá su cantidad en una sola línea." };
+      return res.redirect("/finanzas/compras");
+    }
     for (let i = 0; i < ids.length; i++) {
       const id = String(ids[i] || "");
       const cantidad = Number(cantidades[i]);
@@ -167,19 +172,21 @@ router.post("/compras/:id/recibir", async (req, res, next) => {
       req.session.toast = { type: "info", message: "Esta compra ya estaba marcada como recibida." };
       return res.redirect("/finanzas/compras");
     }
+    const materiales = await Insumo.find({ _id: { $in: compra.items.map(item => item.insumoId) } });
+    const porId = new Map(materiales.map(insumo => [String(insumo._id), insumo]));
+    if (compra.items.some(item => !porId.has(String(item.insumoId)))) {
+      req.session.toast = { type: "error", message: "Falta uno de los materiales de esta compra. No se modificó el inventario." };
+      return res.redirect("/finanzas/compras");
+    }
     for (const item of compra.items) {
-      const insumo = await Insumo.findById(item.insumoId);
-      if (!insumo) {
-        req.session.toast = { type: "error", message: "No se encontró el insumo " + item.nombre + ". La compra no se marcó como recibida." };
-        return res.redirect("/finanzas/compras");
-      }
+      const insumo = porId.get(String(item.insumoId));
       const stockAnterior = money(insumo.stockActual);
       const valorAnterior = money(insumo.valorStock);
       insumo.stockActual = stockAnterior + item.cantidad;
       insumo.valorStock = valorAnterior + item.costoTotal;
       insumo.costoPromedio = insumo.stockActual > 0 ? insumo.valorStock / insumo.stockActual : 0;
-      await insumo.save();
     }
+    await Promise.all(materiales.map(insumo => insumo.save()));
     compra.estado = "Recibida";
     compra.fechaRecepcion = new Date();
     await compra.save();
