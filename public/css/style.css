@@ -1696,3 +1696,17 @@ body.new-order-modal-open{overflow:hidden}
 .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card-quick-actions,
 .order-card-wrapper:has(>.order-card.order-card-high-priority):hover .order-priority-toggle,
 .order-card-wrapper:has(>.order-card.order-card-high-priority):hover .order-delete-button{background:#fde8e9}
+
+
+/* Acciones laterales claras: solo cambia el borde izquierdo según el estado */
+.order-card-wrapper:has(>.order-card.order-card-pending)>.order-card-quick-actions{background:#fff;border-left:3px solid #f2dfaa}
+.order-card-wrapper:has(>.order-card.order-card-production)>.order-card-quick-actions{background:#fff;border-left:3px solid #e2d3fa}
+.order-card-wrapper:has(>.order-card.order-card-ready)>.order-card-quick-actions{background:#fff;border-left:3px solid #cce8d4}
+.order-card-wrapper:has(>.order-card.order-card-finished)>.order-card-quick-actions{background:#fff;border-left:3px solid #dfe2e7}
+.order-card-wrapper:has(>.order-card.order-card-overdue)>.order-card-quick-actions{background:#fff;border-left:3px solid #f2caca}
+.order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card-quick-actions{border-left-color:#efc4c7}
+.order-card-wrapper .order-priority-toggle,
+.order-card-wrapper .order-delete-button{background:#fff}
+.order-card-wrapper:hover>.order-card-quick-actions{background:#fff}
+.order-card-wrapper:hover .order-priority-toggle,
+.order-card-wrapper:hover .order-delete-button{background:#fff}
