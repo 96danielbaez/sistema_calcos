@@ -299,6 +299,23 @@ router.post("/:id/editar", async (req, res, next) => {
   }
 });
 
+router.post("/:id/prioridad", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
+    const pedido = await Pedido.findById(req.params.id);
+    if (!pedido) return res.status(404).send("Pedido no encontrado.");
+    pedido.prioridad = pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Normal" : "Alta";
+    await pedido.save();
+    req.session.toast = {
+      type: "success",
+      message: "Pedido #" + String(pedido.numero).padStart(5, "0") + ": prioridad " + (pedido.prioridad === "Alta" ? "alta" : "normal") + "."
+    };
+    res.redirect("/pedidos");
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.post("/:id/eliminar", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
