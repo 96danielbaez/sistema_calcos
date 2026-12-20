@@ -79,14 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   form.addEventListener("submit", (event) => {
-    const hasPackage = Boolean(packageSelect.value);
-    const hasDescription = Boolean(descriptionInput.value.trim());
-    descriptionInput.setCustomValidity(hasPackage || hasDescription ? "" : "Elegí un paquete o servicio o completá el detalle del trabajo.");
-    if (!hasPackage && !hasDescription) {
-      event.preventDefault();
-      descriptionInput.reportValidity();
-      return;
-    }
     if (!form.reportValidity()) {
       event.preventDefault();
       return;
