@@ -50,6 +50,7 @@
               <datalist id="finance-material-options">
                 <% insumos.forEach(insumo => { %><option value="<%= insumo.nombre %>" data-price="<%= insumo.precio %>" data-unit="<%= insumo.unidad %>"></option><% }) %>
               </datalist>
+              <select id="finance-inventory-options" hidden><option value="">No descontar del stock</option><% insumos.forEach(insumo => { %><option value="<%= insumo._id %>" data-name="<%= insumo.nombre %>" data-unit="<%= insumo.unidad %>" data-price="<%= Number(insumo.costoPromedio || insumo.precio || 0) %>"><%= insumo.nombre %></option><% }) %></select>
               <div class="finance-manual-items" id="finance-manual-items">
                 <% const itemsActuales = pedido.costeo?.origen === "manual" && pedido.costeo.items?.length ? pedido.costeo.items : [{ nombre: "", cantidad: "", unidad: "", precioUnitario: "" }]; %>
                 <% itemsActuales.forEach(item => { %>
