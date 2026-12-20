@@ -1784,3 +1784,102 @@ body.new-order-modal-open{overflow:hidden}
   border-color:#dfe2e7!important;
   color:#626b78;
 }
+
+
+/* Finanzas: resumen y rentabilidad */
+.finance-period-filter{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:0 0 17px;color:#625d70;font-size:11px;font-weight:700}
+.finance-period-filter input{height:37px;padding:0 10px;border:1px solid #e4e0e9;border-radius:9px;background:#fff;color:#393447;font:500 12px 'DM Sans',sans-serif}
+.finance-period-filter .secondary-button{min-height:37px;margin:0;padding:0 13px}
+.finance-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.finance-summary-card{display:grid;gap:7px;min-width:0;padding:17px 18px;border:1px solid #e9e7ed;border-radius:13px;background:#fff}
+.finance-summary-card>span{color:#777184;font-size:9px;font-weight:800;letter-spacing:.8px}
+.finance-summary-card>strong{overflow-wrap:anywhere;color:#292536;font:800 clamp(17px,2vw,23px) Manrope,sans-serif}
+.finance-summary-card>small{color:#9993a2;font-size:10px}
+.finance-summary-card.finance-income{background:#f5f1fb;border-color:#e8def5}
+.finance-summary-card.finance-income>strong{color:#7042ad}
+.finance-summary-card.finance-received{background:#eef8f1;border-color:#d6eadb}
+.finance-summary-card.finance-received>strong,.finance-summary-card.finance-profit>strong{color:#287447}
+.finance-summary-card.finance-pending{background:#fff9e8;border-color:#f2e5bd}
+.finance-summary-card.finance-pending>strong{color:#a8750a}
+.finance-summary-card.finance-loss{background:#fff1f1;border-color:#f2d5d5}
+.finance-summary-card.finance-loss>strong{color:#c12c3a}
+.finance-coverage-note{margin:0 0 18px;padding:12px 15px;border:1px solid #e8e3ef;border-radius:10px;background:#faf8fc;color:#777184;font-size:11px;line-height:1.5}
+.finance-coverage-note strong{color:#5f477f}
+.finance-orders-panel .orders-panel-heading{padding:20px 22px 16px}
+.finance-order-list{display:grid}
+.finance-order-row{display:grid;grid-template-columns:minmax(130px,1.2fr) minmax(150px,1fr) minmax(125px,.8fr) auto;align-items:center;gap:16px;padding:15px 20px;border-top:1px solid #f0edf3}
+.finance-order-identity,.finance-order-numbers,.finance-order-result{display:grid;gap:4px;min-width:0}
+.finance-order-identity>span{color:#9274b7;font-size:9px;font-weight:800}
+.finance-order-identity>strong{overflow:hidden;color:#332e40;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.finance-order-identity>small,.finance-order-result>small{color:#96909f;font-size:10px}
+.finance-order-numbers>span{display:flex;justify-content:space-between;gap:8px;color:#888293;font-size:10px}
+.finance-order-numbers>span strong{color:#514b5d;font-size:10px;white-space:nowrap}
+.finance-order-result>strong{color:#5d566b;font-size:13px}
+.finance-order-result.is-profit>strong,.finance-current-cost .is-profit{color:#287447}
+.finance-order-result.is-loss>strong,.finance-current-cost .is-loss{color:#c12c3a}
+.finance-order-action{min-height:34px;margin:0;padding:0 11px;white-space:nowrap;font-size:10px}
+.finance-disclaimer{margin:12px 2px 0;color:#9993a2;font-size:10px;line-height:1.5}
+
+/* Finanzas: editor de costos */
+.finance-costing-heading{align-items:center}
+.finance-costing-heading>.secondary-button{flex:none}
+.finance-costing-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:17px}
+.finance-costing-top>div,.finance-current-cost>div{display:grid;gap:6px;padding:14px 16px;border:1px solid #e9e6ee;border-radius:11px;background:#fff}
+.finance-costing-top span,.finance-current-cost span{color:#888293;font-size:9px;font-weight:800;letter-spacing:.6px}
+.finance-costing-top strong{color:#342e42;font:800 17px Manrope,sans-serif}
+.finance-costing-form{display:grid;gap:14px}
+.finance-costing-panel{padding:21px;border:1px solid #eae6ef;border-radius:14px;background:#fff}
+.finance-costing-section-heading h2{margin:0;color:#302b3c;font:800 16px Manrope,sans-serif}
+.finance-costing-section-heading p,.finance-manual-heading p{margin:5px 0 0;color:#96909f;font-size:10px;line-height:1.5}
+.finance-origin-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}
+.finance-origin-option{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid #e9e5ee;border-radius:10px;background:#fcfbfd;cursor:pointer}
+.finance-origin-option:has(input:checked){border-color:#bba5d6;background:#f8f4fc}
+.finance-origin-option input{margin:2px 0 0;accent-color:#7950a8}
+.finance-origin-option span{display:grid;gap:4px}
+.finance-origin-option strong{color:#42394e;font-size:11px}
+.finance-origin-option small{color:#96909f;font-size:9px;line-height:1.4}
+.finance-origin-option input:disabled{cursor:not-allowed}
+.finance-origin-panel[hidden]{display:none!important}
+.finance-field{display:grid;gap:6px;min-width:0}
+.finance-field>span{color:#615a6e;font-size:10px;font-weight:700}
+.finance-field input,.finance-field select{width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid #e5e1eb;border-radius:8px;background:#fff;color:#373144;font:500 11px 'DM Sans',sans-serif;outline:none}
+.finance-field input:focus,.finance-field select:focus{border-color:#9871c7;box-shadow:0 0 0 3px #9871c71a}
+.finance-inline-help{margin:9px 0 0;color:#96909f;font-size:10px}
+.finance-manual-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 14px}
+.finance-manual-heading h3{margin:0;color:#40394c;font:800 13px Manrope,sans-serif}
+.finance-manual-heading .secondary-button{min-height:34px;margin:0;padding:0 11px;font-size:10px;white-space:nowrap}
+.finance-manual-items{display:grid;gap:9px}
+.finance-manual-item{display:grid;grid-template-columns:minmax(160px,2fr) minmax(75px,.7fr) minmax(90px,.8fr) minmax(110px,1fr) 30px;align-items:end;gap:9px;padding:11px;border:1px solid #efedf2;border-radius:10px;background:#fdfcfe}
+.finance-remove-item{width:29px;height:37px;border:1px solid #eadde0;border-radius:8px;background:#fff;color:#a34c62;font-size:19px;cursor:pointer}
+.finance-remove-item:hover{background:#fff1f2;border-color:#e7c1c7}
+.finance-manual-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px;padding-top:15px;border-top:1px solid #efedf2}
+.finance-current-cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:15px;border:1px solid #e8e2ef;border-radius:12px;background:#faf8fc}
+.finance-current-cost strong{color:#342e42;font:800 18px Manrope,sans-serif}
+.finance-current-cost>small{grid-column:1/-1;color:#96909f;font-size:9px}
+.finance-costing-actions{display:flex;justify-content:flex-end;gap:9px}
+.finance-costing-actions .secondary-button,.finance-costing-actions .primary-button{min-height:39px;margin:0;padding:0 15px;font-size:11px}
+@media(max-width:900px){
+  .finance-order-row{grid-template-columns:minmax(120px,1fr) minmax(135px,1fr) minmax(110px,.8fr);gap:12px}
+  .finance-order-action{grid-column:1/-1;justify-self:end}
+}
+@media(max-width:640px){
+  .finance-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .finance-summary-card{padding:13px}
+  .finance-summary-card>strong{font-size:17px}
+  .finance-period-filter{justify-content:flex-start}
+  .finance-order-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:13px}
+  .finance-order-result{grid-column:1}
+  .finance-order-action{grid-column:2;align-self:end}
+  .finance-costing-top{grid-template-columns:1fr}
+  .finance-origin-options{grid-template-columns:1fr}
+  .finance-manual-heading{align-items:flex-start;flex-direction:column}
+  .finance-manual-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:8px}
+  .finance-item-name{grid-column:1/-1}
+  .finance-manual-item .finance-field:nth-child(2){grid-column:1}
+  .finance-manual-item .finance-field:nth-child(3){grid-column:2}
+  .finance-manual-item .finance-field:nth-child(4){grid-column:1/3}
+  .finance-remove-item{grid-column:3;grid-row:3;align-self:end}
+  .finance-manual-extra{grid-template-columns:1fr}
+  .finance-costing-actions{flex-direction:column-reverse}
+  .finance-costing-actions>*{width:100%;justify-content:center}
+}
