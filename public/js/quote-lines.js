@@ -41,8 +41,33 @@
       height: row.querySelector(".cut-row-height").value
     }));
   }
+  function defaultPricingRows() {
+    return [{ profit: "", quantity: "50" }, { profit: "", quantity: "100" }];
+  }
+  function createPriceRow(data = {}) {
+    const row = document.createElement("div");
+    row.className = "cut-price-row";
+    row.innerHTML = [
+      '<label class="cut-price-cell"><span>Ganancia (%)</span><input class="cut-price-profit" type="number" min="0" step="any" placeholder="Ej. 100" value="' + escapeHtml(data.profit ?? "") + '"></label>',
+      '<label class="cut-price-cell"><span>Cantidad</span><input class="cut-price-quantity" type="number" min="1" step="1" placeholder="Unidades" value="' + escapeHtml(data.quantity ?? "") + '"></label>',
+      '<div class="cut-price-cell cut-price-value"><span>Precio final</span><strong class="cut-price-calculated">$ 0,00</strong></div>',
+      '<div class="cut-price-actions"><button type="button" class="cut-price-duplicate" title="Duplicar" aria-label="Duplicar fila">⧉</button><button type="button" class="cut-price-remove" title="Eliminar" aria-label="Eliminar fila">×</button></div>'
+    ].join("");
+    return row;
+  }
+  function renderPriceRows(rows) {
+    const container = document.getElementById("cut-price-rows");
+    container.replaceChildren();
+    (rows.length ? rows : defaultPricingRows()).forEach(data => container.appendChild(createPriceRow(data)));
+  }
+  function collectPriceRows() {
+    return [...document.querySelectorAll("#cut-price-rows .cut-price-row")].map(row => ({
+      profit: row.querySelector(".cut-price-profit").value,
+      quantity: row.querySelector(".cut-price-quantity").value
+    }));
+  }
   function currentData() {
-    return { vinyl: collectRows("vinyl"), transfer: collectRows("transfer"), labor: document.getElementById("cut-labor").value, profit: document.getElementById("cut-profit").value };
+    return { vinyl: collectRows("vinyl"), transfer: collectRows("transfer"), labor: document.getElementById("cut-labor").value, pricingRows: collectPriceRows() };
   }
   function save() {
     try {
@@ -118,10 +143,12 @@
     document.getElementById("calculated-vinyl-cost").textContent = money(vinyl);
     document.getElementById("calculated-combined-cost").textContent = money(materialsTotal);
     document.getElementById("calculated-total-with-labor").textContent = money(total);
-    const profitPercent = numeric(document.getElementById("cut-profit").value);
-    const saleUnitPrice = total * (1 + profitPercent / 100);
-    document.getElementById("cut-price-50").textContent = money(saleUnitPrice * 50);
-    document.getElementById("cut-price-100").textContent = money(saleUnitPrice * 100);
+    document.querySelectorAll("#cut-price-rows .cut-price-row").forEach(row => {
+      const profitPercent = numeric(row.querySelector(".cut-price-profit").value);
+      const quantity = numeric(row.querySelector(".cut-price-quantity").value);
+      const finalPrice = total * (1 + profitPercent / 100) * quantity;
+      row.querySelector(".cut-price-calculated").textContent = money(finalPrice);
+    });
     document.getElementById("summary-vinyl").textContent = money(vinyl);
     document.getElementById("summary-transfer").textContent = money(transfer);
     document.getElementById("summary-materials").textContent = money(materialsTotal);
@@ -133,7 +160,11 @@
     renderRows("vinyl", Array.isArray(data.vinyl) ? data.vinyl : [{}]);
     renderRows("transfer", Array.isArray(data.transfer) ? data.transfer : [{}]);
     document.getElementById("cut-labor").value = data.labor ?? "";
-    document.getElementById("cut-profit").value = data.profit ?? "";
+    const legacyProfit = data.profit ?? "";
+    const pricingRows = Array.isArray(data.pricingRows)
+      ? data.pricingRows
+      : [{ profit: legacyProfit, quantity: "50" }, { profit: legacyProfit, quantity: "100" }];
+    renderPriceRows(pricingRows);
     calculate();
   }
   function restore() {
@@ -189,6 +220,30 @@
       });
       return;
     }
+    if (event.target.closest("#add-cut-price-row")) {
+      document.getElementById("cut-price-rows").appendChild(createPriceRow());
+      calculate();
+      return;
+    }
+    const priceDuplicate = event.target.closest(".cut-price-duplicate");
+    if (priceDuplicate) {
+      const source = priceDuplicate.closest(".cut-price-row");
+      const copy = createPriceRow({
+        profit: source.querySelector(".cut-price-profit").value,
+        quantity: source.querySelector(".cut-price-quantity").value
+      });
+      source.after(copy);
+      calculate();
+      return;
+    }
+    const priceRemove = event.target.closest(".cut-price-remove");
+    if (priceRemove) {
+      const container = document.getElementById("cut-price-rows");
+      priceRemove.closest(".cut-price-row").remove();
+      if (!container.querySelector(".cut-price-row")) renderPriceRows(defaultPricingRows());
+      calculate();
+      return;
+    }
     const add = event.target.closest("[data-add-row]");
     if (add) {
       const type = add.dataset.addRow;
@@ -220,7 +275,7 @@
     renderRows("vinyl", [{}]);
     renderRows("transfer", [{}]);
     document.getElementById("cut-labor").value = "";
-    document.getElementById("cut-profit").value = "";
+    renderPriceRows(defaultPricingRows());
     calculate();
   });
   restore();
