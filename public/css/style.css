@@ -1495,3 +1495,33 @@ body.new-order-modal-open{overflow:hidden}
   .order-priority-toggle,.order-delete-button{width:29px;height:29px}
 }
 @media(prefers-reduced-motion:reduce){.order-card-wrapper{transition:none}.order-card-wrapper:hover{transform:none}}
+
+
+/* Ajustes de acciones rápidas en tarjetas con prioridad alta */
+.order-card-wrapper{
+  grid-template-columns:minmax(0,1fr) 38px;
+}
+.order-card-quick-actions{
+  min-width:38px;
+  padding-left:0;
+  padding-right:0;
+}
+.order-card-high-priority~.order-card-quick-actions .order-priority-toggle,
+.order-card-high-priority~.order-card-quick-actions .order-delete-button{
+  background:#fff0f0;
+  border-color:#efc4c7;
+}
+.order-card-high-priority~.order-card-quick-actions .order-priority-toggle.is-active{
+  background:#fbdcde;
+  border-color:#d97777;
+  color:#a34850;
+}
+.order-card-high-priority~.order-card-quick-actions .order-priority-toggle:hover,
+.order-card-high-priority~.order-card-quick-actions .order-delete-button:hover{
+  background:#fbdcde;
+  border-color:#d97777;
+}
+@media(max-width:760px){
+  .order-card-wrapper{grid-template-columns:minmax(0,1fr) 38px}
+  .order-card-quick-actions{min-width:38px}
+}
