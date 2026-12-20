@@ -18,45 +18,86 @@
       <%- include("partials/sidebar", { activeSection: "finanzas" }) %>
       <div class="app-content">
         <div class="page-heading finance-main-heading">
-          <div><p class="eyebrow">CONTROL DEL NEGOCIO</p><h1>Finanzas</h1><p class="muted">Ingresos, costos, inventario y rentabilidad de tus pedidos.</p></div>
+          <div>
+            <p class="eyebrow">RESUMEN DEL NEGOCIO</p>
+            <h1>Finanzas</h1>
+            <p class="muted">Una vista simple de tus ventas, costos y ganancias.</p>
+          </div>
           <a class="primary-button" href="/finanzas/compras">Compras e inventario</a>
         </div>
+
         <form class="finance-period-filter" method="GET" action="/finanzas">
-          <label for="finance-month">Período</label>
+          <label for="finance-month">Mes</label>
           <input id="finance-month" type="month" name="mes" value="<%= periodo %>">
-          <button type="submit" class="secondary-button">Aplicar</button>
+          <button type="submit" class="secondary-button">Ver</button>
         </form>
+
         <section class="finance-summary-grid">
-          <article class="finance-summary-card finance-income"><span>VENTAS REGISTRADAS</span><strong><%= currency(resumen.ventas) %></strong><small><%= resumen.pedidos %> pedidos no cancelados</small></article>
-          <article class="finance-summary-card finance-received"><span>DINERO RECIBIDO</span><strong><%= currency(resumen.cobrado) %></strong><small>Pagos y señas registrados</small></article>
-          <article class="finance-summary-card finance-pending"><span>PENDIENTE DE COBRO</span><strong><%= currency(resumen.pendiente) %></strong><small>Saldo de pedidos</small></article>
-          <article class="finance-summary-card finance-cost"><span>COSTOS CALCULADOS</span><strong><%= currency(resumen.costos) %></strong><small><%= resumen.pedidosCosteados %> pedidos con costeo</small></article>
-          <article class="finance-summary-card finance-profit"><span>GANANCIA ESTIMADA</span><strong><%= currency(resumen.ganancia) %></strong><small>Solo pedidos con costos cargados</small></article>
-          <article class="finance-summary-card finance-loss"><span>PÉRDIDAS</span><strong><%= currency(resumen.perdidas) %></strong><small>Costos superiores al precio</small></article>
-          <article class="finance-summary-card"><span>COMPRAS DEL MES</span><strong><%= currency(resumen.compras) %></strong><small>Compras marcadas como pagadas</small></article>
-          <article class="finance-summary-card finance-pending"><span>A PAGAR A PROVEEDORES</span><strong><%= currency(resumen.comprasPendientesPago) %></strong><small>Compras registradas sin pagar</small></article>
-          <article class="finance-summary-card finance-received"><span>VALOR DEL INVENTARIO</span><strong><%= currency(resumen.valorInventario) %></strong><small>Stock disponible valuado al costo promedio</small></article>
-          <article class="finance-summary-card finance-pending"><span>MATERIALES POR REPONER</span><strong><%= resumen.materialesBajos %></strong><small>Alcanzaron su stock mínimo</small></article>
+          <article class="finance-summary-card finance-income">
+            <span>INGRESOS POR VENTAS</span>
+            <strong><%= currency(resumen.ventas) %></strong>
+            <small><%= resumen.pedidos %> pedidos no cancelados</small>
+          </article>
+          <article class="finance-summary-card finance-cost">
+            <span>COSTOS DE LOS PEDIDOS</span>
+            <strong><%= currency(resumen.costos) %></strong>
+            <small><%= resumen.pedidosCosteados %> pedidos con costos calculados</small>
+          </article>
+          <article class="finance-summary-card finance-profit">
+            <span>GANANCIA ESTIMADA</span>
+            <strong><%= currency(resumen.ganancia - resumen.perdidas) %></strong>
+            <small>Ventas menos costos calculados</small>
+          </article>
+          <article class="finance-summary-card finance-pending">
+            <span>PENDIENTE DE COBRO</span>
+            <strong><%= currency(resumen.pendiente) %></strong>
+            <small>Dinero que falta cobrar de tus pedidos</small>
+          </article>
         </section>
-        <div class="finance-coverage-note"><strong><%= resumen.pedidosSinCostear %> pedidos</strong> todavía no tienen sus costos calculados. La ganancia se calcula únicamente sobre los pedidos costeados.</div>
+
+        <div class="finance-coverage-note">
+          <strong><%= resumen.pedidosSinCostear %> pedidos</strong> todavía no tienen sus costos calculados. Por eso, la ganancia es una estimación y puede cambiar cuando completes esos datos.
+        </div>
+
         <section class="orders-panel finance-orders-panel">
-          <div class="orders-panel-heading"><div><h2>Rentabilidad por pedido</h2><p>Vinculá una cotización guardada o cargá los costos manualmente.</p></div></div>
+          <div class="orders-panel-heading">
+            <div>
+              <h2>Costos de tus pedidos</h2>
+              <p>Calculá cuánto te cuesta cada trabajo para conocer mejor tu ganancia.</p>
+            </div>
+          </div>
           <% if (!pedidos.length) { %>
-            <div class="empty-state"><div class="empty-state-icon">▣</div><h3>No hay pedidos en este período</h3><p>Probá seleccionar otro mes o registrá un pedido.</p><a href="/pedidos" class="secondary-button">Ir a pedidos</a></div>
+            <div class="empty-state">
+              <div class="empty-state-icon">▣</div>
+              <h3>No hay pedidos en este mes</h3>
+              <p>Probá elegir otro mes o registrá un pedido.</p>
+              <a href="/pedidos" class="secondary-button">Ver pedidos</a>
+            </div>
           <% } else { %>
             <div class="finance-order-list">
               <% pedidos.forEach(pedido => { const costeo = pedido.costeo && pedido.costeo.actualizadoEn ? pedido.costeo : null; const diferencia = costeo ? Number(pedido.precio || 0) - Number(costeo.costoTotal || 0) : null; %>
                 <article class="finance-order-row">
-                  <div class="finance-order-identity"><span>#<%= String(pedido.numero).padStart(5, "0") %></span><strong><%= pedido.nombre %></strong><small><%= pedido.estado %> · <%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></small></div>
-                  <div class="finance-order-numbers"><span>Venta <strong><%= currency(pedido.precio) %></strong></span><span>Costo <strong><%= costeo ? currency(costeo.costoTotal) : "Sin calcular" %></strong></span></div>
-                  <div class="finance-order-result <%= diferencia === null ? '' : diferencia >= 0 ? 'is-profit' : 'is-loss' %>"><small><%= diferencia === null ? "Pendiente de costeo" : diferencia >= 0 ? "Ganancia estimada" : "Pérdida estimada" %></small><strong><%= diferencia === null ? "—" : currency(Math.abs(diferencia)) %></strong></div>
-                  <a class="secondary-button finance-order-action" href="/finanzas/pedidos/<%= pedido._id %>"><%= costeo ? "Editar costos" : "Calcular costo" %></a>
+                  <div class="finance-order-identity">
+                    <span>#<%= String(pedido.numero).padStart(5, "0") %></span>
+                    <strong><%= pedido.nombre %></strong>
+                    <small><%= pedido.estado %> · <%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></small>
+                  </div>
+                  <div class="finance-order-numbers">
+                    <span>Venta <strong><%= currency(pedido.precio) %></strong></span>
+                    <span>Costo <strong><%= costeo ? currency(costeo.costoTotal) : "Sin calcular" %></strong></span>
+                  </div>
+                  <div class="finance-order-result <%= diferencia === null ? '' : diferencia >= 0 ? 'is-profit' : 'is-loss' %>">
+                    <small><%= diferencia === null ? "Falta calcular" : diferencia >= 0 ? "Ganancia estimada" : "Pérdida estimada" %></small>
+                    <strong><%= diferencia === null ? "—" : currency(Math.abs(diferencia)) %></strong>
+                  </div>
+                  <a class="secondary-button finance-order-action" href="/finanzas/pedidos/<%= pedido._id %>"><%= costeo ? "Editar costos" : "Calcular costos" %></a>
                 </article>
               <% }) %>
             </div>
           <% } %>
         </section>
-        <p class="finance-disclaimer">Los importes son estimaciones basadas en los costos registrados. Las compras de materiales se administrarán por separado para no duplicar el consumo como gasto.</p>
+
+        <p class="finance-disclaimer">Las compras de materiales y el inventario se controlan desde “Compras e inventario”. No se suman nuevamente como gasto acá para evitar contar dos veces el mismo material.</p>
       </div>
     </div>
   </main>
