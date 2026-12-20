@@ -60,7 +60,6 @@ function datosFormulario(body) {
   return {
     fechaPedido: body.fechaPedido,
     entregaEstimada: body.entregaEstimada || null,
-    fechaEntregaReal: body.fechaEntregaReal || null,
     descripcion: String(body.descripcion || "").trim(),
     nombre: String(body.nombre || "").trim(),
     whatsapp: String(body.whatsapp || "").trim(),
@@ -81,7 +80,6 @@ function validar(datos) {
   if (!datos.fechaPedido || Number.isNaN(new Date(datos.fechaPedido).getTime())) return "Ingresá una fecha de pedido válida.";
   if (datos.entregaEstimada && Number.isNaN(new Date(datos.entregaEstimada).getTime())) return "Ingresá una fecha de entrega válida.";
   if (datos.entregaEstimada && new Date(datos.entregaEstimada) < new Date(datos.fechaPedido)) return "La entrega estimada no puede ser anterior a la fecha del pedido.";
-  if (datos.fechaEntregaReal && Number.isNaN(new Date(datos.fechaEntregaReal).getTime())) return "Ingresá una fecha real de entrega válida.";
   if ((!datos.descripcion && !datos.paqueteNombre) || datos.descripcion.length > 3000) return "Seleccioná un paquete o servicio, o completá el detalle del trabajo.";
   if (!datos.nombre || datos.nombre.length > 120) return "El nombre es obligatorio y no puede superar los 120 caracteres.";
   if (datos.whatsapp.length > 40) return "El WhatsApp no puede superar los 40 caracteres.";
@@ -103,7 +101,6 @@ function valoresVista(pedido = {}) {
   return {
     fechaPedido: fechaInput(pedido.fechaPedido),
     entregaEstimada: fechaInput(pedido.entregaEstimada),
-    fechaEntregaReal: fechaInput(pedido.fechaEntregaReal),
     descripcion: pedido.descripcion || "",
     nombre: pedido.nombre || "",
     whatsapp: pedido.whatsapp || pedido.contacto || "",
@@ -157,7 +154,7 @@ router.get("/", async (req, res, next) => {
     const activos = pedidos.filter((pedido) => !["Entregado", "Cancelado"].includes(pedido.estado));
     const pedidosDeHoy = pedidos.filter((pedido) => {
       if (pedido.estado === "Cancelado") return false;
-      const fecha = pedido.estado === "Entregado" ? pedido.fechaEntregaReal : pedido.entregaEstimada;
+      const fecha = pedido.entregaEstimada;
       return fecha && new Date(fecha).toISOString().slice(0, 10) === hoy;
     });
     const resumenHoy = {
@@ -224,10 +221,8 @@ router.post("/", async (req, res, next) => {
       { $inc: { seq: 1 } },
       { returnDocument: 'after', upsert: true, setDefaultsOnInsert: false }
     );
-    const fechaEntregaReal = datos.estado === "Entregado"
-      ? (datos.fechaEntregaReal ? new Date(datos.fechaEntregaReal) : new Date(`${hoyArgentina()}T00:00:00.000Z`))
-      : null;
-    await Pedido.create({ ...datos, fechaEntregaReal, numero: counter.seq });
+    datos.fechaPedido = hoyArgentina();
+    await Pedido.create({ ...datos, fechaPedido: new Date(`${datos.fechaPedido}T00:00:00.000Z`), numero: counter.seq });
     req.session.toast = {
       type: "success",
       message: `Pedido #${String(counter.seq).padStart(5, "0")} creado correctamente.`
@@ -266,6 +261,7 @@ router.post("/:id/editar", async (req, res, next) => {
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
 
     const datos = datosFormulario(req.body);
+    datos.fechaPedido = pedido.fechaPedido;
     datos.paqueteNombre = pedido.paqueteNombre || "";
     const errorValidacion = validar(datos);
     if (errorValidacion) {
@@ -289,19 +285,7 @@ router.post("/:id/editar", async (req, res, next) => {
     if (Number(pedido.precio || 0) !== datos.precio || Number(pedido.montoAbonado || 0) !== datos.montoAbonado) cambios.push("Importes actualizados");
     if (String(fechaInput(pedido.entregaEstimada)) !== String(fechaInput(datos.entregaEstimada))) cambios.push("Entrega estimada actualizada");
 
-    const estabaEntregado = pedido.estado === "Entregado";
-    let fechaEntregaReal = null;
-    if (datos.estado === "Entregado") {
-      if (datos.fechaEntregaReal) {
-        fechaEntregaReal = new Date(datos.fechaEntregaReal);
-      } else if (!estabaEntregado) {
-        fechaEntregaReal = new Date(`${hoyArgentina()}T00:00:00.000Z`);
-      } else {
-        fechaEntregaReal = pedido.fechaEntregaReal || null;
-      }
-    }
-
-    Object.assign(pedido, datos, { fechaEntregaReal });
+    Object.assign(pedido, datos);
     await pedido.save();
     req.session.toast = {
       type: "success",
