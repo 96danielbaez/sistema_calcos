@@ -1294,3 +1294,17 @@ body.insumo-modal-open{overflow:hidden}
   text-align:left;
   white-space:normal;
 }
+
+
+/* Resumen: separar COSTO TOTAL de su importe para evitar recortes */
+.cut-cost-breakdown .cut-cost-grand{
+  align-items:flex-start;
+  flex-direction:column;
+  gap:7px;
+}
+.cut-cost-breakdown .cut-cost-grand strong{
+  width:100%;
+  text-align:left;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
