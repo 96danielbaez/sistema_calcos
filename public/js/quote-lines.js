@@ -132,7 +132,8 @@
   function applyData(data) {
     renderRows("vinyl", Array.isArray(data.vinyl) ? data.vinyl : [{}]);
     renderRows("transfer", Array.isArray(data.transfer) ? data.transfer : [{}]);
-    document.getElementById("cut-labor").value = data.labor ?? "";\n    document.getElementById("cut-profit").value = data.profit ?? "";
+    document.getElementById("cut-labor").value = data.labor ?? "";
+    document.getElementById("cut-profit").value = data.profit ?? "";
     calculate();
   }
   function restore() {
