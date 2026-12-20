@@ -127,9 +127,6 @@
                       <span class="priority-badge priority-alta">Alta</span>
                     <% } %>
                     <span class="order-status status-<%= pedido.estado.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estado %></span>
-                    <% if (['Seña', 'Abonado'].includes(pedido.estadoPago)) { %>
-                      <span class="payment-badge payment-badge-<%= pedido.estadoPago.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estadoPago %></span>
-                    <% } %>
                   </div>
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
