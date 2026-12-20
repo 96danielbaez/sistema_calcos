@@ -54,7 +54,7 @@
                 <% const itemsActuales = pedido.costeo?.origen === "manual" && pedido.costeo.items?.length ? pedido.costeo.items : [{ nombre: "", cantidad: "", unidad: "", precioUnitario: "" }]; %>
                 <% itemsActuales.forEach(item => { %>
                   <div class="finance-manual-item">
-                    <label class="finance-field finance-item-name"><span>Insumo / concepto</span><input name="itemNombre" list="finance-material-options" maxlength="160" value="<%= item.nombre %>" placeholder="Ej. Vinilo holográfico"></label>
+                    <label class="finance-field finance-item-name"><span>Insumo / concepto</span><input name="itemNombre" list="finance-material-options" maxlength="160" value="<%= item.nombre %>" placeholder="Ej. Vinilo holográfico"><select name="itemInsumoId" aria-label="Vincular con inventario"><option value="">No descontar del stock</option><% insumos.forEach(insumo => { %><option value="<%= insumo._id %>" <%= String(item.insumoId || "") === String(insumo._id) ? "selected" : "" %>><%= insumo.nombre %> · <%= Number(insumo.stockActual || 0).toLocaleString("es-AR") %> <%= insumo.unidad %> disponibles</option><% }) %></select></label>
                     <label class="finance-field"><span>Cantidad</span><input name="itemCantidad" type="number" min="0.01" step="any" value="<%= item.cantidad || "" %>" placeholder="1"></label>
                     <label class="finance-field"><span>Unidad</span><input name="itemUnidad" maxlength="30" value="<%= item.unidad || "" %>" placeholder="metros"></label>
                     <label class="finance-field"><span>Precio unitario</span><input name="itemPrecioUnitario" type="number" min="0" step="0.01" value="<%= item.precioUnitario ?? "" %>" placeholder="0,00"></label>
