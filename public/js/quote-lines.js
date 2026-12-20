@@ -20,7 +20,7 @@
       '<label><span>Ancho (cm)</span><input class="cut-row-width" type="number" min="0" step="any" placeholder="Ancho" value="' + escapeHtml(data.width ?? "") + '"></label>',
       '<label><span>Alto (cm)</span><input class="cut-row-height" type="number" min="0" step="any" placeholder="Alto" value="' + escapeHtml(data.height ?? "") + '"></label>',
       '</div><div class="cut-row-tools"><strong class="cut-row-cost">$ 0,00</strong>',
-      '<button type="button" class="cut-row-duplicate" aria-label="Duplicar insumo" title="Duplicar">▢</button>',
+      '<button type="button" class="cut-row-duplicate" aria-label="Duplicar insumo" title="Duplicar"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2.5" width="8" height="9" rx="1.5"></rect><path d="M10.5 13.5H3.8A1.3 1.3 0 0 1 2.5 12.2V5.5"></path></svg></button>',
       '<button type="button" class="cut-row-remove" aria-label="Eliminar insumo" title="Eliminar">×</button></div>',
       '<p class="cut-row-note">Seleccioná un insumo y cargá sus medidas.</p>'
     ].join("");
