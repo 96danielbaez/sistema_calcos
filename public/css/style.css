@@ -1715,3 +1715,30 @@ body.new-order-modal-open{overflow:hidden}
 .order-card-wrapper:hover .order-delete-button{
   background:#fff;
 }
+
+
+/* Tarjetas neutras: el estado se identifica únicamente por el borde izquierdo */
+.order-card-wrapper>.order-card.order-card-pending,
+.order-card-wrapper>.order-card.order-card-production,
+.order-card-wrapper>.order-card.order-card-ready,
+.order-card-wrapper>.order-card.order-card-finished,
+.order-card-wrapper>.order-card.order-card-overdue{
+  background:#fff;
+}
+.order-card-wrapper>.order-card.order-card-pending{border-left:4px solid #e5bd55!important}
+.order-card-wrapper>.order-card.order-card-production{border-left:4px solid #9870d0!important}
+.order-card-wrapper>.order-card.order-card-ready{border-left:4px solid #69ad7e!important}
+.order-card-wrapper>.order-card.order-card-finished{border-left:4px solid #aeb5bf!important}
+.order-card-wrapper>.order-card.order-card-overdue{border-left:4px solid #d96a72!important}
+.order-card-wrapper>.order-card.order-card-pending:hover,
+.order-card-wrapper>.order-card.order-card-production:hover,
+.order-card-wrapper>.order-card.order-card-ready:hover,
+.order-card-wrapper>.order-card.order-card-finished:hover,
+.order-card-wrapper>.order-card.order-card-overdue:hover{
+  background:#f8f9fb;
+}
+.order-card-wrapper>.order-card.order-card-delivered{
+  background:#f7f8fa;
+  border-left:4px solid #aeb5bf!important;
+}
+.order-card-wrapper>.order-card.order-card-delivered:hover{background:#f1f2f4}
