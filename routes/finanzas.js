@@ -36,7 +36,7 @@ router.get("/", async (req, res, next) => {
     const cobrado = sumar(activos, p => money(p.montoAbonado));
     const pendiente = Math.max(0, ventas - cobrado);
     const costos = sumar(conCosteo, p => money(p.costeo.costoTotal));
-    const ganancia = sumar(conCosteo, p => money(p.precio) - money(p.costeo.costoTotal));
+    const ganancia = sumar(conCosteo, p => Math.max(0, money(p.precio) - money(p.costeo.costoTotal)));
     const perdidas = sumar(conCosteo, p => Math.max(0, money(p.costeo.costoTotal) - money(p.precio)));
     const resumen = {
       pedidos: activos.length,
