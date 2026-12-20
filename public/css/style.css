@@ -1525,3 +1525,42 @@ body.new-order-modal-open{overflow:hidden}
   .order-card-wrapper{grid-template-columns:minmax(0,1fr) 38px}
   .order-card-quick-actions{min-width:38px}
 }
+
+
+/* Afinar separación de acciones y continuidad del fondo de prioridad alta */
+.order-card-wrapper{
+  grid-template-columns:minmax(0,1fr) 46px;
+}
+.order-card-quick-actions{
+  min-width:46px;
+  padding:10px 8px 10px 0;
+}
+.order-card-wrapper:has(>.order-card-high-priority)>.order-card-quick-actions{
+  background:#fff6f6;
+}
+.order-card-wrapper:has(>.order-card-high-priority) .order-priority-toggle,
+.order-card-wrapper:has(>.order-card-high-priority) .order-delete-button{
+  background:#fff6f6;
+  border-color:#efc4c7;
+}
+.order-card-wrapper:has(>.order-card-high-priority) .order-priority-toggle.is-active{
+  background:#fde8e9;
+  border-color:#d97777;
+  color:#a34850;
+}
+.order-card-wrapper:has(>.order-card-high-priority) .order-priority-toggle:hover,
+.order-card-wrapper:has(>.order-card-high-priority) .order-delete-button:hover{
+  background:#fde8e9;
+  border-color:#d97777;
+}
+.order-card-wrapper:has(>.order-card-high-priority):hover>.order-card-quick-actions{
+  background:#f3eefe;
+}
+.order-card-wrapper:has(>.order-card-high-priority):hover .order-priority-toggle,
+.order-card-wrapper:has(>.order-card-high-priority):hover .order-delete-button{
+  background:#f3eefe;
+}
+@media(max-width:760px){
+  .order-card-wrapper{grid-template-columns:minmax(0,1fr) 46px}
+  .order-card-quick-actions{min-width:46px;padding-right:8px}
+}
