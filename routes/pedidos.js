@@ -2,6 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const Pedido = require("../models/Pedido");
 const Counter = require("../models/Counter");
+const Paquete = require("../models/Paquete");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -66,6 +67,7 @@ function datosFormulario(body) {
     instagram: String(body.instagram || "").trim(),
     correo: String(body.correo || "").trim().toLowerCase(),
     informacionAdicional: String(body.informacionAdicional || "").trim(),
+    paqueteNombre: String(body.paqueteNombre || "").trim(),
     medioPago: body.medioPago,
     estado,
     estadoPago,
@@ -80,7 +82,7 @@ function validar(datos) {
   if (datos.entregaEstimada && Number.isNaN(new Date(datos.entregaEstimada).getTime())) return "Ingresá una fecha de entrega válida.";
   if (datos.entregaEstimada && new Date(datos.entregaEstimada) < new Date(datos.fechaPedido)) return "La entrega estimada no puede ser anterior a la fecha del pedido.";
   if (datos.fechaEntregaReal && Number.isNaN(new Date(datos.fechaEntregaReal).getTime())) return "Ingresá una fecha real de entrega válida.";
-  if (!datos.descripcion || datos.descripcion.length > 3000) return "El detalle es obligatorio y no puede superar los 3000 caracteres.";
+  if ((!datos.descripcion && !datos.paqueteNombre) || datos.descripcion.length > 3000) return "Seleccioná un paquete o servicio, o completá el detalle del trabajo.";
   if (!datos.nombre || datos.nombre.length > 120) return "El nombre es obligatorio y no puede superar los 120 caracteres.";
   if (datos.whatsapp.length > 40) return "El WhatsApp no puede superar los 40 caracteres.";
   if (datos.instagram.length > 60) return "El usuario de Instagram no puede superar los 60 caracteres.";
@@ -142,6 +144,7 @@ router.get("/", async (req, res, next) => {
     const registros = await Pedido.find().lean();
     const hoy = hoyArgentina();
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
+    const paquetes = await Paquete.find().sort({ orden: 1, createdAt: 1, _id: 1 }).lean();
     const prioridadPeso = { Alta: 0, Normal: 1 };
     pedidos.sort((a, b) =>
       Number(["Entregado", "Cancelado"].includes(a.estado)) - Number(["Entregado", "Cancelado"].includes(b.estado)) ||
@@ -177,7 +180,7 @@ router.get("/", async (req, res, next) => {
       saldoTotal: pedidos.reduce((total, pedido) => total + pedido.saldoPendiente, 0)
     };
 
-    res.render("pedidos", { pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO });
+    res.render("pedidos", { pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes });
   } catch (error) {
     next(error);
   }
@@ -200,6 +203,14 @@ router.get("/nuevo", (req, res) => {
 router.post("/", async (req, res, next) => {
   try {
     const datos = datosFormulario(req.body);
+    if (req.body.paqueteId) {
+      if (!mongoose.isValidObjectId(req.body.paqueteId)) return res.status(400).send("El paquete o servicio seleccionado no es válido.");
+      const paquete = await Paquete.findById(req.body.paqueteId).lean();
+      if (!paquete) return res.status(400).send("El paquete o servicio seleccionado ya no existe.");
+      datos.paqueteNombre = paquete.nombre;
+      datos.precio = Number(paquete.precio);
+      if (!datos.descripcion) datos.descripcion = "Paquete/servicio: " + paquete.nombre;
+    }
     const errorValidacion = validar(datos);
     if (errorValidacion) {
       return res.status(400).render("pedido-form", {
