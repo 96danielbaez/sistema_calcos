@@ -885,6 +885,8 @@ body.insumo-modal-open{overflow:hidden}
 /* Calculadora de corte con paneles independientes y filas de materiales */
 .cut-builder{display:grid;gap:18px}
 .cut-builder-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.cut-size-heading{grid-column:1/-1;margin-bottom:-5px;padding:0 2px}
+.cut-size-heading h2{margin:0;color:#293044;font:800 12px Manrope,sans-serif;letter-spacing:.8px}
 .cut-builder-panel,.cut-cost-panel{min-width:0;padding:20px;background:#fff;border:1px solid #e9ebf0;border-radius:15px}
 .cut-builder-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
 .cut-builder-heading>div{display:flex;align-items:center;gap:10px;min-width:0}
