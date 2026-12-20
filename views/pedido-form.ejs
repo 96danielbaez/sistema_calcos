@@ -68,16 +68,13 @@
         <div class="form-grid form-grid-three">
           <div class="field-group">
             <label for="fechaPedido">Fecha del pedido *</label>
-            <input id="fechaPedido" name="fechaPedido" type="date" value="<%= pedido.fechaPedido %>" required>
+            <input id="fechaPedido" type="date" value="<%= pedido.fechaPedido %>" readonly>
           </div>
           <div class="field-group">
             <label for="entregaEstimada">Entrega estimada</label>
             <input id="entregaEstimada" name="entregaEstimada" type="date" value="<%= pedido.entregaEstimada %>">
           </div>
           <div class="field-group">
-            <label for="fechaEntregaReal">Fecha real de entrega</label>
-            <input id="fechaEntregaReal" name="fechaEntregaReal" type="date" value="<%= pedido.fechaEntregaReal %>">
-            <small class="field-help">Al marcar el pedido como Entregado, se completa con la fecha de hoy. Podés corregirla manualmente.</small>
           </div>
           <div class="field-group">
             <label for="prioridad">Prioridad</label>
