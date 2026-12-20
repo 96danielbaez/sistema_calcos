@@ -1347,3 +1347,32 @@ body.insumo-modal-open{overflow:hidden}
 .cut-template-modal-cancel{border:1px solid #e6e2eb;background:#fff;color:#696273}
 .cut-template-modal-save{border:1px solid #7046a7;background:#7046a7;color:#fff}
 @keyframes cutTemplateModalIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Cotizador: acciones de insumos alineadas a la derecha del título */
+.cut-builder-heading{
+  align-items:center;
+  flex-wrap:nowrap;
+}
+.cut-builder-heading>div{
+  flex:1 1 auto;
+  min-width:0;
+}
+.cut-builder-heading .cut-add-button{
+  flex:0 0 auto;
+  width:auto;
+  white-space:nowrap;
+}
+@media(max-width:760px){
+  .cut-builder-heading{
+    align-items:center;
+    flex-wrap:nowrap;
+  }
+  .cut-builder-heading>div{
+    flex:1 1 auto;
+  }
+  .cut-builder-heading .cut-add-button{
+    width:auto;
+    padding:8px 9px;
+    font-size:9px;
+  }
+}
