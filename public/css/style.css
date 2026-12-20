@@ -1290,3 +1290,42 @@ body.insumo-modal-open{overflow:hidden}
   display:grid;
   gap:8px;
 }
+
+
+/* Administrador sencillo de plantillas */
+.cut-template-toolbar{
+  grid-template-columns:minmax(170px,.55fr) minmax(0,1.8fr);
+}
+.cut-template-controls{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+  flex-wrap:wrap;
+}
+.cut-template-controls select{
+  flex:1 1 190px;
+  min-width:150px;
+}
+.cut-template-controls button{
+  flex:0 0 auto;
+  padding:0 11px;
+}
+.cut-template-controls button:disabled{
+  opacity:.42;
+  cursor:not-allowed;
+}
+.cut-template-controls .cut-template-delete{
+  border-color:#f0dada;
+  background:#fffafa;
+  color:#a65c65;
+}
+.cut-template-status{
+  grid-column:1/-1;
+}
+@media(max-width:760px){
+  .cut-template-toolbar{grid-template-columns:1fr}
+  .cut-template-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cut-template-controls select{grid-column:1/-1;width:100%}
+  .cut-template-controls button{width:100%}
+}
