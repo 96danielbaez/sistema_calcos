@@ -1281,3 +1281,16 @@ body.insumo-modal-open{overflow:hidden}
   font-size:9px;
   line-height:1.45;
 }
+
+
+/* Estimación de compra: separar el importe del título para evitar recortes */
+.cut-purchase-estimate-title{
+  align-items:flex-start;
+  flex-direction:column;
+  gap:6px;
+}
+.cut-purchase-estimate-title strong{
+  width:100%;
+  text-align:left;
+  white-space:normal;
+}
