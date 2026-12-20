@@ -51,12 +51,11 @@
               <datalist id="finance-material-options">
                 <% insumos.forEach(insumo => { %><option value="<%= insumo.nombre %>" data-price="<%= insumo.precio %>" data-unit="<%= insumo.unidad %>"></option><% }) %>
               </datalist>
-              <select id="finance-inventory-options" hidden><option value="">No descontar del stock</option><% insumos.forEach(insumo => { %><option value="<%= insumo._id %>" data-name="<%= insumo.nombre %>" data-unit="<%= insumo.unidad %>" data-price="<%= Number(insumo.costoPromedio || insumo.precio || 0) %>"><%= insumo.nombre %></option><% }) %></select>
               <div class="finance-manual-items" id="finance-manual-items">
                 <% const itemsActuales = pedido.costeo?.origen === "manual" && pedido.costeo.items?.length ? pedido.costeo.items : [{ nombre: "", cantidad: "", unidad: "", precioUnitario: "" }]; %>
                 <% itemsActuales.forEach(item => { %>
                   <div class="finance-manual-item">
-                    <label class="finance-field finance-item-name"><span>Insumo / concepto</span><input name="itemNombre" list="finance-material-options" maxlength="160" value="<%= item.nombre %>" placeholder="Ej. Vinilo holográfico"><select name="itemInsumoId" aria-label="Vincular con inventario"><option value="">No descontar del stock</option><% insumos.forEach(insumo => { %><option value="<%= insumo._id %>" <%= String(item.insumoId || "") === String(insumo._id) ? "selected" : "" %>><%= insumo.nombre %> · <%= Number(insumo.stockActual || 0).toLocaleString("es-AR") %> <%= insumo.unidad %> disponibles</option><% }) %></select></label>
+                    <label class="finance-field finance-item-name"><span>Insumo / concepto</span><input name="itemNombre" list="finance-material-options" maxlength="160" value="<%= item.nombre %>" placeholder="Ej. Vinilo holográfico"></label>
                     <label class="finance-field"><span>Cantidad</span><input name="itemCantidad" type="number" min="0.01" step="any" value="<%= item.cantidad || "" %>" placeholder="1"></label>
                     <label class="finance-field"><span>Unidad</span><input name="itemUnidad" maxlength="30" value="<%= item.unidad || "" %>" placeholder="metros"></label>
                     <label class="finance-field"><span>Precio unitario</span><input name="itemPrecioUnitario" type="number" min="0" step="0.01" value="<%= item.precioUnitario ?? "" %>" placeholder="0,00"></label>
@@ -77,7 +76,7 @@
               <small>Actualizado el <%= new Date(pedido.costeo.actualizadoEn).toLocaleString("es-AR") %>. Al guardar un nuevo cálculo, se reemplazará el anterior.</small>
             </section>
           <% } %>
-          <label class="finance-stock-consumption"><input type="checkbox" name="descontarStock" <%= pedido.costeo?.items?.some(item => item.stockDescontado) ? "checked" : "" %>><span><strong>Descontar materiales del inventario ahora</strong><small>Marcá esta opción cuando ya hayas utilizado los materiales. Si no, el sistema los reserva como consumo previsto para planificar compras.</small></span></label>
+
           <div class="finance-costing-actions"><a href="/finanzas" class="secondary-button">Cancelar</a><button type="submit" class="primary-button">Guardar costos del pedido</button></div>
         </form>
       </div>
