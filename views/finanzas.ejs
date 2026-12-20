@@ -17,8 +17,9 @@
     <div class="app-shell">
       <%- include("partials/sidebar", { activeSection: "finanzas" }) %>
       <div class="app-content">
-        <div class="page-heading">
-          <div><p class="eyebrow">CONTROL DEL NEGOCIO</p><h1>Finanzas</h1><p class="muted">Ingresos, costos y rentabilidad de tus pedidos.</p></div>
+        <div class="page-heading finance-main-heading">
+          <div><p class="eyebrow">CONTROL DEL NEGOCIO</p><h1>Finanzas</h1><p class="muted">Ingresos, costos, inventario y rentabilidad de tus pedidos.</p></div>
+          <a class="primary-button" href="/finanzas/compras">Compras e inventario</a>
         </div>
         <form class="finance-period-filter" method="GET" action="/finanzas">
           <label for="finance-month">Período</label>
@@ -32,6 +33,9 @@
           <article class="finance-summary-card finance-cost"><span>COSTOS CALCULADOS</span><strong><%= currency(resumen.costos) %></strong><small><%= resumen.pedidosCosteados %> pedidos con costeo</small></article>
           <article class="finance-summary-card finance-profit"><span>GANANCIA ESTIMADA</span><strong><%= currency(resumen.ganancia) %></strong><small>Solo pedidos con costos cargados</small></article>
           <article class="finance-summary-card finance-loss"><span>PÉRDIDAS</span><strong><%= currency(resumen.perdidas) %></strong><small>Costos superiores al precio</small></article>
+          <article class="finance-summary-card"><span>COMPRAS DEL MES</span><strong><%= currency(resumen.compras) %></strong><small>Compras marcadas como pagadas</small></article>
+          <article class="finance-summary-card finance-received"><span>VALOR DEL INVENTARIO</span><strong><%= currency(resumen.valorInventario) %></strong><small>Stock disponible valuado al costo promedio</small></article>
+          <article class="finance-summary-card finance-pending"><span>MATERIALES POR REPONER</span><strong><%= resumen.materialesBajos %></strong><small>Alcanzaron su stock mínimo</small></article>
         </section>
         <div class="finance-coverage-note"><strong><%= resumen.pedidosSinCostear %> pedidos</strong> todavía no tienen sus costos calculados. La ganancia se calcula únicamente sobre los pedidos costeados.</div>
         <section class="orders-panel finance-orders-panel">
