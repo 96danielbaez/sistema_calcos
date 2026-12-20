@@ -343,21 +343,25 @@ router.post("/pedidos/:id", async (req, res, next) => {
         req.session.toast = { type: "error", message: "La unidad de " + item.nombre + " no coincide con el inventario (" + insumo.unidad + ")." };
         return res.redirect("/finanzas/pedidos/" + pedido._id);
       }
-      if (estado.cantidad + 0.0000001 < cantidadStock) {
+      const descontarStock = req.body.descontarStock === "on";
+      if (descontarStock && estado.cantidad + 0.0000001 < cantidadStock) {
         req.session.toast = { type: "error", message: "Stock insuficiente de " + insumo.nombre + ". Disponible: " + estado.cantidad.toFixed(3) + " " + insumo.unidad + "; necesario: " + cantidadStock.toFixed(3) + " " + insumo.unidad + "." };
         return res.redirect("/finanzas/pedidos/" + pedido._id);
       }
       const costoPromedio = estado.cantidad > 0 ? estado.valor / estado.cantidad : money(insumo.costoPromedio || insumo.precio);
       const costoConsumido = cantidadStock * costoPromedio;
       item.nombre = item.nombre || insumo.nombre;
-      item.stockDescontado = true;
-      item.stockCantidad = cantidadStock;
+      item.stockDescontado = descontarStock;
+      item.stockCantidadPrevista = cantidadStock;
+      item.stockCantidad = descontarStock ? cantidadStock : 0;
       item.stockUnidad = insumo.unidad;
-      item.stockValorDescontado = costoConsumido;
+      item.stockValorDescontado = descontarStock ? costoConsumido : 0;
       item.subtotal = costoConsumido;
       item.precioUnitario = item.cantidad > 0 ? costoConsumido / item.cantidad : 0;
-      estado.cantidad = Math.max(0, estado.cantidad - cantidadStock);
-      estado.valor = Math.max(0, estado.valor - costoConsumido);
+      if (descontarStock) {
+        estado.cantidad = Math.max(0, estado.cantidad - cantidadStock);
+        estado.valor = Math.max(0, estado.valor - costoConsumido);
+      }
     }
     costeo.costoTotal = costeo.items.reduce((sum, item) => sum + money(item.subtotal), 0) + money(costeo.manoObra) + money(costeo.otros);
     for (const estado of estadosStock.values()) {
