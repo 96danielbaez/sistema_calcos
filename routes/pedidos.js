@@ -321,17 +321,6 @@ router.post("/:id/eliminar", async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
     const pedido = await Pedido.findByIdAndDelete(req.params.id);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
-    req.session.toast = { type: "error", message: "No se pudo restaurar el inventario porque falta un material vinculado. El pedido no se eliminó." };
-      return res.redirect("/pedidos");
-    }
-    for (const item of consumos) {
-      const insumo = porId.get(String(item.insumoId));
-      insumo.stockActual = Number(insumo.stockActual || 0) + Number(item.stockCantidad || 0);
-      insumo.valorStock = Number(insumo.valorStock || 0) + Number(item.stockValorDescontado || 0);
-      if (insumo.stockActual > 0) insumo.costoPromedio = insumo.valorStock / insumo.stockActual;
-    }
-    await Promise.all(materiales.map(insumo => insumo.save()));
-    await pedido.deleteOne();
     req.session.toast = {
       type: "success",
       message: `Pedido #${String(pedido.numero).padStart(5, "0")} eliminado correctamente.`
