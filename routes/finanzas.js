@@ -3,6 +3,9 @@ const mongoose = require("mongoose");
 const Pedido = require("../models/Pedido");
 const Cotizacion = require("../models/Cotizacion");
 const Insumo = require("../models/Insumo");
+const Compra = require("../models/Compra");
+const Counter = require("../models/Counter");
+const Proveedor = require("../models/Proveedor");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -34,7 +37,11 @@ router.get("/", async (req, res, next) => {
     const [year, month] = periodo.split("-").map(Number);
     const desde = new Date(Date.UTC(year, month - 1, 1));
     const hasta = new Date(Date.UTC(year, month, 1));
-    const pedidos = await Pedido.find({ fechaPedido: { $gte: desde, $lt: hasta } }).sort({ fechaPedido: -1, numero: -1 }).lean();
+    const [pedidos, insumos, comprasPagadas] = await Promise.all([
+      Pedido.find({ fechaPedido: { $gte: desde, $lt: hasta } }).sort({ fechaPedido: -1, numero: -1 }).lean(),
+      Insumo.find().lean(),
+      Compra.find({ fechaCompra: { $gte: desde, $lt: hasta }, pagada: true }).lean()
+    ]);
     const activos = pedidos.filter(p => p.estado !== "Cancelado");
     const conCosteo = activos.filter(p => p.costeo && p.costeo.actualizadoEn);
     const ventas = sumar(activos, p => money(p.precio));
@@ -52,9 +59,132 @@ router.get("/", async (req, res, next) => {
       ganancia,
       perdidas,
       pedidosCosteados: conCosteo.length,
-      pedidosSinCostear: activos.length - conCosteo.length
+      pedidosSinCostear: activos.length - conCosteo.length,
+      compras: sumar(comprasPagadas, compra => money(compra.total)),
+      valorInventario: sumar(insumos, insumo => money(insumo.valorStock)),
+      materialesBajos: insumos.filter(insumo => money(insumo.stockMinimo) > 0 && money(insumo.stockActual) <= money(insumo.stockMinimo)).length
     };
     res.render("finanzas", { pedidos, resumen, periodo, currency });
+  } catch (error) { next(error); }
+});
+
+
+router.get("/compras", async (req, res, next) => {
+  try {
+    const [compras, insumos, proveedores] = await Promise.all([
+      Compra.find().sort({ fechaCompra: -1, numero: -1 }).limit(100).lean(),
+      Insumo.find().sort({ categoria: 1, nombre: 1 }).lean(),
+      Proveedor.find({ activo: true }).sort({ nombre: 1 }).lean()
+    ]);
+    const stockBajo = insumos.filter(insumo => money(insumo.stockMinimo) > 0 && money(insumo.stockActual) <= money(insumo.stockMinimo));
+    res.render("finanzas-compras", { compras, insumos, proveedores, stockBajo, currency });
+  } catch (error) { next(error); }
+});
+
+router.post("/compras", async (req, res, next) => {
+  try {
+    const asArray = value => value === undefined ? [] : Array.isArray(value) ? value : [value];
+    const ids = asArray(req.body.insumoId);
+    const cantidades = asArray(req.body.cantidad);
+    const precios = asArray(req.body.precioUnitario);
+    const proveedor = String(req.body.proveedor || "").trim();
+    const envio = Number(req.body.envio || 0);
+    const notas = String(req.body.notas || "").trim();
+    const pagada = req.body.pagada === "on";
+    const fechaRaw = String(req.body.fechaCompra || "").trim();
+    if (!proveedor || proveedor.length > 120 || !Number.isFinite(envio) || envio < 0 || envio > 1000000000 || notas.length > 1000) {
+      req.session.toast = { type: "error", message: "Revisá proveedor, envío y notas de la compra." };
+      return res.redirect("/finanzas/compras");
+    }
+    if (!ids.length || ids.length > 50) {
+      req.session.toast = { type: "error", message: "Agregá entre 1 y 50 materiales a la compra." };
+      return res.redirect("/finanzas/compras");
+    }
+    const fechaCompra = fechaRaw ? new Date(fechaRaw + "T00:00:00.000Z") : new Date();
+    if (Number.isNaN(fechaCompra.getTime())) {
+      req.session.toast = { type: "error", message: "La fecha de compra no es válida." };
+      return res.redirect("/finanzas/compras");
+    }
+    const items = [];
+    for (let i = 0; i < ids.length; i++) {
+      const id = String(ids[i] || "");
+      const cantidad = Number(cantidades[i]);
+      const precioUnitario = Number(precios[i]);
+      if (!mongoose.isValidObjectId(id) || !Number.isFinite(cantidad) || cantidad <= 0 ||
+          !Number.isFinite(precioUnitario) || precioUnitario < 0) {
+        req.session.toast = { type: "error", message: "Cada material necesita una cantidad y un precio unitario válidos." };
+        return res.redirect("/finanzas/compras");
+      }
+      const insumo = await Insumo.findById(id).lean();
+      if (!insumo) {
+        req.session.toast = { type: "error", message: "Uno de los materiales ya no existe. Actualizá la página." };
+        return res.redirect("/finanzas/compras");
+      }
+      items.push({
+        insumoId: insumo._id,
+        nombre: insumo.nombre,
+        cantidad,
+        unidad: insumo.unidad,
+        precioUnitario,
+        subtotal: cantidad * precioUnitario
+      });
+    }
+    const materialesTotal = items.reduce((sum, item) => sum + item.subtotal, 0);
+    const total = materialesTotal + envio;
+    if (total > 1000000000) {
+      req.session.toast = { type: "error", message: "El total de la compra supera el límite permitido." };
+      return res.redirect("/finanzas/compras");
+    }
+    for (const item of items) {
+      item.envioAsignado = materialesTotal > 0 ? envio * item.subtotal / materialesTotal : envio / items.length;
+      item.costoTotal = item.subtotal + item.envioAsignado;
+      item.costoUnitarioPuesto = item.costoTotal / item.cantidad;
+    }
+    const counter = await Counter.findOneAndUpdate(
+      { _id: "compras" }, { $inc: { seq: 1 } },
+      { returnDocument: "after", upsert: true, setDefaultsOnInsert: false }
+    );
+    const compra = await Compra.create({
+      numero: counter.seq, fechaCompra, proveedor, items, materialesTotal, envio, total,
+      estado: "Pendiente", pagada, notas
+    });
+    req.session.toast = {
+      type: "success",
+      message: "Compra #" + String(compra.numero).padStart(5, "0") +
+        " registrada. " + (pagada ? "El pago quedó registrado." : "Quedó pendiente de pago.") +
+        " Cuando llegue, marcala como recibida para actualizar el inventario."
+    };
+    res.redirect("/finanzas/compras");
+  } catch (error) { next(error); }
+});
+
+router.post("/compras/:id/recibir", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Compra no encontrada.");
+    const compra = await Compra.findById(req.params.id);
+    if (!compra) return res.status(404).send("Compra no encontrada.");
+    if (compra.estado === "Recibida") {
+      req.session.toast = { type: "info", message: "Esta compra ya estaba marcada como recibida." };
+      return res.redirect("/finanzas/compras");
+    }
+    for (const item of compra.items) {
+      const insumo = await Insumo.findById(item.insumoId);
+      if (!insumo) {
+        req.session.toast = { type: "error", message: "No se encontró el insumo " + item.nombre + ". La compra no se marcó como recibida." };
+        return res.redirect("/finanzas/compras");
+      }
+      const stockAnterior = money(insumo.stockActual);
+      const valorAnterior = money(insumo.valorStock);
+      insumo.stockActual = stockAnterior + item.cantidad;
+      insumo.valorStock = valorAnterior + item.costoTotal;
+      insumo.costoPromedio = insumo.stockActual > 0 ? insumo.valorStock / insumo.stockActual : 0;
+      await insumo.save();
+    }
+    compra.estado = "Recibida";
+    compra.fechaRecepcion = new Date();
+    await compra.save();
+    req.session.toast = { type: "success", message: "Compra #" + String(compra.numero).padStart(5, "0") + " recibida. El stock y el costo promedio fueron actualizados." };
+    res.redirect("/finanzas/compras");
   } catch (error) { next(error); }
 });
 
