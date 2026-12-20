@@ -1974,3 +1974,7 @@ body.new-order-modal-open{overflow:hidden}
 .finance-stock-consumption span{display:grid;gap:4px}
 .finance-stock-consumption strong{color:#51445f;font-size:11px}
 .finance-stock-consumption small{color:#898294;font-size:9px;line-height:1.5}
+
+.finance-reorder-row{grid-template-columns:minmax(140px,1.4fr) repeat(3,minmax(105px,1fr)) auto}
+.finance-add-reorder{min-height:32px;margin:0;padding:0 9px;font-size:9px;white-space:nowrap}
+@media(max-width:900px){.finance-reorder-row{grid-template-columns:1fr 1fr}.finance-add-reorder{grid-column:2;justify-self:end}}
