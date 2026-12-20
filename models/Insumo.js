@@ -6,11 +6,6 @@ const insumoSchema = new mongoose.Schema({
   unidad: { type: String, required: true, trim: true, maxlength: 30 },
   anchoCm: { type: Number, min: 1, max: 1000, default: null },
   cantidad: { type: Number, required: true, min: 0.01, default: 1 },
-  // Inventario disponible y valuación promedio; cantidad/precioTotal siguen describiendo el paquete de compra habitual.
-  stockActual: { type: Number, min: 0, default: 0 },
-  stockMinimo: { type: Number, min: 0, default: 0 },
-  valorStock: { type: Number, min: 0, default: 0 },
-  costoPromedio: { type: Number, min: 0, default: 0 },
   precioTotal: { type: Number, required: true, min: 0, default: 0 },
   // Precio por unidad de medida; es el valor que utiliza el cotizador.
   precio: { type: Number, required: true, min: 0 },
