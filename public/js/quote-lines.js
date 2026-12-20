@@ -104,9 +104,23 @@
   function saveTemplates(templates) {
     localStorage.setItem(TEMPLATES_KEY, JSON.stringify(templates));
   }
-  function askTemplateName(message, initial = "") {
-    const value = window.prompt(message, initial);
-    return value === null ? null : value.trim().slice(0, 50);
+  function uniqueTemplateName(templates, baseName) {
+    let name = baseName;
+    let suffix = 2;
+    while (templateNameExists(templates, name)) {
+      name = baseName + " " + suffix++;
+    }
+    return name;
+  }
+  function openRenameModal(name) {
+    const modal = document.getElementById("cut-template-rename-modal");
+    const input = document.getElementById("cut-template-rename-input");
+    input.value = name;
+    modal.hidden = false;
+    requestAnimationFrame(() => { input.focus(); input.select(); });
+  }
+  function closeRenameModal() {
+    document.getElementById("cut-template-rename-modal").hidden = true;
   }
   function templateNameExists(templates, name, exceptIndex = -1) {
     return templates.some((item, index) => index !== exceptIndex && item.name.toLocaleLowerCase() === name.toLocaleLowerCase());
@@ -201,14 +215,30 @@
     document.getElementById("cut-template-status").textContent = 'Plantilla "' + templates[Number(index)].name + '" cargada.';
   });
 
+  document.getElementById("cut-template-select").addEventListener("change", event => {
+    const index = event.target.value;
+    selectedTemplateIndex = index;
+    if (index === "") return;
+    const templates = readTemplates();
+    if (!templates[Number(index)]) return;
+    applyData(templates[Number(index)].data);
+    refreshTemplateSelect(index);
+    document.getElementById("cut-template-status").textContent = 'Plantilla "' + templates[Number(index)].name + '" cargada.';
+  });
+
+  document.getElementById("cut-template-rename-input").addEventListener("keydown", event => {
+    if (event.key === "Enter") document.getElementById("confirm-template-rename").click();
+    if (event.key === "Escape") closeRenameModal();
+  });
+  document.getElementById("cut-template-rename-modal").addEventListener("click", event => {
+    if (event.target.closest("[data-template-rename-cancel]")) closeRenameModal();
+  });
+
   root.addEventListener("click", event => {
     const status = document.getElementById("cut-template-status");
     if (event.target.closest("#new-cut-template")) {
-      const name = askTemplateName("Nombre para la nueva plantilla:");
-      if (name === null) return;
-      if (!name) { status.textContent = "Escribí un nombre para la plantilla."; return; }
       const templates = readTemplates();
-      if (templateNameExists(templates, name)) { status.textContent = "Ya existe una plantilla con ese nombre."; return; }
+      const name = uniqueTemplateName(templates, "Nueva plantilla");
       templates.push({ name, data: currentData() });
       try {
         saveTemplates(templates);
@@ -222,10 +252,7 @@
       const index = Number(selectedTemplateIndex);
       if (!templates[index]) { status.textContent = "Seleccioná una plantilla para duplicar."; return; }
       const source = templates[index];
-      const name = askTemplateName("Nombre para la copia de la plantilla:", source.name + " - copia");
-      if (name === null) return;
-      if (!name) { status.textContent = "Escribí un nombre para la copia."; return; }
-      if (templateNameExists(templates, name)) { status.textContent = "Ya existe una plantilla con ese nombre."; return; }
+      const name = uniqueTemplateName(templates, source.name + " - copia");
       templates.push({ name, data: JSON.parse(JSON.stringify(source.data)) });
       try {
         saveTemplates(templates);
@@ -238,14 +265,22 @@
       const templates = readTemplates();
       const index = Number(selectedTemplateIndex);
       if (!templates[index]) { status.textContent = "Seleccioná una plantilla para renombrar."; return; }
-      const name = askTemplateName("Nuevo nombre para la plantilla:", templates[index].name);
-      if (name === null) return;
-      if (!name) { status.textContent = "El nombre no puede estar vacío."; return; }
-      if (templateNameExists(templates, name, index)) { status.textContent = "Ya existe una plantilla con ese nombre."; return; }
+      openRenameModal(templates[index].name);
+      return;
+    }
+    if (event.target.closest("#confirm-template-rename")) {
+      const templates = readTemplates();
+      const index = Number(selectedTemplateIndex);
+      const input = document.getElementById("cut-template-rename-input");
+      const name = input.value.trim().slice(0, 50);
+      if (!templates[index]) { closeRenameModal(); status.textContent = "Seleccioná una plantilla para renombrar."; return; }
+      if (!name) { status.textContent = "El nombre no puede estar vacío."; input.focus(); return; }
+      if (templateNameExists(templates, name, index)) { status.textContent = "Ya existe una plantilla con ese nombre."; input.focus(); input.select(); return; }
       templates[index].name = name;
       try {
         saveTemplates(templates);
         refreshTemplateSelect(index);
+        closeRenameModal();
         status.textContent = "Plantilla renombrada.";
       } catch { status.textContent = "No se pudo renombrar la plantilla."; }
       return;
