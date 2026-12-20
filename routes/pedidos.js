@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const Pedido = require("../models/Pedido");
 const Counter = require("../models/Counter");
 const Paquete = require("../models/Paquete");
+const Insumo = require("../models/Insumo");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -319,8 +320,24 @@ router.post("/:id/prioridad", async (req, res, next) => {
 router.post("/:id/eliminar", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
-    const pedido = await Pedido.findByIdAndDelete(req.params.id);
+    const pedido = await Pedido.findById(req.params.id);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
+    const consumos = (pedido.costeo?.items || []).filter(item => item.stockDescontado && item.insumoId);
+    const ids = [...new Set(consumos.map(item => String(item.insumoId)))];
+    const materiales = ids.length ? await Insumo.find({ _id: { $in: ids } }) : [];
+    const porId = new Map(materiales.map(insumo => [String(insumo._id), insumo]));
+    if (ids.some(id => !porId.has(id))) {
+      req.session.toast = { type: "error", message: "No se pudo restaurar el inventario porque falta un material vinculado. El pedido no se eliminó." };
+      return res.redirect("/pedidos");
+    }
+    for (const item of consumos) {
+      const insumo = porId.get(String(item.insumoId));
+      insumo.stockActual = Number(insumo.stockActual || 0) + Number(item.stockCantidad || 0);
+      insumo.valorStock = Number(insumo.valorStock || 0) + Number(item.stockValorDescontado || 0);
+      if (insumo.stockActual > 0) insumo.costoPromedio = insumo.valorStock / insumo.stockActual;
+    }
+    await Promise.all(materiales.map(insumo => insumo.save()));
+    await pedido.deleteOne();
     req.session.toast = {
       type: "success",
       message: `Pedido #${String(pedido.numero).padStart(5, "0")} eliminado correctamente.`
