@@ -1742,3 +1742,22 @@ body.new-order-modal-open{overflow:hidden}
   border-left:4px solid #aeb5bf!important;
 }
 .order-card-wrapper>.order-card.order-card-delivered:hover{background:#f1f2f4}
+
+
+/* Unificar el fondo de la columna de acciones con el de cada tarjeta */
+.order-card-wrapper>.order-card-quick-actions{
+  background:#fff!important;
+}
+.order-card-wrapper:has(>.order-card.order-card-delivered)>.order-card-quick-actions{
+  background:#f7f8fa!important;
+}
+.order-card-wrapper:hover>.order-card-quick-actions{
+  background:#f8f9fb!important;
+}
+.order-card-wrapper:has(>.order-card.order-card-delivered):hover>.order-card-quick-actions{
+  background:#f1f2f4!important;
+}
+.order-card-wrapper .order-priority-toggle,
+.order-card-wrapper .order-delete-button{
+  background:#fff!important;
+}
