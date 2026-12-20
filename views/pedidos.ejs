@@ -139,7 +139,7 @@
               <div class="order-card-finance">
                 <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.precio) %></strong>
                 <span class="payment-state <%= pedido.estadoPago === 'Abonado' ? 'payment-paid' : pedido.estadoPago === 'Seña' ? 'payment-partial' : 'payment-unpaid' %>"><%= pedido.estadoPago %></span>
-                <% if (pedido.estadoPago !== 'No abonado') { %>
+                <% if (pedido.estadoPago === 'Seña') { %>
                   <small>Abonado: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.montoAbonado) %></small>
                   <% if (pedido.saldoPendiente > 0) { %><small class="balance-due">Debe: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.saldoPendiente) %></small><% } %>
                 <% } %>
