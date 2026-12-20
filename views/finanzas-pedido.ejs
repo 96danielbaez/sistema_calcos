@@ -47,7 +47,7 @@
               <% if (!cotizaciones.length) { %><p class="finance-inline-help">Todavía no hay cotizaciones guardadas disponibles. Podés cargar los costos manualmente.</p><% } %>
             </div>
             <div class="finance-origin-panel" id="finance-manual-panel" <%= pedido.costeo?.origen === "cotizacion" ? "hidden" : "" %>>
-              <div class="finance-manual-heading"><div><h3>Materiales y otros conceptos</h3><p>Ingresá cantidad y precio unitario. El subtotal se calcula automáticamente.</p></div><button type="button" class="secondary-button" id="finance-add-item">＋ Agregar concepto</button></div>
+              <div class="finance-manual-heading"><div><h3>Materiales y otros conceptos</h3><p>Ingresá el consumo total de materiales de todo el pedido, no por unidad. El subtotal se calcula automáticamente.</p></div><button type="button" class="secondary-button" id="finance-add-item">＋ Agregar concepto</button></div>
               <datalist id="finance-material-options">
                 <% insumos.forEach(insumo => { %><option value="<%= insumo.nombre %>" data-price="<%= insumo.precio %>" data-unit="<%= insumo.unidad %>"></option><% }) %>
               </datalist>
