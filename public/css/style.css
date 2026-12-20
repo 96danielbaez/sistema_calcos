@@ -1883,3 +1883,7 @@ body.new-order-modal-open{overflow:hidden}
   .finance-costing-actions{flex-direction:column-reverse}
   .finance-costing-actions>*{width:100%;justify-content:center}
 }
+
+.cut-builder-footer-actions{display:flex;align-items:center;gap:12px}
+.cut-builder-footer-actions .primary-button{min-height:35px;margin:0;padding:0 13px;font-size:10px}
+@media(max-width:640px){.cut-builder-footer-actions{align-items:stretch;flex-direction:column;width:100%}.cut-builder-footer-actions>*{width:100%;justify-content:center}}
