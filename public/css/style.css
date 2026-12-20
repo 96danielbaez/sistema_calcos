@@ -178,7 +178,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .payment-state{font-size:10px;font-weight:800}
 .payment-paid{color:#287447}
 .payment-partial{color:#a45b08}
-.payment-unpaid{color:#6d3cc7}
+.payment-unpaid{color:#dc3545}
 .order-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:11px;flex-wrap:wrap}
 .order-card-actions form{margin:0}
 .quick-status-form select{max-width:118px;border:1px solid #e1e5ec;border-radius:7px;background:#fff;color:#596273;padding:7px 8px;font:inherit;font-size:10px}
