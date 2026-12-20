@@ -110,7 +110,6 @@ function datos(body) {
     anchoCm,
     precioTotal,
     precio: cantidad > 0 ? precioTotal / cantidad : NaN,
-    stockMinimo: body.stockMinimo === undefined || body.stockMinimo === "" ? 0 : Number(body.stockMinimo),
     proveedor: String(body.proveedor || "").trim(),
     notas: String(body.notas || "").trim(),
     urlProveedor: String(body.urlProveedor || "").trim()
@@ -124,7 +123,6 @@ function validar(d) {
   if (d.categoria === "VINILO" && (!Number.isInteger(d.anchoCm) || d.anchoCm < 1 || d.anchoCm > 1000)) return "Ingresá el ancho del vinilo en centímetros (por ejemplo, 51, 61 o 121).";
   if (!d.unidad || d.unidad.length > 30) return "Ingresá una unidad de medida válida.";
   if (!Number.isFinite(d.precioTotal) || d.precioTotal < 0 || !Number.isFinite(d.precio)) return "Ingresá un precio total válido.";
-  if (!Number.isFinite(d.stockMinimo) || d.stockMinimo < 0 || d.stockMinimo > 1000000) return "Ingresá un stock mínimo válido (cero o más).";
   if (d.proveedor.length > 120 || d.notas.length > 1000) return "Revisá la longitud de los campos.";
   if (d.urlProveedor.length > 500) return "La URL del proveedor es demasiado larga.";
   if (d.urlProveedor) {
