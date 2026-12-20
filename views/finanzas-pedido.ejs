@@ -35,6 +35,7 @@
               <label class="finance-origin-option"><input type="radio" name="origen" value="manual" <%= pedido.costeo?.origen !== "cotizacion" ? "checked" : "" %>><span><strong>Cargar manualmente</strong><small>Ingresá los materiales y costos de este pedido.</small></span></label>
             </div>
             <div class="finance-origin-panel" id="finance-quote-panel" <%= pedido.costeo?.origen === "cotizacion" ? "" : "hidden" %>>
+              <label class="finance-field"><span>Cantidad de unidades a producir</span><input name="cantidadUnidades" type="number" min="1" max="1000000" step="1" value="<%= pedido.costeo?.cantidadUnidades || 1 %>" required><small class="finance-inline-help">La cotización guardada representa el costo de una unidad. El sistema multiplicará materiales y mano de obra por esta cantidad.</small></label>
               <label class="finance-field"><span>Cotización guardada</span>
                 <select name="cotizacionId" id="finance-quote-select">
                   <option value="">Seleccionar cotización...</option>
