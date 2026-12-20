@@ -37,10 +37,11 @@ router.get("/", async (req, res, next) => {
     const [year, month] = periodo.split("-").map(Number);
     const desde = new Date(Date.UTC(year, month - 1, 1));
     const hasta = new Date(Date.UTC(year, month, 1));
-    const [pedidos, insumos, comprasPagadas, pedidosActivos] = await Promise.all([
+    const [pedidos, insumos, comprasPagadas, comprasPendientesPago, pedidosActivos] = await Promise.all([
       Pedido.find({ fechaPedido: { $gte: desde, $lt: hasta } }).sort({ fechaPedido: -1, numero: -1 }).lean(),
       Insumo.find().lean(),
       Compra.find({ fechaCompra: { $gte: desde, $lt: hasta }, pagada: true }).lean(),
+      Compra.find({ fechaCompra: { $gte: desde, $lt: hasta }, pagada: false }).lean(),
       Pedido.find({ estado: { $ne: "Cancelado" } }).select("costeo").lean()
     ]);
     const demandaInventario = new Map();
@@ -68,6 +69,7 @@ router.get("/", async (req, res, next) => {
       pedidosCosteados: conCosteo.length,
       pedidosSinCostear: activos.length - conCosteo.length,
       compras: sumar(comprasPagadas, compra => money(compra.total)),
+      comprasPendientesPago: sumar(comprasPendientesPago, compra => money(compra.total)),
       valorInventario: sumar(insumos, insumo => money(insumo.valorStock)),
       materialesBajos: insumos.filter(insumo => {
         const proyectado = money(insumo.stockActual) - (demandaInventario.get(String(insumo._id)) || 0);
