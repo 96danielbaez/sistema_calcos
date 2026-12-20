@@ -169,7 +169,7 @@ router.post("/pedidos/:id", async (req, res, next) => {
     }
 
     pedido.costeo = costeo;
-    await Promise.all([pedido.save(), ...materialesInventario.map(insumo => insumo.save())]);
+    await pedido.save();
     req.session.toast = { type: "success", message: "Costos del pedido #" + String(pedido.numero).padStart(5, "0") + " guardados." };
     res.redirect("/finanzas");
   } catch (error) { next(error); }
