@@ -40,8 +40,15 @@ router.get("/", async (req, res, next) => {
     const [pedidos, insumos, comprasPagadas] = await Promise.all([
       Pedido.find({ fechaPedido: { $gte: desde, $lt: hasta } }).sort({ fechaPedido: -1, numero: -1 }).lean(),
       Insumo.find().lean(),
-      Compra.find({ fechaCompra: { $gte: desde, $lt: hasta }, pagada: true }).lean()
+      Compra.find({ fechaCompra: { $gte: desde, $lt: hasta }, pagada: true }).lean(),
+      Pedido.find({ estado: { $nin: ["Entregado", "Cancelado"] } }).select("costeo").lean()
     ]);
+    const demandaInventario = new Map();
+    pedidosActivos.forEach(pedido => (pedido.costeo?.items || []).forEach(item => {
+      if (!item.insumoId || item.stockDescontado || money(item.stockCantidadPrevista) <= 0) return;
+      const id = String(item.insumoId);
+      demandaInventario.set(id, (demandaInventario.get(id) || 0) + money(item.stockCantidadPrevista));
+    }));
     const activos = pedidos.filter(p => p.estado !== "Cancelado");
     const conCosteo = activos.filter(p => p.costeo && p.costeo.actualizadoEn);
     const ventas = sumar(activos, p => money(p.precio));
@@ -62,7 +69,10 @@ router.get("/", async (req, res, next) => {
       pedidosSinCostear: activos.length - conCosteo.length,
       compras: sumar(comprasPagadas, compra => money(compra.total)),
       valorInventario: sumar(insumos, insumo => money(insumo.valorStock)),
-      materialesBajos: insumos.filter(insumo => money(insumo.stockMinimo) > 0 && money(insumo.stockActual) <= money(insumo.stockMinimo)).length
+      materialesBajos: insumos.filter(insumo => {
+        const proyectado = money(insumo.stockActual) - (demandaInventario.get(String(insumo._id)) || 0);
+        return (money(insumo.stockMinimo) > 0 || (demandaInventario.get(String(insumo._id)) || 0) > 0) && proyectado <= money(insumo.stockMinimo);
+      }).length
     };
     res.render("finanzas", { pedidos, resumen, periodo, currency });
   } catch (error) { next(error); }
@@ -88,7 +98,7 @@ router.get("/compras", async (req, res, next) => {
       const stockActual = money(insumo.stockActual);
       const stockMinimo = money(insumo.stockMinimo);
       const stockProyectado = stockActual - demandaPendiente;
-      const objetivo = Math.max(stockMinimo, demandaPendiente);
+      const objetivo = demandaPendiente + stockMinimo;
       return { ...insumo, demandaPendiente, stockProyectado, sugeridoCompra: Math.max(0, objetivo - stockActual) };
     });
     const stockBajo = insumosPlanificados.filter(insumo =>
