@@ -159,12 +159,16 @@
       const templates = readTemplates();
       if (!templates[index]) return;
       const removed = templates[index].name;
-      templates.splice(index, 1);
-      try {
-        localStorage.setItem(TEMPLATES_KEY, JSON.stringify(templates));
-        refreshTemplateSelect();
-        status.textContent = 'Plantilla "' + removed + '" eliminada.';
-      } catch { status.textContent = "No se pudo actualizar la lista de plantillas."; }
+      window.showDeleteConfirm('¿Querés eliminar la plantilla "' + removed + '"? Esta acción no se puede deshacer.', () => {
+        const latestTemplates = readTemplates();
+        if (!latestTemplates[index]) return;
+        latestTemplates.splice(index, 1);
+        try {
+          localStorage.setItem(TEMPLATES_KEY, JSON.stringify(latestTemplates));
+          refreshTemplateSelect();
+          status.textContent = 'Plantilla "' + removed + '" eliminada.';
+        } catch { status.textContent = "No se pudo actualizar la lista de plantillas."; }
+      });
       return;
     }
     const add = event.target.closest("[data-add-row]");
