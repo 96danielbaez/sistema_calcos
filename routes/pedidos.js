@@ -266,6 +266,7 @@ router.post("/:id/editar", async (req, res, next) => {
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
 
     const datos = datosFormulario(req.body);
+    datos.paqueteNombre = pedido.paqueteNombre || "";
     const errorValidacion = validar(datos);
     if (errorValidacion) {
       return res.status(400).render("pedido-form", {
