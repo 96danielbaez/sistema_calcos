@@ -44,14 +44,12 @@
       </section>
       <section class="cut-price-panel">
         <div class="cut-price-heading"><div><p class="eyebrow">PRECIO DE VENTA</p><h2>Precios por cantidad</h2></div></div>
-        <div class="cut-price-controls">
-          <div class="field-group"><label for="cut-profit">Ganancia (%)</label><input id="cut-profit" type="number" min="0" step="any" placeholder="Ej. 100"></div>
-          <p>El porcentaje se aplica sobre el costo unitario de V + T + M.O.</p>
+        <div class="cut-price-table-wrap">
+          <div class="cut-price-table-head"><span>GANANCIA (%)</span><span>CANTIDAD</span><span>PRECIO FINAL</span><span>ACCIONES</span></div>
+          <div class="cut-price-rows" id="cut-price-rows"></div>
+          <button type="button" class="cut-price-add" id="add-cut-price-row">＋ Agregar cantidad</button>
         </div>
-        <div class="cut-price-results">
-          <div class="cut-price-result"><span>PRECIO FINAL · 50 UNIDADES</span><strong id="cut-price-50">$ 0,00</strong></div>
-          <div class="cut-price-result cut-price-result-featured"><span>PRECIO FINAL · 100 UNIDADES</span><strong id="cut-price-100">$ 0,00</strong></div>
-        </div>
+        <p class="cut-price-help">El precio se calcula automáticamente según el costo unitario de V + T + M.O., la ganancia y la cantidad indicada.</p>
       </section>
     </div>
     <section class="cut-cost-panel">
