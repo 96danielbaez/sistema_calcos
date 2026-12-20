@@ -76,7 +76,7 @@
           <% pedidos.forEach((pedido) => { %>
             <div class="order-card-wrapper">
             <% const fechaCalendario = pedido.entregaEstimada; %>
-            <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %> <%= pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-high-priority' : '' %> <%= pedido.estado === 'Entregado' ? 'order-card-delivered' : '' %>"
+            <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %> <%= pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-high-priority' : '' %> <%= ['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-finished' : pedido.estado === 'Terminado' ? 'order-card-ready' : pedido.estado === 'En curso' ? 'order-card-production' : 'order-card-pending' %> <%= pedido.estado === 'Entregado' ? 'order-card-delivered' : '' %>"
               data-status="<%= pedido.estado %>"
               data-payment="<%= pedido.estadoPago %>"
               data-priority="<%= pedido.prioridadCalculada %>"
