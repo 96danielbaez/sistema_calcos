@@ -38,8 +38,8 @@
             <div class="finance-empty-inline"><strong>Todo en orden por ahora.</strong><span>Configurá un stock mínimo desde Insumos y materiales para recibir alertas de reposición.</span></div>
           <% } else { %>
             <div class="finance-reorder-list">
-              <% stockBajo.forEach(insumo => { const falta = Math.max(0, Number(insumo.stockMinimo||0)-Number(insumo.stockActual||0)); %>
-                <div class="finance-reorder-row"><div><strong><%= insumo.nombre %></strong><small><%= insumo.proveedor || "Sin proveedor habitual" %></small></div><div><span>Disponible</span><strong><%= Number(insumo.stockActual||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div><div><span>Stock mínimo</span><strong><%= Number(insumo.stockMinimo||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div><div class="finance-reorder-amount"><span>Para llegar al mínimo</span><strong><%= falta.toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div></div>
+              <% stockBajo.forEach(insumo => { %>
+                <div class="finance-reorder-row"><div><strong><%= insumo.nombre %></strong><small><%= insumo.proveedor || "Sin proveedor habitual" %></small></div><div><span>Stock físico</span><strong><%= Number(insumo.stockActual||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div><div><span>Reservado para pedidos</span><strong><%= Number(insumo.demandaPendiente||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div><div class="finance-reorder-amount"><span>Comprar para cubrir demanda y mínimo</span><strong><%= Number(insumo.sugeridoCompra||0).toLocaleString("es-AR") %> <%= insumo.unidad %></strong></div></div>
               <% }) %>
             </div>
           <% } %>
