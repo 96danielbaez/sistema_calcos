@@ -1529,11 +1529,11 @@ body.new-order-modal-open{overflow:hidden}
 
 /* Afinar separación de acciones y continuidad del fondo de prioridad alta */
 .order-card-wrapper{
-  grid-template-columns:minmax(0,1fr) 46px;
+  grid-template-columns:minmax(0,1fr) 56px;
 }
 .order-card-quick-actions{
-  min-width:46px;
-  padding:10px 8px 10px 0;
+  min-width:56px;
+  padding:10px 14px 10px 0;
 }
 .order-card-wrapper:has(>.order-card-high-priority)>.order-card-quick-actions{
   background:#fff6f6;
@@ -1561,6 +1561,6 @@ body.new-order-modal-open{overflow:hidden}
   background:#f3eefe;
 }
 @media(max-width:760px){
-  .order-card-wrapper{grid-template-columns:minmax(0,1fr) 46px}
-  .order-card-quick-actions{min-width:46px;padding-right:8px}
+  .order-card-wrapper{grid-template-columns:minmax(0,1fr) 56px}
+  .order-card-quick-actions{min-width:56px;padding-right:14px}
 }
