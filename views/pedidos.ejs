@@ -112,6 +112,12 @@
               <div class="order-card-main">
                 <div class="order-card-heading">
                   <div class="order-card-identity">
+                    <div class="order-card-badges">
+                      <% if (pedido.prioridadCalculada === 'Alta') { %>
+                        <span class="priority-badge priority-alta">Alta</span>
+                      <% } %>
+                      <span class="order-status status-<%= pedido.estado.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estado %></span>
+                    </div>
                     <div class="order-client">
                       <span class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
                       <h3><%= pedido.nombre %></h3>
@@ -121,12 +127,6 @@
                       <% if (pedido.instagram) { %><span><strong>Instagram</strong> <%= pedido.instagram %></span><% } %>
                       <% if (pedido.correo) { %><span><strong>Correo</strong> <%= pedido.correo %></span><% } %>
                     </div>
-                  </div>
-                  <div class="order-card-badges">
-                    <% if (pedido.prioridadCalculada === 'Alta') { %>
-                      <span class="priority-badge priority-alta">Alta</span>
-                    <% } %>
-                    <span class="order-status status-<%= pedido.estado.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estado %></span>
                   </div>
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
