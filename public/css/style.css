@@ -1419,3 +1419,10 @@ body.new-order-modal-open{overflow:hidden}
   .new-order-form-footer>div button{flex:1}
 }
 @media(prefers-reduced-motion:reduce){.new-order-dialog{animation:none}}
+
+
+/* Modal de edición de pedidos: comparte el diseño compacto del alta */
+.edit-order-dialog{max-width:760px;max-height:calc(100vh - 32px);overflow-y:auto}
+.edit-order-dialog .new-order-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.edit-order-dialog .new-order-field-wide{grid-column:1/-1}
+@media(max-width:640px){.edit-order-dialog .new-order-form-grid{grid-template-columns:1fr}.edit-order-dialog .new-order-field-wide{grid-column:auto}}
