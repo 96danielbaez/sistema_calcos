@@ -98,7 +98,6 @@ router.post("/pedidos/:id", async (req, res, next) => {
         return res.redirect("/finanzas/pedidos/" + pedido._id);
       }
       const items = (cotizacion.items || []).map(item => ({
-        insumoId: item.insumoId || null,
         nombre: item.nombre,
         cantidad: money(item.cantidad) * cantidadUnidades,
         unidad: item.unidad || "",
