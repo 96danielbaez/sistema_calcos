@@ -43,7 +43,7 @@
     if (!button) return;
     const row = button.closest(".finance-manual-item");
     if (items.children.length > 1) row.remove();
-    else row.querySelectorAll("input").forEach(input => { input.value = ""; });
+    else row.querySelectorAll("input, select").forEach(input => { input.value = ""; });
   });
 
   items?.addEventListener("change", event => {
