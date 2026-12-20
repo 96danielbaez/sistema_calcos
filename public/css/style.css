@@ -1004,3 +1004,151 @@ body[data-theme=dark] .form-footer{border-color:#393342}
 body[data-theme=dark] .cut-saved-indicator{color:#aaa2b5}
 body[data-theme=dark] .cut-saved-indicator[data-state=error]{color:#ff929c}
 @media(max-width:760px){.theme-toggle{min-height:34px;padding:7px 9px;font-size:10px}.topbar-right{flex-wrap:wrap;justify-content:flex-end;gap:8px}}
+
+/* Correcciones del modo nocturno: calendario, resumen diario, filtros y barras */
+html{background:#f5f6fa}
+body[data-theme=dark] html,
+html:has(body[data-theme=dark]){
+  background:#17151d;
+  scrollbar-color:#51495e #211e29;
+}
+body[data-theme=dark]{
+  background:#17151d;
+  color-scheme:dark;
+  scrollbar-color:#51495e #211e29;
+}
+body[data-theme=dark]::-webkit-scrollbar,
+body[data-theme=dark] *::-webkit-scrollbar{width:10px;height:10px}
+body[data-theme=dark]::-webkit-scrollbar-track,
+body[data-theme=dark] *::-webkit-scrollbar-track{background:#211e29}
+body[data-theme=dark]::-webkit-scrollbar-thumb,
+body[data-theme=dark] *::-webkit-scrollbar-thumb{background:#51495e;border:2px solid #211e29;border-radius:10px}
+body[data-theme=dark]::-webkit-scrollbar-thumb:hover,
+body[data-theme=dark] *::-webkit-scrollbar-thumb:hover{background:#706480}
+
+body[data-theme=dark] .delivery-calendar-panel,
+body[data-theme=dark] .today-summary{
+  background:#211e29!important;
+  border-color:#393342!important;
+  color:#e8e5ef;
+}
+body[data-theme=dark] .delivery-calendar-heading h2,
+body[data-theme=dark] .delivery-calendar-nav strong,
+body[data-theme=dark] .calendar-day-orders h3,
+body[data-theme=dark] .calendar-order-title,
+body[data-theme=dark] .today-summary-heading h2{
+  color:#eeeaf5;
+}
+body[data-theme=dark] .delivery-calendar-heading p,
+body[data-theme=dark] .today-summary-heading p,
+body[data-theme=dark] .today-summary-group h3,
+body[data-theme=dark] .calendar-weekday,
+body[data-theme=dark] .calendar-legend,
+body[data-theme=dark] .calendar-order-meta,
+body[data-theme=dark] .calendar-empty{
+  color:#aaa2b5;
+}
+body[data-theme=dark] .calendar-icon,
+body[data-theme=dark] .today-summary-icon{
+  background:#352a46;
+  color:#d8bfff;
+}
+body[data-theme=dark] .delivery-calendar-nav button,
+body[data-theme=dark] .calendar-order-modal-close{
+  background:#292532;
+  border-color:#41394d;
+  color:#d8bfff;
+}
+body[data-theme=dark] .delivery-calendar-nav button:hover,
+body[data-theme=dark] .calendar-order-modal-close:hover{
+  background:#382d49;
+}
+body[data-theme=dark] .calendar-day{
+  background:#292532;
+  color:#d8d1e2;
+}
+body[data-theme=dark] .calendar-day:hover{
+  background:#382d49;
+  border-color:#72549a;
+}
+body[data-theme=dark] .calendar-day.is-today{
+  color:#d8bfff;
+  border-color:#72549a;
+}
+body[data-theme=dark] .calendar-day.is-selected{
+  background:#7046a7;
+  border-color:#8d68bd;
+  color:#fff;
+}
+body[data-theme=dark] .calendar-legend,
+body[data-theme=dark] .today-summary-payment{
+  border-color:#393342;
+}
+body[data-theme=dark] .today-summary-item{
+  background:#292532;
+  border-color:#41394d;
+}
+body[data-theme=dark] .today-summary-item span{
+  color:#c4bdce;
+}
+body[data-theme=dark] .today-summary-item strong,
+body[data-theme=dark] .today-summary-delivered span,
+body[data-theme=dark] .today-summary-delivered strong{
+  color:#d8bfff;
+}
+body[data-theme=dark] .today-summary-delivered{
+  background:#352a46;
+  border-color:#514064;
+}
+body[data-theme=dark] .calendar-order-item{
+  border-color:#393342;
+}
+body[data-theme=dark] .calendar-order-item:hover{
+  background:#292532;
+}
+body[data-theme=dark] .calendar-order-dialog{
+  background:#211e29;
+  border-color:#393342;
+  color:#e8e5ef;
+}
+body[data-theme=dark] .calendar-order-dialog-heading{
+  border-color:#393342;
+}
+body[data-theme=dark] .calendar-order-dialog-heading h2{
+  color:#eeeaf5;
+}
+body[data-theme=dark] .calendar-order-detail{
+  border-color:#393342;
+}
+body[data-theme=dark] .calendar-order-detail-label{
+  color:#aaa2b5;
+}
+body[data-theme=dark] .calendar-order-detail strong{
+  color:#e8e5ef;
+}
+
+/* Los desplegables nativos deben acompañar el tema oscuro, también al abrir opciones */
+body[data-theme=dark] select,
+body[data-theme=dark] .insumos-filters select,
+body[data-theme=dark] .paquetes-toolbar select{
+  color-scheme:dark;
+  background-color:#191720!important;
+  border-color:#413a4b!important;
+  color:#e8e5ef!important;
+}
+body[data-theme=dark] select option,
+body[data-theme=dark] select optgroup{
+  background:#211e29;
+  color:#e8e5ef;
+}
+body[data-theme=dark] .insumos-filters select:focus{
+  border-color:#72549a!important;
+  box-shadow:0 0 0 2px #8d68bd24;
+}
+body[data-theme=dark] .insumos-filter-caption{
+  color:#aaa2b5;
+}
+body[data-theme=dark] .insumos-filters{
+  border-color:#393342;
+}
+
