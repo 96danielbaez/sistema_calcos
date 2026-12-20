@@ -13,11 +13,12 @@
   } catch {}
 
   function applyTheme() {
+    document.documentElement.dataset.theme = theme;
     body.dataset.theme = theme;
     button.textContent = theme === "dark" ? "☀ Modo claro" : "☾ Modo nocturno";
     button.title = theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo nocturno";
     button.setAttribute("aria-pressed", String(theme === "dark"));
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#17151d" : "#f5f6fa");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#171b25" : "#f5f6fa");
   }
 
   button.addEventListener("click", () => {
