@@ -376,7 +376,7 @@ router.post("/pedidos/:id", async (req, res, next) => {
         req.session.toast = { type: "error", message: "Stock insuficiente de " + insumo.nombre + ". Disponible: " + estado.cantidad.toFixed(3) + " " + insumo.unidad + "; necesario: " + cantidadStock.toFixed(3) + " " + insumo.unidad + "." };
         return res.redirect("/finanzas/pedidos/" + pedido._id);
       }
-      const costoPromedio = estado.cantidad > 0 ? estado.valor / estado.cantidad : money(insumo.costoPromedio || insumo.precio);
+      const costoPromedio = estado.cantidad > 0 && estado.valor > 0 ? estado.valor / estado.cantidad : money(insumo.costoPromedio || insumo.precio);
       const costoConsumido = cantidadStock * costoPromedio;
       item.nombre = item.nombre || insumo.nombre;
       item.stockDescontado = descontarStock;
