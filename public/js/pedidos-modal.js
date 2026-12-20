@@ -8,6 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const depositField = document.getElementById("quick-order-deposit-field");
   const depositInput = document.getElementById("quick-order-deposit");
   const priceInput = form.querySelector('[name="precio"]');
+  const packageSelect = document.getElementById("quick-order-package");
+  const packageClear = document.getElementById("quick-order-package-clear");
+  const descriptionInput = document.getElementById("quick-order-description");
   let previousFocus = null;
 
   function updateDepositField() {
@@ -20,6 +23,30 @@ document.addEventListener("DOMContentLoaded", () => {
       depositInput.value = "";
     }
   }
+
+  function updatePackageSelection() {
+    const option = packageSelect.selectedOptions[0];
+    const selected = Boolean(packageSelect.value);
+    packageClear.hidden = !selected;
+    if (selected) {
+      priceInput.value = option.dataset.price || "";
+      priceInput.dataset.packageSelected = "true";
+    } else {
+      priceInput.dataset.packageSelected = "false";
+    }
+  }
+
+  packageSelect.addEventListener("change", updatePackageSelection);
+  packageClear.addEventListener("click", () => {
+    packageSelect.value = "";
+    updatePackageSelection();
+  });
+  priceInput.addEventListener("input", () => {
+    if (packageSelect.value) {
+      packageSelect.value = "";
+      updatePackageSelection();
+    }
+  });
 
   function openModal() {
     previousFocus = document.activeElement;
@@ -52,6 +79,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   form.addEventListener("submit", (event) => {
+    const hasPackage = Boolean(packageSelect.value);
+    const hasDescription = Boolean(descriptionInput.value.trim());
+    descriptionInput.setCustomValidity(hasPackage || hasDescription ? "" : "Elegí un paquete o servicio o completá el detalle del trabajo.");
+    if (!hasPackage && !hasDescription) {
+      event.preventDefault();
+      descriptionInput.reportValidity();
+      return;
+    }
     if (!form.reportValidity()) {
       event.preventDefault();
       return;
@@ -69,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   updateDepositField();
+  updatePackageSelection();
 
   const editModal = document.getElementById("edit-order-modal");
   const editForm = document.getElementById("edit-order-quick-form");
