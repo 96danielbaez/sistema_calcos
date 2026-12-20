@@ -27,6 +27,11 @@
           <article class="finance-summary-card finance-pending"><span>POR REPONER</span><strong><%= stockBajo.length %></strong><small>Alcanzaron su stock mínimo</small></article>
         </section>
 
+        <section class="finance-weekly-plan">
+          <div><span class="eyebrow">RUTINA DE ABASTECIMIENTO</span><h2>Compra semanal · Miércoles</h2><p>Juntá los pedidos y necesidades de materiales hasta el martes. El miércoles consolidás la compra por proveedor y pagás un solo envío por cada proveedor.</p></div>
+          <div class="finance-weekly-plan-side"><strong>Envíos habituales</strong><span>$5.000 · $8.000 · $10.000</span><small>La plataforma reparte cada envío entre los materiales de esa compra según su valor.</small></div>
+          <div class="finance-weekly-plan-foot">Con demoras estimadas de 1 a 3 días, las compras recibidas se incorporan al stock cuando confirmes su llegada. Si un pedido necesita un material que no tenés, el inventario lo marcará como faltante.</div>
+        </section>
         <section class="orders-panel finance-buying-panel">
           <div class="orders-panel-heading"><div><h2>Plan de reposición</h2><p>El sistema marca los materiales que llegaron al mínimo configurado.</p></div></div>
           <% if (!stockBajo.length) { %>
@@ -47,7 +52,7 @@
             <div class="finance-purchase-head">
               <label class="finance-field"><span>Proveedor</span><select name="proveedor" required><option value="">Seleccionar proveedor...</option><% proveedores.forEach(p=>{ %><option value="<%= p.nombre %>"><%= p.nombre %></option><% }) %><% [...new Set(insumos.map(i=>i.proveedor).filter(Boolean))].filter(n=>!proveedores.some(p=>p.nombre===n)).forEach(n=>{ %><option value="<%= n %>"><%= n %></option><% }) %></select></label>
               <label class="finance-field"><span>Fecha de compra</span><input type="date" name="fechaCompra" value="<%= new Date().toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}) %>" required></label>
-              <label class="finance-field"><span>Envío (ARS)</span><input name="envio" type="number" min="0" step="0.01" value="8000" required></label>
+              <label class="finance-field"><span>Envío (ARS)</span><input name="envio" type="number" min="0" step="0.01" list="finance-shipping-options" value="8000" required><datalist id="finance-shipping-options"><option value="5000"><option value="8000"><option value="10000"></datalist></label>
             </div>
             <div class="finance-purchase-items-heading"><div><h3>Materiales comprados</h3><p>El precio unitario puede cambiar respecto al precio habitual del catálogo.</p></div><button type="button" class="secondary-button" id="finance-purchase-add">＋ Agregar material</button></div>
             <datalist id="finance-purchase-materials"><% insumos.forEach(i=>{ %><option value="<%= i.nombre %>"></option><% }) %></datalist>
