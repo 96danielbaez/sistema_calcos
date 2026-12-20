@@ -220,6 +220,7 @@
     renderRows("vinyl", [{}]);
     renderRows("transfer", [{}]);
     document.getElementById("cut-labor").value = "";
+    document.getElementById("cut-profit").value = "";
     calculate();
   });
   restore();
