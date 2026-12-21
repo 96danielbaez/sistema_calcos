@@ -64,7 +64,7 @@
   <div class="insumos-link-issues" id="insumos-link-issues">
     <h3>Revisar estos enlaces</h3>
     <% const enlacesConProblemas = enlacesMonitoreados.filter(i => ["no_encontrado", "no_verificable", "sin_comprobar"].includes(i.estadoEnlace || "sin_comprobar")); %>
-    <% if (!enlacesConProblemas.length) { %><p class="insumos-link-empty">No hay enlaces con problemas.</p><% } else { %>
+    <% if (!enlacesMonitoreados.length) { %><p class="insumos-link-empty">Todavía no hay enlaces de productos guardados.</p><% } else if (!enlacesConProblemas.length) { %><p class="insumos-link-empty">No hay enlaces con problemas.</p><% } else { %>
       <% enlacesConProblemas.slice(0, 8).forEach(i => { %>
         <article class="insumos-link-issue" data-issue-id="<%= i._id %>">
           <div><strong><%= i.nombre %></strong><span><%= i.proveedor || 'Sin proveedor' %></span></div>
@@ -86,6 +86,5 @@
 <script src="/js/insumos-filters.js" defer></script>
 <script src="/js/insumos-favorites.js" defer></script>
 <script src="/js/insumos-organize.js" defer></script>
-<script src="/js/insumos-link-check.js" defer></script>
-
-<script src="/js/toast.js" defer></script></body></html>
+<script src="/js/toast.js" defer></script>
+<script src="/js/insumos-link-check.js" defer></script></body></html>
