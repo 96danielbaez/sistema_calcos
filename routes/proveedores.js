@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const Proveedor = require("../models/Proveedor");
 const Insumo = require("../models/Insumo");
 const requireAuth = require("../middleware/requireAuth");
+const { extraerProducto } = require("../services/extractorProductos");
 
 const router = express.Router();
 router.use(requireAuth);
@@ -65,6 +66,27 @@ router.post("/", async (req, res, next) => {
       return res.redirect("/proveedores");
     }
     next(error);
+  }
+});
+
+
+router.post("/analizar", async (req, res) => {
+  try {
+    const nombre = String(req.body.nombre || "").trim().replace(/\\s+/g, " ");
+    if (!nombre || nombre.length > 120) return res.status(400).json({ ok: false, error: "Ingresá un nombre de proveedor válido." });
+    const producto = await extraerProducto(req.body.urlEjemplo);
+    const existente = await Proveedor.findOne({ sitioWeb: producto.sitioWeb }).lean();
+    if (existente) return res.status(409).json({ ok: false, error: "Ese dominio ya está registrado como " + existente.nombre + "." });
+    const proveedor = await Proveedor.create({
+      nombre, sitioWeb: producto.sitioWeb, dominio: producto.dominio,
+      extractor: "automatico", metodoExtraccion: producto.metodo,
+      urlEjemplo: producto.urlEjemplo, notas: ""
+    });
+    return res.json({ ok: true, proveedor: { nombre: proveedor.nombre, dominio: proveedor.dominio, metodo: proveedor.metodoExtraccion },
+      producto: { nombre: producto.nombre, precio: producto.precio, moneda: producto.moneda } });
+  } catch (error) {
+    if (error.code === 11000) return res.status(409).json({ ok: false, error: "Ese proveedor ya está registrado." });
+    return res.status(422).json({ ok: false, error: error.message || "No se pudo analizar la tienda." });
   }
 });
 
