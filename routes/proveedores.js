@@ -72,7 +72,7 @@ router.post("/", async (req, res, next) => {
 
 router.post("/analizar", async (req, res) => {
   try {
-    const nombre = String(req.body.nombre || "").trim().replace(/\\s+/g, " ");
+    const nombre = String(req.body.nombre || "").trim().replace(/\s+/g, " ");
     if (!nombre || nombre.length > 120) return res.status(400).json({ ok: false, error: "Ingresá un nombre de proveedor válido." });
     const producto = await extraerProducto(req.body.urlEjemplo);
     const dominio = producto.dominio.replace(/^www[.]/, "");
