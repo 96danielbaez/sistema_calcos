@@ -71,7 +71,7 @@ router.post("/:id/eliminar", async (req, res, next) => {
       req.session.toast = { type: "error", message: "La cotización ya no existe o fue eliminada." };
       return res.redirect("/cotizar");
     }
-    req.session.toast = { type: "success", message: "Cotización #" + String(cotizacion.numero).padStart(5, "0") + " eliminada correctamente." };
+    req.session.toast = { type: "error", message: "Cotización #" + String(cotizacion.numero).padStart(5, "0") + " eliminada correctamente." };
     return res.redirect("/cotizar");
   } catch (e) { next(e); }
 });
