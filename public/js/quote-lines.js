@@ -241,51 +241,6 @@
   });
 
   root.addEventListener("click", event => {
-    const saveQuotation = event.target.closest("#save-cut-quotation");
-    if (saveQuotation) {
-      const rows = [];
-      let invalid = false;
-      ["vinyl", "transfer"].forEach(type => {
-        const container = document.getElementById(type === "vinyl" ? "vinyl-rows" : "transfer-rows");
-        container.querySelectorAll(".cut-material-row").forEach(row => {
-          const materialId = row.querySelector(".cut-row-material").value;
-          const width = row.querySelector(".cut-row-width").value;
-          const height = row.querySelector(".cut-row-height").value;
-          if (!materialId && !width && !height) return;
-          if (!materialId || !(numeric(width) > 0) || !(numeric(height) > 0)) {
-            invalid = true;
-            return;
-          }
-          rows.push({ type, materialId, width, height });
-        });
-      });
-      if (invalid || !rows.length) {
-        status.textContent = "Completá el material, ancho y alto de cada fila antes de guardar.";
-        return;
-      }
-      const csrf = document.getElementById("cut-csrf-token")?.value || "";
-      const form = document.createElement("form");
-      form.method = "POST";
-      form.action = "/cotizar/guardar-calculo";
-      const fields = {
-        _csrf: csrf,
-        items: JSON.stringify(rows),
-        manoObraPct: document.getElementById("cut-labor").value || "0"
-      };
-      Object.entries(fields).forEach(([name, value]) => {
-        const input = document.createElement("input");
-        input.type = "hidden";
-        input.name = name;
-        input.value = value;
-        form.appendChild(input);
-      });
-      document.body.appendChild(form);
-      saveQuotation.disabled = true;
-      saveQuotation.textContent = "Guardando...";
-      status.textContent = "Guardando cálculo para poder vincularlo a un pedido...";
-      form.submit();
-      return;
-    }
     if (event.target.closest("#new-cut-template")) {
       const templates = readTemplates();
       const name = uniqueTemplateName(templates, "Nueva plantilla");

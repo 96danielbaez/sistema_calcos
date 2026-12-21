@@ -32,23 +32,6 @@ const pedidoSchema = new mongoose.Schema({
   },
   precio: { type: Number, required: true, min: 0 },
   montoAbonado: { type: Number, default: 0, min: 0 },
-  costeo: {
-    origen: { type: String, enum: ["cotizacion", "manual"], default: "manual" },
-    cotizacionId: { type: mongoose.Schema.Types.ObjectId, ref: "Cotizacion", default: null },
-    cotizacionNumero: { type: Number, default: null },
-    cantidadUnidades: { type: Number, min: 1, default: 1 },
-    items: [{
-      nombre: { type: String, trim: true, maxlength: 160, default: "" },
-      cantidad: { type: Number, min: 0, default: 0 },
-      unidad: { type: String, trim: true, maxlength: 30, default: "" },
-      precioUnitario: { type: Number, min: 0, default: 0 },
-      subtotal: { type: Number, min: 0, default: 0 }
-    }],
-    manoObra: { type: Number, min: 0, default: 0 },
-    otros: { type: Number, min: 0, default: 0 },
-    costoTotal: { type: Number, min: 0, default: 0 },
-    actualizadoEn: { type: Date, default: null }
-  }
 }, { timestamps: true });
 
 pedidoSchema.index({ fechaPedido: -1, numero: -1 });
