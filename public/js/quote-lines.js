@@ -5,43 +5,12 @@
   const STORAGE_KEY = "sistema-calcos-calculadora-corte-v2";
   const TEMPLATES_KEY = "sistema-calcos-plantillas-corte-v1";
   const materials = JSON.parse(optionsNode.textContent || "[]");
-  let notificationTimer;
   function notify(message) {
-    document.querySelector(".cut-action-toast")?.remove();
-    window.clearTimeout(notificationTimer);
-    const toast = document.createElement("div");
-    toast.className = "toast-notification toast-success cut-action-toast";
-    toast.setAttribute("role", "status");
-    toast.setAttribute("aria-live", "polite");
-    const icon = document.createElement("span");
-    icon.className = "toast-icon";
-    icon.setAttribute("aria-hidden", "true");
-    icon.textContent = "✓";
-    const text = document.createElement("p");
-    text.className = "toast-message";
-    text.textContent = message;
-    const close = document.createElement("button");
-    close.className = "toast-close";
-    close.type = "button";
-    close.setAttribute("aria-label", "Cerrar notificación");
-    close.textContent = "×";
-    const progress = document.createElement("span");
-    progress.className = "toast-progress";
-    progress.setAttribute("aria-hidden", "true");
-    toast.append(icon, text, close, progress);
-    document.body.appendChild(toast);
-    const dismiss = () => {
-      toast.classList.add("toast-hiding");
-      window.setTimeout(() => toast.remove(), 220);
-    };
-    const startTimer = () => {
-      window.clearTimeout(notificationTimer);
-      notificationTimer = window.setTimeout(dismiss, 3800);
-    };
-    close.addEventListener("click", () => { window.clearTimeout(notificationTimer); dismiss(); });
-    toast.addEventListener("mouseenter", () => window.clearTimeout(notificationTimer));
-    toast.addEventListener("mouseleave", startTimer);
-    startTimer();
+    if (typeof window.showToast === "function") {
+      window.showToast(message, "success");
+    } else {
+      window.dispatchEvent(new CustomEvent("toast:show", { detail: { message, type: "success" } }));
+    }
   }
   const status = { set textContent(message) { notify(message); } };
   const money = value => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number.isFinite(value) ? value : 0);
