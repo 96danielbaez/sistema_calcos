@@ -5,6 +5,45 @@
   const STORAGE_KEY = "sistema-calcos-calculadora-corte-v2";
   const TEMPLATES_KEY = "sistema-calcos-plantillas-corte-v1";
   const materials = JSON.parse(optionsNode.textContent || "[]");
+  let notificationTimer;
+  function notify(message) {
+    document.querySelector(".cut-action-toast")?.remove();
+    window.clearTimeout(notificationTimer);
+    const toast = document.createElement("div");
+    toast.className = "toast-notification toast-success cut-action-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    const icon = document.createElement("span");
+    icon.className = "toast-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "✓";
+    const text = document.createElement("p");
+    text.className = "toast-message";
+    text.textContent = message;
+    const close = document.createElement("button");
+    close.className = "toast-close";
+    close.type = "button";
+    close.setAttribute("aria-label", "Cerrar notificación");
+    close.textContent = "×";
+    const progress = document.createElement("span");
+    progress.className = "toast-progress";
+    progress.setAttribute("aria-hidden", "true");
+    toast.append(icon, text, close, progress);
+    document.body.appendChild(toast);
+    const dismiss = () => {
+      toast.classList.add("toast-hiding");
+      window.setTimeout(() => toast.remove(), 220);
+    };
+    const startTimer = () => {
+      window.clearTimeout(notificationTimer);
+      notificationTimer = window.setTimeout(dismiss, 3800);
+    };
+    close.addEventListener("click", () => { window.clearTimeout(notificationTimer); dismiss(); });
+    toast.addEventListener("mouseenter", () => window.clearTimeout(notificationTimer));
+    toast.addEventListener("mouseleave", startTimer);
+    startTimer();
+  }
+  const status = { set textContent(message) { notify(message); } };
   const money = value => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number.isFinite(value) ? value : 0);
   const numeric = value => { const parsed = Number(value); return Number.isFinite(parsed) && parsed > 0 ? parsed : 0; };
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -221,7 +260,7 @@
     if (!templates[Number(index)]) return;
     applyData(templates[Number(index)].data);
     refreshTemplateSelect(index);
-    document.getElementById("cut-template-status").textContent = 'Plantilla "' + templates[Number(index)].name + '" cargada.';
+    status.textContent = 'Plantilla "' + templates[Number(index)].name + '" cargada.';
   });
 
   document.getElementById("cut-template-rename-input").addEventListener("keydown", event => {
@@ -251,7 +290,6 @@
           rows.push({ type, materialId, width, height });
         });
       });
-      const status = document.getElementById("cut-template-status");
       if (invalid || !rows.length) {
         status.textContent = "Completá el material, ancho y alto de cada fila antes de guardar.";
         return;
@@ -279,7 +317,6 @@
       form.submit();
       return;
     }
-    const status = document.getElementById("cut-template-status");
     if (event.target.closest("#new-cut-template")) {
       const templates = readTemplates();
       const name = uniqueTemplateName(templates, "Nueva plantilla");
