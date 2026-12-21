@@ -2030,3 +2030,7 @@ body.provider-preview-open{overflow:hidden}
   }
   .cut-template-controls>button{flex:1 1 auto}
 }
+
+
+/* Calculadora: reducir levemente el espacio inferior del panel de plantillas */
+.cut-template-toolbar{padding-bottom:10px}
