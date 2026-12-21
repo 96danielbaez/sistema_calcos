@@ -137,7 +137,7 @@ router.post("/:id/eliminar", async (req, res, next) => {
       return res.redirect("/proveedores");
     }
     await proveedor.deleteOne();
-    req.session.toast = { type: "success", message: "Proveedor eliminado." };
+    req.session.toast = { type: "error", message: "Proveedor eliminado." };
     res.redirect("/proveedores");
   } catch (error) { next(error); }
 });
