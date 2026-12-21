@@ -31,7 +31,7 @@ const pedidoSchema = new mongoose.Schema({
     required: true
   },
   precio: { type: Number, required: true, min: 0 },
-  montoAbonado: { type: Number, default: 0, min: 0 },
+  montoAbonado: { type: Number, default: 0, min: 0 }
 }, { timestamps: true });
 
 pedidoSchema.index({ fechaPedido: -1, numero: -1 });

@@ -110,7 +110,7 @@ const MENU_ITEMS = [
   { id: "insumos", label: "Insumos y materiales", icon: "▦", href: "/insumos" },
   { id: "proveedores", label: "Proveedores", icon: "♧", href: "/proveedores" },
   { id: "paquetes", label: "Paquetes y servicios", icon: "◇", href: "/paquetes" },
-  { id: "cotizar", label: "Cotizar", icon: "$", href: "/cotizar" },
+  { id: "cotizar", label: "Cotizar", icon: "$", href: "/cotizar" }
 ];
 
 app.use(async (req, res, next) => {
