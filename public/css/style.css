@@ -2093,3 +2093,8 @@ body.provider-preview-open{overflow:hidden}
 @media(max-width:520px){
   .insumos-link-stats{grid-template-columns:1fr}
 }
+
+
+/* Separación inferior del contenido respecto al borde de la página */
+.dashboard-main{padding-bottom:28px}
+@media(max-width:760px){.dashboard-main{padding-bottom:22px}}
