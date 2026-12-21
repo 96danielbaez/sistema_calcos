@@ -359,10 +359,12 @@ async function comprobarEnlaceInsumo(insumo) {
       redirect: "manual",
       signal: AbortSignal.timeout(10000)
     };
-    let response = await fetch(url.toString(), { ...opciones, method: "HEAD" });
-    if ([405, 501].includes(response.status)) {
-      response = await fetch(url.toString(), { ...opciones, method: "GET", headers: { ...opciones.headers, Range: "bytes=0-0" } });
-    }
+    const response = await fetch(url.toString(), {
+      ...opciones,
+      method: "GET",
+      headers: { ...opciones.headers, Range: "bytes=0-0" }
+    });
+    if (response.body) response.body.cancel().catch(() => {});
 
     if ([404, 410].includes(response.status)) {
       return { estado: "no_encontrado", detalle: "El proveedor respondió HTTP " + response.status + ".", fecha };
