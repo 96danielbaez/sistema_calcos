@@ -347,7 +347,7 @@ async function comprobarEnlaceInsumo(insumo) {
   const fecha = new Date();
   try {
     const url = safeUrl(insumo.urlProveedor);
-    const host = url.hostname.toLowerCase().replace(/^www\\./, "");
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
     const esProveedorConocido = ["insumospolgraf.com.ar", "elea.com.ar", "capta.com.ar"].includes(host);
     const proveedor = esProveedorConocido ? true : await Proveedor.exists({ dominio: host, extractor: "automatico", activo: true });
     if (!proveedor) {
@@ -372,7 +372,7 @@ async function comprobarEnlaceInsumo(insumo) {
     }
     if (response.status >= 200 && response.status < 300) {
       const tipo = response.headers.get("content-type") || "";
-      if (!/^text\\/(html|xhtml)\\b/i.test(tipo)) {
+      if (!/^text\/(html|xhtml)\b/i.test(tipo)) {
         return { estado: "no_verificable", detalle: "La dirección no devolvió una página de producto.", fecha };
       }
       return { estado: "ok", detalle: "Enlace disponible.", fecha };
