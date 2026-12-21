@@ -1,8 +1,10 @@
-<% if (toast) { %>
-  <div class="toast-notification toast-<%= toast.type === "error" ? "error" : "success" %>" role="<%= toast.type === "error" ? "alert" : "status" %>" aria-live="<%= toast.type === "error" ? "assertive" : "polite" %>" data-toast>
-    <span class="toast-icon" aria-hidden="true"><%= toast.type === "error" ? "!" : "✓" %></span>
-    <p class="toast-message"><%= toast.message %></p>
-    <button class="toast-close" type="button" aria-label="Cerrar notificación" data-toast-close>×</button>
-    <span class="toast-progress" aria-hidden="true"></span>
-  </div>
-<% } %>
+<div class="toast-stack" data-toast-stack aria-live="polite" aria-relevant="additions">
+  <% if (toast) { %>
+    <div class="toast-notification toast-<%= toast.type === "error" ? "error" : "success" %>" role="<%= toast.type === "error" ? "alert" : "status" %>" aria-live="<%= toast.type === "error" ? "assertive" : "polite" %>" data-toast-initial>
+      <span class="toast-icon" aria-hidden="true"><%= toast.type === "error" ? "!" : "✓" %></span>
+      <p class="toast-message"><%= toast.message %></p>
+      <button class="toast-close" type="button" aria-label="Cerrar notificación" data-toast-close>×</button>
+      <span class="toast-progress" aria-hidden="true"></span>
+    </div>
+  <% } %>
+</div>
