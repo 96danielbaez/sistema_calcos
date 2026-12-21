@@ -2096,5 +2096,5 @@ body.provider-preview-open{overflow:hidden}
 
 
 /* Separación inferior del contenido respecto al borde de la página */
-.dashboard-main{padding-bottom:28px}
-@media(max-width:760px){.dashboard-main{padding-bottom:22px}}
+.dashboard-main{padding-bottom:56px}
+@media(max-width:760px){.dashboard-main{padding-bottom:44px}}
