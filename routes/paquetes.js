@@ -102,7 +102,7 @@ router.post("/:id/eliminar", async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Paquete no encontrado.");
     const p = await Paquete.findByIdAndDelete(req.params.id);
     if (!p) return res.status(404).send("Paquete no encontrado.");
-    req.session.toast = { type: "success", message: "Paquete eliminado correctamente." };
+    req.session.toast = { type: "error", message: "Paquete eliminado correctamente." };
     res.redirect("/paquetes");
   } catch (e) { next(e); }
 });
