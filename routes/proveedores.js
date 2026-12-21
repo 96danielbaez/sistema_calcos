@@ -78,16 +78,40 @@ router.post("/analizar", async (req, res) => {
     const dominio = producto.dominio.replace(/^www[.]/, "");
     const existente = await Proveedor.findOne({ dominio }).lean();
     if (existente) return res.status(409).json({ ok: false, error: "Ese dominio ya está registrado como " + existente.nombre + "." });
-    const proveedor = await Proveedor.create({
+    req.session.pendingProviderAnalysis = {
       nombre, sitioWeb: producto.sitioWeb, dominio,
-      extractor: "automatico", metodoExtraccion: producto.metodo,
-      urlEjemplo: producto.urlEjemplo, notas: ""
+      metodo: producto.metodo, urlEjemplo: producto.urlEjemplo,
+      producto: { nombre: producto.nombre, precio: producto.precio, moneda: producto.moneda }
+    };
+    return res.json({ ok: true,
+      proveedor: { nombre, dominio, metodo: producto.metodo },
+      producto: { ...producto.producto, nombre: producto.nombre, precio: producto.precio, moneda: producto.moneda, url: producto.urlEjemplo }
     });
-    return res.json({ ok: true, proveedor: { nombre: proveedor.nombre, dominio: proveedor.dominio, metodo: proveedor.metodoExtraccion },
-      producto: { nombre: producto.nombre, precio: producto.precio, moneda: producto.moneda } });
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ ok: false, error: "Ese proveedor ya está registrado." });
     return res.status(422).json({ ok: false, error: error.message || "No se pudo analizar la tienda." });
+  }
+});
+
+router.post("/confirmar", async (req, res) => {
+  try {
+    const pendiente = req.session.pendingProviderAnalysis;
+    if (!pendiente) return res.status(400).json({ ok: false, error: "No hay un análisis pendiente. Volvé a analizar el enlace." });
+    const existente = await Proveedor.findOne({ dominio: pendiente.dominio }).lean();
+    if (existente) {
+      delete req.session.pendingProviderAnalysis;
+      return res.status(409).json({ ok: false, error: "Ese dominio ya está registrado como " + existente.nombre + "." });
+    }
+    const proveedor = await Proveedor.create({
+      nombre: pendiente.nombre, sitioWeb: pendiente.sitioWeb, dominio: pendiente.dominio,
+      extractor: "automatico", metodoExtraccion: pendiente.metodo,
+      urlEjemplo: pendiente.urlEjemplo, notas: ""
+    });
+    delete req.session.pendingProviderAnalysis;
+    return res.json({ ok: true, proveedor: { nombre: proveedor.nombre } });
+  } catch (error) {
+    if (error.code === 11000) return res.status(409).json({ ok: false, error: "Ese proveedor ya está registrado." });
+    return res.status(500).json({ ok: false, error: "No se pudo registrar el proveedor." });
   }
 });
 
