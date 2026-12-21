@@ -1944,3 +1944,12 @@ body.provider-preview-open{overflow:hidden}
 
 /* Separación entre el formulario y la lista de proveedores */
 .provider-analyzer-panel{margin-bottom:20px}
+
+
+/* Calculadora: las plantillas se muestran como botones seleccionables */
+.cut-template-controls{display:flex;flex-wrap:wrap;align-items:center}
+.cut-template-list{order:-1;flex:1 1 100%;width:100%;padding-top:0}
+.cut-template-chip{max-width:260px}
+.cut-template-chip-load{min-height:38px}
+.cut-template-controls>button{flex:0 0 auto}
+@media(max-width:760px){.cut-template-list{flex-basis:100%}.cut-template-controls>button{flex:1 1 auto}}
