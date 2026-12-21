@@ -388,7 +388,7 @@ router.post("/grupos/:id/eliminar", async (req, res, next) => {
     const grupo = await GrupoInsumo.findByIdAndDelete(req.params.id);
     if (!grupo) return res.status(404).send("Grupo no encontrado.");
     await Insumo.updateMany({ grupo: grupo.nombre }, { $set: { grupo: "", orden: 0 } });
-    req.session.toast = { type: "success", message: "Grupo eliminado. Sus insumos quedaron en «Sin organizar»." };
+    req.session.toast = { type: "error", message: "Grupo eliminado. Sus insumos quedaron en «Sin organizar»." };
     res.redirect("/insumos");
   } catch (e) { next(e); }
 });
@@ -551,7 +551,7 @@ router.post("/:id/eliminar", async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Insumo no encontrado.");
     const insumo = await Insumo.findByIdAndDelete(req.params.id);
     if (!insumo) return res.status(404).send("Insumo no encontrado.");
-    req.session.toast = { type: "success", message: "Insumo eliminado correctamente." };
+    req.session.toast = { type: "error", message: "Insumo eliminado correctamente." };
     res.redirect("/insumos");
   } catch (e) { next(e); }
 });
