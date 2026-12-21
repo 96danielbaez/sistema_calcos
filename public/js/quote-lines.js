@@ -5,11 +5,11 @@
   const STORAGE_KEY = "sistema-calcos-calculadora-corte-v2";
   const TEMPLATES_KEY = "sistema-calcos-plantillas-corte-v1";
   const materials = JSON.parse(optionsNode.textContent || "[]");
-  function notify(message) {
+  function notify(message, type = "success") {
     if (typeof window.showToast === "function") {
-      window.showToast(message, "success");
+      window.showToast(message, type);
     } else {
-      window.dispatchEvent(new CustomEvent("toast:show", { detail: { message, type: "success" } }));
+      window.dispatchEvent(new CustomEvent("toast:show", { detail: { message, type } }));
     }
   }
   const status = { set textContent(message) { notify(message); } };
@@ -355,7 +355,7 @@
         try {
           saveTemplates(latestTemplates);
           refreshTemplateSelect();
-          status.textContent = 'Plantilla "' + removed + '" eliminada.';
+          notify('Plantilla "' + removed + '" eliminada.', "error");
         } catch { status.textContent = "No se pudo actualizar la lista de plantillas."; }
       });
       return;
