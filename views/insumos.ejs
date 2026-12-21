@@ -22,7 +22,7 @@
 </div><div class="form-footer"><div class="form-footer-actions"><button class="secondary-button" type="button" data-close-insumo-modal>Cancelar</button><button class="primary-button save-order-button" type="submit">Guardar insumo</button></div></div></form></section>
 </section></div>
 
-<section class="orders-panel"><div class="orders-panel-heading"><h2>Listado de insumos</h2><p><span id="insumos-visible-count"><%= insumos.length %></span> de <%= insumos.length %> materiales · Organizá tus grupos y arrastrá los materiales.</p><% if (ultimaActualizacionPrecios) { %><p class="insumos-last-price-update">Última actualización de precios: <strong><%= new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeStyle: "short", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(ultimaActualizacionPrecios)) %> hs</strong></p><% } else { %><p class="insumos-last-price-update is-empty">Última actualización de precios: <span>Aún no se realizó</span></p><% } %></div>
+<div class="insumos-layout"><section class="orders-panel"><div class="orders-panel-heading"><h2>Listado de insumos</h2><p><span id="insumos-visible-count"><%= insumos.length %></span> de <%= insumos.length %> materiales · Organizá tus grupos y arrastrá los materiales.</p><% if (ultimaActualizacionPrecios) { %><p class="insumos-last-price-update">Última actualización de precios: <strong><%= new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeStyle: "short", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(ultimaActualizacionPrecios)) %> hs</strong></p><% } else { %><p class="insumos-last-price-update is-empty">Última actualización de precios: <span>Aún no se realizó</span></p><% } %></div>
 <div class="insumos-toolbar">
   <div class="insumos-filters">
     <span class="insumos-filter-caption">Filtrar:</span>
@@ -43,13 +43,42 @@
     <% if (group.id) { %><div class="insumos-group-actions"><button type="button" class="insumos-rename-group" data-id="<%= group.id %>" data-name="<%= group.nombre %>">Renombrar</button><form method="POST" action="/insumos/grupos/<%= group.id %>/eliminar" data-confirm-delete data-confirm-message="¿Eliminar este grupo? Los insumos no se borrarán; pasarán a Sin organizar."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit">Eliminar grupo</button></form></div><% } %>
   </div>
   <div class="table-scroll"><table class="orders-table insumos-group-table"><thead><tr><th></th><th>Material</th><th>Categoría</th><th>Cantidad</th><th>Unidad</th><th>Ancho</th><th>Precio total</th><th class="insumo-unit-price-heading">Precio por unidad</th><th>Proveedor</th><th>Acciones</th></tr></thead><tbody data-drop-group="<%= group.id ? group.nombre : '' %>">
-  <% group.items.forEach((i) => { %><tr class="<%= i.favorito ? "is-favorite" : "" %>" draggable="true" data-id="<%= i._id %>" data-group="<%= i.grupo || '' %>" data-order="<%= i.orden || 0 %>" data-category="<%= i.categoria || 'OTROS' %>" data-provider="<%= i.proveedor || '' %>" data-price="<%= i.precio || 0 %>" data-name="<%= i.nombre %>" data-date="<%= i.createdAt ? new Date(i.createdAt).getTime() : 0 %>"><td class="insumos-drag-cell"><span class="insumos-drag-handle" title="Arrastrar para ordenar o mover" aria-label="Arrastrar para ordenar o mover">⠿</span></td><td><strong><%= i.nombre %></strong><% if (i.notas) { %><span class="table-subtext"><%= i.notas %></span><% } %></td><td><%= i.categoria || "OTROS" %></td><td><%= i.cantidad ?? 1 %></td><td><%= i.unidad %></td><td><%= i.categoria === "VINILO" && i.anchoCm ? i.anchoCm + " cm" : "—" %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precioTotal ?? i.precio) %></td><td class="order-price insumo-unit-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precio) %></td><td><%= i.proveedor || "—" %></td><td><div class="order-actions"><button class="insumo-favorite-toggle" type="button" data-id="<%= i._id %>" aria-pressed="<%= i.favorito ? "true" : "false" %>" aria-label="<%= i.favorito ? "Quitar de favoritos" : "Marcar como favorito" %>" title="<%= i.favorito ? "Quitar de favoritos" : "Marcar como favorito" %>"><%= i.favorito ? "★" : "☆" %></button><a class="table-action" href="/insumos/<%= i._id %>/editar">Editar</a><form method="POST" action="/insumos/<%= i._id %>/eliminar" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este insumo? Esta acción no se puede deshacer."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="table-action delete-action" type="submit">Eliminar</button></form></div></td></tr><% }) %>
+  <% group.items.forEach((i) => { %><tr class="<%= i.favorito ? "is-favorite" : "" %>" draggable="true" data-id="<%= i._id %>" data-group="<%= i.grupo || '' %>" data-order="<%= i.orden || 0 %>" data-category="<%= i.categoria || 'OTROS' %>" data-provider="<%= i.proveedor || '' %>" data-price="<%= i.precio || 0 %>" data-name="<%= i.nombre %>" data-link-status="<%= i.urlProveedor ? (i.estadoEnlace || 'sin_comprobar') : 'sin_url' %>" data-date="<%= i.createdAt ? new Date(i.createdAt).getTime() : 0 %>"><td class="insumos-drag-cell"><span class="insumos-drag-handle" title="Arrastrar para ordenar o mover" aria-label="Arrastrar para ordenar o mover">⠿</span></td><td><strong><%= i.nombre %></strong><% if (i.notas) { %><span class="table-subtext"><%= i.notas %></span><% } %></td><td><%= i.categoria || "OTROS" %></td><td><%= i.cantidad ?? 1 %></td><td><%= i.unidad %></td><td><%= i.categoria === "VINILO" && i.anchoCm ? i.anchoCm + " cm" : "—" %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precioTotal ?? i.precio) %></td><td class="order-price insumo-unit-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(i.precio) %></td><td><%= i.proveedor || "—" %></td><td><div class="order-actions"><button class="insumo-favorite-toggle" type="button" data-id="<%= i._id %>" aria-pressed="<%= i.favorito ? "true" : "false" %>" aria-label="<%= i.favorito ? "Quitar de favoritos" : "Marcar como favorito" %>" title="<%= i.favorito ? "Quitar de favoritos" : "Marcar como favorito" %>"><%= i.favorito ? "★" : "☆" %></button><a class="table-action" href="/insumos/<%= i._id %>/editar">Editar</a><form method="POST" action="/insumos/<%= i._id %>/eliminar" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este insumo? Esta acción no se puede deshacer."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="table-action delete-action" type="submit">Eliminar</button></form></div></td></tr><% }) %>
   <% if (!group.items.length) { %><tr class="insumos-drop-placeholder"><td colspan="10">Arrastrá materiales hasta acá</td></tr><% } %>
   </tbody></table></div>
 </section>
 <% }) %><% } %>
 <p class="insumos-drag-help">Podés arrastrar un material a otro grupo. Los cambios se guardan automáticamente.</p>
 </div></section>
+<aside class="insumos-link-panel" id="insumos-link-panel" data-endpoint="/insumos/verificar-enlaces" data-csrf="<%= csrfToken %>" data-needs-check="<%= necesitaVerificarEnlaces ? 'true' : 'false' %>">
+  <% const enlacesMonitoreados = insumos.filter(i => i.urlProveedor); const enlacesOk = enlacesMonitoreados.filter(i => i.estadoEnlace === "ok").length; const enlacesCaidos = enlacesMonitoreados.filter(i => i.estadoEnlace === "no_encontrado").length; const enlacesPendientes = enlacesMonitoreados.length - enlacesOk - enlacesCaidos; %>
+  <div class="insumos-link-panel-heading">
+    <div><p class="eyebrow">CONTROL DE PROVEEDORES</p><h2>Estado de enlaces</h2><p>Comprueba si las páginas de tus productos siguen disponibles.</p></div>
+    <span class="insumos-link-last-check" id="insumos-link-last-check"><%= enlacesMonitoreados.some(i => i.enlaceVerificadoEn) ? 'Última comprobación guardada' : 'Todavía sin comprobar' %></span>
+  </div>
+  <div class="insumos-link-stats" id="insumos-link-stats">
+    <div class="insumos-link-stat is-ok"><span>Funcionando</span><strong data-count="ok"><%= enlacesOk %></strong></div>
+    <div class="insumos-link-stat is-broken"><span>Enlace caído</span><strong data-count="no_encontrado"><%= enlacesCaidos %></strong></div>
+    <div class="insumos-link-stat is-pending"><span>No comprobado</span><strong data-count="pending"><%= enlacesPendientes %></strong></div>
+  </div>
+  <div class="insumos-link-issues" id="insumos-link-issues">
+    <h3>Revisar estos enlaces</h3>
+    <% const enlacesConProblemas = enlacesMonitoreados.filter(i => ["no_encontrado", "no_verificable", "sin_comprobar"].includes(i.estadoEnlace || "sin_comprobar")); %>
+    <% if (!enlacesConProblemas.length) { %><p class="insumos-link-empty">No hay enlaces con problemas.</p><% } else { %>
+      <% enlacesConProblemas.slice(0, 8).forEach(i => { %>
+        <article class="insumos-link-issue" data-issue-id="<%= i._id %>">
+          <div><strong><%= i.nombre %></strong><span><%= i.proveedor || 'Sin proveedor' %></span></div>
+          <span class="insumos-link-status <%= i.estadoEnlace === 'no_encontrado' ? 'is-broken' : i.estadoEnlace === 'no_verificable' ? 'is-pending' : 'is-unchecked' %>"><%= i.estadoEnlace === 'no_encontrado' ? 'No encontrado' : i.estadoEnlace === 'no_verificable' ? 'No se pudo comprobar' : 'Pendiente' %></span>
+          <small><%= i.detalleEnlace || 'Todavía no se verificó este enlace.' %></small>
+          <a href="<%= i.urlProveedor %>" target="_blank" rel="noopener noreferrer">Abrir enlace ↗</a>
+        </article>
+      <% }) %>
+    <% } %>
+  </div>
+  <button class="secondary-button insumos-link-check-button" id="check-insumos-links" type="button">↻ Comprobar enlaces ahora</button>
+  <p class="insumos-link-footnote">Solo se marca como caído cuando el proveedor responde 404 o 410. Los bloqueos y errores temporales quedan como no comprobados.</p>
+</aside>
+</div>
 
 </div></div></main>
 <script src="/js/insumos-form.js" defer></script>
@@ -57,5 +86,6 @@
 <script src="/js/insumos-filters.js" defer></script>
 <script src="/js/insumos-favorites.js" defer></script>
 <script src="/js/insumos-organize.js" defer></script>
+<script src="/js/insumos-link-check.js" defer></script>
 
 <script src="/js/toast.js" defer></script></body></html>
