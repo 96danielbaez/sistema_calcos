@@ -147,7 +147,9 @@ async function render(req, res, insumo = null, error = null, status = 200) {
     UltimaActualizacionPrecios.findById("global").lean(),
     PreferenciasInsumos.findOne({ userId: String(req.session.user.id) }).lean()
   ]);
-  res.status(status).render("insumos", { insumos, proveedores, grupos, ultimaActualizacionPrecios: ultimaActualizacionPrecios?.fecha || null, preferenciasInsumos: preferencias || { categoria: "", proveedor: "", orden: "manual" }, insumo: insumo || {}, mostrarFormulario: insumo !== null, error });
+  const enlacesConUrl = insumos.filter((i) => i.urlProveedor);
+  const necesitaVerificarEnlaces = enlacesConUrl.some((i) => !i.enlaceVerificadoEn || Date.now() - new Date(i.enlaceVerificadoEn).getTime() > 24 * 60 * 60 * 1000);
+  res.status(status).render("insumos", { insumos, proveedores, grupos, ultimaActualizacionPrecios: ultimaActualizacionPrecios?.fecha || null, preferenciasInsumos: preferencias || { categoria: "", proveedor: "", orden: "manual" }, insumo: insumo || {}, mostrarFormulario: insumo !== null, necesitaVerificarEnlaces, error });
 }
 router.post("/preferencias", async (req, res) => {
   try {
@@ -339,6 +341,92 @@ async function consultarProducto(rawUrl, anchoCm = null) {
 }
 
 
+let verificacionEnlacesActiva = null;
+
+async function comprobarEnlaceInsumo(insumo) {
+  const fecha = new Date();
+  try {
+    const url = safeUrl(insumo.urlProveedor);
+    const host = url.hostname.toLowerCase().replace(/^www\\./, "");
+    const esProveedorConocido = ["insumospolgraf.com.ar", "elea.com.ar", "capta.com.ar"].includes(host);
+    const proveedor = esProveedorConocido ? true : await Proveedor.exists({ dominio: host, extractor: "automatico", activo: true });
+    if (!proveedor) {
+      return { estado: "no_verificable", detalle: "Dominio sin proveedor configurado.", fecha };
+    }
+
+    const opciones = {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; SistemaCalcosLinkCheck/1.0)", Accept: "text/html,application/xhtml+xml" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(10000)
+    };
+    let response = await fetch(url.toString(), { ...opciones, method: "HEAD" });
+    if ([405, 501].includes(response.status)) {
+      response = await fetch(url.toString(), { ...opciones, method: "GET", headers: { ...opciones.headers, Range: "bytes=0-0" } });
+    }
+
+    if ([404, 410].includes(response.status)) {
+      return { estado: "no_encontrado", detalle: "El proveedor respondió HTTP " + response.status + ".", fecha };
+    }
+    if (response.status >= 300 && response.status < 400) {
+      return { estado: "no_verificable", detalle: "El enlace redirige a otra dirección.", fecha };
+    }
+    if (response.status >= 200 && response.status < 300) {
+      const tipo = response.headers.get("content-type") || "";
+      if (!/^text\\/(html|xhtml)\\b/i.test(tipo)) {
+        return { estado: "no_verificable", detalle: "La dirección no devolvió una página de producto.", fecha };
+      }
+      return { estado: "ok", detalle: "Enlace disponible.", fecha };
+    }
+    return { estado: "no_verificable", detalle: "El proveedor respondió HTTP " + response.status + ".", fecha };
+  } catch (error) {
+    const mensaje = error?.name === "TimeoutError" || error?.name === "AbortError"
+      ? "El proveedor tardó demasiado en responder."
+      : (error.message || "No se pudo consultar el enlace.").slice(0, 200);
+    return { estado: "no_verificable", detalle: mensaje, fecha };
+  }
+}
+
+async function verificarEnlacesInsumos() {
+  if (verificacionEnlacesActiva) return verificacionEnlacesActiva;
+  verificacionEnlacesActiva = (async () => {
+    const insumos = await Insumo.find({ urlProveedor: { $exists: true, $ne: "" } }).sort({ nombre: 1 });
+    const resultados = [];
+    let siguiente = 0;
+    const workers = Array.from({ length: Math.min(4, insumos.length) }, async () => {
+      while (siguiente < insumos.length) {
+        const insumo = insumos[siguiente++];
+        const resultado = await comprobarEnlaceInsumo(insumo);
+        insumo.estadoEnlace = resultado.estado;
+        insumo.detalleEnlace = resultado.detalle;
+        insumo.enlaceVerificadoEn = resultado.fecha;
+        await insumo.save();
+        resultados.push({
+          id: String(insumo._id),
+          nombre: insumo.nombre,
+          proveedor: insumo.proveedor || "Sin proveedor",
+          url: insumo.urlProveedor,
+          estado: resultado.estado,
+          detalle: resultado.detalle
+        });
+      }
+    });
+    await Promise.all(workers);
+    const counts = {
+      total: resultados.length,
+      ok: resultados.filter((r) => r.estado === "ok").length,
+      no_encontrado: resultados.filter((r) => r.estado === "no_encontrado").length,
+      no_verificable: resultados.filter((r) => r.estado === "no_verificable").length
+    };
+    return { counts, resultados, fecha: new Date() };
+  })();
+  try {
+    return await verificacionEnlacesActiva;
+  } finally {
+    verificacionEnlacesActiva = null;
+  }
+}
+
+
 router.post("/grupos", async (req, res, next) => {
   try {
     const nombre = String(req.body.nombre || "").trim().replace(/\s+/g, " ");
@@ -481,6 +569,16 @@ async function actualizarPrecios() {
   return { total: insumos.length, actualizados, fallidos };
 }
 
+router.post("/verificar-enlaces", async (req, res) => {
+  try {
+    const resultado = await verificarEnlacesInsumos();
+    return res.json({ ok: true, ...resultado });
+  } catch (error) {
+    console.error("Error al verificar enlaces de insumos:", error);
+    return res.status(500).json({ ok: false, error: "No se pudieron comprobar los enlaces." });
+  }
+});
+
 router.post("/actualizar", async (req, res, next) => {
   try {
     const resultado = await actualizarPrecios();
@@ -540,7 +638,12 @@ router.post("/:id/editar", async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Insumo no encontrado.");
     const d = datos(req.body), error = validar(d);
     if (error) return render(req, res, { ...d, _id: req.params.id }, error, 400);
-    const insumo = await Insumo.findByIdAndUpdate(req.params.id, d, { runValidators: true });
+    const insumo = await Insumo.findByIdAndUpdate(req.params.id, {
+      ...d,
+      estadoEnlace: "sin_comprobar",
+      detalleEnlace: "",
+      enlaceVerificadoEn: null
+    }, { runValidators: true });
     if (!insumo) return res.status(404).send("Insumo no encontrado.");
     req.session.toast = { type: "success", message: "Insumo actualizado correctamente." };
     res.redirect("/insumos");
