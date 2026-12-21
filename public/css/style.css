@@ -1977,3 +1977,56 @@ body.provider-preview-open{overflow:hidden}
   .cut-template-controls{align-content:center;align-items:center}
   .cut-template-list{align-items:center;align-content:center}
 }
+
+
+/* Calculadora: plantillas y acciones en una misma línea, centradas verticalmente */
+.cut-template-toolbar{
+  align-items:center;
+  min-height:104px;
+}
+.cut-template-title{
+  align-self:center;
+}
+.cut-template-controls{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  align-content:center;
+  justify-content:flex-end;
+  gap:8px;
+  min-height:100%;
+}
+.cut-template-list{
+  order:0;
+  flex:1 1 auto;
+  width:auto;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  align-content:center;
+  justify-content:flex-start;
+  padding:0;
+  margin:0;
+}
+.cut-template-chip,
+.cut-template-controls>button{
+  align-self:center;
+  flex-shrink:0;
+}
+@media(max-width:760px){
+  .cut-template-toolbar{min-height:0}
+  .cut-template-controls{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:8px;
+  }
+  .cut-template-list{
+    order:0;
+    flex:1 1 100%;
+    width:100%;
+    justify-content:flex-start;
+  }
+  .cut-template-controls>button{flex:1 1 auto}
+}
