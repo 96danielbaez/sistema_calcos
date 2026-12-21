@@ -6,6 +6,7 @@ const GrupoInsumo = require("../models/GrupoInsumo");
 const UltimaActualizacionPrecios = require("../models/UltimaActualizacionPrecios");
 const PreferenciasInsumos = require("../models/PreferenciasInsumos");
 const requireAuth = require("../middleware/requireAuth");
+const { extraerProducto, safeUrl } = require("../services/extractorProductos");
 
 const router = express.Router();
 router.use(requireAuth);
@@ -126,9 +127,7 @@ function validar(d) {
   if (d.proveedor.length > 120 || d.notas.length > 1000) return "Revisá la longitud de los campos.";
   if (d.urlProveedor.length > 500) return "La URL del proveedor es demasiado larga.";
   if (d.urlProveedor) {
-    let url;
-    try { url = new URL(d.urlProveedor); } catch { return "Ingresá una URL válida del producto."; }
-    if (url.protocol !== "https:" || !["insumospolgraf.com.ar", "elea.com.ar", "www.elea.com.ar", "capta.com.ar", "www.capta.com.ar"].includes(url.hostname.toLowerCase()) || !url.pathname.startsWith("/productos/") || url.username || url.password) return "La URL debe pertenecer a un producto de Polgraf, ELEA o CAPTA.";
+    try { safeUrl(d.urlProveedor); } catch (error) { return error.message || "Ingresá una URL HTTPS pública válida."; }
   }
   return null;
 }
@@ -308,8 +307,18 @@ async function consultarProducto(rawUrl, anchoCm = null) {
   const extractor = host === "insumospolgraf.com.ar" ? "polgraf"
     : ["elea.com.ar", "www.elea.com.ar"].includes(host) ? "elea"
     : ["capta.com.ar", "www.capta.com.ar"].includes(host) ? "capta" : "";
-  if (productUrl.protocol !== "https:" || !extractor || !productUrl.pathname.startsWith("/productos/") || productUrl.username || productUrl.password) {
-    throw new Error("URL no permitida: utilizá un producto de Polgraf, ELEA o CAPTA.");
+  if (productUrl.protocol !== "https:" || productUrl.username || productUrl.password) {
+    throw new Error("URL no permitida: utilizá un enlace HTTPS público.");
+  }
+  if (!extractor) {
+    safeUrl(productUrl.toString());
+    const proveedor = await Proveedor.findOne({ dominio: host, extractor: "automatico", activo: true }).lean();
+    if (!proveedor) throw new Error("Ese dominio todavía no tiene un extractor registrado. Primero agregalo desde Proveedores con un enlace de ejemplo.");
+    const producto = await extraerProducto(productUrl.toString());
+    return { nombre: producto.nombre, precio: producto.precio, anchoCm: null, proveedor: proveedor.nombre };
+  }
+  if (!productUrl.pathname.startsWith("/productos/")) {
+    throw new Error("La URL debe ser un producto de Polgraf, ELEA o CAPTA.");
   }
 
   let html = await descargarHtml(productUrl);
