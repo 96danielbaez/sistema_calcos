@@ -75,10 +75,11 @@ router.post("/analizar", async (req, res) => {
     const nombre = String(req.body.nombre || "").trim().replace(/\\s+/g, " ");
     if (!nombre || nombre.length > 120) return res.status(400).json({ ok: false, error: "Ingresá un nombre de proveedor válido." });
     const producto = await extraerProducto(req.body.urlEjemplo);
-    const existente = await Proveedor.findOne({ sitioWeb: producto.sitioWeb }).lean();
+    const dominio = producto.dominio.replace(/^www[.]/, "");
+    const existente = await Proveedor.findOne({ dominio }).lean();
     if (existente) return res.status(409).json({ ok: false, error: "Ese dominio ya está registrado como " + existente.nombre + "." });
     const proveedor = await Proveedor.create({
-      nombre, sitioWeb: producto.sitioWeb, dominio: producto.dominio,
+      nombre, sitioWeb: producto.sitioWeb, dominio,
       extractor: "automatico", metodoExtraccion: producto.metodo,
       urlEjemplo: producto.urlEjemplo, notas: ""
     });
