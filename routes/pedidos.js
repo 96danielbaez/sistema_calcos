@@ -322,7 +322,7 @@ router.post("/:id/eliminar", async (req, res, next) => {
     const pedido = await Pedido.findByIdAndDelete(req.params.id);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
     req.session.toast = {
-      type: "success",
+      type: "error",
       message: `Pedido #${String(pedido.numero).padStart(5, "0")} eliminado correctamente.`
     };
     res.redirect("/pedidos");
