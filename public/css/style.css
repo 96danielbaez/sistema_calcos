@@ -1964,3 +1964,16 @@ body.provider-preview-open{overflow:hidden}
 /* Calculadora: acciones de plantillas alineadas a la derecha */
 .cut-template-controls{justify-content:flex-end}
 @media(max-width:760px){.cut-template-controls{justify-content:flex-end}.cut-template-controls>button{flex:0 0 auto}}
+
+
+/* Calculadora: centrar verticalmente plantillas y acciones dentro de su panel */
+.cut-template-toolbar{align-items:center}
+.cut-template-controls{align-content:center;align-items:center;row-gap:10px}
+.cut-template-list{align-items:center;align-content:center;padding-top:0;margin:0}
+.cut-template-chip{align-self:center}
+.cut-template-controls>button{align-self:center}
+@media(max-width:760px){
+  .cut-template-toolbar{align-items:center}
+  .cut-template-controls{align-content:center;align-items:center}
+  .cut-template-list{align-items:center;align-content:center}
+}
