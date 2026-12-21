@@ -99,13 +99,16 @@
   }
   let selectedTemplateIndex = "";
   function refreshTemplateSelect(selectedId = selectedTemplateIndex) {
-    const select = document.getElementById("cut-template-select");
+    const list = document.getElementById("cut-template-list");
     const templates = readTemplates();
     selectedTemplateIndex = templates.length && selectedId !== "" && templates[Number(selectedId)] ? String(selectedId) : "";
-    select.innerHTML = '<option value="">Seleccionar plantilla...</option>' + templates.map((item, index) =>
-      '<option value="' + index + '">' + escapeHtml(item.name) + '</option>'
-    ).join("");
-    select.value = selectedTemplateIndex;
+    list.innerHTML = templates.length ? templates.map((item, index) =>
+      '<div class="cut-template-chip' + (String(index) === selectedTemplateIndex ? ' is-active' : '') + '">' +
+        '<button type="button" class="cut-template-chip-load" data-template-index="' + index + '" aria-pressed="' + (String(index) === selectedTemplateIndex) + '" title="' + escapeHtml(item.name) + '">' +
+          '<span class="cut-template-chip-mark" aria-hidden="true">' + (String(index) === selectedTemplateIndex ? '✓' : '▦') + '</span>' +
+          '<span class="cut-template-chip-name">' + escapeHtml(item.name) + '</span>' +
+        '</button></div>'
+    ).join("") : '<span class="cut-template-empty">Todavía no hay plantillas guardadas.</span>';
     ["duplicate-cut-template", "rename-cut-template", "delete-cut-template"].forEach(id => {
       document.getElementById(id).disabled = selectedTemplateIndex === "";
     });
@@ -213,10 +216,10 @@
     refreshTemplateSelect();
   }
 
-  document.getElementById("cut-template-select").addEventListener("change", event => {
-    const index = event.target.value;
-    selectedTemplateIndex = index;
-    if (index === "") return;
+  document.getElementById("cut-template-list").addEventListener("click", event => {
+    const button = event.target.closest("[data-template-index]");
+    if (!button) return;
+    const index = button.dataset.templateIndex;
     const templates = readTemplates();
     if (!templates[Number(index)]) return;
     applyData(templates[Number(index)].data);
