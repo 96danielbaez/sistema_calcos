@@ -47,16 +47,6 @@
           <p class="cut-panel-subtotal">Subtotal transfer <strong id="transfer-subtotal">$ 0,00</strong></p>
         </section>
       </div>
-      <section class="cut-calculated-costs">
-        <div class="cut-size-heading"><h2>COSTO</h2></div>
-        <div class="cut-calculated-cost-table">
-          <div class="cut-calculated-cost-row cut-calculated-cost-quantity"><span>CANTIDAD × METRO</span><strong id="calculated-quantity-per-meter">—</strong></div>
-          <div class="cut-calculated-cost-row"><span>COSTO VINILO</span><strong id="calculated-vinyl-cost">$ 0,00</strong></div>
-          <div class="cut-calculated-cost-row"><span>COSTO VINILO + TRANSFER</span><strong id="calculated-combined-cost">$ 0,00</strong></div>
-          <div class="cut-calculated-cost-row cut-calculated-cost-highlight"><span>COSTO V + T + M.O</span><strong id="calculated-total-with-labor">$ 0,00</strong></div>
-        </div>
-        <p class="cut-calculated-cost-note">La cantidad por metro es una estimación según el área del calco y el ancho del rollo del primer vinilo seleccionado.</p>
-      </section>
       <section class="cut-price-panel">
         <div class="cut-price-heading"><div><p class="eyebrow">PRECIO DE VENTA</p><h2>Precios por cantidad</h2></div></div>
         <div class="cut-price-table-wrap">
@@ -71,6 +61,11 @@
       <div class="cut-cost-heading"><div><p class="eyebrow">RESUMEN DEL TRABAJO</p><h2>Costos y total</h2></div><span class="cut-saved-indicator" id="cut-saved-status">Guardado automáticamente</span></div>
       <div class="cut-cost-fields">
         <div class="field-group"><label for="cut-labor">Mano de obra (%)</label><input id="cut-labor" type="number" min="0" step="any" placeholder="0"></div>
+      </div>
+      <div class="cut-quantity-per-meter">
+        <span>CANTIDAD × METRO</span>
+        <strong id="calculated-quantity-per-meter">—</strong>
+        <small>Estimación según las medidas del calco y el ancho del primer vinilo seleccionado.</small>
       </div>
       <div class="cut-cost-breakdown">
         <div><span>Vinilos utilizados</span><strong id="summary-vinyl">$ 0,00</strong></div>
