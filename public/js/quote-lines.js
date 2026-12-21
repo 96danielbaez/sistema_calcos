@@ -180,9 +180,6 @@
       if (item && Number(item.ancho) > 0) quantityPerMeter = Math.floor((Number(item.ancho) * 100) / (width * height));
     }
     document.getElementById("calculated-quantity-per-meter").textContent = quantityPerMeter > 0 ? quantityPerMeter + " u" : "—";
-    document.getElementById("calculated-vinyl-cost").textContent = money(vinyl);
-    document.getElementById("calculated-combined-cost").textContent = money(materialsTotal);
-    document.getElementById("calculated-total-with-labor").textContent = money(total);
     document.querySelectorAll("#cut-price-rows .cut-price-row").forEach(row => {
       const profitPercent = numeric(row.querySelector(".cut-price-profit").value);
       const quantity = numeric(row.querySelector(".cut-price-quantity").value);
