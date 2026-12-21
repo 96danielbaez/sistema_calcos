@@ -14,7 +14,10 @@ const insumoSchema = new mongoose.Schema({
   orden: { type: Number, default: 0 },
   favorito: { type: Boolean, default: false },
   notas: { type: String, trim: true, maxlength: 1000, default: "" },
-  urlProveedor: { type: String, trim: true, maxlength: 500, default: "" }
+  urlProveedor: { type: String, trim: true, maxlength: 500, default: "" },
+  estadoEnlace: { type: String, enum: ["sin_comprobar", "ok", "no_encontrado", "no_verificable"], default: "sin_comprobar" },
+  detalleEnlace: { type: String, trim: true, maxlength: 240, default: "" },
+  enlaceVerificadoEn: { type: Date, default: null }
 }, { timestamps: true });
 
 insumoSchema.index({ nombre: 1 });
