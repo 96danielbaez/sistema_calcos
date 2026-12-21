@@ -303,7 +303,7 @@ async function consultarProducto(rawUrl, anchoCm = null) {
   let productUrl;
   try { productUrl = new URL(String(rawUrl || "").trim()); }
   catch { throw new Error("URL inválida."); }
-  const host = productUrl.hostname.toLowerCase();
+  const host = productUrl.hostname.toLowerCase().replace(/^www[.]/, "");
   const extractor = host === "insumospolgraf.com.ar" ? "polgraf"
     : ["elea.com.ar", "www.elea.com.ar"].includes(host) ? "elea"
     : ["capta.com.ar", "www.capta.com.ar"].includes(host) ? "capta" : "";
