@@ -1953,3 +1953,10 @@ body.provider-preview-open{overflow:hidden}
 .cut-template-chip-load{min-height:38px}
 .cut-template-controls>button{flex:0 0 auto}
 @media(max-width:760px){.cut-template-list{flex-basis:100%}.cut-template-controls>button{flex:1 1 auto}}
+
+
+/* Calculadora de corte: indicador compacto de cantidad por metro en el panel lateral */
+.cut-quantity-per-meter{display:grid;gap:7px;margin-top:16px;padding:14px 15px;border:1px solid #e8ddf5;border-radius:11px;background:#f8f4fc}
+.cut-quantity-per-meter span{color:#594276;font-size:10px;font-weight:800;letter-spacing:.35px}
+.cut-quantity-per-meter strong{color:#7046a7;font:800 22px Manrope,sans-serif}
+.cut-quantity-per-meter small{color:#9299a5;font-size:9px;line-height:1.45}
