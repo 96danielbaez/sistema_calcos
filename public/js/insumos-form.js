@@ -146,6 +146,12 @@
         if (!response.ok) throw new Error(result.error || "No se pudo extraer el producto.");
 
         nameInput.value = result.nombre;
+        if (result.proveedor && providerSelect) {
+          const option = Array.from(providerSelect.options).find((item) =>
+            item.textContent.trim().toLowerCase() === String(result.proveedor).trim().toLowerCase()
+          );
+          if (option) providerSelect.value = option.value;
+        }
         if (result.anchoCm && widthInput) { category.value = "VINILO"; updateCategory(); widthInput.value = String(result.anchoCm); }
         total.value = result.precio.toFixed(2);
         updatePrice();
