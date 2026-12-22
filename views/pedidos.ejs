@@ -36,6 +36,47 @@
 
     
 
+            <section class="planner-week-panel">
+          <div class="planner-week-heading">
+            <div><h2>Agenda semanal</h2><p><%= weekLabel %></p></div>
+            <div class="planner-week-navigation">
+              <% if (!isCurrentWeek) { %><a class="secondary-button planner-current-week-button" href="/pedidos" title="Volver a la semana actual">Semana actual</a><% } %>
+              <a href="/pedidos?semana=<%= previousWeek %>" aria-label="Semana anterior" title="Semana anterior">‹</a>
+              <a href="/pedidos?semana=<%= nextWeek %>" aria-label="Semana siguiente" title="Semana siguiente">›</a>
+            </div>
+          </div>
+          <div class="planner-week-grid">
+            <% days.forEach((day) => { %>
+              <article class="planner-day <%= day.esHoy && isCurrentWeek ? 'is-today' : '' %> <%= !day.esLaborable ? 'is-non-working' : '' %> <%= day.esFinDeSemana ? 'is-weekend' : '' %>">
+                <header class="planner-day-heading">
+                  <span><%= day.nombre %></span>
+                  <strong><%= day.fecha %></strong>
+                  <% if (day.esHoy && isCurrentWeek) { %><small>HOY</small><% } %>
+                  <small class="planner-day-hours <%= day.esLaborable ? '' : 'is-off' %>"><%= day.esLaborable ? day.horarioLaboral : 'No laborable' %></small>
+                </header>
+                <div class="planner-day-events">
+                  <% if (!day.eventos.length) { %>
+                    <p class="planner-no-events">Sin actividades</p>
+                  <% } else { %>
+                    <% day.eventos.forEach((evento) => { %>
+                      <% if (evento.href) { %><a class="planner-event planner-event-<%= evento.tipo %>" href="<%= evento.href %>"><% } else { %><div class="planner-event planner-event-<%= evento.tipo %>"><% } %>
+                        <span><%= evento.titulo %></span>
+                        <strong><%= evento.detalle %></strong>
+                        <% if (evento.descripcion) { %><small><%= evento.descripcion %></small><% } %>
+                      <% if (evento.href) { %></a><% } else { %></div><% } %>
+                    <% }) %>
+                  <% } %>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+          <div class="planner-legend">
+            <span><i class="planner-legend-dot is-order"></i> Pedido tomado</span>
+            <span><i class="planner-legend-dot is-delivery"></i> Entrega estimada</span>
+            <span><i class="planner-legend-dot is-purchase"></i> Compra a proveedores</span>
+          </div>
+        </section>
+
     <div class="orders-workspace">
     <section class="orders-panel">
       <div class="orders-panel-heading orders-toolbar">
