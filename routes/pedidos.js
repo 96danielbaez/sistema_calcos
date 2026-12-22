@@ -70,6 +70,7 @@ function parsearVinilos(body) {
     return value.map((item) => ({
       insumoId: String(item?.insumoId || ""),
       colorNombre: String(item?.colorNombre || "").trim(),
+      colorCategoria: String(item?.colorCategoria || "").trim(),
       colorHex: String(item?.colorHex || "").toUpperCase()
     }));
   } catch { return null; }
@@ -143,7 +144,7 @@ function valoresVista(pedido = {}) {
     prioridad: pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Alta" : "Normal",
     precio: pedido.precio ?? "",
     montoAbonado: (pedido.estadoPago === "Abonado" || pedido.estado === "Abonado") ? (pedido.precio ?? 0) : (pedido.montoAbonado ?? 0),
-    vinilos: Array.isArray(pedido.vinilos) ? pedido.vinilos.filter(Boolean).map((item) => ({ insumoId: String(item.insumoId || ""), insumoNombre: item.insumoNombre || "", colorNombre: item.colorNombre || "", colorHex: item.colorHex || "#000000" })) : []
+    vinilos: Array.isArray(pedido.vinilos) ? pedido.vinilos.filter(Boolean).map((item) => ({ insumoId: String(item.insumoId || ""), insumoNombre: item.insumoNombre || "", colorNombre: item.colorNombre || "", colorCategoria: item.colorCategoria || "", colorHex: item.colorHex || "#000000" })) : []
   };
 }
 
@@ -355,8 +356,8 @@ router.post("/", async (req, res, next) => {
     if (Array.isArray(datos.vinilos)) {
       datos.vinilos = datos.vinilos.map((item) => {
         const insumo = catalogoVinilos.vinilos.find((v) => String(v._id) === item.insumoId);
-        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex);
-        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, colorNombre: color.nombre, colorHex: color.hex } : null;
+        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || ""));
+        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: color.hex } : null;
       });
       if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
     }
@@ -427,8 +428,8 @@ router.post("/:id/editar", async (req, res, next) => {
     if (Array.isArray(datos.vinilos)) {
       datos.vinilos = datos.vinilos.map((item) => {
         const insumo = catalogoVinilos.vinilos.find((v) => String(v._id) === item.insumoId);
-        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex);
-        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, colorNombre: color.nombre, colorHex: color.hex } : null;
+        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || ""));
+        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: color.hex } : null;
       });
       if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
     }
