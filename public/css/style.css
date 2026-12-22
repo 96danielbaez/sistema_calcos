@@ -3472,3 +3472,6 @@ body{font-size:16px;zoom:1.06}
   border-color:#d8c8ed;
   box-shadow:0 4px 14px rgba(83,53,125,.08);
 }
+
+.finance-stat-profitability .profitability-meter{height:7px;width:100%;margin:3px 0 1px;overflow:hidden;background:#eee9f5;border-radius:99px}
+.finance-stat-profitability .profitability-meter-fill{height:100%;background:linear-gradient(90deg,#9b78d0,#7046a7);border-radius:inherit;transition:width .25s ease}
