@@ -4,6 +4,64 @@
 
   let loading = false;
 
+  const scheduleList = document.querySelector("#planner-schedule-list");
+  const workForm = document.querySelector("#planner-work-form");
+
+  function updateScheduleIndexes() {
+    if (!scheduleList) return;
+    [...scheduleList.querySelectorAll("[data-schedule-row]")].forEach((row, index) => {
+      row.dataset.index = String(index);
+      const remove = row.querySelector('[data-schedule-action="remove"]');
+      if (remove) remove.disabled = scheduleList.querySelectorAll("[data-schedule-row]").length === 1;
+    });
+  }
+
+  function scheduleData() {
+    return [...scheduleList.querySelectorAll("[data-schedule-row]")].map(row => ({
+      dias: [...row.querySelectorAll("[data-schedule-day]:checked")].map(input => Number(input.value)),
+      horaInicio: row.querySelector("[data-schedule-start]").value,
+      horaFin: row.querySelector("[data-schedule-end]").value
+    }));
+  }
+
+  if (scheduleList && workForm) {
+    updateScheduleIndexes();
+    scheduleList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-schedule-action]");
+      if (!button) return;
+      const row = button.closest("[data-schedule-row]");
+      const action = button.dataset.scheduleAction;
+
+      if (action === "add" || action === "duplicate") {
+        const source = action === "duplicate" ? row : scheduleList.querySelector("[data-schedule-row]");
+        const clone = source.cloneNode(true);
+        if (action === "add") {
+          clone.querySelectorAll("[data-schedule-day]").forEach(input => { input.checked = false; });
+          clone.querySelector("[data-schedule-start]").value = "09:00";
+          clone.querySelector("[data-schedule-end]").value = "18:00";
+        }
+        if (action === "duplicate") {
+          clone.querySelectorAll("[data-schedule-day]").forEach(input => { input.checked = input.checked; });
+        }
+        scheduleList.insertBefore(clone, action === "duplicate" ? row.nextSibling : null);
+      } else if (action === "remove" && scheduleList.querySelectorAll("[data-schedule-row]").length > 1) {
+        row.remove();
+      }
+      updateScheduleIndexes();
+    });
+
+    workForm.addEventListener("submit", (event) => {
+      const schedules = scheduleData();
+      if (!schedules.length || schedules.some(item => !item.dias.length)) {
+        event.preventDefault();
+        if (typeof window.showToast === "function") window.showToast("Cada rango debe tener al menos un día seleccionado.", "error");
+        return;
+      }
+      workForm.querySelector("#planner-schedules-json").value = JSON.stringify(schedules);
+    });
+  }
+
+
   function syncThreshold(root = document) {
     const mode = root.querySelector("#planner-threshold-mode");
     const threshold = root.querySelector("#planner-order-threshold");
