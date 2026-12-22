@@ -291,9 +291,8 @@ router.post("/configuracion", async (req, res, next) => {
     if (req.get("X-Requested-With") === "XMLHttpRequest") {
       return res.status(500).json({
         ok: false,
-        message: error.name === "ValidationError"
-          ? "La configuración contiene datos no válidos: " + error.message
-          : "No se pudo guardar la planificación. " + (process.env.NODE_ENV === "development" ? error.message : "Revisá los datos e intentá nuevamente.")
+        message: "Error al guardar (" + (error.name || "Error") + "): " + (error.message || "Error desconocido."),
+        details: error.errors ? Object.values(error.errors).map(item => item.message) : []
       });
     }
     next(error);
