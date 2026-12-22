@@ -3428,7 +3428,7 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Ajustes del diálogo nativo de detalles financieros */
-dialog.orders-finance-modal{
+.orders-finance-modal{
   width:min(1224px,calc(100vw - 44px));
   max-width:none;
   max-height:calc(100vh - 44px);
@@ -3439,14 +3439,18 @@ dialog.orders-finance-modal{
   background:transparent;
   color:inherit;
 }
-dialog.orders-finance-modal::backdrop{background:rgba(20,18,30,.62);backdrop-filter:blur(4px)}
-dialog.orders-finance-modal .orders-finance-backdrop{z-index:0}
-dialog.orders-finance-modal .orders-finance-dialog{z-index:1}
+.orders-finance-modal .orders-finance-backdrop{z-index:0}
+.orders-finance-modal .orders-finance-dialog{z-index:1}
 @media(max-width:700px){
-  dialog.orders-finance-modal{width:calc(100vw - 16px);max-height:calc(100vh - 16px);padding:8px}
+  .orders-finance-modal{width:calc(100vw - 16px);max-height:calc(100vh - 16px);padding:8px}
 }
 
 
 /* El diálogo financiero solo debe mostrarse cuando está abierto */
-dialog.orders-finance-modal:not([open]){display:none!important}
-dialog.orders-finance-modal[open]{display:grid}
+.orders-finance-modal[hidden]{display:none!important}
+.orders-finance-modal:not([hidden]){display:grid}
+
+
+/* Estado fiable del popup financiero: oculto hasta abrirlo */
+.orders-finance-modal[hidden]{display:none!important}
+.orders-finance-modal:not([hidden]){display:grid}
