@@ -336,3 +336,65 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "Escape" && !modal.hidden) closeModal();
   });
 });
+
+
+// Reordenar las tarjetas del resumen financiero mediante arrastrar y soltar.
+document.addEventListener("DOMContentLoaded", () => {
+  const panel = document.querySelector(".orders-finance-stats");
+  if (!panel) return;
+
+  const storageKey = "sistema-calcos:orders-finance-order:v1";
+  const cards = () => Array.from(panel.querySelectorAll("[data-finance-card]"));
+  let draggedCard = null;
+
+  const saveOrder = () => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(cards().map(card => card.dataset.financeCard)));
+    } catch {}
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    if (Array.isArray(saved)) {
+      const byKey = new Map(cards().map(card => [card.dataset.financeCard, card]));
+      saved.forEach(key => {
+        const card = byKey.get(key);
+        if (card) {
+          panel.appendChild(card);
+          byKey.delete(key);
+        }
+      });
+      byKey.forEach(card => panel.appendChild(card));
+    }
+  } catch {}
+
+  cards().forEach(card => {
+    card.addEventListener("dragstart", event => {
+      draggedCard = card;
+      card.classList.add("is-dragging");
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", card.dataset.financeCard);
+    });
+
+    card.addEventListener("dragover", event => {
+      if (!draggedCard || draggedCard === card) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      const bounds = card.getBoundingClientRect();
+      const after = event.clientY > bounds.top + bounds.height / 2;
+      panel.insertBefore(draggedCard, after ? card.nextElementSibling : card);
+    });
+
+    card.addEventListener("drop", event => {
+      if (!draggedCard) return;
+      event.preventDefault();
+      saveOrder();
+    });
+
+    card.addEventListener("dragend", () => {
+      card.classList.remove("is-dragging");
+      draggedCard = null;
+      saveOrder();
+    });
+  });
+});
