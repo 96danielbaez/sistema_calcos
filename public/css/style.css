@@ -2823,3 +2823,27 @@ body{font-size:16px;zoom:1.06}
     border-radius:9px;
   }
 }
+
+
+/* Evitar que el nombre del color sobresalga de su módulo */
+.order-card-wrapper>.order-card .order-card-material{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.order-card-wrapper>.order-card .order-card-material-name{
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.order-card-wrapper>.order-card .order-card-material i{
+  flex:0 0 10px;
+}
