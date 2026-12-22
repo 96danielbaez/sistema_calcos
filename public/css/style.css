@@ -3335,6 +3335,7 @@ body{font-size:16px;zoom:1.06}
   cursor:pointer;
   transition:background .15s,border-color .15s,color .15s;
 }
+.ajustes-color-group-actions .ajustes-group-icon-button svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ajustes-color-group-actions .ajustes-group-icon-button:hover{
   border-color:#d7c5ed;
   background:#f1eafb;
