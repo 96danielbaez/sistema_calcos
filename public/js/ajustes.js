@@ -56,7 +56,7 @@
     saveVersion++;
     setSaveStatus("Cambios pendientes…", "pending");
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveNow, 450);
+    saveTimer = setTimeout(saveNow, 300);
   };
   let data = {};
   try { data = JSON.parse(hidden.dataset.initial || "{}"); } catch {}
@@ -111,7 +111,12 @@
   });
   groupModal.addEventListener("keydown", event => { if (event.key === "Escape") closeGroupModal(); });
   let draggedColorIndex = null;
-  const sync = () => { hidden.value = JSON.stringify({ colores: colors, categorias }); empty.hidden = colors.length > 0; };
+  // Toda modificación del catálogo pasa por render() y sync(): aquí se marca como pendiente y se guarda automáticamente.
+  const sync = () => {
+    hidden.value = JSON.stringify({ colores: colors, categorias });
+    empty.hidden = colors.length > 0;
+    scheduleSave();
+  };
   const render = () => {
     list.replaceChildren();
     const groups = [...categories, ""];
@@ -216,7 +221,6 @@
       list.append(section);
     });
     sync();
-    scheduleSave();
   };
   document.getElementById("vinyl-group-create").addEventListener("click", () => { if (categories.length >= 30) return window.alert("Alcanzaste el máximo de 30 grupos."); categories.push(createUnnamedGroup()); render(); });
   addButton.addEventListener("click", () => {
