@@ -2253,3 +2253,7 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
   .planner-schedule-hours .field-group{flex:1;width:auto;min-width:0}
   .planner-schedule-actions{justify-content:flex-start}
 }
+
+/* El editor de rangos ocupa todo el ancho del panel */
+.planner-work-form{grid-template-columns:minmax(0,1fr)}
+.planner-schedule-list{width:100%;grid-column:1/-1}
