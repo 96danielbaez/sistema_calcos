@@ -177,7 +177,6 @@
           message = serverMessage || (pageTitle ? pageTitle + " (HTTP " + response.status + ")" : "Error del servidor (HTTP " + response.status + ").");
         }
         if (!message || message === "No se pudo guardar la planificación.") message += " (HTTP " + response.status + ")";
-        }
         throw new Error(message);
       }
       const result = contentType.includes("application/json") ? await response.json() : null;
