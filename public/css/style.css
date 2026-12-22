@@ -3191,3 +3191,33 @@ body{font-size:16px;zoom:1.06}
   .orders-toolbar-actions{align-items:stretch;flex-direction:column}
   .orders-toolbar-actions .orders-search,.orders-toolbar-actions .new-order-button{width:100%}
 }
+
+
+/* Recomendación de compra integrada al panel lateral de Pedidos */
+.orders-purchase-recommendation{
+  margin:14px 0;
+  padding:14px;
+  border-radius:12px;
+  background:#fbfaff;
+}
+.orders-purchase-recommendation .planner-panel-heading{gap:8px;margin-bottom:7px}
+.orders-purchase-recommendation .planner-panel-heading h2{font-size:14px}
+.orders-purchase-recommendation .planner-panel-heading .eyebrow{font-size:9px}
+.orders-purchase-recommendation .planner-smart-icon{width:29px;height:29px;flex:0 0 29px;font-size:15px}
+.orders-purchase-intro{margin:0 0 10px;color:#858c99;font-size:10px;line-height:1.4}
+.orders-purchase-recommendation .planner-smart-stats{grid-template-columns:1fr;gap:6px;margin:0 0 10px}
+.orders-purchase-recommendation .planner-smart-stats>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px}
+.orders-purchase-recommendation .planner-smart-stats>div span{font-size:10px}
+.orders-purchase-recommendation .planner-smart-stats>div strong{font-size:15px;white-space:nowrap}
+.orders-purchase-recommendation .planner-purchase-progress{margin:0;padding:10px 0 0}
+.orders-purchase-recommendation .planner-progress-label{font-size:10px}
+.orders-purchase-recommendation .planner-purchase-progress>p{font-size:10px;line-height:1.45}
+.orders-purchase-recommendation .planner-next-purchase{grid-template-columns:1fr;gap:8px;margin-top:10px;padding:10px}
+.orders-purchase-recommendation .planner-next-purchase>div strong{font-size:12px}
+.orders-purchase-recommendation .planner-next-purchase>div span,
+.orders-purchase-recommendation .planner-next-purchase>div small{font-size:9px}
+.orders-purchase-recommendation .planner-last-purchase,
+.orders-purchase-recommendation .planner-disclaimer{font-size:9px;line-height:1.4}
+.orders-purchase-recommendation .planner-purchase-done-form{margin-top:10px}
+.orders-purchase-recommendation .planner-purchase-done-form button{width:100%;justify-content:center;padding:8px 9px;font-size:10px}
+.orders-purchase-recommendation .planner-purchase-unconfigured{font-size:10px;line-height:1.4;margin:10px 0}
