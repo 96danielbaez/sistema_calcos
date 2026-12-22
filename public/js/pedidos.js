@@ -80,13 +80,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("delivery-calendar-grid");
   const monthLabel = document.getElementById("calendar-month-label");
   const selectedLabel = document.getElementById("calendar-selected-label");
-  const ordersList = document.getElementById("calendar-orders-list");
-  if (!grid || !monthLabel || !ordersList) return;
+  const eventsList = document.getElementById("calendar-orders-list");
+  if (!grid || !monthLabel || !eventsList) return;
 
-  const orders = Array.from(document.querySelectorAll(".order-card[data-delivery]"))
-    .filter((card) => card.dataset.delivery && card.dataset.status !== "Cancelado")
-    .map((card) => ({
-      date: card.dataset.delivery,
+  let config = { diasLaborables: [1,2,3,4,5], diasCompra: [3], feriados: [] };
+  try { config = JSON.parse(document.getElementById("calendar-config")?.textContent || "{}"); } catch {}
+  const holidays = new Map((config.feriados || []).map(item => [item.fecha, item]));
+  const events = [];
+  const orders = Array.from(document.querySelectorAll(".order-card[data-order-date]"))
+    .filter(card => card.dataset.status !== "Cancelado")
+    .map(card => ({
+      date: card.dataset.orderDate,
+      delivery: card.dataset.delivery || "",
       number: card.dataset.orderNumber || "",
       client: card.dataset.orderClient || "",
       description: card.dataset.orderDescription || "",
@@ -94,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
       instagram: card.dataset.orderInstagram || "",
       email: card.dataset.orderEmail || "",
       created: card.dataset.orderCreated || "",
-      deliveryLabel: card.dataset.orderDeliveryLabel || "",
       estimatedDelivery: card.dataset.orderEstimatedDelivery || "",
       realDelivery: card.dataset.orderRealDelivery || "",
       status: card.dataset.status || "Pendiente",
@@ -107,11 +111,14 @@ document.addEventListener("DOMContentLoaded", () => {
       overdue: card.dataset.overdue === "true"
     }));
 
+  orders.forEach(order => {
+    if (order.date) events.push({ date: order.date, type: "order", title: "Pedido #" + order.number, detail: order.client, order });
+    if (order.delivery) events.push({ date: order.delivery, type: "delivery", title: "Entrega #" + order.number, detail: order.client, order });
+  });
 
   const modal = document.getElementById("calendar-order-modal");
   const modalTitle = document.getElementById("calendar-order-modal-title");
   const modalContent = document.getElementById("calendar-order-modal-content");
-
   function addDetail(label, value) {
     if (!value) return;
     const item = document.createElement("div");
@@ -124,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
     item.append(name, content);
     modalContent.appendChild(item);
   }
-
   function openOrderDetails(order) {
     modalTitle.textContent = "#" + order.number + " · " + order.client;
     modalContent.replaceChildren();
@@ -136,167 +142,157 @@ document.addEventListener("DOMContentLoaded", () => {
     addDetail("Instagram", order.instagram);
     addDetail("Correo", order.email);
     addDetail("Fecha del pedido", order.created);
-    if (order.estimatedDelivery) addDetail("Entrega estimada", order.estimatedDelivery);
+    addDetail("Entrega estimada", order.estimatedDelivery);
     if (order.realDelivery) addDetail("Fecha real de entrega", order.realDelivery);
     if (order.status === "Entregado" && !order.realDelivery) addDetail("Fecha real de entrega", "Sin registrar");
     addDetail("Medio de pago", order.method);
     addDetail("Precio total", order.price);
     addDetail("Monto abonado", order.paid);
-    if (order.balance && order.balance !== "$ 0,00" && order.balance !== "$ 0,00") {
-      addDetail("Saldo pendiente", order.balance);
-    }
+    if (order.balance && !order.balance.includes("0,00")) addDetail("Saldo pendiente", order.balance);
     modal.hidden = false;
     document.body.classList.add("calendar-modal-open");
     modal.querySelector("[data-modal-close]")?.focus();
   }
-
   function closeOrderDetails() {
     modal.hidden = true;
     document.body.classList.remove("calendar-modal-open");
   }
-
-  modal?.querySelectorAll("[data-modal-close]").forEach((button) => {
-    button.addEventListener("click", closeOrderDetails);
-  });
-  document.addEventListener("keydown", (event) => {
+  modal?.querySelectorAll("[data-modal-close]").forEach(button => button.addEventListener("click", closeOrderDetails));
+  document.addEventListener("keydown", event => {
     if (event.key === "Escape" && modal && !modal.hidden) closeOrderDetails();
   });
 
-    const today = new Date();
+  const today = new Date();
   let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   let selectedDate = dateKey(today);
   const weekdays = ["L", "M", "X", "J", "V", "S", "D"];
-
   function dateKey(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    return year + "-" + month + "-" + day;
+    return date.getFullYear() + "-" + String(date.getMonth()+1).padStart(2,"0") + "-" + String(date.getDate()).padStart(2,"0");
   }
-
   function parseDate(key) {
-    const parts = key.split("-").map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2]);
+    const [year,month,day] = key.split("-").map(Number);
+    return new Date(year,month-1,day);
+  }
+  function weekdayNumber(date) { return date.getDay() === 0 ? 7 : date.getDay(); }
+
+  function eventsForDate(key) {
+    const date = parseDate(key);
+    const result = events.filter(item => item.date === key);
+    const holiday = holidays.get(key);
+    if (holiday) {
+      result.push({ date:key, type: holiday.tipo === "feriado" ? "holiday" : "nonworking", title: holiday.tipo === "feriado" ? "Feriado" : "Día no laborable", detail: holiday.nombre + (holiday.alcance ? " · " + holiday.alcance : "") });
+    } else if (!(config.diasLaborables || []).includes(weekdayNumber(date))) {
+      result.push({ date:key, type:"nonworking", title:"Día no laborable", detail:"Descanso configurado" });
+    }
+    if ((config.diasCompra || []).includes(weekdayNumber(date))) {
+      result.push({ date:key, type:"purchase", title:"Compra a proveedores", detail:"Día programado" });
+    }
+    const order = { holiday:0, nonworking:0, purchase:1, delivery:2, order:3 };
+    return result.sort((a,b) => order[a.type]-order[b.type]);
   }
 
-  function renderSelectedOrders() {
-    const matches = orders.filter((order) => order.date === selectedDate)
-      .sort((a, b) => a.number.localeCompare(b.number));
-    selectedLabel.textContent = "Entregas · " + parseDate(selectedDate).toLocaleDateString("es-AR", {
-      day: "numeric", month: "long"
-    });
-    ordersList.replaceChildren();
-
-    if (!matches.length) {
+  function renderSelectedEvents() {
+    const date = parseDate(selectedDate);
+    selectedLabel.textContent = "Actividad · " + date.toLocaleDateString("es-AR",{day:"numeric",month:"long"});
+    eventsList.replaceChildren();
+    const dayEvents = eventsForDate(selectedDate);
+    if (!dayEvents.length) {
       const empty = document.createElement("p");
       empty.className = "calendar-empty";
-      empty.textContent = "No hay entregas programadas para este día.";
-      ordersList.appendChild(empty);
+      empty.textContent = "No hay actividad programada para este día.";
+      eventsList.appendChild(empty);
       return;
     }
-
-    matches.forEach((order) => {
-      const link = document.createElement("button");
-      link.type = "button";
-      link.className = "calendar-order-item";
-      link.addEventListener("click", () => openOrderDetails(order));
+    dayEvents.forEach(item => {
+      const element = item.order ? document.createElement("button") : document.createElement("div");
+      element.className = "calendar-order-item calendar-event-item event-" + item.type;
+      if (item.order) {
+        element.type = "button";
+        element.addEventListener("click", () => openOrderDetails(item.order));
+      }
       const title = document.createElement("span");
       title.className = "calendar-order-title";
-      title.textContent = "#" + order.number + " · " + order.client;
+      title.textContent = item.title;
       const meta = document.createElement("span");
       meta.className = "calendar-order-meta";
-      const status = document.createElement("span");
-      status.className = "calendar-order-status";
-      status.textContent = order.status;
-      if (order.status === "Terminado" || order.status === "Entregado") status.classList.add("status-done");
-      if (order.overdue) status.classList.add("status-overdue");
-      const action = document.createElement("span");
-      action.textContent = "Ver pedido ↗";
-      meta.append(status, action);
-      link.append(title, meta);
-      ordersList.appendChild(link);
+      const detail = document.createElement("span");
+      detail.textContent = item.detail || "";
+      meta.appendChild(detail);
+      if (item.order) {
+        const action = document.createElement("span");
+        action.textContent = "Ver pedido ↗";
+        meta.appendChild(action);
+      }
+      element.append(title,meta);
+      eventsList.appendChild(element);
     });
   }
 
   function renderCalendar() {
-    monthLabel.textContent = displayedMonth.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
+    monthLabel.textContent = displayedMonth.toLocaleDateString("es-AR",{month:"long",year:"numeric"});
     grid.replaceChildren();
-    weekdays.forEach((day) => {
+    weekdays.forEach(day => {
       const heading = document.createElement("span");
       heading.className = "calendar-weekday";
       heading.textContent = day;
       grid.appendChild(heading);
     });
-
-    const first = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), 1);
-    const offset = (first.getDay() + 6) % 7;
-    const daysInMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 0).getDate();
-
-    for (let i = 0; i < offset; i++) {
-      const blank = document.createElement("span");
-      blank.className = "calendar-day is-outside";
+    const first = new Date(displayedMonth.getFullYear(),displayedMonth.getMonth(),1);
+    const offset = (first.getDay()+6)%7;
+    const daysInMonth = new Date(displayedMonth.getFullYear(),displayedMonth.getMonth()+1,0).getDate();
+    for(let i=0;i<offset;i++) {
+      const blank=document.createElement("span");
+      blank.className="calendar-day is-outside";
       grid.appendChild(blank);
     }
-
-    for (let day = 1; day <= daysInMonth; day++) {
-      const date = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), day);
-      const key = dateKey(date);
-      const dayOrders = orders.filter((order) => order.date === key);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "calendar-day";
-      button.textContent = String(day);
-      button.setAttribute("aria-label", date.toLocaleDateString("es-AR", { dateStyle: "full" }) +
-        (dayOrders.length ? ", " + dayOrders.length + " entregas" : ""));
-      if (key === dateKey(today)) button.classList.add("is-today");
-      if (key === selectedDate) button.classList.add("is-selected");
-
-      if (dayOrders.length) {
-        const dots = document.createElement("span");
-        dots.className = "calendar-day-dots";
-        const types = new Set(dayOrders.map((order) => {
-          if (order.overdue) return "dot-overdue";
-          return ["Terminado", "Entregado"].includes(order.status) ? "dot-done" : "dot-pending";
-        }));
-        Array.from(types).slice(0, 3).forEach((type) => {
-          const dot = document.createElement("i");
-          dot.className = type;
+    for(let day=1;day<=daysInMonth;day++) {
+      const date=new Date(displayedMonth.getFullYear(),displayedMonth.getMonth(),day);
+      const key=dateKey(date);
+      const dayEvents=eventsForDate(key);
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="calendar-day";
+      button.textContent=String(day);
+      button.setAttribute("aria-label",date.toLocaleDateString("es-AR",{dateStyle:"full"})+(dayEvents.length?", "+dayEvents.length+" actividades":""));
+      if(key===dateKey(today)) button.classList.add("is-today");
+      if(key===selectedDate) button.classList.add("is-selected");
+      if(dayEvents.some(e=>e.type==="holiday")) button.classList.add("has-holiday");
+      else if(dayEvents.some(e=>e.type==="nonworking")) button.classList.add("has-nonworking");
+      if(dayEvents.length) {
+        const dots=document.createElement("span");
+        dots.className="calendar-day-dots";
+        [...new Set(dayEvents.map(e=>({order:"dot-order",delivery:"dot-delivery",purchase:"dot-purchase",holiday:"dot-holiday",nonworking:"dot-off"}[e.type])))].slice(0,4).forEach(type=>{
+          const dot=document.createElement("i");
+          dot.className=type;
           dots.appendChild(dot);
         });
         button.appendChild(dots);
       } else {
-        const spacer = document.createElement("span");
-        spacer.className = "calendar-day-dots";
+        const spacer=document.createElement("span");
+        spacer.className="calendar-day-dots";
         button.appendChild(spacer);
       }
-
-      button.addEventListener("click", () => {
-        selectedDate = key;
+      button.addEventListener("click",()=>{
+        selectedDate=key;
         renderCalendar();
-        renderSelectedOrders();
+        renderSelectedEvents();
       });
       grid.appendChild(button);
     }
   }
-
-  document.getElementById("calendar-prev")?.addEventListener("click", () => {
-    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
-    selectedDate = dateKey(displayedMonth);
-    renderCalendar();
-    renderSelectedOrders();
+  document.getElementById("calendar-prev")?.addEventListener("click",()=>{
+    displayedMonth=new Date(displayedMonth.getFullYear(),displayedMonth.getMonth()-1,1);
+    selectedDate=dateKey(displayedMonth);
+    renderCalendar(); renderSelectedEvents();
   });
-  document.getElementById("calendar-next")?.addEventListener("click", () => {
-    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
-    selectedDate = dateKey(displayedMonth);
-    renderCalendar();
-    renderSelectedOrders();
+  document.getElementById("calendar-next")?.addEventListener("click",()=>{
+    displayedMonth=new Date(displayedMonth.getFullYear(),displayedMonth.getMonth()+1,1);
+    selectedDate=dateKey(displayedMonth);
+    renderCalendar(); renderSelectedEvents();
   });
-
   renderCalendar();
-  renderSelectedOrders();
+  renderSelectedEvents();
 });
-
-
 
 
 document.addEventListener("submit", (event) => {
