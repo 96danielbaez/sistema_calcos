@@ -3263,3 +3263,42 @@ body{font-size:16px;zoom:1.06}
 .ajustes-color-group-heading{flex-wrap:wrap}
 .ajustes-color-group-heading .is-unnamed-group{min-width:12px;min-height:16px}
 .ajustes-create-group-button{justify-self:start;margin-top:2px}
+
+
+/* Acciones del catálogo de colores alineadas con los campos */
+.ajustes-color-add-row{
+  grid-template-columns:minmax(0,1fr) minmax(130px,.7fr) auto auto;
+  align-items:end;
+  gap:10px;
+}
+.ajustes-color-add-row>.secondary-button{
+  height:42px;
+  min-height:42px;
+  align-self:end;
+  padding:0 15px;
+  white-space:nowrap;
+}
+.ajustes-color-add-row>.ajustes-create-group-button{
+  margin:0;
+}
+@media(max-width:700px){
+  .ajustes-color-add-row{
+    grid-template-columns:minmax(0,1fr) minmax(110px,.7fr);
+  }
+  .ajustes-color-add-row .field-group:nth-child(2){
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .ajustes-color-add-row>button{
+    grid-column:auto;
+    width:100%;
+  }
+}
+@media(max-width:480px){
+  .ajustes-color-add-row{
+    grid-template-columns:1fr 1fr;
+  }
+  .ajustes-color-add-row .field-group:first-child{
+    grid-column:1/-1;
+  }
+}
