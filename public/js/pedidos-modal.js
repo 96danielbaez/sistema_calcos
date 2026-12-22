@@ -1,103 +1,19 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const modal = document.getElementById("new-order-modal");
-  const form = document.getElementById("new-order-quick-form");
-  if (!modal || !form) return;
-
-  const nameInput = form.querySelector('[name="nombre"]');
-  const paymentSelect = document.getElementById("quick-order-payment");
-  const depositField = document.getElementById("quick-order-deposit-field");
-  const depositInput = document.getElementById("quick-order-deposit");
-  const priceInput = form.querySelector('[name="precio"]');
-  const packageSelect = document.getElementById("quick-order-package");
-  const packageClear = document.getElementById("quick-order-package-clear");
-  const descriptionInput = document.getElementById("quick-order-description");
-  let previousFocus = null;
-
-  function updateDepositField() {
-    const isDeposit = paymentSelect.value === "Seña";
-    depositField.hidden = !isDeposit;
-    depositInput.disabled = !isDeposit;
-    depositInput.required = isDeposit;
-
-    if (!isDeposit) {
-      depositInput.value = "";
-    }
-  }
-
-  function updatePackageSelection() {
-    const option = packageSelect.selectedOptions[0];
-    const selected = Boolean(packageSelect.value);
-    packageClear.hidden = !selected;
-    if (selected) {
-      priceInput.value = option.dataset.price || "";
-      priceInput.dataset.packageSelected = "true";
-    } else {
-      priceInput.dataset.packageSelected = "false";
-    }
-  }
-
-  packageSelect.addEventListener("change", updatePackageSelection);
-  packageClear.addEventListener("click", () => {
-    packageSelect.value = "";
-    updatePackageSelection();
-  });
-  priceInput.addEventListener("input", () => {
-    if (packageSelect.value) {
-      packageSelect.value = "";
-      updatePackageSelection();
-    }
-  });
-
-  function openModal() {
-    previousFocus = document.activeElement;
-    modal.hidden = false;
-    document.body.classList.add("new-order-modal-open");
-    requestAnimationFrame(() => nameInput.focus());
-  }
-
-  function closeModal() {
-    modal.hidden = true;
-    document.body.classList.remove("new-order-modal-open");
-    if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
-  }
-
-  document.querySelectorAll("[data-open-new-order]").forEach((button) => {
-    button.addEventListener("click", openModal);
-  });
-
-  modal.querySelectorAll("[data-close-new-order]").forEach((button) => {
-    button.addEventListener("click", closeModal);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden) closeModal();
-  });
-
-  paymentSelect.addEventListener("change", updateDepositField);
-  priceInput.addEventListener("input", () => {
-    if (paymentSelect.value === "Abonado") depositInput.value = priceInput.value;
-  });
-
-  form.addEventListener("submit", (event) => {
-    if (!form.reportValidity()) {
-      event.preventDefault();
-      return;
-    }
-    if (paymentSelect.value === "Seña") {
-      const total = Number(priceInput.value);
-      const deposit = Number(depositInput.value);
-      if (!(deposit > 0) || deposit >= total) {
-        event.preventDefault();
-        depositInput.setCustomValidity("La seña debe ser mayor a cero y menor que el precio total.");
-        depositInput.reportValidity();
-        depositInput.addEventListener("input", () => depositInput.setCustomValidity(""), { once: true });
-      }
-    }
-  });
-
-  updateDepositField();
-  updatePackageSelection();
-
+document.addEventListener("DOMContentLoaded",()=>{
+ const modal=document.getElementById("new-order-modal"),form=document.getElementById("new-order-quick-form");if(!modal||!form)return;
+ const q=s=>form.querySelector(s),name=q('[name="nombre"]'),type=q("#quick-order-contact-type"),contact=q("#quick-order-contact-value"),label=q("#quick-order-contact-label"),pkg=q("#quick-order-package"),clear=q("#quick-order-package-clear"),desc=q("#quick-order-description"),descField=q("#quick-order-description-field"),price=q("#quick-order-price"),payment=q("#quick-order-payment"),deposit=q("#quick-order-deposit"),depositField=q("#quick-order-deposit-field");
+ const steps=[...form.querySelectorAll("[data-step]")],indicators=[...form.querySelectorAll("[data-step-indicator]")],back=q("#new-order-step-back"),next=q("#new-order-step-next"),save=q("#new-order-submit"),caption=q("#new-order-step-caption");let current=1,focus=null;
+ const titles={1:"Datos del cliente",2:"Contenido del pedido",3:"Precio y entrega"};
+ function syncContact(){const t=type.value,meta={whatsapp:["Número de WhatsApp","11 1234-5678"],instagram:["Usuario de Instagram","@usuario"],otro:["Otro medio de contacto","Teléfono, usuario o referencia"]}[t];label.innerHTML=meta[0]+" <b>*</b>";contact.placeholder=meta[1];["whatsapp","instagram","other-contact"].forEach(k=>q("#quick-order-"+k).value="");q("#quick-order-"+(t==="otro"?"other-contact":t)).value=contact.value.trim();}
+ function syncPackage(){const selected=!!pkg.value,opt=pkg.selectedOptions[0];clear.hidden=!selected;descField.hidden=selected;desc.required=!selected;desc.disabled=selected;if(selected){desc.value=opt.dataset.description||("Paquete/servicio: "+opt.textContent.split(" · ")[0]);price.value=opt.dataset.price||"";}else if(price.dataset.package==="true")price.value="";price.dataset.package=selected?"true":"false";}
+ function syncDeposit(){const s=payment.value==="Seña";depositField.hidden=!s;deposit.disabled=!s;deposit.required=s;if(payment.value==="No abonado")deposit.value="0";else if(payment.value==="Abonado")deposit.value=price.value;else deposit.value="";}
+ function show(n){current=n;steps.forEach(x=>x.hidden=Number(x.dataset.step)!==n);indicators.forEach(x=>{let v=Number(x.dataset.stepIndicator);x.classList.toggle("is-active",v===n);x.classList.toggle("is-complete",v<n)});back.hidden=n===1;next.hidden=n===3;save.hidden=n!==3;caption.textContent="Paso "+n+" de 3 · "+titles[n];modal.querySelector(".new-order-dialog").scrollTop=0;steps[n-1].querySelector("input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled])")?.focus({preventScroll:true});}
+ function valid(){syncContact();let section=steps[current-1];if(current===2){if(!pkg.value&&!desc.value.trim()){desc.setCustomValidity("Describí el trabajo o elegí un paquete.");desc.reportValidity();desc.addEventListener("input",()=>desc.setCustomValidity(""),{once:true});return false;}desc.setCustomValidity("");let bad=[...section.querySelectorAll("[data-vinyl-row]")].find(r=>!r.querySelector("[data-vinyl-material]").value||!r.querySelector("[data-vinyl-color]").value);if(bad){let m=bad.querySelector("[data-vinyl-material]");m.setCustomValidity("Completá vinilo y color, o eliminá la fila.");m.reportValidity();m.addEventListener("change",()=>m.setCustomValidity(""),{once:true});return false;}}
+ for(const el of [...section.querySelectorAll("input,select,textarea")].filter(x=>!x.disabled&&x.type!=="hidden"&&x.offsetParent!==null)){if(!el.checkValidity()){el.reportValidity();return false;}}return true;}
+ function open(){focus=document.activeElement;modal.hidden=false;document.body.classList.add("new-order-modal-open");show(1);requestAnimationFrame(()=>name.focus());}function close(){modal.hidden=true;document.body.classList.remove("new-order-modal-open");focus?.focus?.();}
+ document.querySelectorAll("[data-open-new-order]").forEach(b=>b.addEventListener("click",open));modal.querySelectorAll("[data-close-new-order]").forEach(b=>b.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close()});
+ next.addEventListener("click",()=>{if(valid())show(Math.min(3,current+1))});back.addEventListener("click",()=>show(Math.max(1,current-1)));type.addEventListener("change",syncContact);contact.addEventListener("input",syncContact);pkg.addEventListener("change",syncPackage);clear.addEventListener("click",()=>{pkg.value="";syncPackage()});price.addEventListener("input",()=>{if(pkg.value){pkg.value="";syncPackage()}if(payment.value==="Abonado")deposit.value=price.value});payment.addEventListener("change",syncDeposit);
+ form.addEventListener("submit",e=>{syncContact();if(current!==3||!valid()){e.preventDefault();return;}let total=Number(price.value),paid=payment.value==="Abonado"?total:payment.value==="No abonado"?0:Number(deposit.value);if(payment.value==="Seña"&&(!(paid>0)||paid>=total)){e.preventDefault();deposit.setCustomValidity("La seña debe ser mayor a cero y menor que el precio total.");deposit.reportValidity();deposit.addEventListener("input",()=>deposit.setCustomValidity(""),{once:true});}});
+ syncContact();syncPackage();syncDeposit();show(1);
   const editModal = document.getElementById("edit-order-modal");
   const editForm = document.getElementById("edit-order-quick-form");
   if (editModal && editForm) {
@@ -176,4 +92,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+});
 });
