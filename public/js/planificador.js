@@ -169,15 +169,6 @@
   }
 
 
-  function syncThreshold(root = document) {
-    const mode = root.querySelector("#planner-threshold-mode");
-    const threshold = root.querySelector("#planner-order-threshold");
-    if (!mode || !threshold) return;
-    const manual = mode.value === "manual";
-    threshold.disabled = !manual;
-    threshold.closest(".field-group")?.classList.toggle("is-disabled", !manual);
-  }
-
   function showPageToast(documentPage) {
     const incoming = documentPage.querySelector("[data-toast-stack] .toast-notification");
     if (!incoming || typeof window.showToast !== "function") return;
@@ -218,7 +209,6 @@
       }
 
       showPageToast(nextPage);
-      syncThreshold(main);
     } catch (error) {
       // Si la navegación parcial falla, se conserva la navegación tradicional.
       if (options.fallback !== false) window.location.assign(url);
@@ -304,7 +294,6 @@
       currentWeek.replaceWith(nextWeek);
       currentLower.replaceWith(nextLower);
       showPageToast(nextPage);
-      syncThreshold(main);
     } catch (error) {
       if (typeof window.showToast === "function") window.showToast(error.message || "Ocurrió un error al guardar.", "error");
     } finally {
@@ -317,27 +306,7 @@
     }
   });
 
-  document.addEventListener("change", (event) => {
-    if (event.target.matches("#planner-threshold-mode")) syncThreshold(main);
-    if (event.target.matches('.planner-purchase-days input[name="diasCompra"]')) {
-      const group = event.target.closest(".planner-purchase-days");
-      const anySelected = group?.querySelector('input[name="diasCompra"]:checked');
-      const status = group?.querySelector(".planner-purchase-days-status");
-      if (status) status.hidden = Boolean(anySelected);
-    }
-  });
-
-  document.addEventListener("submit", (event) => {
-    const form = event.target.closest("[data-confirm-purchase]");
-    if (!form) return;
-    if (!window.confirm("¿Registrar que realizaste una compra a proveedores? El contador de pedidos volverá a empezar.")) {
-      event.preventDefault();
-    }
-  });
-
   window.addEventListener("popstate", () => {
     loadWeek(window.location.href, { updateHistory: false, fallback: false });
   });
-
-  syncThreshold(main);
 })();
