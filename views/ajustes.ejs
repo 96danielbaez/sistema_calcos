@@ -52,9 +52,24 @@
             <button class="primary-button planner-save-button" type="submit">Guardar preferencias de compras</button>
           </form>
         </section>
+        <section class="planner-settings-panel ajustes-panel ajustes-colors-panel">
+          <div class="planner-panel-heading"><div><p class="eyebrow">CATÁLOGO DE VINILOS</p><h2>Colores disponibles</h2><p>Guardá los colores que utilizás habitualmente. Después vas a poder seleccionarlos al crear un pedido.</p></div></div>
+          <form method="POST" action="/ajustes/colores" id="vinyl-colors-form" class="ajustes-colors-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="coloresJson" id="vinyl-colors-json" data-initial="<%- JSON.stringify(colores || []).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" value="">
+            <div class="ajustes-color-add-row">
+              <label class="field-group"><span>Nombre del color</span><input type="text" id="vinyl-color-name" maxlength="40" placeholder="Ej. Negro mate"></label>
+              <label class="field-group ajustes-color-picker"><span>Color</span><input type="color" id="vinyl-color-hex" value="#252525" aria-label="Elegir color"></label>
+              <button type="button" class="secondary-button" id="vinyl-color-add">＋ Agregar color</button>
+            </div>
+            <div class="ajustes-colors-list" id="vinyl-colors-list"></div>
+            <p class="field-help ajustes-colors-empty" id="vinyl-colors-empty">Todavía no agregaste colores.</p>
+            <button class="primary-button planner-save-button" type="submit">Guardar colores</button>
+          </form>
+        </section>
       </div>
     </div>
   </main>
-  <script src="/js/planificador.js" defer></script><script src="/js/toast.js" defer></script>
+  <script src="/js/planificador.js" defer></script><script src="/js/ajustes.js" defer></script><script src="/js/toast.js" defer></script>
 </body>
 </html>
