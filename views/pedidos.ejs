@@ -131,11 +131,13 @@
               </div>
 
               <div class="order-card-side-modules">
-                <% if (Array.isArray(pedido.vinilos) && pedido.vinilos.length) { %>
-                  <div class="order-card-materials-module">
+                <div class="order-card-materials-module">
+                  <% if (Array.isArray(pedido.vinilos) && pedido.vinilos.length) { %>
                     <div class="order-card-materials" aria-label="Colores del pedido"><% pedido.vinilos.forEach((item) => { %><span class="order-card-material" title="<%= item.colorNombre %>"><i style="--vinyl-color:<%= item.colorHex || '#000000' %>"></i><span class="order-card-material-name"><%= item.colorNombre %></span></span><% }) %></div>
-                  </div>
-                <% } %>
+                  <% } else { %>
+                    <span class="order-card-materials-empty">Sin colores asignados</span>
+                  <% } %>
+                </div>
                 <div class="order-card-finance-details">
                   <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.precio) %></strong>
                   <span class="payment-state <%= pedido.estadoPago === 'Abonado' ? 'payment-paid' : pedido.estadoPago === 'Seña' ? 'payment-partial' : 'payment-unpaid' %>"><%= pedido.estadoPago %></span>
