@@ -123,9 +123,6 @@
                   </div>
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
-                <% if (pedido.vinilos && pedido.vinilos.length) { %>
-                  <div class="order-card-materials"><% pedido.vinilos.forEach((item) => { %><span class="order-card-material"><i style="--vinyl-color:<%= item.colorHex %>"></i><%= item.colorNombre %></span><% }) %></div>
-                <% } %>
                 <div class="order-card-meta">
                   <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %></span>
                   <span>Pedido: <%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></span>
@@ -134,12 +131,17 @@
               </div>
 
               <div class="order-card-finance">
-                <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.precio) %></strong>
-                <span class="payment-state <%= pedido.estadoPago === 'Abonado' ? 'payment-paid' : pedido.estadoPago === 'Seña' ? 'payment-partial' : 'payment-unpaid' %>"><%= pedido.estadoPago %></span>
-                <% if (pedido.estadoPago === 'Seña') { %>
-                  <small>Abonado: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.montoAbonado) %></small>
-                  <% if (pedido.saldoPendiente > 0) { %><small class="balance-due">Debe: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.saldoPendiente) %></small><% } %>
+                <% if (pedido.vinilos && pedido.vinilos.length) { %>
+                  <div class="order-card-materials"><% pedido.vinilos.forEach((item) => { %><span class="order-card-material"><i style="--vinyl-color:<%= item.colorHex %>"></i><%= item.colorNombre %></span><% }) %></div>
                 <% } %>
+                <div class="order-card-finance-details">
+                  <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.precio) %></strong>
+                  <span class="payment-state <%= pedido.estadoPago === 'Abonado' ? 'payment-paid' : pedido.estadoPago === 'Seña' ? 'payment-partial' : 'payment-unpaid' %>"><%= pedido.estadoPago %></span>
+                  <% if (pedido.estadoPago === 'Seña') { %>
+                    <small>Abonado: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.montoAbonado) %></small>
+                    <% if (pedido.saldoPendiente > 0) { %><small class="balance-due">Debe: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.saldoPendiente) %></small><% } %>
+                  <% } %>
+                </div>
               </div>
 
             </a>
