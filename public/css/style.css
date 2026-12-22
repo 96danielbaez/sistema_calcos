@@ -3639,3 +3639,106 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline-color
 .module-sidebar-nav .module-nav-link.is-dragging{
   opacity:.55;
 }
+
+ 
+/* Tarjetas de Pedidos: paleta final blanca, celeste y violeta */
+.orders-card-list .order-card-wrapper,
+.orders-card-list .order-card-wrapper>.order-card,
+.orders-card-list .order-card-wrapper>.order-card-quick-actions{
+  background:#fff!important;
+  border-color:#d5eaf5!important;
+  color:#438fbd!important;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  border-left-width:4px!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-pending,
+.orders-card-list .order-card-wrapper>.order-card.order-card-production,
+.orders-card-list .order-card-wrapper>.order-card.order-card-ready,
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished,
+.orders-card-list .order-card-wrapper>.order-card.order-card-overdue,
+.orders-card-list .order-card-wrapper>.order-card.order-card-high-priority,
+.orders-card-list .order-card-wrapper>.order-card.order-card-delivered{
+  background:#fff!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-pending{border-left-color:#78c1e2!important}
+.orders-card-list .order-card-wrapper>.order-card.order-card-production{border-left-color:#7652c8!important}
+.orders-card-list .order-card-wrapper>.order-card.order-card-ready{border-left-color:#a994e4!important}
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished,
+.orders-card-list .order-card-wrapper>.order-card.order-card-delivered{border-left-color:#b9dff1!important}
+.orders-card-list .order-card-wrapper>.order-card.order-card-overdue,
+.orders-card-list .order-card-wrapper>.order-card.order-card-high-priority{border-left-color:#7652c8!important}
+
+.orders-card-list .order-card-wrapper:hover,
+.orders-card-list .order-card-wrapper:hover>.order-card,
+.orders-card-list .order-card-wrapper:hover>.order-card-quick-actions,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished):hover,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished):hover>.order-card,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished):hover>.order-card-quick-actions,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered):hover,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered):hover>.order-card,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered):hover>.order-card-quick-actions{
+  background:#f0eafd!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-overdue):hover>.order-card{
+  background:#f0eafd!important;
+}
+.orders-card-list .order-card-wrapper .order-card,
+.orders-card-list .order-card-wrapper .order-card *{
+  color:#438fbd!important;
+}
+.orders-card-list .order-card-wrapper .order-client h3,
+.orders-card-list .order-card-wrapper .order-card-finance>strong,
+.orders-card-list .order-card-wrapper .order-number{
+  color:#7652c8!important;
+}
+.orders-card-list .order-card-wrapper .order-card-description,
+.orders-card-list .order-card-wrapper .order-card-meta,
+.orders-card-list .order-card-wrapper .order-contact-details,
+.orders-card-list .order-card-wrapper .order-card-finance>small{
+  color:#438fbd!important;
+}
+.orders-card-list .order-card-wrapper .order-card-finance{
+  border-color:#d5eaf5!important;
+}
+.orders-card-list .order-card-wrapper .order-card-badges .priority-badge,
+.orders-card-list .order-card-wrapper .order-card-badges .order-status,
+.orders-card-list .order-card-wrapper .payment-state{
+  background:#e8f6fd!important;
+  border:1px solid #c5e5f4!important;
+  color:#438fbd!important;
+}
+.orders-card-list .order-card-wrapper .order-status.status-en-curso,
+.orders-card-list .order-card-wrapper .order-status.status-terminado,
+.orders-card-list .order-card-wrapper .order-status.status-entregado,
+.orders-card-list .order-card-wrapper .order-status.status-cancelado,
+.orders-card-list .order-card-wrapper .priority-badge{
+  background:#f0eafd!important;
+  border-color:#d8c9f3!important;
+  color:#7652c8!important;
+}
+.orders-card-list .order-card-wrapper .delivery-overdue,
+.orders-card-list .order-card-wrapper .balance-due{
+  color:#7652c8!important;
+}
+.orders-card-list .order-card-wrapper .order-priority-toggle,
+.orders-card-list .order-card-wrapper .order-delete-button{
+  background:#e8f6fd!important;
+  border:1px solid #c5e5f4!important;
+  color:#438fbd!important;
+}
+.orders-card-list .order-card-wrapper .order-priority-toggle.is-active,
+.orders-card-list .order-card-wrapper .order-priority-toggle:hover,
+.orders-card-list .order-card-wrapper .order-delete-button:hover{
+  background:#f0eafd!important;
+  border-color:#d8c9f3!important;
+  color:#7652c8!important;
+}
+.orders-card-list .order-card-wrapper .order-priority-toggle:focus-visible,
+.orders-card-list .order-card-wrapper .order-delete-button:focus-visible{
+  outline:2px solid #9b80dc!important;
+}
+.orders-card-list .order-card-wrapper .order-card-link:focus-visible{
+  outline-color:#9b80dc!important;
+}
