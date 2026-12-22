@@ -3757,3 +3757,13 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline-color
   border-color:#c9e4f1!important;
   color:#398fbd!important;
 }
+
+
+/* Planificador: icono de "Cuándo conviene comprar" en celeste */
+.planner-next-purchase>svg,
+.planner-next-purchase>i,
+.planner-next-purchase .icon,
+.planner-next-purchase [class*="icon"]{
+  color:#398fbd!important;
+  fill:#398fbd!important;
+}
