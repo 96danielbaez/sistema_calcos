@@ -30,9 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const response = await fetch(form.action || location.href, {
         method: (form.method || "POST").toUpperCase(),
-        body: new FormData(form),
+        body: new URLSearchParams(new FormData(form)),
         credentials: "same-origin",
-        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html", "X-CSRF-Token": csrf }
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html", "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "X-CSRF-Token": csrf }
       });
       if (!response.ok) {
         const body = await response.text();
