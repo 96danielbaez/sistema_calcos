@@ -17,7 +17,9 @@
     </div>
   </header>
   <main class="dashboard-main orders-main planner-main">
-    <div class="app-content ajustes-content">
+    <div class="app-shell">
+      <%- include("partials/sidebar", { activeSection: "ajustes" }) %>
+      <div class="app-content ajustes-content">
       <div class="page-heading"><div><p class="eyebrow">CONFIGURACIÓN GENERAL</p><h1>Ajustes</h1><p class="muted">Configurá los horarios y las preferencias generales del negocio.</p></div></div>
       <div class="ajustes-grid">
         <section class="planner-work-panel ajustes-panel">
