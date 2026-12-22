@@ -31,7 +31,6 @@
         <h1>Pedidos</h1>
         <p class="muted">Tu lista de trabajo, ordenada por urgencia y fecha de entrega.</p>
       </div>
-      <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
     </div>
 
     
@@ -84,7 +83,10 @@
           <h2>Listado de pedidos</h2>
           <p><span id="visible-count"><%= pedidos.length %></span> de <%= resumen.total %> pedidos · Ordenados por urgencia</p>
         </div>
-        <label class="orders-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Buscar por ID, cliente o contacto..." autocomplete="off"></label>
+        <div class="orders-toolbar-actions">
+          <label class="orders-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Buscar por ID, cliente o contacto..." autocomplete="off"></label>
+          <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
+        </div>
       </div>
 
       <div class="order-filters" role="group" aria-label="Filtrar pedidos">
