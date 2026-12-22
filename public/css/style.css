@@ -3025,9 +3025,9 @@ input[type=checkbox],input[type=radio]{accent-color:#7652c8}
 /* Tema claro global: blanco, grises, celeste y violeta */
 :root{
   color-scheme:light!important;
-  --ui-bg:#f5f7fa;
+  --ui-bg:#e8f5fc;
   --ui-surface:#ffffff;
-  --ui-surface-soft:#f7f8fb;
+  --ui-surface-soft:#e8f5fc;
   --ui-surface-muted:#e8f5fc;
   --ui-border:#e8f5fc;
   --ui-border-strong:#e8f5fc;
@@ -3423,7 +3423,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline-color
 /* Paleta final: evitar superficies grises en los módulos solicitados */
 :root{
   --ui-surface:#ffffff;
-  --ui-surface-soft:#f0f8fd;
+  --ui-surface-soft:#e8f5fc;
   --ui-surface-blue:#e8f5fc;
   --ui-surface-violet:#e8f5fc;
   --ui-border:#e8f5fc;
