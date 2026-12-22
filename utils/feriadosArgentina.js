@@ -27,7 +27,14 @@ function mondayTransfer(date) {
 function feriadosArgentina(year, provincia = "Buenos Aires") {
   const result = [];
   const add = (date, nombre, tipo = "feriado", alcance = "Nacional") => {
-    result.push({ fecha: typeof date === "string" ? date : key(date), nombre, tipo, alcance });
+    const fecha = typeof date === "string" ? date : key(date);
+    const existing = result.find(item => item.fecha === fecha);
+    if (existing) {
+      if (existing.tipo === "feriado" && tipo === "no-laborable") return;
+      if (existing.tipo === "no-laborable" && tipo === "feriado") Object.assign(existing, { nombre, tipo, alcance });
+      return;
+    }
+    result.push({ fecha, nombre, tipo, alcance });
   };
   const fixed = [
     ["01-01", "Año Nuevo"], ["03-24", "Día Nacional de la Memoria por la Verdad y la Justicia"],
