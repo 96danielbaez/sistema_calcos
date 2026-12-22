@@ -4252,3 +4252,34 @@ body{font-size:16px;zoom:1.06}
     min-width:0;
   }
 }
+
+
+/* Ajuste final de tarjetas compactas: módulos sin fondo y tarjetas más angostas */
+.orders-card-list.is-compact{
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),245px));
+  justify-content:start;
+}
+.orders-card-list.is-compact .order-card-wrapper{
+  width:100%;
+  max-width:245px;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  width:100%;
+  gap:5px;
+  padding:8px 9px;
+}
+.orders-card-list.is-compact .order-card-finance-details{
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.orders-card-list.is-compact .order-card-side-modules{
+  width:100%;
+  min-width:0;
+  padding:0;
+}
