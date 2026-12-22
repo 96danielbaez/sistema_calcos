@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return {
           insumoId: material.value,
           colorNombre: color.value,
+          colorCategoria: option?.dataset.category || "",
           colorHex: option?.dataset.hex || ""
         };
       }).filter(item => item.insumoId && item.colorNombre && item.colorHex);
