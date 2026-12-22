@@ -4440,3 +4440,35 @@ body{font-size:16px;zoom:1.06}
   min-height:0;
   overflow:visible;
 }
+
+
+/* Compacta: quitar el espacio inferior sobrante del contenido */
+.orders-card-list.is-compact .order-card-wrapper{
+  display:block;
+  padding:0;
+  margin:0;
+  height:auto;
+  min-height:0;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:2px;
+  padding:5px 8px 3px;
+  margin:0;
+  height:auto;
+  min-height:0;
+}
+.orders-card-list.is-compact .order-card-main{
+  gap:2px;
+  margin:0;
+  padding:0;
+}
+.orders-card-list.is-compact .order-card-identity,
+.orders-card-list.is-compact .order-card-compact-materials,
+.orders-card-list.is-compact .order-card-meta,
+.orders-card-list.is-compact .order-card-side-modules{
+  margin-bottom:0;
+  padding-bottom:0;
+}
