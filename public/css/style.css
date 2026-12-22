@@ -3055,3 +3055,25 @@ body{font-size:16px;zoom:1.06}
   border-color:#7841c8!important;
   color:#fff!important;
 }
+
+
+/* Continuidad del contorno entre tarjeta y módulo de acciones */
+.order-card-wrapper:has(>.order-card.order-card-high-priority){
+  border:1px solid #b995eb;
+  border-radius:11px;
+  background:#eee5ff;
+}
+.order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card{
+  border-top:1px solid #b995eb;
+  border-bottom:1px solid #b995eb;
+  border-left:5px solid #7841c8!important;
+  border-right:0;
+  border-radius:10px 0 0 10px;
+  box-shadow:none;
+}
+.order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card-quick-actions{
+  border:1px solid #b995eb;
+  border-left:0;
+  border-radius:0 10px 10px 0;
+  box-sizing:border-box;
+}
