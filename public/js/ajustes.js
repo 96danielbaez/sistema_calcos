@@ -27,12 +27,21 @@
     setSaveStatus("Guardando…", "saving");
     try {
       const body = new URLSearchParams({ _csrf: csrfToken, coloresJson: payload });
-      const response = await fetch(form.action, { method: "POST", headers: { "X-Requested-With": "XMLHttpRequest" }, body });
-      const result = await response.json();
-      if (!response.ok || !result.ok) throw new Error(result.message || "No se pudieron guardar los cambios.");
+      const response = await fetch(form.action, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json" },
+        body
+      });
+      const responseText = await response.text();
+      let result = {};
+      try { result = JSON.parse(responseText); }
+      catch { throw new Error(response.status === 403 ? "La sesión de seguridad venció. Recargá la página e intentá nuevamente." : "El servidor no devolvió una respuesta válida (HTTP " + response.status + ")."); }
+      if (!response.ok || !result.ok) throw new Error(result.message || "No se pudieron guardar los cambios (HTTP " + response.status + ").");
       savedVersion = version;
       setSaveStatus("Guardado automáticamente", "saved");
     } catch (error) {
+      console.error("[Catálogo de colores] Error de autoguardado:", error);
       setSaveStatus(error.message || "Error al guardar. Se reintentará al modificar.", "error");
     } finally {
       saving = false;
