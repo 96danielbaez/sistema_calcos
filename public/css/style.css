@@ -3339,3 +3339,82 @@ input[type=checkbox],input[type=radio]{accent-color:#7652c8!important}
 .new-order-form-footer,.cut-template-modal-actions{border-color:#e1e5ec!important}
 .alert,.form-alert{background:#fff0f1!important;border-color:#f0d5d9!important;color:#a63e4c!important}
 .empty-state{color:#788293!important}
+
+
+/* Corrección final de superficies que aún heredaban colores del tema oscuro */
+.login-page{background:#edf4fa!important}
+.login-layout,.login-card{background:#fff!important;color:#303746!important;box-shadow:0 18px 55px #34445b14!important}
+.login-form input{background:#fff!important;border-color:#dce5ed!important;color:#303746!important}
+.login-form input:focus{border-color:#8c72d0!important;box-shadow:0 0 0 3px #8c72d01a!important}
+.login-footnote{color:#8994a3!important}
+.login-card h1{color:#303746!important}
+.login-aside{background:linear-gradient(145deg,#dff1fa 0%,#eae4fb 100%)!important}
+.brand-mark{background:#eee9fb!important;color:#7652c8!important}
+
+/* Menú lateral y controles de navegación */
+.module-sidebar{background:#fff!important;border-color:#e1e5ec!important;color:#303746!important}
+.module-nav-link{color:#687486!important}
+.module-nav-link:hover{background:#eaf5fb!important;color:#3986b1!important}
+.module-nav-link.is-active{background:#eee9fb!important;color:#7652c8!important}
+.module-nav-icon{background:#eaf5fb!important;color:#4d9fc8!important}
+.module-menu-edit,.module-menu-cancel{background:#f5f7fa!important;border-color:#dce2ea!important;color:#7652c8!important}
+.module-menu-edit:hover,.module-menu-cancel:hover{background:#eee9fb!important}
+.module-menu-cancel{color:#687486!important}
+
+/* Notificaciones, confirmaciones y botones secundarios */
+.toast-notification{background:#fff!important;border-color:#dce2ea!important;color:#303746!important;box-shadow:0 12px 35px #34445b1c!important}
+.toast-info .toast-icon{background:#eaf5fb!important;color:#4d9fc8!important}
+.toast-success .toast-icon{background:#eaf7f0!important;color:#3c9670!important}
+.toast-warning .toast-icon{background:#fff5e5!important;color:#a97925!important}
+.toast-error .toast-icon{background:#fff0f1!important;color:#c65b68!important}
+.delete-confirm-icon{background:#fff0f1!important;color:#c65b68!important}
+.alert,.form-alert{background:#fff1f2!important;border-color:#f0d5d9!important;color:#a63e4c!important}
+
+/* Progreso, acciones y detalles del Planificador */
+.planner-progress-track{background:#e8edf3!important}
+.planner-settings-form .field-group.is-disabled input{background:#f0f2f5!important;color:#8993a2!important}
+.planner-day.is-non-working .planner-event-no-laborable{background:#edf2f7!important;border-color:#dce4ed!important;color:#687486!important}
+.planner-progress-label{color:#788293!important}
+.planner-schedule-delete{background:#fff1f2!important;border-color:#f0d5d9!important;color:#c65b68!important}
+.planner-schedule-delete:hover{background:#ffe7ea!important;border-color:#e8bdc4!important}
+.planner-smart-stats>div{background:#f4f8fb!important;border-color:#dfe9f0!important}
+.planner-next-purchase{background:#f0ebfb!important;border-color:#ded3f2!important;color:#6243ad!important}
+.planner-work-day span{background:#f5f8fb!important;border-color:#dce5ed!important;color:#687486!important}
+.planner-work-day input:checked+span{background:#eee9fb!important;border-color:#cdbced!important;color:#7652c8!important}
+.planner-schedule-row{background:#fff!important;border-color:#e1e5ec!important}
+.planner-day-hours.is-off{background:#eef1f5!important;color:#8993a2!important}
+
+/* Insumos y sus estados auxiliares */
+.insumos-link-stat,.insumos-link-issue{background:#f5f8fb!important;border-color:#dfe7ef!important;color:#596476!important}
+.insumos-link-status.is-broken{background:#fff0f1!important;color:#b64c5b!important}
+.insumos-link-status.is-pending{background:#fff5e5!important;color:#9b7028!important}
+.insumos-link-status.is-unchecked{background:#eef1f5!important;color:#788293!important}
+.insumos-group tbody.is-drag-over{background:#eaf5fb!important}
+.insumos-drop-placeholder td{background:#eaf5fb!important;border-color:#b9dcec!important;color:#3986b1!important}
+
+/* Acciones y superficies internas de la calculadora */
+.cut-calculated-cost-table{background:#fff!important;border-color:#e1e5ec!important}
+.cut-calculated-cost-quantity{background:#f1f6fa!important;color:#4d9fc8!important}
+.cut-calculated-cost-row{background:#fff!important;border-color:#e1e5ec!important}
+.cut-template-controls button{background:#f0ebfb!important;border-color:#ded3f2!important;color:#7652c8!important}
+.cut-template-controls button:hover{background:#e6def8!important}
+.cut-cost-breakdown .cut-cost-grand{background:#eee9fb!important}
+.cut-cost-breakdown .cut-cost-grand span,.cut-cost-breakdown .cut-cost-grand strong{color:#6243ad!important}
+.cut-price-row,.cut-quantity-per-meter{background:#f7f9fc!important;border-color:#e1e5ec!important;color:#303746!important}
+.cut-price-duplicate,.cut-price-remove{background:#f5f7fa!important;border-color:#dce2ea!important;color:#7652c8!important}
+.cut-price-remove{color:#c65b68!important}
+.cut-template-chip{background:#f5f7fa!important;border-color:#dce2ea!important;color:#687486!important}
+.cut-template-chip.is-active{background:#eee9fb!important;border-color:#c5b2eb!important;color:#7652c8!important}
+.cut-template-chip-delete{background:#fff1f2!important;border-color:#f0d5d9!important;color:#c65b68!important}
+.transfer-icon,.transfer-panel .cut-builder-icon{background:#eaf5fb!important;color:#4d9fc8!important}
+
+/* Unificar grises, celeste y violeta en hover y foco */
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline-color:#8c72d0!important}
+.module-card-link:hover,.orders-card-list .order-card-wrapper:hover{border-color:#c9b9ed!important}
+.calendar-day:hover,.calendar-order-item:hover{background:#eaf5fb!important}
+.quick-status-submit,.quick-payment-submit,.quick-payment-confirm,
+.cut-add-button,.cut-row-duplicate,.cut-template-chip-mark{
+  background:#eee9fb!important;border-color:#ded3f2!important;color:#7652c8!important
+}
+.quick-status-submit:hover,.quick-payment-submit:hover,.quick-payment-confirm:hover,
+.cut-add-button:hover,.cut-row-duplicate:hover{background:#e4dcf7!important}
