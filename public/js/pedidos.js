@@ -1,5 +1,33 @@
 document.addEventListener("DOMContentLoaded", () => {
   const list = document.getElementById("orders-list");
+  const toggle = document.getElementById("orders-view-toggle");
+  if (!list || !toggle) return;
+
+  const storageKey = "sistema-calcos:orders-view:v1";
+  const label = toggle.querySelector(".orders-view-toggle-label");
+  const icon = toggle.querySelector("[aria-hidden='true']");
+
+  const applyView = compact => {
+    list.classList.toggle("is-compact", compact);
+    toggle.setAttribute("aria-pressed", String(compact));
+    toggle.title = compact ? "Cambiar a vista completa" : "Cambiar a vista compacta";
+    if (label) label.textContent = compact ? "Vista completa" : "Vista compacta";
+    if (icon) icon.textContent = compact ? "▦" : "☷";
+  };
+
+  let compact = false;
+  try { compact = localStorage.getItem(storageKey) === "compact"; } catch {}
+  applyView(compact);
+
+  toggle.addEventListener("click", () => {
+    compact = !list.classList.contains("is-compact");
+    applyView(compact);
+    try { localStorage.setItem(storageKey, compact ? "compact" : "full"); } catch {}
+  });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const list = document.getElementById("orders-list");
   if (!list) return;
 
   const search = document.getElementById("order-search");
