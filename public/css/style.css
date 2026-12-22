@@ -3454,3 +3454,20 @@ body{font-size:16px;zoom:1.06}
 /* Estado fiable del popup financiero: oculto hasta abrirlo */
 .orders-finance-modal[hidden]{display:none!important}
 .orders-finance-modal:not([hidden]){display:grid}
+
+
+/* Arrastrar para personalizar el orden del resumen financiero */
+.orders-finance-stats .finance-stat{
+  cursor:grab;
+  user-select:none;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,opacity .16s ease;
+}
+.orders-finance-stats .finance-stat:active{cursor:grabbing}
+.orders-finance-stats .finance-stat.is-dragging{
+  opacity:.42;
+  transform:scale(.98);
+}
+.orders-finance-stats .finance-stat:hover{
+  border-color:#d8c8ed;
+  box-shadow:0 4px 14px rgba(83,53,125,.08);
+}
