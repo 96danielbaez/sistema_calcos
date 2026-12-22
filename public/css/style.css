@@ -3120,3 +3120,20 @@ body{font-size:16px;zoom:1.06}
     padding:9px 10px;
   }
 }
+
+/* Asistente de alta de pedidos en tres pasos */
+.new-order-step[hidden]{display:none!important}
+.new-order-step-progress{display:flex;align-items:center;gap:9px;padding:2px 8px 4px}
+.new-order-step-progress>b{height:1px;flex:1;background:#e9e3f1}
+.new-order-step-indicator{display:flex;align-items:center;gap:7px;color:#9993a5;font-size:10px;font-weight:650;white-space:nowrap}
+.new-order-step-indicator i{display:grid;place-items:center;width:25px;height:25px;border:1px solid #e2dce9;border-radius:50%;font-style:normal;font-size:10px;background:#fff}
+.new-order-step-indicator.is-active{color:#7046a7}
+.new-order-step-indicator.is-active i,.new-order-step-indicator.is-complete i{background:#7046a7;border-color:#7046a7;color:#fff}
+.new-order-step-indicator.is-complete{color:#7046a7}
+.new-order-step-heading{margin:0 0 16px}
+.new-order-step-heading h3{margin:0 0 5px;color:#332b40;font-size:15px;font-weight:750}
+.new-order-step-heading p{margin:0;color:#898394;font-size:11px}
+.new-order-step .new-order-form-grid{row-gap:16px}
+.new-order-form-footer #new-order-step-back[hidden],.new-order-form-footer #new-order-submit[hidden],.new-order-form-footer #new-order-step-next[hidden]{display:none!important}
+.new-order-form-footer>div{flex-wrap:wrap}
+@media(max-width:560px){.new-order-step-progress{gap:5px;padding-inline:0}.new-order-step-indicator{gap:4px;font-size:9px}.new-order-step-indicator i{width:23px;height:23px}.new-order-form-footer>div{flex-wrap:wrap}.new-order-form-footer>div button{flex:1}}
