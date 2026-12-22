@@ -52,6 +52,10 @@
     const form = pendingForm;
     form.dataset.confirmed = "true";
     closeModal();
+    if (form.hasAttribute("data-ajax-delete")) {
+      form.dispatchEvent(new CustomEvent("delete-confirmed", { bubbles: true, detail: { form } }));
+      return;
+    }
     HTMLFormElement.prototype.submit.call(form);
   });
   document.addEventListener("keydown", (event) => {
