@@ -60,7 +60,7 @@
                     <% day.eventos.forEach((evento) => { %>
                       <% if (evento.href) { %><a class="planner-event planner-event-<%= evento.tipo %>" href="<%= evento.href %>"><% } else { %><div class="planner-event planner-event-<%= evento.tipo %>"><% } %>
                         <span><%= evento.titulo %></span>
-                        <% if (evento.tipo !== "pedido" && evento.tipo !== "entrega") { %>
+                        <% if (!["pedido", "entrega", "compra"].includes(evento.tipo)) { %>
                           <% if (evento.detalle) { %><strong><%= evento.detalle %></strong><% } %>
                           <% if (evento.descripcion) { %><small><%= evento.descripcion %></small><% } %>
                         <% } %>
