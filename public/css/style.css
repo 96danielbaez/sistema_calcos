@@ -2258,3 +2258,26 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
 /* El editor de rangos ocupa todo el ancho del panel */
 .planner-work-form{grid-template-columns:minmax(0,1fr)}
 .planner-schedule-list{width:100%;grid-column:1/-1}
+
+
+/* Planificador: contraste aplicado a la tarjeta completa de días no laborables */
+.planner-day.is-non-working{
+  border-color:#e4d8c5;
+  background:linear-gradient(160deg,#f4eee4 0%,#faf7f1 100%);
+  box-shadow:inset 0 0 0 1px #eee4d5;
+}
+.planner-day.is-non-working .planner-day-heading{border-bottom-color:#e3d7c5}
+.planner-day.is-non-working .planner-day-heading>span,
+.planner-day.is-non-working .planner-day-heading>strong{color:#725b3d}
+.planner-day.is-non-working .planner-day-hours.is-off{background:#e9dfcf;color:#765d3c}
+.planner-day.is-non-working .planner-no-events{color:#917d62}
+.planner-day.is-non-working .planner-event{border-color:#e4d7c3;background:#fffaf2}
+.planner-day.is-non-working .planner-event-no-laborable{
+  border-color:#d8b977;
+  background:linear-gradient(135deg,#f9e8c4 0%,#fff7e8 100%);
+}
+.planner-day.is-non-working.is-weekend{
+  background:linear-gradient(160deg,#eee5d8 0%,#f8f3eb 100%);
+  border-color:#d9c7ad;
+}
+.planner-day.is-non-working.is-weekend .planner-day-heading>span{color:#8a5d2e}
