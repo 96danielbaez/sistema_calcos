@@ -306,3 +306,33 @@ document.addEventListener("submit", (event) => {
     event.preventDefault();
   }
 });
+
+
+// Detalles financieros: el listener vive en un archivo externo porque Helmet bloquea scripts inline.
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = document.getElementById("orders-finance-modal");
+  const openButton = document.getElementById("open-finance-details");
+  if (!modal || !openButton) return;
+
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.classList.remove("orders-finance-open");
+  };
+
+  openButton.addEventListener("click", () => {
+    modal.hidden = false;
+    document.body.classList.add("orders-finance-open");
+  });
+
+  modal.querySelectorAll("[data-close-finance-details]").forEach(button => {
+    button.addEventListener("click", closeModal);
+  });
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !modal.hidden) closeModal();
+  });
+});
