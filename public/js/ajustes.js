@@ -13,7 +13,7 @@
   let categories = Array.isArray(data.categorias) ? data.categorias : [];
   const clean = value => value.trim().replace(/\s+/g, " ");
   const isUnnamed = value => value.startsWith("__grupo_vacio_");
-  const displayGroup = value => isUnnamed(value) ? "" : value;
+  const displayGroup = value => isUnnamed(value) ? "Sin nombre" : value;
   const createUnnamedGroup = () => "__grupo_vacio_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   let draggedColorIndex = null;
   const sync = () => { hidden.value = JSON.stringify({ colores: colors, categorias }); empty.hidden = colors.length > 0; };
