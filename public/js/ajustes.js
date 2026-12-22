@@ -85,11 +85,13 @@
       if (groupName) {
         const actions = document.createElement("div");
         actions.className = "ajustes-color-group-actions";
-        const makeAction = (label, action, className = "") => {
+        const makeAction = (icon, label, action, className = "") => {
           const button = document.createElement("button");
           button.type = "button";
-          button.className = "secondary-button " + className;
-          button.textContent = label;
+          button.className = "secondary-button ajustes-group-icon-button " + className;
+          button.textContent = icon;
+          button.title = label;
+          button.setAttribute("aria-label", label);
           button.addEventListener("click", action);
           actions.append(button);
         };
@@ -107,8 +109,8 @@
             render();
           }
         });
-        makeAction("Cambiar nombre", renameGroup);
-        makeAction("Duplicar", () => {
+        makeAction("✎", "Cambiar nombre", renameGroup);
+        makeAction("⧉", "Duplicar grupo", () => {
           if (categories.length >= 30 || colors.length + groupColors.length > 100) return window.alert("No hay espacio suficiente para duplicar este grupo.");
           let copyName = (displayGroup(groupName) || "Grupo") + " (copia)", suffix = 2;
           while (categories.some(item => item.toLocaleLowerCase("es") === copyName.toLocaleLowerCase("es"))) copyName = groupName + " (copia " + suffix++ + ")";
@@ -119,8 +121,7 @@
           categories.sort((a, b) => a.localeCompare(b, "es"));
           render();
         });
-        makeAction("Editar", renameGroup);
-        makeAction("Eliminar", () => openGroupModal({
+        makeAction("×", "Eliminar grupo", () => openGroupModal({
           title: "Eliminar grupo",
           description: '¿Querés eliminar "' + displayGroup(groupName) + '"? Sus colores pasarán a "Sin grupo".',
           showInput: false,
