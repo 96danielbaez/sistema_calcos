@@ -318,6 +318,31 @@ router.get("/", async (req, res, next) => {
       diasLaborables: diasLaborablesEntrega,
       feriados: [...new Set(feriadosCalendario.filter(item => item.tipo === "feriado").map(item => item.fecha))]
     };
+    const insumosFinanzas = await Insumo.find().lean();
+    const insumosFinanzasPorId = new Map(insumosFinanzas.map(item => [String(item._id), item]));
+    const pedidosFinanzas = pedidos.filter(pedido => pedido.estado !== "Cancelado");
+    let costoMaterialesFinanzas = 0;
+    for (const pedido of pedidosFinanzas) {
+      const usados = new Set();
+      for (const vinilo of (pedido.vinilos || [])) {
+        const insumoId = String(vinilo.insumoId || "");
+        const color = String(vinilo.colorCategoria || "") + "|||" + String(vinilo.colorNombre || "");
+        const clave = insumoId + "::" + color;
+        if (!insumoId || !vinilo.colorNombre || usados.has(clave)) continue;
+        usados.add(clave);
+        costoMaterialesFinanzas += Number(insumosFinanzasPorId.get(insumoId)?.precio || 0);
+      }
+    }
+    const facturacionFinanzas = pedidosFinanzas.reduce((total, pedido) => total + Number(pedido.precio || 0), 0);
+    const cobradoFinanzas = pedidosFinanzas.reduce((total, pedido) => total + Math.min(Number(pedido.precio || 0), Number(pedido.montoAbonado || 0)), 0);
+    const gananciaFinanzas = facturacionFinanzas - costoMaterialesFinanzas;
+    const resumenFinanzas = {
+      pedidos: pedidosFinanzas.length, costoTotal: costoMaterialesFinanzas,
+      facturacion: facturacionFinanzas, cobrado: cobradoFinanzas,
+      ganancia: gananciaFinanzas,
+      margen: facturacionFinanzas > 0 ? gananciaFinanzas / facturacionFinanzas * 100 : 0
+    };
+
     const resumen = {
       total: pedidos.length,
       pendientes: pedidos.filter((pedido) => pedido.estado === "Pendiente").length,
@@ -329,7 +354,7 @@ router.get("/", async (req, res, next) => {
     };
 
     res.render("pedidos", {
-      pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
+      pedidos, resumen, resumenHoy, resumenFinanzas, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
       configuracionFechaEntrega, calendarioConfig
     });
   } catch (error) {
