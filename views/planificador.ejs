@@ -110,8 +110,7 @@
             <form method="POST" action="/planificador/configuracion" class="planner-settings-form">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
               <% workingDays.forEach((day) => { %><input type="hidden" name="diasLaborables" value="<%= day %>"><% }) %>
-              <input type="hidden" name="horaInicio" value="<%= settings.horaInicio || '09:00' %>">
-              <input type="hidden" name="horaFin" value="<%= settings.horaFin || '18:00' %>">
+              <input type="hidden" name="horariosJson" value="<%= JSON.stringify(horariosLaborales) %>">
               <label class="field-group"><span>Día para comprar</span><select name="diaCompra" required><% dias.forEach((dia, index) => { %><option value="<%= index + 1 %>" <%= settings.diaCompra === index + 1 ? 'selected' : '' %>><%= dia %></option><% }) %></select></label>
               <label class="field-group"><span>Cómo calcular el objetivo</span><select name="modoUmbral" id="planner-threshold-mode"><option value="automatico" <%= settings.modoUmbral === 'automatico' ? 'selected' : '' %>>Automático según mis pedidos</option><option value="manual" <%= settings.modoUmbral === 'manual' ? 'selected' : '' %>>Definir cantidad manualmente</option></select></label>
               <label class="field-group"><span>Pedidos por compra</span><input type="number" name="umbralPedidos" id="planner-order-threshold" min="1" max="100" step="1" value="<%= settings.modoUmbral === 'manual' ? settings.umbralPedidos : recomendacionAutomatica %>"><small class="field-help">En automático se estima en <%= recomendacionAutomatica %> según los últimos 30 días.</small></label>
@@ -126,25 +125,40 @@
           <div class="planner-panel-heading">
             <div><p class="eyebrow">HORARIO DEL NEGOCIO</p><h2>Jornada laboral</h2><p>Configurá qué días trabajás y en qué horario. Los feriados argentinos se identifican automáticamente en la agenda.</p></div>
           </div>
-          <form method="POST" action="/planificador/configuracion" class="planner-work-form">
+          <form method="POST" action="/planificador/configuracion" class="planner-work-form" id="planner-work-form">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <input type="hidden" name="diaCompra" value="<%= settings.diaCompra %>">
             <input type="hidden" name="modoUmbral" value="<%= settings.modoUmbral %>">
             <input type="hidden" name="umbralPedidos" value="<%= settings.umbralPedidos %>">
             <input type="hidden" name="diasEntregaProveedor" value="<%= settings.diasEntregaProveedor %>">
             <input type="hidden" name="costoEnvio" value="<%= settings.costoEnvio || 0 %>">
-            <div class="planner-work-days">
-              <% dias.forEach((dia, index) => { %>
-                <label class="planner-work-day">
-                  <input type="checkbox" name="diasLaborables" value="<%= index + 1 %>" <%= workingDays.includes(index + 1) ? 'checked' : '' %>>
-                  <span><%= dia.slice(0, 3) %></span>
-                </label>
+            <input type="hidden" name="horariosJson" id="planner-schedules-json" value="">
+            <div class="planner-schedule-list" id="planner-schedule-list">
+              <% horariosLaborales.forEach((horario, index) => { %>
+                <div class="planner-schedule-row" data-schedule-row>
+                  <div class="planner-schedule-days">
+                    <span class="planner-schedule-label">Días</span>
+                    <div class="planner-work-days">
+                      <% dias.forEach((dia, dayIndex) => { %>
+                        <label class="planner-work-day">
+                          <input type="checkbox" data-schedule-day value="<%= dayIndex + 1 %>" <%= horario.dias.includes(dayIndex + 1) ? 'checked' : '' %>>
+                          <span><%= dia.slice(0, 3) %></span>
+                        </label>
+                      <% }) %>
+                    </div>
+                  </div>
+                  <div class="planner-schedule-hours">
+                    <label class="field-group"><span>Desde</span><input type="time" data-schedule-start value="<%= horario.horaInicio %>" required></label>
+                    <span class="planner-hours-separator">a</span>
+                    <label class="field-group"><span>Hasta</span><input type="time" data-schedule-end value="<%= horario.horaFin %>" required></label>
+                  </div>
+                  <div class="planner-schedule-actions">
+                    <button type="button" class="secondary-button" data-schedule-action="add" title="Agregar rango">＋ Agregar</button>
+                    <button type="button" class="secondary-button" data-schedule-action="duplicate" title="Duplicar rango">Duplicar</button>
+                    <button type="button" class="secondary-button planner-schedule-delete" data-schedule-action="remove" title="Eliminar rango">Eliminar</button>
+                  </div>
+                </div>
               <% }) %>
-            </div>
-            <div class="planner-work-hours">
-              <label class="field-group"><span>Hora de entrada</span><input type="time" name="horaInicio" value="<%= settings.horaInicio || '09:00' %>" required></label>
-              <span class="planner-hours-separator">a</span>
-              <label class="field-group"><span>Hora de salida</span><input type="time" name="horaFin" value="<%= settings.horaFin || '18:00' %>" required></label>
             </div>
             <button class="primary-button planner-save-button" type="submit">Guardar jornada laboral</button>
           </form>
