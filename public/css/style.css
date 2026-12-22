@@ -3314,3 +3314,34 @@ body{font-size:16px;zoom:1.06}
 .ajustes-group-modal-field input:focus{border-color:#8052b5;box-shadow:0 0 0 3px rgba(128,82,181,.12)}
 .ajustes-group-modal .ajustes-group-modal-save{border:0;border-radius:9px;padding:10px 18px;min-width:116px;min-height:42px;background:#7046a7;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .ajustes-group-modal .ajustes-group-modal-save:hover{background:#5e368f}
+
+
+/* Acciones minimalistas para los grupos del catálogo de colores */
+.ajustes-color-group-actions{gap:5px;flex-wrap:nowrap}
+.ajustes-color-group-actions .ajustes-group-icon-button{
+  display:inline-grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  min-width:29px;
+  padding:0;
+  border:1px solid #ece6f3;
+  border-radius:8px;
+  background:#faf9fc;
+  color:#78668e;
+  font-size:16px;
+  font-weight:600;
+  line-height:1;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.ajustes-color-group-actions .ajustes-group-icon-button:hover{
+  border-color:#d7c5ed;
+  background:#f1eafb;
+  color:#7046a7;
+}
+.ajustes-color-group-actions .ajustes-group-icon-button.planner-schedule-delete:hover{
+  border-color:#f0caca;
+  background:#fff0f0;
+  color:#c94b4b;
+}
