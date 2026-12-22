@@ -111,7 +111,7 @@
   let draggedColorIndex = null;
   // Toda modificación del catálogo pasa por render() y sync(): aquí se marca como pendiente y se guarda automáticamente.
   const sync = () => {
-    hidden.value = JSON.stringify({ colores: colors, categorias });
+    hidden.value = JSON.stringify({ colores: colors, categorias: categories });
     empty.hidden = colors.length > 0;
     scheduleSave();
   };
