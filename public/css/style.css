@@ -2696,3 +2696,204 @@ hr{border-color:#393744}
 .cut-cost-fields .field-group label{color:#b8b3c2!important}
 .cut-cost-panel .eyebrow{color:#b79bd8!important}
 .cut-builder-footer .text-button,.cut-reset,.cut-template-status{color:#aaa5b7!important}
+
+
+/* Cobertura integral del tema nocturno: todos los módulos y componentes */
+:root{color-scheme:dark}
+body,.dashboard-page,.app-shell,.app-content{background-color:#101014;color:#e7e5ee}
+.topbar,.module-card,.orders-panel,.order-form-panel,.summary-card,
+.orders-balance-summary,.delivery-calendar-panel,.planner-week-panel,
+.planner-smart-panel,.planner-settings-panel,.planner-work-panel,
+.insumos-link-panel,.provider-analyzer-panel,.extractors-panel,
+.paquete-modal-dialog,.insumo-modal-dialog,.new-order-dialog,
+.calendar-order-dialog,.delete-confirm-dialog,.provider-preview-dialog,
+.cut-template-modal-dialog,.cut-template-toolbar,.cut-builder-panel,
+.cut-cost-panel,.cut-price-panel,.cut-simple,.cut-material-card,
+.cut-total-panel,.cut-calculated-cost-card,.cut-calculated-cost-table,
+.insumos-group,.module-sidebar{
+  background-color:#19191f!important;
+  border-color:#302e39!important;
+  color:#e7e5ee;
+}
+.welcome-panel{color:#f2effa}
+.dashboard-modules-heading,.page-heading,.orders-panel-heading,
+.delivery-calendar-heading,.calendar-order-dialog-heading,
+.paquete-modal-heading,.provider-preview-heading,.new-order-dialog-heading,
+.cut-builder-heading,.cut-cost-heading,.form-section-title{
+  color:#eeeaf6;
+}
+.dashboard-modules-heading h2,.page-heading h1,.page-heading h2,
+.orders-panel-heading h2,.delivery-calendar-heading h2,
+.planner-week-heading h2,.planner-panel-heading h2,
+.form-section-title h2,.calendar-order-dialog h2,
+.paquete-modal-dialog h2,.insumo-modal-dialog h2,
+.provider-preview-dialog h2,.new-order-dialog h2,
+.cut-builder-heading h2,.cut-cost-heading h2{
+  color:#eeeaf6!important;
+}
+.dashboard-modules-heading p,.page-heading p,.muted,
+.orders-panel-heading p,.form-section-title p,
+.field-help,.field-group small,.new-order-subtitle,
+.provider-preview-heading p,.provider-preview-note,
+.insumos-last-price-update,.insumos-drag-help{
+  color:#aaa5b7;
+}
+
+/* Formularios, filtros, buscadores y controles */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),
+select,textarea,
+.field-group input,.field-group select,.field-group textarea,
+.new-order-field input,.new-order-field select,.new-order-field textarea,
+.quick-status-form select,.quick-deposit-input,
+.insumos-filters select,.paquetes-toolbar select,
+.provider-analyzer-grid input,.planner-settings-form input,
+.planner-settings-form select,.planner-work-hours input,
+.planner-schedule-hours input,.finance-period-filter input,
+.cut-price-cell input,.cut-template-modal-dialog input{
+  background-color:#222128!important;
+  border-color:#403d4a!important;
+  color:#eeeaf6!important;
+}
+input::placeholder,textarea::placeholder{color:#858091!important}
+select option{background:#222128;color:#eeeaf6}
+input:focus,select:focus,textarea:focus{
+  border-color:#8059b4!important;
+  outline-color:#8059b4;
+}
+input:disabled,select:disabled,textarea:disabled{
+  background-color:#292832!important;color:#777283!important;
+}
+input[type=checkbox],input[type=radio]{accent-color:#9866d5}
+.secondary-button,.logout-button,.calendar-order-modal-close,
+.paquete-modal-close,.new-order-modal-close,.provider-preview-close,
+.cut-template-modal-cancel,.module-menu-cancel{
+  background:#24232b!important;border-color:#403d4a!important;color:#d0b1f7!important
+}
+.secondary-button:hover,.logout-button:hover{background:#302d39!important}
+.form-section-title,.form-footer,.orders-panel-heading,
+.provider-preview-actions,.provider-preview-data,
+.calendar-order-dialog-heading,.new-order-dialog-heading,
+.paquete-modal-heading{border-color:#302e39!important}
+
+/* Tablas y listados compartidos */
+.table-scroll,.provider-table-scroll{background:#19191f}
+.orders-table,.provider-table,.insumos-group-table{background:#19191f!important}
+.orders-table th,.provider-table th,.insumos-group-table th{
+  background:#24232b!important;color:#b8b3c2!important;border-color:#393744!important
+}
+.orders-table td,.provider-table td,.insumos-group-table td{
+  background:#19191f!important;color:#c9c5d1!important;border-color:#302e39!important
+}
+.orders-table td strong,.provider-table td strong,
+.insumos-group-table td strong,.orders-table td b{color:#eeeaf6!important}
+.orders-table tbody tr:hover td,.provider-table tbody tr:hover td,
+.insumos-group-table tbody tr:hover td{background:#24212c!important}
+.table-subtext,.table-empty,.empty-filter-state{color:#9994a5!important}
+.table-action{color:#c5a2f5!important}
+.delete-action{color:#e0a0a8!important}
+.insumos-drop-placeholder td{background:#292333!important;border-color:#60428a!important;color:#b8a0d8!important}
+.insumos-group-heading{background:#1d1c23!important;border-color:#302e39!important}
+.insumos-group-heading h3,.insumos-group-rename{color:#eeeaf6!important}
+.insumos-group tbody.is-drag-over{background:#302440!important}
+
+/* Tarjetas y resúmenes de Pedidos */
+.summary-card{background:#19191f!important;border-color:#302e39!important}
+.summary-card>span,.summary-card>small{color:#aaa5b7!important}
+.summary-card>strong{color:#eeeaf6!important}
+.summary-pending{background:#30291d!important;border-color:#59482b!important}
+.summary-production{background:#222b3a!important;border-color:#394b67!important}
+.summary-success,.summary-finished{background:#1f3029!important;border-color:#345744!important}
+.summary-danger{background:#352328!important;border-color:#65404a!important}
+.order-card-wrapper>.order-card{background:#19191f!important;border-color:#302e39!important;color:#e7e5ee}
+.order-card-wrapper>.order-card.order-card-pending{background:#30291d!important}
+.order-card-wrapper>.order-card.order-card-overdue{background:#352328!important}
+.order-card-wrapper>.order-card.order-card-high-priority{background:#302328!important}
+.order-card-wrapper>.order-card.order-card-delivered,
+.order-card-wrapper>.order-card.order-card-finished{background:#202027!important}
+.order-card-wrapper .order-priority-toggle,
+.order-card-wrapper .order-delete-button{background:#24232b!important;border-color:#403d4a!important;color:#c5a2f5!important}
+.order-card-wrapper .order-priority-toggle.is-active{background:#3b3021!important;color:#e9c17b!important}
+.order-card-wrapper .order-delete-button:hover{background:#352329!important;color:#f0a0aa!important}
+.order-card-identity,.order-card-meta,.order-contact-details,
+.order-card-description,.order-card-finance{color:#c2bdcc!important}
+.order-card-identity h3,.order-card-heading strong,.order-card-finance strong{color:#eeeaf6!important}
+
+/* Calendario de entregas y ventanas emergentes */
+.calendar-day{background:#24232b!important;border-color:#393744!important;color:#c9c5d1!important}
+.calendar-day:hover,.calendar-order-item:hover{background:#302440!important}
+.calendar-day.is-selected{background:#493264!important;border-color:#8059b4!important;color:#f0e8fb!important}
+.calendar-day.is-selected .calendar-day-dots i{background:#eeeaf6!important}
+.calendar-legend,.calendar-order-dialog-content{color:#c2bdcc!important}
+.calendar-order-item{background:#222128!important;border-color:#393744!important;color:#e7e5ee!important}
+.calendar-order-item strong,.calendar-order-item b{color:#eeeaf6!important}
+.new-order-field label,.calendar-order-dialog label,
+.paquete-modal-dialog label,.insumo-modal-dialog label,
+.provider-preview-data span,.cut-template-modal-dialog label{color:#b8b3c2!important}
+.provider-preview-data strong,.provider-preview-data a{color:#e7e5ee!important}
+.provider-preview-data a,.provider-preview-note a{color:#c5a2f5!important}
+.new-order-form-footer,.cut-template-modal-actions{border-color:#302e39!important}
+
+/* Insumos, Proveedores y Paquetes */
+.insumos-toolbar,.insumos-filters,.insumos-new-group,
+.paquetes-toolbar,.provider-analyzer-panel,.extractors-panel{
+  background:#19191f!important;border-color:#302e39!important;color:#e7e5ee!important
+}
+.insumos-new-group input{background:#222128!important;color:#eeeaf6!important}
+.insumos-heading-actions .secondary-button{background:#24232b!important}
+.provider-table,.provider-table-scroll{color:#c9c5d1!important}
+.provider-analyzer-panel .orders-panel-heading,
+.extractors-panel .orders-panel-heading{border-color:#302e39!important}
+.paquetes-toolbar label,.insumos-filter-caption{color:#b8b3c2!important}
+
+/* Planificador: paneles internos, eventos y controles */
+.planner-day{background:#202027!important;border-color:#393744!important}
+.planner-day.is-today{background:#292136!important;border-color:#8059b4!important}
+.planner-day-heading{border-color:#393744!important}
+.planner-day-heading>span,.planner-smart-stats span,
+.planner-next-purchase span,.planner-progress-label{color:#aaa5b7!important}
+.planner-day-heading>strong,.planner-smart-stats strong,
+.planner-next-purchase strong,.planner-purchase-progress>p strong{color:#eeeaf6!important}
+.planner-event,.planner-event-pedido,.planner-event-entrega{
+  background:#25232c!important;border-color:#403d4a!important;color:#e7e5ee!important
+}
+.planner-event-pedido{border-left-color:#a879e2!important;background:#2b2337!important}
+.planner-event-entrega{border-left-color:#55b995!important;background:#20332e!important}
+.planner-event-feriado,.planner-event-no-laborable{background:#332a22!important;border-color:#625037!important}
+.planner-smart-stats>div{background:#222128!important;border-color:#393744!important}
+.planner-next-purchase{background:#24202d!important;border-color:#49365f!important}
+.planner-schedule-row{background:#202027!important;border-color:#393744!important}
+.planner-work-day span{background:#222128!important;border-color:#403d4a!important;color:#aaa5b7!important}
+.planner-work-day input:checked+span{background:#35264b!important;border-color:#8059b4!important;color:#d0b1f7!important}
+.planner-day-hours.is-off{background:#292832!important;color:#aaa5b7!important}
+
+/* Calculadora: subpaneles de precios, cantidades y resultados */
+.cut-price-row,.cut-quantity-per-meter{
+  background:#24232b!important;border-color:#393643!important;color:#e7e5ee!important
+}
+.cut-price-cell>span,.cut-price-help,.cut-quantity-per-meter span,
+.cut-quantity-per-meter small{color:#aaa5b7!important}
+.cut-price-cell strong,.cut-quantity-per-meter strong{color:#c5a2f5!important}
+.cut-price-add{background:#302440!important;border-color:#49365f!important;color:#d0b1f7!important}
+.cut-price-duplicate,.cut-price-remove{background:#24232b!important;border-color:#403d4a!important;color:#c5a2f5!important}
+.cut-price-remove{color:#e0a0a8!important}
+.cut-calculated-cost-quantity{background:#24232b!important}
+.cut-calculated-cost-row{background:#19191f!important;border-color:#383541!important}
+.cut-calculated-cost-row span{color:#b8b3c2!important}
+.cut-calculated-cost-row strong{color:#eeeaf6!important}
+.cut-template-chip{background:#24232b!important;border-color:#403d4a!important}
+.cut-template-chip-load{color:#e0d7ed!important}
+.cut-template-chip-mark{background:#493264!important;color:#d0b1f7!important}
+.cut-template-chip.is-active{background:#35264b!important;border-color:#8059ad!important}
+.cut-template-chip-delete{background:#292127!important;border-color:#403541!important;color:#e0a0a8!important}
+
+/* Alertas y estados informativos conservan su significado, en tonos oscuros */
+.alert,.form-alert{background:#3a252b!important;border-color:#70404a!important;color:#f0a0aa!important}
+.insumos-link-stat,.insumos-link-issue{background:#222128!important;border-color:#393744!important}
+.insumos-link-stat span,.insumos-link-issue span,
+.insumos-link-issue small,.insumos-link-footnote,
+.insumos-link-empty,.insumos-link-last-check{color:#aaa5b7!important}
+.insumos-link-issue strong{color:#eeeaf6!important}
+.insumos-link-status.is-broken{background:#3a252b!important;color:#f0a0aa!important}
+.insumos-link-status.is-pending{background:#3b3021!important;color:#e9c17b!important}
+.insumos-link-status.is-unchecked{background:#2a2932!important;color:#aaa5b7!important}
+.empty-state{color:#aaa5b7!important}
