@@ -400,35 +400,69 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// Selector del período para el indicador de rentabilidad.
+// Selector compartido para actualizar todas las tarjetas del resumen financiero.
 document.addEventListener("DOMContentLoaded", () => {
-  const card = document.querySelector(".finance-stat-profitability");
-  const selector = document.getElementById("profitability-period");
-  const value = document.getElementById("profitability-value");
-  const meter = document.getElementById("profitability-meter");
-  const fill = document.getElementById("profitability-meter-fill");
-  const caption = document.getElementById("profitability-caption");
-  if (!card || !selector || !value || !meter || !fill || !caption) return;
+  const selector = document.getElementById("finance-period");
+  const panel = document.querySelector(".orders-finance-stats");
+  if (!selector || !panel) return;
 
-  const config = {
-    dia: { margin: "marginDay", count: "countDay", label: "del día" },
-    semana: { margin: "marginWeek", count: "countWeek", label: "de la semana" },
-    mes: { margin: "marginMonth", count: "countMonth", label: "del mes" }
+  const cards = {
+    facturacion: { id: "finance-facturacion", caption: "finance-facturacion-caption", type: "currency" },
+    cobrado: { id: "finance-cobrado", caption: "finance-cobrado-caption", type: "currency" },
+    materiales: { id: "finance-materiales", caption: "finance-materiales-caption", type: "cost" },
+    ganancia: { id: "finance-ganancia", caption: "finance-ganancia-caption", type: "profit" }
   };
-  const format = number => Number(number || 0).toLocaleString("es-AR", { maximumFractionDigits: 1 });
+  const labels = { dia: "del día", semana: "de la semana", mes: "del mes" };
+  const money = number => Number(number || 0).toLocaleString("es-AR", {
+    style: "currency", currency: "ARS", maximumFractionDigits: 2
+  });
+  const number = value => Number(value || 0).toLocaleString("es-AR", { maximumFractionDigits: 1 });
+
   const update = () => {
-    const selected = config[selector.value] || config.mes;
-    const margin = Number(card.dataset[selected.margin] || 0);
-    const count = Number(card.dataset[selected.count] || 0);
+    const period = selector.value in labels ? selector.value : "mes";
+    const suffix = period === "dia" ? "day" : period === "semana" ? "week" : "month";
+    const count = Number(panel.querySelector('[data-finance-card="rentabilidad"]')?.dataset["count" + suffix[0].toUpperCase() + suffix.slice(1)] || 0);
+
+    Object.entries(cards).forEach(([key, config]) => {
+      const card = panel.querySelector('[data-finance-card="' + key + '"]');
+      const target = document.getElementById(config.id);
+      const caption = document.getElementById(config.caption);
+      if (!card || !target) return;
+      const amount = Number(card.dataset["finance" + suffix[0].toUpperCase() + suffix.slice(1)] || 0);
+      if (config.type === "cost") {
+        target.textContent = "- " + money(amount);
+      } else if (config.type === "profit") {
+        target.textContent = (amount >= 0 ? "+ " : "") + money(amount);
+        target.classList.toggle("is-positive", amount >= 0);
+        target.classList.toggle("is-negative", amount < 0);
+      } else {
+        target.textContent = money(amount);
+      }
+      if (caption) caption.textContent = config.type === "currency" && key === "facturacion"
+        ? count + " pedidos " + labels[period]
+        : config.type === "currency" && key === "cobrado"
+          ? "Cobros de pedidos " + labels[period]
+          : config.type === "cost"
+            ? "Materiales de pedidos " + labels[period]
+            : "Facturación menos materiales " + labels[period];
+    });
+
+    const profitability = panel.querySelector('[data-finance-card="rentabilidad"]');
+    const margin = Number(profitability?.dataset["margin" + suffix[0].toUpperCase() + suffix.slice(1)] || 0);
     const width = Math.max(0, Math.min(100, margin));
-    value.textContent = format(margin) + "%";
-    fill.style.width = width + "%";
-    meter.setAttribute("aria-valuenow", String(width));
-    caption.textContent = count + " pedidos " + selected.label + " · Ganancia sobre facturación";
+    const value = document.getElementById("profitability-value");
+    const fill = document.getElementById("profitability-meter-fill");
+    const meter = document.getElementById("profitability-meter");
+    const caption = document.getElementById("profitability-caption");
+    if (value) value.textContent = number(margin) + "%";
+    if (fill) fill.style.width = width + "%";
+    if (meter) meter.setAttribute("aria-valuenow", String(width));
+    if (caption) caption.textContent = count + " pedidos " + labels[period] + " · Ganancia sobre facturación";
   };
+
   selector.addEventListener("change", update);
-  selector.addEventListener("pointerdown", event => event.stopPropagation());
-  selector.addEventListener("mousedown", event => event.stopPropagation());
-  selector.addEventListener("click", event => event.stopPropagation());
+  ["pointerdown", "mousedown", "click", "dragstart"].forEach(type =>
+    selector.addEventListener(type, event => event.stopPropagation())
+  );
   update();
 });
