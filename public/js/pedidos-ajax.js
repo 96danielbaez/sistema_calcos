@@ -49,14 +49,27 @@ document.addEventListener("DOMContentLoaded", () => {
       const priority = form.matches(".order-priority-toggle-form");
       window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Pedido guardado correctamente.", "success");
     } catch (error) {
-      if (error instanceof TypeError && form.isConnected && !form.matches("#new-order-quick-form")) {
-        window.showToast?.("No se pudo confirmar la respuesta en segundo plano. Se completará la operación de manera normal.", "warning");
-        HTMLFormElement.prototype.submit.call(form);
-        return;
-      }
-      if (error instanceof TypeError && form.matches("#new-order-quick-form")) {
-        window.showToast?.("No se pudo confirmar el guardado. Actualizá el listado antes de volver a cargar el pedido para evitar duplicados.", "warning");
-        return;
+      // Nunca reenviar el POST de prioridad/eliminación de forma nativa:
+      // podría duplicar la operación y recargar la página. Si la respuesta
+      // del POST se perdió, sincronizamos el listado con un GET seguro.
+      if (error instanceof TypeError && !form.matches("#new-order-quick-form")) {
+        try {
+          const syncResponse = await fetch("/pedidos", {
+            method: "GET",
+            credentials: "same-origin",
+            headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" },
+            cache: "no-store"
+          });
+          if (!syncResponse.ok) throw new Error("No se pudo sincronizar el listado.");
+          refreshPageParts(await syncResponse.text());
+          const deleted = form.matches(".order-delete-form");
+          const priority = form.matches(".order-priority-toggle-form");
+          window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", "success");
+          return;
+        } catch (syncError) {
+          window.showToast?.("No se pudo actualizar el listado. Revisá tu conexión e intentá actualizarlo.", "error");
+          return;
+        }
       }
       window.showToast?.(error.message || "Ocurrió un error.", "error");
     } finally {
