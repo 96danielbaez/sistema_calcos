@@ -65,6 +65,23 @@ document.addEventListener("DOMContentLoaded",()=>{
       document.body.classList.remove("new-order-modal-open");
       if (editPreviousFocus && typeof editPreviousFocus.focus === "function") editPreviousFocus.focus();
     }
+    document.querySelectorAll(".order-whatsapp-button").forEach(button => {
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        let number = (button.dataset.orderWhatsapp || "").replace(/\D/g, "");
+        if (number.startsWith("00")) number = number.slice(2);
+        if (number.startsWith("549")) {
+          // Ya tiene el prefijo móvil internacional argentino.
+        } else if (number.startsWith("54")) {
+          number = "549" + number.slice(2).replace(/^0+/, "");
+        } else {
+          number = number.replace(/^0+/, "");
+          number = "549" + number;
+        }
+        if (number.length >= 11) window.open("https://wa.me/" + number, "_blank", "noopener,noreferrer");
+      });
+    });
     document.querySelectorAll(".order-card-link").forEach(card => {
       card.addEventListener("click", event => {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
