@@ -46,6 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
     busy = true;
     form.dataset.ajaxBusy = "true";
     const buttons = [...form.querySelectorAll('button[type="submit"]')];
+    const isNewOrderForm = form.matches("#new-order-quick-form");
+    let requestSucceeded = false;
     buttons.forEach(button => { button.disabled = true; });
     try {
       const response = await fetch(form.action || location.href, {
@@ -60,7 +62,8 @@ document.addEventListener("DOMContentLoaded", () => {
         throw new Error(message || "No se pudo completar la operación.");
       }
       const html = await response.text();
-      const created = form.matches("#new-order-quick-form");
+      requestSucceeded = true;
+      const created = isNewOrderForm;
       // Cerrar el modal antes de refrescar el listado: así un error de algún
       // listener de actualización no deja el formulario abierto en "Guardando".
       if (created) {
@@ -101,7 +104,13 @@ document.addEventListener("DOMContentLoaded", () => {
       window.showToast?.(error.message || "Ocurrió un error.", "error");
     } finally {
       buttons.forEach(button => { button.disabled = false; });
-      if (form.matches("#new-order-quick-form")) {
+      if (isNewOrderForm) {
+        // Cierre definitivo tras confirmar el POST, incluso si falla el refresco del listado.
+        if (requestSucceeded) {
+          const modal = document.getElementById("new-order-modal");
+          if (modal) modal.hidden = true;
+          document.body.classList.remove("new-order-modal-open");
+        }
         const saveButton = form.querySelector("#new-order-submit");
         if (saveButton) saveButton.textContent = "Guardar pedido";
       }
