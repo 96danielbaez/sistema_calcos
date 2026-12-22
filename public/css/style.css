@@ -2569,3 +2569,63 @@ hr{border-color:#393744}
 .cut-result,.cut-price-row,.cut-material-row{border-color:#302e39!important}
 .finance-summary-card strong,.finance-costing-top strong,
 .finance-current-cost strong{color:#eeeaf6!important}
+
+
+/* Ajustes puntuales: navegación, Pedidos e Insumos */
+.module-sidebar{
+  background:#17171d!important;
+  border-color:#302e39!important;
+}
+.module-sidebar-label{color:#898496!important}
+.module-nav-link{color:#b8b3c2!important}
+.module-nav-link:hover{background:#292333!important;color:#d0b1f7!important}
+.module-nav-link.is-active{background:#35264b!important;color:#d0b1f7!important}
+.module-nav-icon{background:#24232b!important;color:#aaa5b7!important}
+.module-nav-link.is-active .module-nav-icon{background:#493264!important;color:#d0b1f7!important}
+.module-nav-link small{color:#898496!important}
+.module-sidebar-editor{border-top-color:#302e39!important}
+.module-menu-edit,.module-menu-cancel{
+  background:#24232b!important;border-color:#403d4a!important;color:#d0b1f7!important
+}
+.module-menu-edit:hover,.module-menu-cancel:hover{background:#35264b!important}
+
+/* Pedidos: panel, tabla, filtros y filas */
+.orders-panel,.order-form-panel{background:#19191f!important;border-color:#302e39!important}
+.orders-panel-heading{border-bottom-color:#302e39!important}
+.orders-panel-heading h2{color:#eeeaf6!important}
+.orders-panel-heading p{color:#aaa5b7!important}
+.orders-table th{background:#24232b!important;color:#aaa5b7!important}
+.orders-table td{background:#19191f!important;color:#c2bdcc!important;border-top-color:#302e39!important}
+.orders-table td strong{color:#eeeaf6!important}
+.orders-table tbody tr:hover td{background:#24212c!important}
+.order-filter{background:#24232b!important;color:#aaa5b7!important}
+.order-filter:hover{background:#302d39!important}
+.order-filter.active{background:#35264b!important;border-color:#60428a!important;color:#d0b1f7!important}
+.orders-search,.orders-search input{background:#222128!important;color:#eeeaf6!important;border-color:#403d4a!important}
+.empty-filter-state,.empty-state{color:#aaa5b7!important}
+.order-card,.order-card-finance{background:#19191f!important;border-color:#302e39!important}
+.order-card:hover{background:#24212c!important}
+.order-card-description,.order-contact-details{color:#b8b3c2!important}
+
+/* Insumos: agrupaciones, encabezados, tabla y filtros */
+.insumos-group{
+  background:#19191f!important;
+  border:1px solid #302e39!important;
+}
+.insumos-group-heading{background:#1d1c23!important}
+.insumos-group-heading h3{color:#eeeaf6!important}
+.insumos-group-heading span,.insumos-drag-help{color:#9994a5!important}
+.insumos-group-table th{background:#24232b!important;color:#aaa5b7!important}
+.insumos-group-table td{background:#19191f!important;color:#c2bdcc!important;border-top-color:#302e39!important}
+.insumos-group-table td strong,.insumos-group-table td b{color:#eeeaf6!important}
+.insumos-group-table tbody tr:hover td{background:#24212c!important}
+.insumos-toolbar{background:#19191f!important;border-color:#302e39!important}
+.insumos-filters select,.insumos-new-group input{
+  background:#222128!important;border-color:#403d4a!important;color:#eeeaf6!important
+}
+.insumos-new-group input::placeholder{color:#858091!important}
+.insumos-group-actions button{color:#c5a2f5!important}
+.insumos-drag-handle{color:#a98bcf!important}
+.insumos-group tbody.is-drag-over{background:#302440!important}
+.insumos-save-status{color:#8bd4a8!important}
+.insumos-save-status[data-state=error]{color:#f0a0aa!important}
