@@ -48,6 +48,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const priority = form.matches(".order-priority-toggle-form");
       window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Pedido guardado correctamente.", "success");
     } catch (error) {
+      if (error instanceof TypeError && form.isConnected) {
+        window.showToast?.("No se pudo completar la actualización en segundo plano. Se enviará el formulario de manera normal.", "warning");
+        HTMLFormElement.prototype.submit.call(form);
+        return;
+      }
       window.showToast?.(error.message || "Ocurrió un error.", "error");
     } finally {
       buttons.forEach(button => { button.disabled = false; });
@@ -60,10 +65,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!(form instanceof HTMLFormElement)) return;
     if (!form.matches("#new-order-quick-form, #edit-order-quick-form, .order-priority-toggle-form, .order-delete-form")) return;
     event.preventDefault();
-    if (form.matches(".order-delete-form")) {
-      const number = form.dataset.confirmDelete || "";
-      if (!window.confirm("¿Eliminar el pedido #" + number + "? Esta acción no se puede deshacer.")) return;
-    }
+    if (form.matches(".order-delete-form")) return;
     send(form);
+  });
+
+  document.addEventListener("delete-confirmed", event => {
+    const form = event.detail?.form;
+    if (form instanceof HTMLFormElement && form.matches(".order-delete-form")) send(form);
   });
 });
