@@ -87,6 +87,7 @@ function datosFormulario(body) {
     whatsapp: String(body.whatsapp || "").trim(),
     instagram: String(body.instagram || "").trim(),
     correo: String(body.correo || "").trim().toLowerCase(),
+    otroContacto: String(body.otroContacto || "").trim(),
     informacionAdicional: String(body.informacionAdicional || "").trim(),
     paqueteNombre: String(body.paqueteNombre || "").trim(),
     vinilos: parsearVinilos(body),
@@ -110,6 +111,7 @@ function validar(datos) {
   if (datos.whatsapp.length > 40) return "El WhatsApp no puede superar los 40 caracteres.";
   if (datos.instagram.length > 60) return "El usuario de Instagram no puede superar los 60 caracteres.";
   if (datos.correo.length > 254 || (datos.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo))) return "Ingresá un correo electrónico válido.";
+  if (datos.otroContacto.length > 254) return "El otro contacto no puede superar los 254 caracteres.";
   if (datos.informacionAdicional.length > 2000) return "La información adicional no puede superar los 2000 caracteres.";
   if (!MEDIOS_PAGO.includes(datos.medioPago)) return "Seleccioná un medio de pago válido.";
   if (!ESTADOS.includes(datos.estado)) return "Seleccioná un estado del pedido válido.";
@@ -131,6 +133,7 @@ function valoresVista(pedido = {}) {
     whatsapp: pedido.whatsapp || pedido.contacto || "",
     instagram: pedido.instagram || "",
     correo: pedido.correo || "",
+    otroContacto: pedido.otroContacto || "",
     informacionAdicional: pedido.informacionAdicional || "",
     medioPago: pedido.medioPago || "Efectivo",
     estado: pedido.estado === "Abonado" ? "Pendiente" : (pedido.estado || "Pendiente"),
