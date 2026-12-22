@@ -2189,3 +2189,37 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
 }
 
 .planner-last-purchase{margin:10px 0 0;color:#858c99;font-size:9px;line-height:1.5}.planner-last-purchase strong{color:#596273}
+
+
+/* Jornada laboral y feriados del Planificador */
+.planner-work-panel{margin-top:17px;padding:20px;background:#fff;border:1px solid #e9ebf0;border-radius:16px}
+.planner-work-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;margin-top:18px}
+.planner-work-days{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.planner-work-day{position:relative;cursor:pointer}
+.planner-work-day input{position:absolute;opacity:0;pointer-events:none}
+.planner-work-day span{width:48px;height:40px;display:grid;place-items:center;border:1px solid #e2e5eb;border-radius:9px;background:#fff;color:#687184;font-size:10px;font-weight:800;text-transform:uppercase;transition:background .15s,border-color .15s,color .15s}
+.planner-work-day input:checked+span{border-color:#d9c9f0;background:#f3eefe;color:#6d3cc7}
+.planner-work-day input:focus-visible+span{outline:3px solid #7c3aed30;outline-offset:2px}
+.planner-work-hours{display:flex;align-items:end;gap:10px}
+.planner-work-hours .field-group{width:132px;gap:6px}
+.planner-work-hours .field-group>span{color:#596273;font-size:10px;font-weight:700}
+.planner-work-hours input{width:100%;min-height:39px;padding:8px 10px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;color:#252d3d;font:inherit;font-size:11px}
+.planner-hours-separator{padding-bottom:12px;color:#9299a5;font-size:11px}
+.planner-work-form .planner-save-button{grid-column:1/-1;width:max-content;min-width:210px;margin:0}
+.planner-day-hours{width:max-content;max-width:100%;padding:3px 6px;border-radius:6px;background:#f0ebfa;color:#7046a7;font-size:8px!important;letter-spacing:0;text-transform:none!important}
+.planner-day-hours.is-off{background:#f1f2f5;color:#858c99}
+.planner-event-feriado{border-left-color:#c43b4a;background:#fff7f7}
+.planner-event-no-laborable{border-left-color:#d39b36;background:#fffaf0}
+.planner-holiday-note{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;color:#9299a5;font-size:9px;line-height:1.55}
+.planner-holiday-dot{width:8px;height:8px;flex:none;margin-top:2px;border-radius:50%;background:#c43b4a}
+@media(max-width:900px){
+  .planner-work-form{grid-template-columns:1fr}
+  .planner-work-form .planner-save-button{grid-column:auto;width:100%}
+  .planner-work-hours{flex-wrap:wrap}
+}
+@media(max-width:480px){
+  .planner-work-panel{padding:16px}
+  .planner-work-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .planner-work-day span{width:100%}
+  .planner-work-hours .field-group{flex:1;min-width:0}
+}
