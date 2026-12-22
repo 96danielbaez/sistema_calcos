@@ -95,6 +95,16 @@
         </div>
       </div>
 
+      <section class="orders-mini-summary" aria-label="Resumen de pedidos">
+        <div class="orders-mini-summary-heading">Estado de pedidos</div>
+        <div class="orders-mini-summary-grid">
+          <div class="mini-summary-pending"><span>Pendientes</span><strong><%= resumen.pendientes %></strong></div>
+          <div class="mini-summary-production"><span>En curso</span><strong><%= resumen.enCurso %></strong></div>
+          <div class="mini-summary-success"><span>Por entregar</span><strong><%= resumen.porEntregar %></strong></div>
+          <div class="mini-summary-danger"><span>Atrasados</span><strong><%= resumen.atrasados %></strong></div>
+          <div class="mini-summary-finished"><span>Finalizados</span><strong><%= resumen.finalizados %></strong></div>
+        </div>
+      </section>
       <div class="order-filters" role="group" aria-label="Filtrar pedidos">
         <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
         <button type="button" class="order-filter" data-filter="Pendiente">Pendientes <span><%= resumen.pendientes %></span></button>
@@ -227,16 +237,6 @@
       <% } %>
     </section>
     <aside class="delivery-calendar-panel" aria-label="Calendario de entregas">
-      <section class="orders-mini-summary" aria-label="Resumen de pedidos">
-        <div class="orders-mini-summary-heading">Estado de pedidos</div>
-        <div class="orders-mini-summary-grid">
-          <div class="mini-summary-pending"><span>Pendientes</span><strong><%= resumen.pendientes %></strong></div>
-          <div class="mini-summary-production"><span>En curso</span><strong><%= resumen.enCurso %></strong></div>
-          <div class="mini-summary-success"><span>Por entregar</span><strong><%= resumen.porEntregar %></strong></div>
-          <div class="mini-summary-danger"><span>Atrasados</span><strong><%= resumen.atrasados %></strong></div>
-          <div class="mini-summary-finished"><span>Finalizados</span><strong><%= resumen.finalizados %></strong></div>
-        </div>
-      </section>
 
       <div class="delivery-calendar-heading"><div><h2>Calendario</h2><p>Fechas de entrega</p></div><span class="calendar-icon">▦</span></div>
       <div class="delivery-calendar-nav"><button type="button" id="calendar-prev" aria-label="Mes anterior">‹</button><strong id="calendar-month-label"></strong><button type="button" id="calendar-next" aria-label="Mes siguiente">›</button></div>
