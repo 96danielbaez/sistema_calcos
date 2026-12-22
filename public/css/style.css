@@ -4318,3 +4318,26 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list.is-compact .order-card-finance-details>.payment-state{
   padding:2px 5px;
 }
+
+
+/* Vista compacta: ajustar el ancho al contenido y eliminar aire sobrante */
+.orders-card-list.is-compact{
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,185px),215px));
+  gap:8px;
+}
+.orders-card-list.is-compact .order-card-wrapper{
+  width:100%;
+  max-width:215px;
+  align-self:start;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  min-height:0;
+  gap:3px;
+  padding:6px 8px;
+}
+.orders-card-list.is-compact .order-card-main{
+  gap:3px;
+}
+.orders-card-list.is-compact .order-card-finance-details{
+  gap:2px;
+}
