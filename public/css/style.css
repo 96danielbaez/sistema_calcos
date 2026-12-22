@@ -4501,3 +4501,39 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list.is-compact .order-card-finance-details{
   gap:3px;
 }
+
+
+/* Vista compacta: más aire tipográfico y separación entre bloques */
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  gap:6px;
+  padding:9px 10px 8px;
+}
+.orders-card-list.is-compact .order-card-identity{
+  gap:6px;
+}
+.orders-card-list.is-compact .order-card-identity .order-number{
+  letter-spacing:.45px;
+  line-height:1.4;
+}
+.orders-card-list.is-compact .order-card-compact-materials{
+  gap:7px;
+}
+.orders-card-list.is-compact .order-card-compact-client{
+  letter-spacing:.15px;
+  line-height:1.45;
+}
+.orders-card-list.is-compact .order-card-compact-whatsapp{
+  letter-spacing:.12px;
+  line-height:1.4;
+}
+.orders-card-list.is-compact .order-card-color-swatches{
+  gap:5px;
+}
+.orders-card-list.is-compact .order-card-meta{
+  margin-top:3px;
+  line-height:1.4;
+}
+.orders-card-list.is-compact .order-card-finance-details{
+  gap:5px;
+  line-height:1.4;
+}
