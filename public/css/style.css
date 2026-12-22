@@ -2629,3 +2629,70 @@ hr{border-color:#393744}
 .insumos-group tbody.is-drag-over{background:#302440!important}
 .insumos-save-status{color:#8bd4a8!important}
 .insumos-save-status[data-state=error]{color:#f0a0aa!important}
+
+
+/* Tema nocturno: calculadora de corte y plantillas */
+.cut-calculator-intro h2,.cut-total-panel h2,
+.cut-builder-heading h2,.cut-cost-heading h2,
+.cut-template-title strong,.cut-size-heading h2,
+.cut-simple-dimension-group h3{color:#eeeaf6!important}
+.cut-calculator-intro p,.cut-total-panel p,
+.cut-builder-heading p,.cut-template-title span,
+.cut-builder-footer p,.cut-saved-indicator{color:#aaa5b7!important}
+
+.cut-material-card,.cut-total-panel,.cut-simple,
+.cut-builder-panel,.cut-cost-panel,.cut-template-toolbar,
+.cut-calculated-cost-card,.cut-calculated-cost-table{
+  background:#19191f!important;border-color:#302e39!important;box-shadow:none!important
+}
+.cut-material-heading h3,.cut-cost-breakdown strong,
+.cut-panel-subtotal strong,.cut-material-stat strong,
+.cut-info-row strong,.cut-simple-dimension-group h3{color:#e7e3ee!important}
+.cut-material-heading p,.cut-material-stat span,.cut-material-rate span,
+.cut-empty,.cut-row-note,.cut-panel-subtotal,
+.cut-cost-breakdown span,.cut-template-empty{color:#aaa5b7!important}
+.cut-material-details,.cut-material-row,.cut-result,
+.cut-simple-total,.cut-calculated-cost-main{
+  background:#24232b!important;border-color:#393643!important
+}
+.cut-dimensions h4,.cut-dimension-fields .field-group label,
+.cut-row-main label span{color:#b8b3c2!important}
+.cut-result span,.cut-simple-line,.cut-simple-saved{color:#aaa5b7!important}
+.cut-result strong,.cut-simple-total span{color:#e7e3ee!important}
+.cut-result strong:last-child,.cut-material-rate strong,
+.cut-row-cost,.cut-calculated-cost-card>strong{color:#c5a2f5!important}
+.cut-cost-breakdown,.cut-cost-breakdown>div,
+.cut-panel-subtotal,.cut-simple-dimensions{border-color:#383541!important}
+.cut-cost-breakdown .cut-cost-grand{background:#35264b!important}
+.cut-cost-breakdown .cut-cost-grand span,
+.cut-cost-breakdown .cut-cost-grand strong{color:#d0b1f7!important}
+.cut-calculated-cost-row{border-color:#383541!important}
+.cut-calculated-cost-row span{color:#b8b3c2!important}
+.cut-calculated-cost-row strong{color:#e7e3ee!important}
+
+.cut-row-material,.cut-row-main input,.cut-row-main select,
+.cut-template-controls input,.cut-template-controls select,
+.cut-simple .field-group select,.cut-simple .field-group input,
+.cut-cost-fields input{
+  background:#222128!important;border-color:#403d4a!important;color:#eeeaf6!important
+}
+.cut-row-material option,.cut-template-controls option,
+.cut-simple select option{background:#222128;color:#eeeaf6}
+.cut-row-duplicate,.cut-row-remove,.cut-template-controls button,
+.cut-add-button,.cut-template-chip{
+  background:#24232b!important;border-color:#403d4a!important;color:#d0b1f7!important
+}
+.cut-row-duplicate:hover,.cut-add-button:hover,
+.cut-template-controls button:hover{background:#35264b!important}
+.cut-row-remove{color:#e0a0a8!important}
+.cut-template-controls .cut-template-delete,
+.cut-template-chip-delete{background:#292127!important;border-color:#49333a!important;color:#e0a0a8!important}
+.cut-template-chip-load{color:#e0d7ed!important}
+.cut-template-chip-mark{background:#493264!important;color:#d0b1f7!important}
+.cut-template-chip.is-active{background:#35264b!important;border-color:#8059ad!important}
+.cut-template-chip-delete{border-left-color:#403541!important}
+.cut-step,.cut-material-icon{background:#493264!important;color:#d0b1f7!important}
+.transfer-icon,.transfer-panel .cut-builder-icon{background:#25343b!important;color:#9bcbd9!important}
+.cut-cost-fields .field-group label{color:#b8b3c2!important}
+.cut-cost-panel .eyebrow{color:#b79bd8!important}
+.cut-builder-footer .text-button,.cut-reset,.cut-template-status{color:#aaa5b7!important}
