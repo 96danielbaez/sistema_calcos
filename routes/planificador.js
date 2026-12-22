@@ -4,45 +4,7 @@ const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
 
-
-function fechaArgentina(date = new Date()) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Argentina/Buenos_Aires",
-    year: "numeric", month: "2-digit", day: "2-digit"
-  }).formatToParts(date);
-  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  return values.year + "-" + values.month + "-" + values.day;
-}
-
-function isValidDateKey(key) {
-  const date = new Date(key + "T00:00:00.000Z");
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === key;
-}
-
-function dateFromKey(key) {
-  return new Date(key + "T00:00:00.000Z");
-}
-
-function addDays(key, amount) {
-  const date = dateFromKey(key);
-  date.setUTCDate(date.getUTCDate() + amount);
-  return date.toISOString().slice(0, 10);
-}
-
-function dayNumber(key) {
-  const day = dateFromKey(key).getUTCDay();
-  return day === 0 ? 7 : day;
-}
-
-function mondayOf(key) {
-  return addDays(key, 1 - dayNumber(key));
-}
-
-function formatDate(key, options = { day: "numeric", month: "long" }) {
-  return new Date(key + "T12:00:00.000Z").toLocaleDateString("es-AR", {
-    ...options, timeZone: "UTC"
-  });
-}
+router.use(requireAuth);
 
 function validarConfiguracion(body) {
   const rawDiasCompra = body.diasCompra === undefined
@@ -97,9 +59,9 @@ router.post("/configuracion", async (req, res, next) => {
     );
     req.session.toast = { type: "success", message: "Días y horarios guardados correctamente." };
     if (req.get("X-Requested-With") === "XMLHttpRequest") {
-      return res.json({ ok: true, message: "Planificación guardada correctamente." });
+      return res.json({ ok: true, message: "Configuración guardada correctamente." });
     }
-    res.redirect(req.body.returnTo === "/ajustes" ? "/ajustes" : "/planificador");
+    res.redirect("/ajustes");
   } catch (error) {
     console.error("Error al guardar la planificación:", error);
     if (req.get("X-Requested-With") === "XMLHttpRequest") {
