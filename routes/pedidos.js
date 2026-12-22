@@ -376,6 +376,28 @@ router.get("/", async (req, res, next) => {
       margen: facturacionFinanzas > 0 ? gananciaFinanzas / facturacionFinanzas * 100 : 0
     };
 
+    // Rentabilidad del período actual según la fecha en que se tomó cada pedido.
+    const ahoraRentabilidad = new Date();
+    const inicioDiaRentabilidad = new Date(ahoraRentabilidad.getFullYear(), ahoraRentabilidad.getMonth(), ahoraRentabilidad.getDate());
+    const inicioSemanaRentabilidad = new Date(inicioDiaRentabilidad);
+    inicioSemanaRentabilidad.setDate(inicioSemanaRentabilidad.getDate() - ((inicioSemanaRentabilidad.getDay() + 6) % 7));
+    const inicioMesRentabilidad = new Date(ahoraRentabilidad.getFullYear(), ahoraRentabilidad.getMonth(), 1);
+    const rentabilidadPorPeriodo = {};
+    for (const [periodo, inicio] of [["dia", inicioDiaRentabilidad], ["semana", inicioSemanaRentabilidad], ["mes", inicioMesRentabilidad]]) {
+      const pedidosPeriodo = pedidosDetalleFinanzas.filter(pedido => {
+        const fecha = new Date(pedido.fechaPedido);
+        return !Number.isNaN(fecha.getTime()) && fecha >= inicio && fecha <= ahoraRentabilidad;
+      });
+      const facturacion = pedidosPeriodo.reduce((sum, pedido) => sum + Number(pedido.precio || 0), 0);
+      const costo = pedidosPeriodo.reduce((sum, pedido) => sum + Number(pedido.costoMateriales || 0), 0);
+      rentabilidadPorPeriodo[periodo] = {
+        margen: facturacion > 0 ? (facturacion - costo) / facturacion * 100 : 0,
+        facturacion,
+        costo,
+        pedidos: pedidosPeriodo.length
+      };
+    }
+
     const resumen = {
       total: pedidos.length,
       pendientes: pedidos.filter((pedido) => pedido.estado === "Pendiente").length,
@@ -387,7 +409,7 @@ router.get("/", async (req, res, next) => {
     };
 
     res.render("pedidos", {
-      pedidos, resumen, resumenHoy, resumenFinanzas, pedidosDetalleFinanzas, materialesFinanzas, paquetesResumenFinanzas, faltantesFinanzas, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
+      pedidos, resumen, resumenHoy, resumenFinanzas, rentabilidadPorPeriodo, pedidosDetalleFinanzas, materialesFinanzas, paquetesResumenFinanzas, faltantesFinanzas, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
       configuracionFechaEntrega, calendarioConfig
     });
   } catch (error) {
