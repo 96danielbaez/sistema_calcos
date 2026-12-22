@@ -34,12 +34,48 @@
     </div>
 
     <section class="finance-stats orders-finance-stats" aria-label="Resumen financiero">
-      <article class="finance-stat"><span>Costo de materiales</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumenFinanzas.costoTotal || 0) %></strong><small>Materiales calculados para los pedidos</small></article>
       <article class="finance-stat"><span>Facturación estimada</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumenFinanzas.facturacion || 0) %></strong><small><%= resumenFinanzas.pedidos %> pedidos no cancelados</small></article>
+      <article class="finance-stat"><span>Dinero cobrado</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumenFinanzas.cobrado || 0) %></strong><small>Según señas y pagos registrados</small></article>
+      <article class="finance-stat"><span>Costo de materiales</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumenFinanzas.costoTotal || 0) %></strong><small>Materiales calculados para los pedidos</small></article>
       <article class="finance-stat"><span>Ganancia estimada</span><strong class="<%= resumenFinanzas.ganancia >= 0 ? 'is-positive' : 'is-negative' %>"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumenFinanzas.ganancia || 0) %></strong><small>Facturación menos materiales</small></article>
       <article class="finance-stat"><span>Rentabilidad</span><strong><%= resumenFinanzas.margen.toLocaleString("es-AR", {maximumFractionDigits:1}) %>%</strong><small>Ganancia sobre facturación</small></article>
-      <article class="finance-stat"><span>Dinero cobrado</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumenFinanzas.cobrado || 0) %></strong><small>Según señas y pagos registrados</small></article>
     </section>
+    <div class="orders-finance-details-trigger"><button type="button" class="secondary-button" id="open-finance-details">Ver más detalles financieros <span aria-hidden="true">↗</span></button></div>
+
+    <div class="orders-finance-modal" id="orders-finance-modal" hidden>
+      <button type="button" class="orders-finance-backdrop" data-close-finance-details aria-label="Cerrar detalles financieros"></button>
+      <section class="orders-finance-dialog" role="dialog" aria-modal="true" aria-labelledby="orders-finance-title">
+        <header class="orders-finance-dialog-heading">
+          <div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h2 id="orders-finance-title">Detalles financieros</h2><p>Ventas, costos de materiales y rentabilidad de tus pedidos.</p></div>
+          <button type="button" class="orders-finance-close" data-close-finance-details aria-label="Cerrar">×</button>
+        </header>
+        <% if (faltantesFinanzas.length) { %>
+          <div class="finance-warning"><strong>Hay materiales que necesitan revisión</strong><span><%= faltantesFinanzas.length %> combinación(es) no tienen un precio de compra válido. Su costo se muestra como $0 hasta cargarlo.</span><a href="/insumos">Revisar insumos →</a></div>
+        <% } %>
+        <section class="orders-panel finance-panel">
+          <div class="orders-panel-heading"><h2>Detalle de pedidos</h2><p>Ventas, costos y ganancia estimada por pedido.</p></div>
+          <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia</th></tr></thead><tbody>
+            <% pedidosDetalleFinanzas.forEach(p => { %><tr><td><a href="/pedidos/<%= p._id %>/editar">#<%= String(p.numero).padStart(5,"0") %></a></td><td><%= p.nombre %></td><td><%= p.paqueteNombre %></td><td><%= p.estado %></td><td><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(p.precio || 0) %></td><td><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(p.costoMateriales || 0) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(p.ganancia || 0) %></td></tr><% }) %>
+            <% if (!pedidosDetalleFinanzas.length) { %><tr><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
+          </tbody></table></div>
+        </section>
+        <section class="orders-panel finance-panel">
+          <div class="orders-panel-heading"><h2>Materiales necesarios</h2><p>Se cuenta 1 metro por pedido y por combinación de vinilo/color. Repeticiones dentro del mismo pedido no se duplican.</p></div>
+          <% if (!materialesFinanzas.length) { %><div class="empty-state"><h3>No hay materiales para calcular</h3><p>Agregá vinilos y colores a tus pedidos para ver la compra estimada.</p></div><% } else { %>
+          <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Insumo</th><th>Color</th><th>Metros</th><th>Precio / metro</th><th>Costo estimado</th></tr></thead><tbody>
+            <% materialesFinanzas.forEach(item => { %><tr><td><strong><%= item.insumo %></strong></td><td><%= item.categoriaColor ? item.categoriaColor + " · " : "" %><%= item.color %></td><td><%= item.metros %> m</td><td><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(item.precioMetro || 0) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(item.costo || 0) %></td></tr><% }) %>
+          </tbody><tfoot><tr><th colspan="4">Total estimado de materiales</th><th class="order-price"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumenFinanzas.costoTotal || 0) %></th></tr></tfoot></table></div><% } %>
+        </section>
+        <section class="orders-panel finance-panel">
+          <div class="orders-panel-heading"><h2>Rentabilidad por paquete o servicio</h2><p>Se agrupan los pedidos por el nombre del paquete guardado en cada pedido.</p></div>
+          <% if (!paquetesResumenFinanzas.length) { %><div class="empty-state"><p>Todavía no hay pedidos asociados a paquetes.</p></div><% } else { %>
+          <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Paquete / servicio</th><th>Pedidos</th><th>Facturación</th><th>Materiales</th><th>Ganancia estimada</th><th>Margen</th></tr></thead><tbody>
+            <% paquetesResumenFinanzas.forEach(item => { const margen = item.facturacion > 0 ? item.ganancia / item.facturacion * 100 : 0; %><tr><td><strong><%= item.nombre %></strong></td><td><%= item.cantidad %></td><td><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(item.facturacion || 0) %></td><td><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(item.costo || 0) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(item.ganancia || 0) %></td><td><%= margen.toLocaleString("es-AR", {maximumFractionDigits:1}) %>%</td></tr><% }) %>
+          </tbody></table></div><% } %>
+        </section>
+        <p class="finance-note">La ganancia es una estimación antes de mano de obra, envíos, comisiones, impuestos y otros gastos. El dinero cobrado se calcula por separado según el estado de pago registrado.</p>
+      </section>
+    </div>
 
     <div class="orders-workspace">
     <section class="orders-panel">
@@ -314,6 +350,17 @@
       </div>
     </div>
   </main>
+  <script>
+    (() => {
+      const modal = document.getElementById("orders-finance-modal");
+      const open = document.getElementById("open-finance-details");
+      if (!modal || !open) return;
+      const close = () => { modal.hidden = true; document.body.classList.remove("orders-finance-open"); };
+      open.addEventListener("click", () => { modal.hidden = false; document.body.classList.add("orders-finance-open"); });
+      modal.querySelectorAll("[data-close-finance-details]").forEach(button => button.addEventListener("click", close));
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) close(); });
+    })();
+  </script>
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
