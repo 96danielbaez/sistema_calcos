@@ -3250,3 +3250,9 @@ body{font-size:16px;zoom:1.06}
 .insumo-color-option input{accent-color:#8052b5}
 .insumo-color-swatch{width:15px;height:15px;border:1px solid #d8d4dc;border-radius:50%;background:var(--swatch-color);flex:none}
 @media(max-width:600px){.insumo-colors-assignment{grid-column:1}.insumo-colors-options{display:grid;grid-template-columns:1fr 1fr}}
+
+/* Drag and drop de colores entre grupos */
+.ajustes-color-item[draggable="true"]{cursor:grab;touch-action:pan-y}
+.ajustes-color-item.is-dragging{opacity:.4}
+.ajustes-color-group.is-drop-target{border-color:#a982d5;background:#faf7ff;box-shadow:0 0 0 2px #eee5f8}
+.ajustes-color-group-items:empty{min-height:34px;border:1px dashed #d9cce9;border-radius:8px;background:#fcfaff}
