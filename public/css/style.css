@@ -4403,3 +4403,25 @@ body{font-size:16px;zoom:1.06}
   text-overflow:ellipsis;
   white-space:nowrap;
 }
+
+
+/* Vista compacta: ID del pedido en una línea propia y destacado */
+.orders-card-list.is-compact .order-card-identity{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+}
+.orders-card-list.is-compact .order-card-identity .order-client{
+  display:block;
+  width:100%;
+  min-width:0;
+}
+.orders-card-list.is-compact .order-card-identity .order-number{
+  display:block;
+  color:#6d3cc7;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.25;
+  letter-spacing:.2px;
+}
