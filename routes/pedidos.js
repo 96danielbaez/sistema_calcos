@@ -390,10 +390,14 @@ router.get("/", async (req, res, next) => {
       });
       const facturacion = pedidosPeriodo.reduce((sum, pedido) => sum + Number(pedido.precio || 0), 0);
       const costo = pedidosPeriodo.reduce((sum, pedido) => sum + Number(pedido.costoMateriales || 0), 0);
+      const cobrado = pedidosPeriodo.reduce((sum, pedido) => sum + Math.min(Number(pedido.precio || 0), Number(pedido.montoAbonado || 0)), 0);
+      const ganancia = facturacion - costo;
       rentabilidadPorPeriodo[periodo] = {
-        margen: facturacion > 0 ? (facturacion - costo) / facturacion * 100 : 0,
+        margen: facturacion > 0 ? ganancia / facturacion * 100 : 0,
         facturacion,
+        cobrado,
         costo,
+        ganancia,
         pedidos: pedidosPeriodo.length
       };
     }
