@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Planificador | Sistema Calcos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+  <%- include("partials/toast") %>
+  <header class="topbar">
+    <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
+    <div class="topbar-right">
+      <a class="back-link" href="/panel">Volver al panel</a>
+      <span class="user-label"><%= currentUser.name %></span>
+      <form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form>
+    </div>
+  </header>
+
+  <main class="dashboard-main orders-main planner-main">
+    <div class="app-shell">
+      <%- include("partials/sidebar", { activeSection: "planificador" }) %>
+      <div class="app-content">
+        <div class="page-heading planner-page-heading">
+          <div>
+            <p class="eyebrow">ORGANIZACIÓN DEL NEGOCIO</p>
+            <h1>Planificador</h1>
+            <p class="muted">Pedidos, entregas y compras organizados en una sola semana.</p>
+          </div>
+          <a class="secondary-button planner-today-button" href="/planificador">Ir a esta semana</a>
+        </div>
+
+        <section class="planner-week-panel">
+          <div class="planner-week-heading">
+            <div><h2>Agenda semanal</h2><p><%= weekLabel %></p></div>
+            <div class="planner-week-navigation">
+              <a href="/planificador?semana=<%= previousWeek %>" aria-label="Semana anterior" title="Semana anterior">‹</a>
+              <a href="/planificador?semana=<%= nextWeek %>" aria-label="Semana siguiente" title="Semana siguiente">›</a>
+            </div>
+          </div>
+          <div class="planner-week-grid">
+            <% days.forEach((day) => { %>
+              <article class="planner-day <%= day.esHoy && isCurrentWeek ? 'is-today' : '' %>">
+                <header class="planner-day-heading">
+                  <span><%= day.nombre %></span>
+                  <strong><%= day.fecha %></strong>
+                  <% if (day.esHoy && isCurrentWeek) { %><small>HOY</small><% } %>
+                </header>
+                <div class="planner-day-events">
+                  <% if (!day.eventos.length) { %>
+                    <p class="planner-no-events">Sin actividades</p>
+                  <% } else { %>
+                    <% day.eventos.forEach((evento) => { %>
+                      <% if (evento.href) { %><a class="planner-event planner-event-<%= evento.tipo %>" href="<%= evento.href %>"><% } else { %><div class="planner-event planner-event-<%= evento.tipo %>"><% } %>
+                        <span><%= evento.titulo %></span>
+                        <strong><%= evento.detalle %></strong>
+                        <% if (evento.descripcion) { %><small><%= evento.descripcion %></small><% } %>
+                      <% if (evento.href) { %></a><% } else { %></div><% } %>
+                    <% }) %>
+                  <% } %>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+          <div class="planner-legend">
+            <span><i class="planner-legend-dot is-order"></i> Pedido tomado</span>
+            <span><i class="planner-legend-dot is-delivery"></i> Entrega estimada</span>
+            <span><i class="planner-legend-dot is-purchase"></i> Compra a proveedores</span>
+          </div>
+        </section>
+
+        <div class="planner-lower-grid">
+          <section class="planner-smart-panel">
+            <div class="planner-panel-heading">
+              <div><p class="eyebrow">RECOMENDACIÓN INTELIGENTE</p><h2>¿Cuándo conviene comprar?</h2><p>El cálculo se adapta al ritmo de pedidos que recibiste durante los últimos 30 días.</p></div>
+              <span class="planner-smart-icon">✳</span>
+            </div>
+            <div class="planner-smart-stats">
+              <div><span>Pedidos en 30 días</span><strong><%= pedidosUltimos30 %></strong></div>
+              <div><span>Promedio semanal</span><strong><%= promedioSemanal.toLocaleString("es-AR") %></strong></div>
+              <div><span>Objetivo de compra</span><strong><%= umbralActivo %> pedidos</strong></div>
+            </div>
+            <div class="planner-purchase-progress">
+              <div class="planner-progress-label"><span>Pedidos desde la última compra</span><strong><%= pedidosDesdeCompra %> / <%= umbralActivo %></strong></div>
+              <div class="planner-progress-track"><span style="width:<%= Math.min(100, (pedidosDesdeCompra / umbralActivo) * 100) %>%"></span></div>
+              <% if (faltanPedidos > 0) { %>
+                <p>Te faltan <strong><%= faltanPedidos %> pedido<%= faltanPedidos === 1 ? '' : 's' %></strong> para alcanzar el objetivo orientativo de compra.</p>
+              <% } else { %>
+                <p class="planner-purchase-ready">Ya alcanzaste el objetivo. Conviene revisar los materiales y agrupar el próximo envío.</p>
+              <% } %>
+            </div>
+            <div class="planner-next-purchase">
+              <div><span>Próximo día programado</span><strong><%= fechaCompraSugeridaLabel %></strong><small><%= settings.diasEntregaProveedor %> día<%= settings.diasEntregaProveedor === 1 ? '' : 's' %> estimados de entrega del proveedor.</small></div>
+              <% if (settings.costoEnvio > 0) { %><div><span>Envío estimado por pedido agrupado</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(costoEnvioPorPedido) %></strong><small>Si agrupás aproximadamente <%= umbralActivo %> pedidos en una compra.</small></div><% } %>
+            </div>
+            <form method="POST" action="/planificador/compra-realizada" class="planner-purchase-done-form" data-confirm-purchase>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="secondary-button" type="submit">✓ Registrar compra realizada</button>
+            </form>
+            <p class="planner-disclaimer">La recomendación usa la cantidad de pedidos como referencia. Como todavía no se registra qué materiales consume cada trabajo, revisá los insumos antes de confirmar una compra.</p>
+          </section>
+
+          <section class="planner-settings-panel">
+            <div class="planner-panel-heading">
+              <div><p class="eyebrow">PREFERENCIAS</p><h2>Organizar compras</h2><p>Elegí cuándo hacer el pedido al proveedor y cómo agruparlo.</p></div>
+            </div>
+            <form method="POST" action="/planificador/configuracion" class="planner-settings-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <label class="field-group"><span>Día para comprar</span><select name="diaCompra" required><% dias.forEach((dia, index) => { %><option value="<%= index + 1 %>" <%= settings.diaCompra === index + 1 ? 'selected' : '' %>><%= dia %></option><% }) %></select></label>
+              <label class="field-group"><span>Cómo calcular el objetivo</span><select name="modoUmbral" id="planner-threshold-mode"><option value="automatico" <%= settings.modoUmbral === 'automatico' ? 'selected' : '' %>>Automático según mis pedidos</option><option value="manual" <%= settings.modoUmbral === 'manual' ? 'selected' : '' %>>Definir cantidad manualmente</option></select></label>
+              <label class="field-group"><span>Pedidos por compra</span><input type="number" name="umbralPedidos" id="planner-order-threshold" min="1" max="100" step="1" value="<%= settings.modoUmbral === 'manual' ? settings.umbralPedidos : recomendacionAutomatica %>"><small class="field-help">En automático se estima en <%= recomendacionAutomatica %> según los últimos 30 días.</small></label>
+              <label class="field-group"><span>Demora del proveedor (días)</span><input type="number" name="diasEntregaProveedor" min="0" max="30" step="1" value="<%= settings.diasEntregaProveedor %>"></label>
+              <label class="field-group"><span>Costo de envío habitual (ARS)</span><input type="number" name="costoEnvio" min="0" step="0.01" value="<%= settings.costoEnvio || 0 %>" placeholder="Opcional"></label>
+              <button class="primary-button planner-save-button" type="submit">Guardar planificación</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/js/planificador.js" defer></script>
+  <script src="/js/toast.js" defer></script>
+</body>
+</html>
