@@ -4672,3 +4672,50 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list.is-compact .order-card-quick-actions .order-delete-button{
   background:#fff1f1;
 }
+
+
+/* Acciones flotantes: mayor separación y acabado visual */
+.orders-card-list.is-compact .order-card-quick-actions{
+  top:7px;
+  right:8px;
+  gap:7px;
+}
+.orders-card-list.is-compact .order-card-quick-actions form{
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
+}
+.orders-card-list.is-compact .order-card-quick-actions .order-priority-toggle,
+.orders-card-list.is-compact .order-card-quick-actions .order-delete-button{
+  width:23px;
+  min-width:23px;
+  height:23px;
+  border:1px solid #e9e3f1;
+  border-radius:7px;
+  font-size:13px;
+  line-height:1;
+  box-shadow:0 1px 2px rgba(35,20,55,.06);
+  transition:background .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease;
+}
+.orders-card-list.is-compact .order-card-quick-actions .order-priority-toggle{
+  color:#7652a8;
+  background:#f6f2fb;
+  border-color:#e8def4;
+}
+.orders-card-list.is-compact .order-card-quick-actions .order-delete-button{
+  color:#bd565d;
+  background:#fff7f7;
+  border-color:#f2e1e2;
+}
+.orders-card-list.is-compact .order-card-quick-actions .order-priority-toggle:hover{
+  background:#eee5f8;
+  border-color:#d9c9ec;
+  box-shadow:0 2px 5px rgba(90,60,130,.12);
+  transform:translateY(-1px);
+}
+.orders-card-list.is-compact .order-card-quick-actions .order-delete-button:hover{
+  background:#ffeded;
+  border-color:#edc9cc;
+  box-shadow:0 2px 5px rgba(170,70,80,.12);
+  transform:translateY(-1px);
+}
