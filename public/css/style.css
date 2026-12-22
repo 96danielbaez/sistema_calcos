@@ -2908,3 +2908,109 @@ body{font-size:16px;zoom:1.06}
     max-width:100%;
   }
 }
+
+
+/* Módulos de información uniformes en todas las tarjetas de pedidos */
+.order-card-wrapper>.order-card{
+  grid-template-columns:minmax(0,1fr) 376px!important;
+  gap:14px;
+}
+.order-card-wrapper>.order-card .order-card-side-modules{
+  display:grid;
+  grid-template-columns:184px 184px;
+  gap:8px;
+  width:376px;
+  max-width:100%;
+  align-items:stretch;
+}
+.order-card-wrapper>.order-card .order-card-materials-module,
+.order-card-wrapper>.order-card .order-card-finance-details{
+  box-sizing:border-box;
+  width:184px;
+  min-width:0;
+  min-height:104px;
+  height:100%;
+  padding:12px;
+  border:1px solid #e9e4f0;
+  border-radius:10px;
+  background:#fff;
+}
+.order-card-wrapper>.order-card .order-card-materials-module{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  overflow:hidden;
+}
+.order-card-wrapper>.order-card .order-card-materials{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:7px;
+  width:100%;
+  max-height:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+.order-card-wrapper>.order-card .order-card-material{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  width:100%;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.order-card-wrapper>.order-card .order-card-material-name{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.order-card-wrapper>.order-card .order-card-material i{flex:0 0 12px;width:12px;height:12px}
+.order-card-wrapper>.order-card .order-card-materials-empty{
+  color:#9a94a4;
+  font-size:12px;
+}
+.order-card-wrapper>.order-card .order-card-finance-details{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:5px;
+  overflow:hidden;
+  white-space:normal;
+}
+.order-card-wrapper>.order-card .order-card-finance-details strong,
+.order-card-wrapper>.order-card .order-card-finance-details small{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+@media(max-width:900px){
+  .order-card-wrapper>.order-card{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .order-card-wrapper>.order-card .order-card-side-modules{
+    width:100%;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .order-card-wrapper>.order-card .order-card-materials-module,
+  .order-card-wrapper>.order-card .order-card-finance-details{
+    width:100%;
+  }
+}
+@media(max-width:480px){
+  .order-card-wrapper>.order-card .order-card-side-modules{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+  }
+  .order-card-wrapper>.order-card .order-card-materials-module,
+  .order-card-wrapper>.order-card .order-card-finance-details{
+    min-height:96px;
+    padding:9px;
+  }
+}
