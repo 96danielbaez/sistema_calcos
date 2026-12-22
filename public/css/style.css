@@ -2704,3 +2704,25 @@ body{font-size:16px;zoom:1.06}
     border-top:1px solid #edf0f3;
   }
 }
+
+
+/* Separador entre la lista de colores y los importes del pedido */
+.order-card-wrapper>.order-card .order-card-finance{
+  border-left:0;
+  padding-left:0;
+}
+.order-card-wrapper>.order-card .order-card-finance-details{
+  border-left:1px solid #edf0f3;
+  padding-left:10px;
+  align-self:stretch;
+}
+@media(max-width:600px){
+  .order-card-wrapper>.order-card .order-card-finance{
+    border-top:0;
+    padding-top:8px;
+  }
+  .order-card-wrapper>.order-card .order-card-finance-details{
+    border-left:1px solid #edf0f3;
+    padding-left:10px;
+  }
+}
