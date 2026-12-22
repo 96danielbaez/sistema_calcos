@@ -28,13 +28,13 @@
             <h1>Planificador</h1>
             <p class="muted">Pedidos, entregas y compras organizados en una sola semana.</p>
           </div>
-          <a class="secondary-button planner-today-button" href="/planificador">Ir a esta semana</a>
         </div>
 
         <section class="planner-week-panel">
           <div class="planner-week-heading">
             <div><h2>Agenda semanal</h2><p><%= weekLabel %></p></div>
             <div class="planner-week-navigation">
+              <% if (!isCurrentWeek) { %><a class="secondary-button planner-current-week-button" href="/planificador" title="Volver a la semana actual">Semana actual</a><% } %>
               <a href="/planificador?semana=<%= previousWeek %>" aria-label="Semana anterior" title="Semana anterior">‹</a>
               <a href="/planificador?semana=<%= nextWeek %>" aria-label="Semana siguiente" title="Semana siguiente">›</a>
             </div>
