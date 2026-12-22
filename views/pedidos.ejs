@@ -238,7 +238,7 @@
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <button type="submit" class="order-priority-toggle <%= pedido.prioridadCalculada === 'Alta' ? 'is-active' : '' %>" aria-label="<%= pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta' %>" aria-pressed="<%= pedido.prioridadCalculada === 'Alta' ? 'true' : 'false' %>" title="<%= pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta' %>">!</button>
                 </form>
-                <form method="POST" action="/pedidos/<%= pedido._id %>/eliminar" class="order-delete-form">
+                <form method="POST" action="/pedidos/<%= pedido._id %>/eliminar" class="order-delete-form" data-ajax-delete="true">
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <button type="submit" class="order-delete-button" aria-label="Eliminar pedido" title="Eliminar pedido">×</button>
                 </form>
