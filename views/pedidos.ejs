@@ -42,9 +42,9 @@
     </section>
     <div class="orders-finance-details-trigger"><button type="button" class="secondary-button" id="open-finance-details">Ver más detalles financieros <span aria-hidden="true">↗</span></button></div>
 
-    <dialog class="orders-finance-modal" id="orders-finance-modal" aria-labelledby="orders-finance-title">
+    <div class="orders-finance-modal" id="orders-finance-modal" role="dialog" aria-modal="true" aria-labelledby="orders-finance-title" hidden>
       <button type="button" class="orders-finance-backdrop" data-close-finance-details aria-label="Cerrar detalles financieros"></button>
-      <section class="orders-finance-dialog" role="dialog" aria-modal="true" aria-labelledby="orders-finance-title">
+      <section class="orders-finance-dialog">
         <header class="orders-finance-dialog-heading">
           <div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h2 id="orders-finance-title">Detalles financieros</h2><p>Ventas, costos de materiales y rentabilidad de tus pedidos.</p></div>
           <button type="button" class="orders-finance-close" data-close-finance-details aria-label="Cerrar">×</button>
@@ -75,7 +75,7 @@
         </section>
         <p class="finance-note">La ganancia es una estimación antes de mano de obra, envíos, comisiones, impuestos y otros gastos. El dinero cobrado se calcula por separado según el estado de pago registrado.</p>
       </section>
-    </dialog>
+    </div>
 
     <div class="orders-workspace">
     <section class="orders-panel">
@@ -354,15 +354,23 @@
     (() => {
       const modal = document.getElementById("orders-finance-modal");
       const open = document.getElementById("open-finance-details");
-      if (!modal || !open || typeof modal.showModal !== "function") return;
+      if (!modal || !open) return;
+      const closeModal = () => {
+        modal.hidden = true;
+        document.body.classList.remove("orders-finance-open");
+      };
       open.addEventListener("click", () => {
-        if (!modal.open) modal.showModal();
+        modal.hidden = false;
+        document.body.classList.add("orders-finance-open");
       });
       modal.querySelectorAll("[data-close-finance-details]").forEach(button => {
-        button.addEventListener("click", () => modal.close());
+        button.addEventListener("click", closeModal);
       });
       modal.addEventListener("click", event => {
-        if (event.target === modal) modal.close();
+        if (event.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !modal.hidden) closeModal();
       });
     })();
   </script>
