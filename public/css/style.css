@@ -2289,3 +2289,189 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
    El zoom evita que los tamaños en px definidos por cada sección anulen el ajuste. */
 html{font-size:17px}
 body{font-size:16px;zoom:1.06}
+
+
+/* Tema nocturno global: negro, grises y violeta */
+:root{
+  color-scheme:dark;
+  color:#e7e5ee;
+  background:#101014;
+}
+body,.dashboard-page{background:#101014;color:#e7e5ee}
+.dashboard-main{color:#e7e5ee}
+.topbar{background:#17171d;border-color:#292832}
+.dashboard-brand{color:#f2effa}
+.user-label,.muted,.back-link{color:#a4a0b1}
+.logout-button,.secondary-button{
+  background:#202027;border-color:#393744;color:#d5d1df
+}
+.logout-button:hover,.secondary-button:hover{background:#2a2833}
+.welcome-panel{background:linear-gradient(110deg,#251b35,#422477)}
+.welcome-panel p{color:#d5c9e8}
+.panel-kicker{color:#c5a8ed}
+.module-card,.orders-panel,.order-form-panel,.summary-card,
+.planner-week-panel,.planner-smart-panel,.planner-settings-panel,
+.planner-work-panel,.insumos-link-panel,.orders-balance-summary{
+  background:#19191f;border-color:#302e39;color:#e7e5ee
+}
+.module-card h3,.empty-state h3,.orders-panel-heading h2,
+.form-section-title h2,.planner-week-heading h2,.planner-panel-heading h2,
+.insumos-link-panel-heading h2{color:#eeeaf6}
+.module-card p,.orders-panel-heading p,.summary-card>small,
+.empty-state p,.field-help,.planner-week-heading p,
+.planner-panel-heading p:not(.eyebrow),.insumos-link-panel-heading p:not(.eyebrow){
+  color:#9b97a8
+}
+.module-icon,.brand-mark,.empty-state-icon,.form-section-title>span,
+.planner-smart-icon{
+  background:#302440;color:#c4a1f5
+}
+.module-state{background:#292832;color:#aaa5b7}
+.module-state-active{background:#35264b;color:#c5a2f5}
+.orders-panel-heading,.order-filters,.form-section-title,
+.form-footer,.order-card,.order-card-finance,.order-card-actions,
+.planner-legend,.planner-day-heading,.planner-schedule-row{
+  border-color:#302e39
+}
+.orders-table th{background:#222128;color:#aaa5b7}
+.orders-table td{border-color:#302e39;color:#c2bdcc}
+.orders-table td strong,.order-price,.summary-card>strong,
+.order-card-finance>strong,.order-client h3{color:#eeeaf6}
+.orders-table tbody tr:hover,.order-card:hover{background:#211f29}
+.order-number,.table-action,.back-link:hover{color:#bd91f4!important}
+.order-filter{background:#24232b;color:#aaa5b7}
+.order-filter:hover{background:#302d39}
+.order-filter.active{background:#35264b;border-color:#60428a;color:#d0b1f7}
+.order-filter span,.table-subtext,.order-contact,.order-card-meta,
+.order-card-finance>small,.planner-disclaimer,.planner-last-purchase{color:#9994a5}
+.order-card-description{color:#c2bdcc}
+.order-card-overdue{background:#261d29}
+.order-card-finance{border-color:#393643}
+.orders-search{background:#202027;border-color:#393744;color:#9994a5}
+.orders-search input{color:#e7e5ee}
+.orders-search input::placeholder{color:#858091}
+.field-group label,.planner-settings-form .field-group>span,
+.planner-work-hours .field-group>span,.planner-schedule-label{color:#c9c4d2}
+.field-group input,.field-group textarea,.field-group select,
+.planner-settings-form .field-group input,.planner-settings-form .field-group select,
+.planner-work-hours input,.planner-schedule-hours input,
+.quick-status-form select,.quick-deposit-input,.login-form input{
+  background:#222128;border-color:#403d4a;color:#eeeaf6
+}
+.field-group input::placeholder,.field-group textarea::placeholder{color:#858091}
+.field-group input:focus,.field-group textarea:focus,.field-group select:focus,
+.planner-settings-form .field-group input:focus,
+.planner-settings-form .field-group select:focus{
+  border-color:#9866d5;box-shadow:0 0 0 3px #9866d526
+}
+.form-section-title{border-bottom-color:#302e39}
+.form-section-title p,.planner-settings-form .field-group .field-help{color:#9994a5}
+.form-footer{border-top-color:#302e39}
+.order-form-panel{background:#19191f}
+.primary-button{background:#7542bd;color:#fff}
+.primary-button:hover{background:#8752d1}
+.quick-status-submit,.quick-payment-submit,.quick-payment-confirm{
+  background:#302440;color:#d0b1f7
+}
+.quick-status-submit:hover,.quick-payment-submit:hover,.quick-payment-confirm:hover{background:#403052}
+.payment-choice{background:#24232b;border-color:#403d4a;color:#c9c4d2}
+.payment-choice:hover{background:#302d39;border-color:#625875}
+.payment-choice-paid.is-active{background:#20352c;border-color:#315c45;color:#8bd4a8}
+.payment-choice-unpaid.is-active{background:#3a252b;border-color:#70404a;color:#f0a0aa}
+.payment-choice-partial.is-active{background:#3b3021;border-color:#6e5732;color:#e9c17b}
+.order-status,.priority-badge,.payment-badge{background:#2a2932;color:#c2bdcc}
+.status-pendiente,.priority-alta,.payment-badge-seña{background:#3b3021;color:#e9c17b}
+.status-en-curso,.priority-normal{background:#222f42;color:#9bbce8}
+.status-abonado,.payment-badge-abonado{background:#20352c;color:#8bd4a8}
+.status-terminado{background:#302440;color:#c8a8f2}
+.status-entregado{background:#1e3535;color:#8bd2c8}
+.status-cancelado,.payment-badge-no-abonado{background:#3a252b;color:#f0a0aa}
+.payment-paid{color:#8bd4a8}.payment-partial{color:#e9c17b}.payment-unpaid{color:#f0a0aa}
+.order-card-overdue .delivery-overdue{color:#f0a0aa}
+.order-card-link:focus-visible{outline-color:#a879e2}
+.empty-state-icon{background:#302440;color:#c4a1f5}
+.orders-balance-summary{color:#aaa5b7}
+.orders-balance-summary strong{color:#eeeaf6}
+.order-card-finance .balance-due{color:#e9c17b}
+.planner-week-navigation a{background:#222128;border-color:#403d4a;color:#c5a2f5}
+.planner-week-navigation a:hover{background:#35264b;border-color:#70529a}
+.planner-day{background:#202027;border-color:#393744}
+.planner-day.is-today{background:#292136;border-color:#8059b4}
+.planner-day-heading{border-color:#393744}
+.planner-day-heading>span,.planner-smart-stats span,.planner-next-purchase span{color:#aaa5b7}
+.planner-day-heading>strong,.planner-smart-stats strong,
+.planner-next-purchase strong{color:#eeeaf6}
+.planner-day-heading>small,.planner-day-hours{background:#35264b;color:#c5a2f5}
+.planner-no-events{color:#777283}
+.planner-event{background:#25232c;border-color:#403d4a;color:#eeeaf6}
+.planner-event>strong{color:#d0cbd8}
+.planner-event>small{color:#9994a5}
+a.planner-event:hover{border-color:#8059b4;box-shadow:0 3px 12px #0005}
+.planner-event-pedido{background:#2b2337}
+.planner-event-entrega{background:#20332e}
+.planner-event-compra{background:linear-gradient(135deg,#35264b,#211e29);border-color:#60428a}
+.planner-event-compra>span,.planner-event-compra>strong{color:#d0b1f7}
+.planner-event-no-laborable{background:linear-gradient(135deg,#3a3021,#242128);border-color:#6a5735}
+.planner-event-no-laborable>span,.planner-event-no-laborable>strong{color:#e9c17b}
+.planner-day.is-non-working,.planner-day.is-non-working.is-weekend{
+  background:#1b2029;border-color:#39485b
+}
+.planner-day.is-non-working .planner-day-heading{border-color:#39485b}
+.planner-day.is-non-working .planner-day-heading>span,
+.planner-day.is-non-working .planner-day-heading>strong{color:#b3c5dc}
+.planner-day.is-non-working .planner-day-hours.is-off{background:#293746;color:#b3c5dc}
+.planner-day.is-non-working .planner-no-events{color:#8998aa}
+.planner-day.is-non-working .planner-event{background:#222a35;border-color:#39485b}
+.planner-day.is-non-working .planner-event-no-laborable{background:#2c3038;border-color:#526176}
+.planner-day.is-non-working.is-weekend .planner-day-heading>span{color:#b3c5dc}
+.planner-smart-stats>div{background:#222128;border-color:#393744}
+.planner-progress-track{background:#302d39}
+.planner-progress-track span{background:linear-gradient(90deg,#a879e2,#7040b5)}
+.planner-next-purchase{background:#24202d;border-color:#49365f}
+.planner-settings-form .field-group.is-disabled input{background:#292832;color:#777283}
+.planner-work-day span{background:#222128;border-color:#403d4a;color:#aaa5b7}
+.planner-work-day input:checked+span{background:#35264b;border-color:#8059b4;color:#d0b1f7}
+.planner-schedule-row{background:#202027;border-color:#393744}
+.planner-schedule-delete{background:#302329;border-color:#62404a;color:#f0a0aa}
+.planner-schedule-delete:hover{background:#3a252b;border-color:#80505b}
+.planner-day-hours.is-off{background:#292832;color:#aaa5b7}
+.planner-holiday-note{color:#aaa5b7}
+.planner-holiday-note a{color:#c5a2f5}
+.insumos-link-panel-heading h2,.insumos-link-issues h3{color:#eeeaf6}
+.insumos-link-stat,.insumos-link-issue{background:#222128;border-color:#393744}
+.insumos-link-stat span,.insumos-link-issue>div span,.insumos-link-issue small,
+.insumos-link-empty,.insumos-link-footnote,.insumos-link-last-check{color:#aaa5b7}
+.insumos-link-issue>div strong{color:#e7e5ee}
+.insumos-link-issue a{color:#c5a2f5}
+.insumos-link-status.is-broken{background:#3a252b;color:#f0a0aa}
+.insumos-link-status.is-pending{background:#3b3021;color:#e9c17b}
+.insumos-link-status.is-unchecked{background:#2a2932;color:#aaa5b7}
+.insumos-link-stat.is-ok strong{color:#8bd4a8}
+.insumos-link-stat.is-broken strong{color:#f0a0aa}
+.insumos-link-stat.is-pending strong{color:#e9c17b}
+.toast-notification{background:#211f28!important;border-color:#40394b!important;color:#eeeaf6!important;box-shadow:0 12px 35px #0008!important}
+.toast-notification p,.toast-notification small{color:#c2bdcc!important}
+.toast-info{border-color:#60428a}
+.toast-info .toast-icon{background:#35264b;color:#d0b1f7}
+.toast-warning{border-color:#6e5732}
+.toast-warning .toast-icon{background:#3b3021;color:#e9c17b}
+.login-page{background:#0d0d12}
+.login-layout{background:#19191f;box-shadow:0 28px 90px #0009}
+.login-card{background:#19191f;color:#eeeaf6}
+.login-card h1{color:#f2effa}
+.login-card .muted{color:#aaa5b7}
+.login-form label{color:#d0cbd8}
+.login-form input{background:#222128;border-color:#403d4a;color:#eeeaf6}
+.login-form input:focus{border-color:#9866d5;box-shadow:0 0 0 3px #9866d526}
+.login-footnote{color:#858091}
+.login-aside{background:linear-gradient(145deg,#4b2678,#21152f)}
+.login-aside .eyebrow{color:#d0b1f7}
+.login-aside>p:not(.eyebrow){color:#ded0ef}
+.login-aside .aside-caption{color:#c5a2f5}
+.alert{background:#3a252b;color:#f0a0aa}
+.brand-mark{background:#35264b;color:#d0b1f7}
+.module-card-link:hover{border-color:#8059b4;box-shadow:0 12px 28px #0005}
+a{accent-color:#9866d5}
+hr{border-color:#393744}
+::selection{background:#7040b5;color:#fff}
+@media(prefers-color-scheme:light){:root{color-scheme:dark}}
