@@ -11,7 +11,6 @@
     <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
     <div class="topbar-right">
       <a class="back-link topbar-settings-link is-current" href="/ajustes">Ajustes</a>
-      <a class="back-link" href="/panel">Admin</a>
       <span class="user-label"><%= currentUser.name %></span>
       <form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form>
     </div>
