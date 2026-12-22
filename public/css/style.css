@@ -3418,3 +3418,151 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline-color
 }
 .quick-status-submit:hover,.quick-payment-submit:hover,.quick-payment-confirm:hover,
 .cut-add-button:hover,.cut-row-duplicate:hover{background:#e4dcf7!important}
+
+
+/* Paleta final: evitar superficies grises en los módulos solicitados */
+:root{
+  --ui-surface:#ffffff;
+  --ui-surface-soft:#f0f8fd;
+  --ui-surface-blue:#e8f5fc;
+  --ui-surface-violet:#f0ebfb;
+  --ui-border:#d9e8f1;
+  --ui-accent:#7652c8;
+  --ui-cyan:#398fbd;
+}
+.module-sidebar,.module-sidebar-editor{
+  background:#fff!important;border-color:#d9e8f1!important;
+}
+.module-sidebar-label,.module-menu-status{color:#7652c8!important}
+.module-nav-link{background:#fff!important;color:#596476!important}
+.module-nav-link:hover{background:#e8f5fc!important;color:#398fbd!important}
+.module-nav-link.is-active{background:#f0ebfb!important;color:#7652c8!important}
+.module-nav-icon{background:#e8f5fc!important;color:#398fbd!important}
+.module-nav-drag{color:#7652c8!important}
+.module-sidebar-nav.is-reordering .module-nav-link{
+  background:#f3f9fd!important;border-color:#b9dced!important
+}
+.module-sidebar-nav.is-reordering .module-nav-link.is-active{
+  background:#f0ebfb!important;border-color:#cdbced!important
+}
+.module-menu-edit,.module-menu-cancel,.module-menu-save{
+  background:#e8f5fc!important;border-color:#c9e4f1!important;color:#398fbd!important
+}
+.module-menu-edit:hover,.module-menu-cancel:hover,.module-menu-save:hover{background:#f0ebfb!important;color:#7652c8!important}
+
+/* Planificador semanal: días blancos, celeste y violeta; sin tarjetas grises */
+.planner-day,.planner-schedule-row{
+  background:#fff!important;border-color:#d9e8f1!important;color:#465164!important
+}
+.planner-day.is-weekend,.planner-day.is-non-working{
+  background:#f0f8fd!important;border-color:#d2e8f4!important
+}
+.planner-day.is-today{
+  background:#f0ebfb!important;border-color:#bda9e8!important
+}
+.planner-day-heading{border-color:#d9e8f1!important}
+.planner-day-hours.is-off{
+  background:#e8f5fc!important;color:#398fbd!important
+}
+.planner-event{background:#f5f9fd!important;border-color:#d9e8f1!important;color:#465164!important}
+.planner-event-pedido{background:#e8f5fc!important;border-color:#cbe5f3!important;border-left-color:#59a8d0!important}
+.planner-event-entrega{background:#edf8f3!important;border-color:#d4eddf!important;border-left-color:#62b695!important}
+.planner-event-feriado,.planner-event-no-laborable{
+  background:#f0ebfb!important;border-color:#ded3f2!important;color:#7652c8!important
+}
+.planner-smart-stats>div{background:#f0f8fd!important;border-color:#d5eaf5!important}
+.planner-next-purchase{background:#f0ebfb!important;border-color:#d9cdf2!important;color:#6243ad!important}
+.planner-progress-track{background:#e8f5fc!important}
+.planner-work-day span{background:#f0f8fd!important;border-color:#d2e8f4!important;color:#398fbd!important}
+.planner-work-day input:checked+span{background:#f0ebfb!important;border-color:#cdbced!important;color:#7652c8!important}
+.planner-settings-form .field-group.is-disabled input{background:#eef6fa!important;color:#718397!important}
+.planner-schedule-delete{background:#fff1f2!important}
+
+/* Pedidos y calendario */
+.summary-card{background:#fff!important;border-color:#d9e8f1!important}
+.summary-pending{background:#fff9ed!important}
+.summary-production{background:#eaf5fc!important}
+.summary-success,.summary-finished{background:#edf8f3!important}
+.summary-danger{background:#fff1f2!important}
+.order-filters{background:#fff!important}
+.order-filter{background:#eaf5fc!important;color:#398fbd!important}
+.order-filter:hover{background:#dff1fa!important}
+.order-filter.active{background:#f0ebfb!important;border-color:#cdbced!important;color:#7652c8!important}
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished)>.order-card-quick-actions{
+  background:#eef6fa!important;color:#687b8e!important
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished):hover,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished):hover>.order-card,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished):hover>.order-card-quick-actions{
+  background:#e5f2fa!important
+}
+.delivery-calendar-panel{background:#fff!important;border-color:#d9e8f1!important}
+.delivery-calendar-nav button{background:#e8f5fc!important;border-color:#c9e4f1!important;color:#398fbd!important}
+.calendar-day{background:#f0f8fd!important;border-color:#d9e8f1!important;color:#526174!important}
+.calendar-day:hover{background:#e4f3fb!important;border-color:#b9dced!important}
+.calendar-day.is-today{background:#e8f5fc!important;border-color:#82c3df!important;color:#398fbd!important}
+.calendar-day.is-selected{background:#7652c8!important;border-color:#7652c8!important;color:#fff!important}
+.calendar-order-item{background:#fff!important;border-color:#e2edf4!important}
+.calendar-order-item:hover{background:#e8f5fc!important}
+.calendar-order-dialog{background:#fff!important;border-color:#d9e8f1!important}
+
+/* Cotizar / Calculadora de corte */
+.cut-builder-panel,.cut-cost-panel,.cut-template-toolbar,.cut-calculated-cost-card,
+.cut-calculated-cost-table,.cut-material-card,.cut-total-panel{
+  background:#fff!important;border-color:#d9e8f1!important
+}
+.cut-builder-heading,.cut-cost-heading{background:#e8f5fc!important;border-color:#d3e9f4!important}
+.cut-material-row,.cut-material-details,.cut-result,.cut-calculated-cost-row{
+  background:#f5faff!important;border-color:#d9e8f1!important
+}
+.cut-price-row,.cut-quantity-per-meter,.cut-calculated-cost-quantity{
+  background:#eaf5fc!important;border-color:#cfe6f2!important
+}
+.cut-template-chip,.cut-row-duplicate,.cut-price-duplicate,.cut-add-button{
+  background:#f0ebfb!important;border-color:#d9cdf2!important;color:#7652c8!important
+}
+.cut-template-chip:hover,.cut-row-duplicate:hover,.cut-add-button:hover{background:#e7def8!important}
+.cut-template-chip.is-active,.cut-template-controls button{
+  background:#e9e1f8!important;border-color:#c7b5eb!important;color:#6845b4!important
+}
+.cut-step,.cut-material-icon,.cut-template-chip-mark{
+  background:#f0ebfb!important;color:#7652c8!important
+}
+.transfer-icon,.transfer-panel .cut-builder-icon{
+  background:#e8f5fc!important;color:#398fbd!important
+}
+.cut-cost-breakdown .cut-cost-grand{background:#f0ebfb!important}
+.cut-cost-breakdown .cut-cost-grand span,.cut-cost-breakdown .cut-cost-grand strong{color:#6243ad!important}
+
+/* Insumos: filtros, encabezados, grupos, tabla y panel auxiliar */
+.insumos-toolbar,.insumos-filters{background:#fff!important}
+.insumos-group{background:#fff!important;border-color:#d9e8f1!important}
+.insumos-group-heading{background:#e8f5fc!important;border-color:#d3e9f4!important}
+.insumos-group-heading h3{color:#398fbd!important}
+.insumos-group-heading span,.insumos-filter-caption{color:#6f83a0!important}
+.insumos-filters select,.insumos-new-group input{
+  background:#fff!important;border-color:#cfe1ec!important;color:#465164!important
+}
+.insumos-filters button,.insumos-group-actions button{color:#7652c8!important}
+.insumos-group-table th{
+  background:#eaf5fc!important;color:#398fbd!important;border-color:#d3e9f4!important
+}
+.insumos-group-table td{background:#fff!important;color:#526174!important;border-color:#e5eef4!important}
+.insumos-group-table tbody tr:hover td{background:#f0f8fd!important}
+.insumos-group-table tbody tr.is-favorite>td{background:#f4effd!important}
+.insumos-group-table tbody tr.is-favorite:hover>td{background:#ece4fa!important}
+.insumos-drop-placeholder td{background:#e8f5fc!important;border-color:#a9d7eb!important;color:#398fbd!important}
+.insumos-link-stat,.insumos-link-issue{background:#f0f8fd!important;border-color:#d5eaf5!important}
+.insumos-link-panel{background:#fff!important;border-color:#d9e8f1!important}
+.insumos-link-status.is-unchecked{background:#e8f5fc!important;color:#398fbd!important}
+.insumos-drag-handle{color:#398fbd!important}
+
+/* Controles secundarios y campos deshabilitados */
+.secondary-button,.logout-button{
+  background:#e8f5fc!important;border-color:#c9e4f1!important;color:#398fbd!important
+}
+.secondary-button:hover,.logout-button:hover{background:#f0ebfb!important;border-color:#d9cdf2!important;color:#7652c8!important}
+.field-group input:disabled,.field-group select:disabled,.field-group textarea:disabled{
+  background:#eef6fa!important;color:#718397!important
+}
