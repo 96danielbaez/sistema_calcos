@@ -4169,3 +4169,86 @@ body{font-size:16px;zoom:1.06}
     align-items:flex-end;
   }
 }
+
+
+/* Compacta: evitar que precio y estado de pago se encimen */
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:7px;
+  min-width:0;
+  min-height:0;
+  padding:9px 10px;
+}
+.orders-card-list.is-compact .order-card-main{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  width:100%;
+  min-width:0;
+}
+.orders-card-list.is-compact .order-card-heading,
+.orders-card-list.is-compact .order-card-identity{
+  width:100%;
+  min-width:0;
+}
+.orders-card-list.is-compact .order-card-side-modules{
+  display:flex!important;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  justify-content:flex-start;
+}
+.orders-card-list.is-compact .order-card-finance-details{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:3px;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  text-align:left;
+  white-space:normal;
+}
+.orders-card-list.is-compact .order-card-finance-details>strong{
+  display:block;
+  width:100%;
+  margin:0;
+  font-size:11px;
+  line-height:1.25;
+  white-space:nowrap;
+}
+.orders-card-list.is-compact .order-card-finance-details>.payment-state{
+  display:inline-flex;
+  width:max-content;
+  max-width:100%;
+  margin:0;
+  white-space:nowrap;
+  font-size:8px;
+  line-height:1.2;
+}
+.orders-card-list.is-compact .order-card-finance-details>small{
+  display:none!important;
+}
+@media(max-width:520px){
+  .orders-card-list.is-compact .order-card-wrapper>.order-card{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:6px;
+    min-height:0;
+    padding:8px 9px;
+  }
+  .orders-card-list.is-compact .order-card-side-modules{
+    display:flex!important;
+    width:100%;
+    min-width:0;
+  }
+}
