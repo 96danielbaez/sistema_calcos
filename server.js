@@ -143,14 +143,19 @@ app.get("/", (req, res) => {
 app.use("/", authRoutes(loginLimiter));
 
 app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
+  const wantsJson = req.get("X-Requested-With") === "XMLHttpRequest";
+  const fail = (message, status = 400) => {
+    if (wantsJson) return res.status(status).json({ ok: false, message });
+    req.session.toast = { type: "error", message };
+    return res.redirect("/ajustes");
+  };
   try {
     let payload;
     try { payload = JSON.parse(String(req.body.coloresJson || "{}")); } catch { payload = null; }
     const colores = Array.isArray(payload) ? payload : payload?.colores;
     const categorias = Array.isArray(payload?.categorias) ? payload.categorias : [];
     if (!Array.isArray(colores) || colores.length > 100 || categorias.length > 30) {
-      req.session.toast = { type: "error", message: "La lista de colores no es válida." };
-      return res.redirect("/ajustes");
+      return fail("La lista de colores no es válida.");
     }
     const categoriasNormalizadas = [...new Set(categorias.map(value => String(value || "").trim().replace(/\s+/g, " ").slice(0, 40)).filter(Boolean))];
     const categoriasClaves = new Set(categoriasNormalizadas.map(value => value.toLocaleLowerCase("es")));
@@ -161,13 +166,11 @@ app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
       const categoria = String(item?.categoria || "").trim().replace(/\s+/g, " ").slice(0, 40);
       const hex = String(item?.hex || "").trim().toUpperCase();
       if (!nombre || !/^#[0-9A-F]{6}$/.test(hex) || (categoria && !categoriasClaves.has(categoria.toLocaleLowerCase("es")))) {
-        req.session.toast = { type: "error", message: "Revisá los nombres y códigos de los colores." };
-        return res.redirect("/ajustes");
+        return fail("Revisá los nombres y códigos de los colores.");
       }
       const clave = categoria.toLocaleLowerCase("es") + "::" + nombre.toLocaleLowerCase("es");
       if (nombres.has(clave)) {
-        req.session.toast = { type: "error", message: "No puede haber colores con nombres repetidos." };
-        return res.redirect("/ajustes");
+        return fail("No puede haber colores con nombres repetidos.");
       }
       nombres.add(clave);
       normalizados.push({ nombre, categoria, hex });
@@ -206,9 +209,13 @@ app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
       { $set: { colores: normalizados, categorias: categoriasNormalizadas } },
       { upsert: true, runValidators: true, setDefaultsOnInsert: true }
     );
+    if (wantsJson) return res.json({ ok: true, message: "Cambios guardados." });
     req.session.toast = { type: "success", message: "Colores guardados correctamente." };
     res.redirect("/ajustes");
-  } catch (error) { next(error); }
+  } catch (error) {
+    if (wantsJson) return res.status(500).json({ ok: false, message: "No se pudieron guardar los cambios." });
+    next(error);
+  }
 });
 
 app.get("/ajustes", requireAuth, async (req, res, next) => {
