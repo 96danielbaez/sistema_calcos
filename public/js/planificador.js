@@ -7,6 +7,101 @@
   const scheduleList = document.querySelector("#planner-schedule-list");
   const workForm = document.querySelector("#planner-work-form");
 
+  function enhanceTimeInputs(root = scheduleList) {
+    if (!root) return;
+    root.querySelectorAll('input[type="time"][data-schedule-start], input[type="time"][data-schedule-end]').forEach(input => {
+      if (input.closest(".custom-time-picker")) return;
+      const wrapper = document.createElement("div");
+      wrapper.className = "custom-time-picker";
+      input.parentNode.insertBefore(wrapper, input);
+      wrapper.appendChild(input);
+      input.classList.add("custom-time-native");
+      input.tabIndex = -1;
+      input.setAttribute("aria-hidden", "true");
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "custom-time-trigger";
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.innerHTML = '<span class="custom-time-value"></span><span class="custom-time-chevron" aria-hidden="true">⌄</span>';
+      wrapper.appendChild(trigger);
+
+      const popover = document.createElement("div");
+      popover.className = "custom-time-popover";
+      popover.hidden = true;
+      popover.setAttribute("role", "dialog");
+      popover.innerHTML = '<div class="custom-time-column"><span>Hora</span><div class="custom-time-options" data-time-hours></div></div><div class="custom-time-divider">:</div><div class="custom-time-column"><span>Minutos</span><div class="custom-time-options" data-time-minutes></div></div>';
+      wrapper.appendChild(popover);
+
+      const hours = popover.querySelector("[data-time-hours]");
+      const minutes = popover.querySelector("[data-time-minutes]");
+      for (let i = 0; i < 24; i++) {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "custom-time-option";
+        option.dataset.timePart = "hour";
+        option.textContent = String(i).padStart(2, "0");
+        option.dataset.value = String(i).padStart(2, "0");
+        hours.appendChild(option);
+      }
+      for (let i = 0; i < 60; i += 5) {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "custom-time-option";
+        option.dataset.timePart = "minute";
+        option.textContent = String(i).padStart(2, "0");
+        option.dataset.value = String(i).padStart(2, "0");
+        minutes.appendChild(option);
+      }
+
+      const refresh = () => {
+        const [hour = "09", minute = "00"] = (input.value || "09:00").split(":");
+        trigger.querySelector(".custom-time-value").textContent = hour + ":" + minute;
+        popover.querySelectorAll(".custom-time-option").forEach(option => {
+          const active = option.dataset.value === (option.dataset.timePart === "hour" ? hour : String(Math.floor(Number(minute) / 5) * 5).padStart(2, "0"));
+          option.classList.toggle("is-selected", active);
+          if (active) option.scrollIntoView({ block: "nearest" });
+        });
+      };
+      wrapper._refreshTimePicker = refresh;
+      trigger.addEventListener("click", () => {
+        const opening = popover.hidden;
+        document.querySelectorAll(".custom-time-popover:not([hidden])").forEach(panel => {
+          panel.hidden = true;
+          panel.closest(".custom-time-picker")?.querySelector(".custom-time-trigger")?.setAttribute("aria-expanded", "false");
+        });
+        popover.hidden = !opening;
+        trigger.setAttribute("aria-expanded", String(opening));
+        if (opening) refresh();
+      });
+      popover.addEventListener("click", event => {
+        const option = event.target.closest(".custom-time-option");
+        if (!option) return;
+        const [hour = "09", minute = "00"] = (input.value || "09:00").split(":");
+        const nextHour = option.dataset.timePart === "hour" ? option.dataset.value : hour;
+        const nextMinute = option.dataset.timePart === "minute" ? option.dataset.value : minute;
+        input.value = nextHour + ":" + nextMinute;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+        refresh();
+        if (option.dataset.timePart === "minute") {
+          popover.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+      refresh();
+    });
+  }
+
+  document.addEventListener("click", event => {
+    if (event.target.closest(".custom-time-picker")) return;
+    document.querySelectorAll(".custom-time-popover:not([hidden])").forEach(panel => {
+      panel.hidden = true;
+      panel.closest(".custom-time-picker")?.querySelector(".custom-time-trigger")?.setAttribute("aria-expanded", "false");
+    });
+  });
+
   function updateScheduleIndexes() {
     if (!scheduleList) return;
     [...scheduleList.querySelectorAll("[data-schedule-row]")].forEach((row, index) => {
@@ -25,6 +120,7 @@
   }
 
   if (scheduleList && workForm) {
+    enhanceTimeInputs();
     updateScheduleIndexes();
     scheduleList.addEventListener("click", (event) => {
       const button = event.target.closest("[data-schedule-action]");
@@ -49,6 +145,7 @@
           clone.querySelector("[data-schedule-end]").value = "18:00";
         }
         scheduleList.insertBefore(clone, action === "duplicate" ? row.nextSibling : null);
+        enhanceTimeInputs(clone);
       } else if (action === "remove" && scheduleList.querySelectorAll("[data-schedule-row]").length > 1) {
         row.remove();
       }
