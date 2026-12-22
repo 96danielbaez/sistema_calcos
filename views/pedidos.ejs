@@ -35,6 +35,8 @@
 
     
 
+    <div class="orders-agenda-layout">
+      <div class="orders-agenda-main">
             <section class="planner-week-panel">
           <div class="planner-week-heading">
             <div><h2>Agenda semanal</h2><p><%= weekLabel %></p></div>
@@ -77,6 +79,43 @@
             <span><i class="planner-legend-dot is-purchase"></i> Compra a proveedores</span>
           </div>
         </section>
+      </div>
+            <section class="planner-smart-panel orders-purchase-recommendation" aria-label="Recomendación de compra">
+        <div class="planner-panel-heading">
+          <div><p class="eyebrow">RECOMENDACIÓN INTELIGENTE</p><h2>¿Cuándo conviene comprar?</h2></div>
+          <span class="planner-smart-icon">✳</span>
+        </div>
+        <p class="orders-purchase-intro">Según el ritmo de pedidos de los últimos 30 días.</p>
+        <div class="planner-smart-stats">
+          <div><span>Pedidos / 30 días</span><strong><%= pedidosUltimos30 %></strong></div>
+          <div><span>Promedio semanal</span><strong><%= promedioSemanal.toLocaleString("es-AR") %></strong></div>
+          <div><span>Objetivo</span><strong><%= umbralActivo %> pedidos</strong></div>
+        </div>
+        <div class="planner-purchase-progress">
+          <div class="planner-progress-label"><span><%= settings.ultimaCompra ? "Desde última compra" : "Pedidos de referencia" %></span><strong><%= pedidosDesdeCompra %> / <%= umbralActivo %></strong></div>
+          <div class="planner-progress-track"><span style="width:<%= Math.min(100, (pedidosDesdeCompra / umbralActivo) * 100) %>%"></span></div>
+          <% if (faltanPedidos > 0) { %>
+            <p>Faltan <strong><%= faltanPedidos %> pedido<%= faltanPedidos === 1 ? "" : "s" %></strong> para alcanzar el objetivo.</p>
+          <% } else { %>
+            <p class="planner-purchase-ready">Objetivo alcanzado. Revisá los materiales y agrupá el próximo envío.</p>
+          <% } %>
+        </div>
+        <% if (settings.ultimaCompra) { %><p class="planner-last-purchase">Última compra: <strong><%= new Date(settings.ultimaCompra).toLocaleDateString("es-AR", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }) %></strong></p><% } %>
+        <% if (fechaCompraSugeridaLabel) { %>
+          <div class="planner-next-purchase">
+            <div><span>Próximo día programado</span><strong><%= fechaCompraSugeridaLabel %></strong><small><%= settings.diasEntregaProveedor %> día<%= settings.diasEntregaProveedor === 1 ? "" : "s" %> de entrega estimados.</small></div>
+            <% if (settings.costoEnvio > 0) { %><div><span>Envío por pedido agrupado</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(costoEnvioPorPedido) %></strong><small>Sobre <%= umbralActivo %> pedidos.</small></div><% } %>
+          </div>
+          <form method="POST" action="/planificador/compra-realizada" class="planner-purchase-done-form" data-confirm-purchase>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="secondary-button" type="submit">✓ Registrar compra realizada</button>
+          </form>
+        <% } else { %>
+          <p class="field-help planner-purchase-unconfigured" role="status">No configuraste días de compra. Podés hacerlo desde Ajustes.</p>
+        <% } %>
+        <p class="planner-disclaimer">La recomendación toma la cantidad de pedidos como referencia. Revisá los insumos antes de confirmar una compra.</p>
+      </section>
+    </div>
 
     <div class="orders-workspace">
     <section class="orders-panel">
@@ -237,41 +276,7 @@
           <div class="mini-summary-finished"><span>Finalizados</span><strong><%= resumen.finalizados %></strong></div>
         </div>
       </section>
-      <section class="planner-smart-panel orders-purchase-recommendation" aria-label="Recomendación de compra">
-        <div class="planner-panel-heading">
-          <div><p class="eyebrow">RECOMENDACIÓN INTELIGENTE</p><h2>¿Cuándo conviene comprar?</h2></div>
-          <span class="planner-smart-icon">✳</span>
-        </div>
-        <p class="orders-purchase-intro">Según el ritmo de pedidos de los últimos 30 días.</p>
-        <div class="planner-smart-stats">
-          <div><span>Pedidos / 30 días</span><strong><%= pedidosUltimos30 %></strong></div>
-          <div><span>Promedio semanal</span><strong><%= promedioSemanal.toLocaleString("es-AR") %></strong></div>
-          <div><span>Objetivo</span><strong><%= umbralActivo %> pedidos</strong></div>
-        </div>
-        <div class="planner-purchase-progress">
-          <div class="planner-progress-label"><span><%= settings.ultimaCompra ? "Desde última compra" : "Pedidos de referencia" %></span><strong><%= pedidosDesdeCompra %> / <%= umbralActivo %></strong></div>
-          <div class="planner-progress-track"><span style="width:<%= Math.min(100, (pedidosDesdeCompra / umbralActivo) * 100) %>%"></span></div>
-          <% if (faltanPedidos > 0) { %>
-            <p>Faltan <strong><%= faltanPedidos %> pedido<%= faltanPedidos === 1 ? "" : "s" %></strong> para alcanzar el objetivo.</p>
-          <% } else { %>
-            <p class="planner-purchase-ready">Objetivo alcanzado. Revisá los materiales y agrupá el próximo envío.</p>
-          <% } %>
-        </div>
-        <% if (settings.ultimaCompra) { %><p class="planner-last-purchase">Última compra: <strong><%= new Date(settings.ultimaCompra).toLocaleDateString("es-AR", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }) %></strong></p><% } %>
-        <% if (fechaCompraSugeridaLabel) { %>
-          <div class="planner-next-purchase">
-            <div><span>Próximo día programado</span><strong><%= fechaCompraSugeridaLabel %></strong><small><%= settings.diasEntregaProveedor %> día<%= settings.diasEntregaProveedor === 1 ? "" : "s" %> de entrega estimados.</small></div>
-            <% if (settings.costoEnvio > 0) { %><div><span>Envío por pedido agrupado</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(costoEnvioPorPedido) %></strong><small>Sobre <%= umbralActivo %> pedidos.</small></div><% } %>
-          </div>
-          <form method="POST" action="/planificador/compra-realizada" class="planner-purchase-done-form" data-confirm-purchase>
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <button class="secondary-button" type="submit">✓ Registrar compra realizada</button>
-          </form>
-        <% } else { %>
-          <p class="field-help planner-purchase-unconfigured" role="status">No configuraste días de compra. Podés hacerlo desde Ajustes.</p>
-        <% } %>
-        <p class="planner-disclaimer">La recomendación toma la cantidad de pedidos como referencia. Revisá los insumos antes de confirmar una compra.</p>
-      </section>
+
       <div class="delivery-calendar-heading"><div><h2>Calendario</h2><p>Fechas de entrega</p></div><span class="calendar-icon">▦</span></div>
       <div class="delivery-calendar-nav"><button type="button" id="calendar-prev" aria-label="Mes anterior">‹</button><strong id="calendar-month-label"></strong><button type="button" id="calendar-next" aria-label="Mes siguiente">›</button></div>
       <div class="delivery-calendar-grid" id="delivery-calendar-grid" aria-label="Días del mes"></div>
