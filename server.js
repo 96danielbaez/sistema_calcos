@@ -143,32 +143,37 @@ app.use("/", authRoutes(loginLimiter));
 
 app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
   try {
-    let colores;
-    try { colores = JSON.parse(String(req.body.coloresJson || "[]")); } catch { colores = null; }
-    if (!Array.isArray(colores) || colores.length > 50) {
+    let payload;
+    try { payload = JSON.parse(String(req.body.coloresJson || "{}")); } catch { payload = null; }
+    const colores = Array.isArray(payload) ? payload : payload?.colores;
+    const categorias = Array.isArray(payload?.categorias) ? payload.categorias : [];
+    if (!Array.isArray(colores) || colores.length > 100 || categorias.length > 30) {
       req.session.toast = { type: "error", message: "La lista de colores no es válida." };
       return res.redirect("/ajustes");
     }
+    const categoriasNormalizadas = [...new Set(categorias.map(value => String(value || "").trim().replace(/\s+/g, " ").slice(0, 40)).filter(Boolean))];
+    const categoriasClaves = new Set(categoriasNormalizadas.map(value => value.toLocaleLowerCase("es")));
     const normalizados = [];
     const nombres = new Set();
     for (const item of colores) {
       const nombre = String(item?.nombre || "").trim().replace(/\s+/g, " ").slice(0, 40);
+      const categoria = String(item?.categoria || "").trim().replace(/\s+/g, " ").slice(0, 40);
       const hex = String(item?.hex || "").trim().toUpperCase();
-      if (!nombre || !/^#[0-9A-F]{6}$/.test(hex)) {
+      if (!nombre || !/^#[0-9A-F]{6}$/.test(hex) || (categoria && !categoriasClaves.has(categoria.toLocaleLowerCase("es")))) {
         req.session.toast = { type: "error", message: "Revisá los nombres y códigos de los colores." };
         return res.redirect("/ajustes");
       }
-      const clave = nombre.toLocaleLowerCase("es");
+      const clave = categoria.toLocaleLowerCase("es") + "::" + nombre.toLocaleLowerCase("es");
       if (nombres.has(clave)) {
         req.session.toast = { type: "error", message: "No puede haber colores con nombres repetidos." };
         return res.redirect("/ajustes");
       }
       nombres.add(clave);
-      normalizados.push({ nombre, hex });
+      normalizados.push({ nombre, categoria, hex });
     }
     await PreferenciasColores.findOneAndUpdate(
       { userId: req.session.user.id },
-      { $set: { colores: normalizados } },
+      { $set: { colores: normalizados, categorias: categoriasNormalizadas } },
       { upsert: true, runValidators: true, setDefaultsOnInsert: true }
     );
     req.session.toast = { type: "success", message: "Colores guardados correctamente." };
@@ -186,7 +191,7 @@ app.get("/ajustes", requireAuth, async (req, res, next) => {
     const horariosLaborales = Array.isArray(settings.horarios) && settings.horarios.length
       ? settings.horarios.map(item => ({ dias: Array.isArray(item.dias) ? item.dias : [], horaInicio: item.horaInicio || "09:00", horaFin: item.horaFin || "18:00" }))
       : [{ dias: settings.diasLaborables || [1, 2, 3, 4, 5], horaInicio: settings.horaInicio || "09:00", horaFin: settings.horaFin || "18:00" }];
-    res.render("ajustes", { settings, colores: preferenciasColores?.colores || [], horariosLaborales, dias: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] });
+    res.render("ajustes", { settings, colores: preferenciasColores?.colores || [], categoriasColores: preferenciasColores?.categorias || [], horariosLaborales, dias: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] });
   } catch (error) { next(error); }
 });
 
