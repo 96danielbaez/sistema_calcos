@@ -163,8 +163,30 @@
         credentials: "same-origin",
         headers: { "Accept": "text/html", "X-Requested-With": "XMLHttpRequest" }
       });
-      if (!response.ok) throw new Error("No se pudo guardar la planificación.");
-      const html = await response.text();
+      const contentType = response.headers.get("content-type") || "";
+      if (!response.ok) {
+        let message = "No se pudo guardar la planificación.";
+        if (contentType.includes("application/json")) {
+          const result = await response.json();
+          if (result.message) message = result.message;
+        } else {
+          const errorHtml = await response.text();
+          const errorPage = new DOMParser().parseFromString(errorHtml, "text/html");
+          const serverMessage = errorPage.querySelector("[data-toast-stack] .toast-message")?.textContent?.trim();
+          if (serverMessage) message = serverMessage;
+        }
+        throw new Error(message);
+      }
+      const result = contentType.includes("application/json") ? await response.json() : null;
+      if (result && result.ok === false) throw new Error(result.message || "No se pudo guardar la planificación.");
+
+      const refreshResponse = await fetch("/planificador", {
+        method: "GET",
+        credentials: "same-origin",
+        headers: { "Accept": "text/html", "X-Requested-With": "XMLHttpRequest" }
+      });
+      if (!refreshResponse.ok) throw new Error("La planificación se guardó, pero no se pudo actualizar la agenda.");
+      const html = await refreshResponse.text();
       const nextPage = new DOMParser().parseFromString(html, "text/html");
       const nextWeek = nextPage.querySelector(".planner-week-panel");
       const nextLower = nextPage.querySelector(".planner-lower-grid");
