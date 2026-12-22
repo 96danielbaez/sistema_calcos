@@ -2289,3 +2289,19 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
    El zoom evita que los tamaños en px definidos por cada sección anulen el ajuste. */
 html{font-size:17px}
 body{font-size:16px;zoom:1.06}
+
+
+/* Resumen compacto de estados sobre el calendario de pedidos */
+.orders-mini-summary{margin-bottom:17px;padding-bottom:14px;border-bottom:1px solid #eceef2}
+.orders-mini-summary-heading{margin-bottom:9px;color:#858c99;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.orders-mini-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.orders-mini-summary-grid>div{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:7px 9px;border:1px solid #eceef2;border-radius:8px;background:#fcfcfd}
+.orders-mini-summary-grid span{overflow:hidden;color:#707887;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.orders-mini-summary-grid strong{font:800 13px Manrope,sans-serif;color:#252d3d}
+.orders-mini-summary-grid .mini-summary-pending strong{color:#a8750a}
+.orders-mini-summary-grid .mini-summary-production strong{color:#7042ad}
+.orders-mini-summary-grid .mini-summary-success strong{color:#287447}
+.orders-mini-summary-grid .mini-summary-danger strong{color:#c12c3a}
+.orders-mini-summary-grid .mini-summary-finished strong{color:#626b78}
+@media(max-width:900px){.orders-mini-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.orders-mini-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
