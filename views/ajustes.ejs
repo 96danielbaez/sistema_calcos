@@ -52,15 +52,16 @@
           <form method="POST" action="/ajustes/colores" id="vinyl-colors-form" class="ajustes-colors-form">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <input type="hidden" name="coloresJson" id="vinyl-colors-json" data-initial="<%- JSON.stringify({ colores: colores || [], categorias: categoriasColores || [] }).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" value="">
-            <div class="ajustes-category-add-row"><label class="field-group"><span>Nombre del grupo</span><input type="text" id="vinyl-category-name" maxlength="40" placeholder="Ej. Mate, Brillante, Holográfico"></label><button type="button" class="secondary-button" id="vinyl-category-add">＋ Crear grupo</button></div>
+            
             <div class="ajustes-color-add-row">
               <label class="field-group"><span>Nombre del color</span><input type="text" id="vinyl-color-name" maxlength="40" placeholder="Ej. Negro mate"></label>
-              <label class="field-group"><span>Grupo</span><select id="vinyl-color-category"><option value="">Sin categoría</option><% (categoriasColores || []).forEach(categoria => { %><option value="<%= categoria %>"><%= categoria %></option><% }) %></select></label>
+              
               <label class="field-group ajustes-color-picker"><span>Color</span><input type="color" id="vinyl-color-hex" value="#252525" aria-label="Elegir color"></label>
               <button type="button" class="secondary-button" id="vinyl-color-add">＋ Agregar color</button>
             </div>
             
             <div class="ajustes-colors-list" id="vinyl-colors-list"></div>
+            <button type="button" class="secondary-button ajustes-create-group-button" id="vinyl-group-create">＋ Crear grupo</button>
             <p class="field-help ajustes-colors-empty" id="vinyl-colors-empty">Todavía no agregaste colores.</p>
             <button class="primary-button planner-save-button" type="submit">Guardar colores</button>
           </form>
