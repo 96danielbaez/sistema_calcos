@@ -3,7 +3,7 @@ const PreferenciasMenu = require("../models/PreferenciasMenu");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
-const MENU_IDS = ["pedidos", "insumos", "proveedores", "paquetes", "cotizar", "planificador"];
+const MENU_IDS = ["pedidos", "insumos", "proveedores", "paquetes", "cotizar", "planificador", "finanzas"];
 
 router.post("/orden", requireAuth, async (req, res, next) => {
   try {
