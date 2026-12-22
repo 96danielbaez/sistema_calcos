@@ -3195,63 +3195,11 @@ body{font-size:16px;zoom:1.06}
 }
 
 
-/* Recomendación de compra integrada al panel lateral de Pedidos */
-.orders-purchase-recommendation{
-  margin:14px 0;
-  padding:14px;
-  border-radius:12px;
-  background:#fbfaff;
-}
-.orders-purchase-recommendation .planner-panel-heading{gap:8px;margin-bottom:7px}
-.orders-purchase-recommendation .planner-panel-heading h2{font-size:14px}
-.orders-purchase-recommendation .planner-panel-heading .eyebrow{font-size:9px}
-.orders-purchase-recommendation .planner-smart-icon{width:29px;height:29px;flex:0 0 29px;font-size:15px}
-.orders-purchase-intro{margin:0 0 10px;color:#858c99;font-size:10px;line-height:1.4}
-.orders-purchase-recommendation .planner-smart-stats{grid-template-columns:1fr;gap:6px;margin:0 0 10px}
-.orders-purchase-recommendation .planner-smart-stats>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px}
-.orders-purchase-recommendation .planner-smart-stats>div span{font-size:10px}
-.orders-purchase-recommendation .planner-smart-stats>div strong{font-size:15px;white-space:nowrap}
-.orders-purchase-recommendation .planner-purchase-progress{margin:0;padding:10px 0 0}
-.orders-purchase-recommendation .planner-progress-label{font-size:10px}
-.orders-purchase-recommendation .planner-purchase-progress>p{font-size:10px;line-height:1.45}
-.orders-purchase-recommendation .planner-next-purchase{grid-template-columns:1fr;gap:8px;margin-top:10px;padding:10px}
-.orders-purchase-recommendation .planner-next-purchase>div strong{font-size:12px}
-.orders-purchase-recommendation .planner-next-purchase>div span,
-.orders-purchase-recommendation .planner-next-purchase>div small{font-size:9px}
-.orders-purchase-recommendation .planner-last-purchase,
-.orders-purchase-recommendation .planner-disclaimer{font-size:9px;line-height:1.4}
-.orders-purchase-recommendation .planner-purchase-done-form{margin-top:10px}
-.orders-purchase-recommendation .planner-purchase-done-form button{width:100%;justify-content:center;padding:8px 9px;font-size:10px}
-.orders-purchase-recommendation .planner-purchase-unconfigured{font-size:10px;line-height:1.4;margin:10px 0}
-
-
-/* Agenda semanal y recomendación inteligente en dos columnas */
-.orders-agenda-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,.8fr);align-items:start;gap:16px;margin-bottom:24px}
+.orders-agenda-layout{display:block;margin-bottom:24px}
 .orders-agenda-main{min-width:0}
-.orders-agenda-main .planner-week-panel{height:100%;margin:0}
-.orders-agenda-layout>.orders-purchase-recommendation{min-width:0;margin:0;position:static}
-@media(max-width:1100px){.orders-agenda-layout{grid-template-columns:minmax(0,1.5fr) minmax(260px,.9fr);gap:12px}}
-@media(max-width:900px){.orders-agenda-layout{grid-template-columns:1fr}.orders-agenda-layout>.orders-purchase-recommendation{width:100%}}
+.orders-agenda-main .planner-week-panel{margin:0}
 
-
-/* Recomendación de compra: compacta, con separación vertical cómoda */
-.orders-purchase-compact{padding:19px 16px;gap:13px}
-.orders-purchase-compact .planner-panel-heading{margin:0 0 3px}
-.orders-purchase-compact .planner-panel-heading h2{font-size:15px}
-.orders-purchase-compact .planner-purchase-progress{padding:2px 0 0;margin:0}
-.orders-purchase-compact .planner-progress-label{font-size:10px}
-.orders-purchase-compact .planner-progress-track{margin-top:8px}
-.orders-purchase-compact .planner-purchase-progress>p{font-size:10px;margin:9px 0 0;line-height:1.45}
-.orders-purchase-compact .planner-next-purchase{display:block;margin:2px 0 0;padding:12px}
-.orders-purchase-compact .planner-next-purchase>div{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.orders-purchase-compact .planner-next-purchase>div span{font-size:10px}
-.orders-purchase-compact .planner-next-purchase>div strong{font-size:11px}
-.orders-purchase-compact .planner-next-purchase>div small{font-size:9px;line-height:1.4}
-.orders-purchase-compact .planner-purchase-done-form{margin-top:3px}
-.orders-purchase-compact .planner-purchase-done-form button{width:100%;justify-content:center;padding:9px;font-size:10px}
-.orders-purchase-compact .planner-purchase-unconfigured{font-size:10px;margin:5px 0 0;line-height:1.45}
-
-/* Horarios de cada día: ocupan su propia línea y pueden partirse sin desbordar */
+/* Horarios de cada día:/* Horarios de cada día: ocupan su propia línea y pueden partirse sin desbordar */
 .planner-day-heading{min-width:0}
 .planner-day-hours{display:block;width:100%;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding:4px 5px}
 .planner-day-heading .planner-day-hours{justify-self:stretch}
