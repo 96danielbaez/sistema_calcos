@@ -39,7 +39,6 @@ function feriadosArgentina(year, provincia = "Buenos Aires") {
   ];
   fixed.forEach(([date, name]) => add(`${year}-${date}`, name));
 
-  add(`${year}-02-${String(easterSunday(year).getUTCDate()).padStart(2, "0")}`, "Carnaval", "feriado");
   const easter = easterSunday(year);
   add(addDays(easter, -48), "Carnaval");
   add(addDays(easter, -47), "Carnaval");
