@@ -92,14 +92,14 @@
               <% } %>
             </div>
             <% if (settings.ultimaCompra) { %><p class="planner-last-purchase">Última compra registrada: <strong><%= new Date(settings.ultimaCompra).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }) %></strong></p><% } %>
-            <div class="planner-next-purchase">
+            <% if (fechaCompraSugeridaLabel) { %><div class="planner-next-purchase">
               <div><span>Próximo día programado</span><strong><%= fechaCompraSugeridaLabel %></strong><small><%= settings.diasEntregaProveedor %> día<%= settings.diasEntregaProveedor === 1 ? '' : 's' %> estimados de entrega del proveedor.</small></div>
               <% if (settings.costoEnvio > 0) { %><div><span>Envío estimado por pedido agrupado</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(costoEnvioPorPedido) %></strong><small>Si agrupás aproximadamente <%= umbralActivo %> pedidos en una compra.</small></div><% } %>
-            </div>
-            <form method="POST" action="/planificador/compra-realizada" class="planner-purchase-done-form" data-confirm-purchase>
+            </div><% } else { %><p class="field-help planner-purchase-unconfigured" role="status">No configuraste días de compra. Seleccioná al menos un día para programar las compras al proveedor.</p><% } %>
+            <% if (fechaCompraSugeridaLabel) { %><form method="POST" action="/planificador/compra-realizada" class="planner-purchase-done-form" data-confirm-purchase>
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
               <button class="secondary-button" type="submit">✓ Registrar compra realizada</button>
-            </form>
+            </form><% } %>
             <p class="planner-disclaimer">La recomendación usa la cantidad de pedidos como referencia. Como todavía no se registra qué materiales consume cada trabajo, revisá los insumos antes de confirmar una compra.</p>
           </section>
 
@@ -111,7 +111,7 @@
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
               <% workingDays.forEach((day) => { %><input type="hidden" name="diasLaborables" value="<%= day %>"><% }) %>
               <input type="hidden" name="horariosJson" value="<%= JSON.stringify(horariosLaborales) %>">
-              <div class="field-group planner-purchase-days"><span>Días para comprar</span><div class="planner-work-days"><% const selectedPurchaseDays = Array.isArray(settings.diasCompra) && settings.diasCompra.length ? settings.diasCompra : [settings.diaCompra || 3]; %><% dias.forEach((dia, index) => { %><label class="planner-work-day"><input type="checkbox" name="diasCompra" value="<%= index + 1 %>" <%= selectedPurchaseDays.includes(index + 1) ? 'checked' : '' %>><span><%= dia.slice(0, 3) %></span></label><% }) %></div><small class="field-help">Podés seleccionar uno o varios días de la semana.</small></div>
+              <div class="field-group planner-purchase-days"><span>Días para comprar</span><div class="planner-work-days"><% const selectedPurchaseDays = Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : []); %><% dias.forEach((dia, index) => { %><label class="planner-work-day"><input type="checkbox" name="diasCompra" value="<%= index + 1 %>" <%= selectedPurchaseDays.includes(index + 1) ? 'checked' : '' %>><span><%= dia.slice(0, 3) %></span></label><% }) %></div><small class="field-help">Podés seleccionar uno o varios días de la semana.</small><small class="field-help planner-purchase-days-status" role="status" <%= selectedPurchaseDays.length ? 'hidden' : '' %>>No hay días seleccionados. Configurá al menos uno para programar las compras.</small></div>
               <label class="field-group"><span>Cómo calcular el objetivo</span><select name="modoUmbral" id="planner-threshold-mode"><option value="automatico" <%= settings.modoUmbral === 'automatico' ? 'selected' : '' %>>Automático según mis pedidos</option><option value="manual" <%= settings.modoUmbral === 'manual' ? 'selected' : '' %>>Definir cantidad manualmente</option></select></label>
               <label class="field-group"><span>Pedidos por compra</span><input type="number" name="umbralPedidos" id="planner-order-threshold" min="1" max="100" step="1" value="<%= settings.modoUmbral === 'manual' ? settings.umbralPedidos : recomendacionAutomatica %>"><small class="field-help">En automático se estima en <%= recomendacionAutomatica %> según los últimos 30 días.</small></label>
               <label class="field-group"><span>Demora del proveedor (días)</span><input type="number" name="diasEntregaProveedor" min="0" max="30" step="1" value="<%= settings.diasEntregaProveedor %>"></label>
@@ -127,7 +127,7 @@
           </div>
           <form method="POST" action="/planificador/configuracion" class="planner-work-form" id="planner-work-form">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <% (Array.isArray(settings.diasCompra) && settings.diasCompra.length ? settings.diasCompra : [settings.diaCompra || 3]).forEach(day => { %><input type="hidden" name="diasCompra" value="<%= day %>"><% }) %>
+            <% (Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : [])).forEach(day => { %><input type="hidden" name="diasCompra" value="<%= day %>"><% }) %>
             <input type="hidden" name="modoUmbral" value="<%= settings.modoUmbral %>">
             <input type="hidden" name="umbralPedidos" value="<%= settings.umbralPedidos %>">
             <input type="hidden" name="diasEntregaProveedor" value="<%= settings.diasEntregaProveedor %>">
