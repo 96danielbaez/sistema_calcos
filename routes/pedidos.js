@@ -191,7 +191,7 @@ function formatoFechaAgenda(key, options = { day: "numeric", month: "long" }) {
 
 async function construirAgendaSemanal(req, registros, hoy) {
   const requestedWeek = typeof req.query.semana === "string" &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(req.query.semana) && fechaAgendaValida(req.query.semana)
+    /^\d{4}-\d{2}-\d{2}$/.test(req.query.semana) && fechaAgendaValida(req.query.semana)
     ? req.query.semana : hoy;
   const selectedStart = lunesAgenda(requestedWeek);
   const selectedEnd = sumarDiasAgenda(selectedStart, 7);
