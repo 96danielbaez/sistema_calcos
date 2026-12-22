@@ -3364,3 +3364,19 @@ body{font-size:16px;zoom:1.06}
 .finance-note{margin:16px 2px;color:#817b8b;font-size:12px;line-height:1.6}
 @media(max-width:1100px){.finance-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.finance-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.finance-stat{padding:14px}.finance-stat strong{font-size:19px}}
+
+/* Finanzas: lectura rápida y tablas compactas */
+.finance-stats{gap:9px;margin:16px 0}
+.finance-stat{padding:13px 15px;border-radius:11px;gap:4px}
+.finance-stat>span{font-size:11px}
+.finance-stat strong{font-size:clamp(18px,1.7vw,22px)}
+.finance-stat small{font-size:10px}
+.finance-panel{margin-top:12px}
+.finance-panel .orders-panel-heading{padding-bottom:9px}
+.finance-panel .orders-panel-heading h2{font-size:15px}
+.finance-panel .orders-panel-heading p{font-size:11px;margin-top:3px}
+.finance-table th,.finance-table td{padding:8px 10px;font-size:12px}
+.finance-table thead th{font-size:10px}
+.finance-table tfoot th{padding:9px 10px;font-size:11px}
+.finance-note{margin-top:10px;font-size:11px}
+.finance-warning{padding:10px 13px;margin:10px 0;font-size:12px}
