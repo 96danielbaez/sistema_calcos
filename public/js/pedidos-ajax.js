@@ -90,11 +90,22 @@ document.addEventListener("DOMContentLoaded", () => {
             cache: "no-store"
           });
           if (!syncResponse.ok) throw new Error("No se pudo sincronizar el listado.");
-          refreshPageParts(await syncResponse.text());
-          const created = form.matches("#new-order-quick-form");
+          const syncedHtml = await syncResponse.text();
+          const created = isNewOrderForm;
+          // El POST pudo haberse completado aunque el navegador no recibiera
+          // su respuesta. El GET confirma que el listado ya está actualizado;
+          // cerrar el formulario evita dejar al usuario frente a un reenvío.
+          if (created) {
+            requestSucceeded = true;
+            const modal = document.getElementById("new-order-modal");
+            if (modal) modal.hidden = true;
+            document.body.classList.remove("new-order-modal-open");
+            form.reset();
+          }
+          refreshPageParts(syncedHtml);
           const deleted = form.matches(".order-delete-form");
           const priority = form.matches(".order-priority-toggle-form");
-          window.showToast?.(created ? "Listado actualizado. Verificá si el pedido se creó antes de volver a enviarlo." : deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", created ? "warning" : "success");
+          window.showToast?.(created ? "Listado actualizado. Revisá si el pedido aparece en la lista." : deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", created ? "warning" : "success");
           return;
         } catch (syncError) {
           window.showToast?.("No se pudo actualizar el listado. Revisá tu conexión e intentá actualizarlo.", "error");
