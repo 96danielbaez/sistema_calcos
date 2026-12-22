@@ -4719,3 +4719,17 @@ body{font-size:16px;zoom:1.06}
   box-shadow:0 2px 5px rgba(170,70,80,.12);
   transform:translateY(-1px);
 }
+
+
+/* Acciones flotantes compactas: quitar contornos que generan líneas visuales */
+.orders-card-list.is-compact .order-card-quick-actions,
+.orders-card-list.is-compact .order-card-quick-actions form{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.orders-card-list.is-compact .order-card-quick-actions .order-priority-toggle,
+.orders-card-list.is-compact .order-card-quick-actions .order-delete-button{
+  border:0!important;
+  outline:0!important;
+}
