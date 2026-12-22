@@ -297,39 +297,6 @@ router.get("/", async (req, res, next) => {
       abonados: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "Abonado").length
     };
     const agendaSemanal = await construirAgendaSemanal(req, registros, hoy);
-    const settingsPlanificador = agendaSemanal.settings;
-    const desde30Dias = sumarDiasAgenda(hoy, -29);
-    const queryActivos = { estado: { $ne: "Cancelado" } };
-    const pedidosUltimos30 = await Pedido.countDocuments({
-      ...queryActivos,
-      createdAt: { $gte: fechaAgendaDesdeClave(desde30Dias), $lt: fechaAgendaDesdeClave(sumarDiasAgenda(hoy, 1)) }
-    });
-    const recomendacionAutomatica = Math.max(2, Math.min(10, Math.ceil((pedidosUltimos30 / 30) * 7) || 4));
-    const umbralActivo = settingsPlanificador.modoUmbral === "manual"
-      ? settingsPlanificador.umbralPedidos
-      : recomendacionAutomatica;
-    const desdeUltimaCompra = settingsPlanificador.ultimaCompra || fechaAgendaDesdeClave(desde30Dias);
-    const pedidosDesdeCompra = await Pedido.countDocuments({
-      ...queryActivos,
-      createdAt: { $gt: desdeUltimaCompra }
-    });
-    const faltanPedidos = Math.max(0, umbralActivo - pedidosDesdeCompra);
-    const diasCompraConfigurados = Array.isArray(settingsPlanificador.diasCompra)
-      ? settingsPlanificador.diasCompra
-      : (settingsPlanificador.diaCompra ? [settingsPlanificador.diaCompra] : []);
-    const fechaCompraSugerida = diasCompraConfigurados.length
-      ? (() => {
-          const offsets = diasCompraConfigurados.map(day => (day - numeroDiaAgenda(hoy) + 7) % 7);
-          return sumarDiasAgenda(hoy, Math.min(...offsets));
-        })()
-      : null;
-    const fechaCompraSugeridaLabel = fechaCompraSugerida
-      ? formatoFechaAgenda(fechaCompraSugerida, { weekday: "long", day: "numeric", month: "long" })
-      : null;
-    const promedioSemanal = Math.round((pedidosUltimos30 / 30) * 7 * 10) / 10;
-    const costoEnvioPorPedido = settingsPlanificador.costoEnvio > 0
-      ? settingsPlanificador.costoEnvio / umbralActivo
-      : 0;
     const resumen = {
       total: pedidos.length,
       pendientes: pedidos.filter((pedido) => pedido.estado === "Pendiente").length,
@@ -342,8 +309,7 @@ router.get("/", async (req, res, next) => {
 
     res.render("pedidos", {
       pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
-      pedidosUltimos30, promedioSemanal, umbralActivo, pedidosDesdeCompra, faltanPedidos,
-      fechaCompraSugeridaLabel, costoEnvioPorPedido, ...agendaSemanal
+      ...agendaSemanal
     });
   } catch (error) {
     next(error);
