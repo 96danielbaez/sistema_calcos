@@ -2754,3 +2754,72 @@ body{font-size:16px;zoom:1.06}
   flex:0 0 auto;
   white-space:nowrap;
 }
+
+
+/* Módulos independientes de vinilos y estado de pago en las tarjetas */
+.order-card-wrapper>.order-card .order-card-side-modules{
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  align-items:stretch;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.order-card-wrapper>.order-card .order-card-materials-module,
+.order-card-wrapper>.order-card .order-card-finance-details{
+  box-sizing:border-box;
+  min-width:0;
+  padding:9px 10px;
+  border:1px solid #ece8f2;
+  border-radius:9px;
+  background:#fff;
+}
+.order-card-wrapper>.order-card .order-card-materials-module{
+  display:flex;
+  align-items:center;
+}
+.order-card-wrapper>.order-card .order-card-materials{
+  display:flex;
+  flex-direction:column;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  gap:4px;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  white-space:normal;
+}
+.order-card-wrapper>.order-card .order-card-material{
+  flex:0 0 auto;
+  margin:0;
+  white-space:nowrap;
+}
+.order-card-wrapper>.order-card .order-card-finance-details{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:3px;
+  border-left:1px solid #ece8f2;
+}
+@media(max-width:600px){
+  .order-card-wrapper>.order-card .order-card-side-modules{
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    gap:7px;
+    width:100%;
+    padding:0;
+    border:0;
+  }
+  .order-card-wrapper>.order-card .order-card-materials-module,
+  .order-card-wrapper>.order-card .order-card-finance-details{
+    padding:8px;
+    border:1px solid #ece8f2;
+    border-radius:9px;
+  }
+}
