@@ -65,38 +65,31 @@ document.addEventListener("DOMContentLoaded",()=>{
       document.body.classList.remove("new-order-modal-open");
       if (editPreviousFocus && typeof editPreviousFocus.focus === "function") editPreviousFocus.focus();
     }
-    document.querySelectorAll(".order-whatsapp-button").forEach(button => {
-      button.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopPropagation();
-        let number = (button.dataset.orderWhatsapp || "").replace(/\D/g, "");
+    document.addEventListener("click", event => {
+      const whatsappButton = event.target.closest(".order-whatsapp-button");
+      if (whatsappButton) {
+        event.preventDefault(); event.stopPropagation();
+        let number = (whatsappButton.dataset.orderWhatsapp || "").replace(/\D/g, "");
         if (number.startsWith("00")) number = number.slice(2);
-        if (number.startsWith("549")) {
-          // Ya tiene el prefijo móvil internacional argentino.
-        } else if (number.startsWith("54")) {
-          number = "549" + number.slice(2).replace(/^0+/, "");
-        } else {
-          number = number.replace(/^0+/, "");
-          number = "549" + number;
-        }
+        if (number.startsWith("549")) { }
+        else if (number.startsWith("54")) number = "549" + number.slice(2).replace(/^0+/, "");
+        else number = "549" + number.replace(/^0+/, "");
         if (number.length >= 11) window.open("https://wa.me/" + number, "_blank", "noopener,noreferrer");
-      });
-    });
-    document.querySelectorAll(".order-instagram-button").forEach(button => {
-      button.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopPropagation();
-        let profile = (button.dataset.orderInstagramLink || "").trim();
+        return;
+      }
+      const instagramButton = event.target.closest(".order-instagram-button");
+      if (instagramButton) {
+        event.preventDefault(); event.stopPropagation();
+        let profile = (instagramButton.dataset.orderInstagramLink || "").trim();
         profile = profile.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@+/, "").split(/[/?#]/)[0];
         if (profile) window.open("https://www.instagram.com/" + encodeURIComponent(profile) + "/", "_blank", "noopener,noreferrer");
-      });
-    });
-    document.querySelectorAll(".order-card-link").forEach(card => {
-      card.addEventListener("click", event => {
+        return;
+      }
+      const card = event.target.closest(".order-card-link");
+      if (card && !event.target.closest("button, form")) {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        openEdit(card);
-      });
+        event.preventDefault(); openEdit(card);
+      }
     });
     editModal.querySelectorAll("[data-close-edit-order]").forEach(button => button.addEventListener("click", closeEdit));
     document.addEventListener("keydown", event => {
