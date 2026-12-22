@@ -217,7 +217,7 @@ router.post("/configuracion", async (req, res, next) => {
     }
     await PreferenciasPlanificador.findOneAndUpdate(
       { userId: req.session.user.id },
-      { $set: data, $unset: { modoUmbral: 1, umbralPedidos: 1, diasEntregaProveedor: 1, costoEnvio: 1, ultimaCompra: 1 } },
+      { $set: data },
       { upsert: true, returnDocument: "after", runValidators: true, setDefaultsOnInsert: true }
     );
     req.session.toast = { type: "success", message: "Configuración del planificador guardada." };
