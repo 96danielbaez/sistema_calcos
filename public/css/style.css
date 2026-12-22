@@ -3223,3 +3223,12 @@ body{font-size:16px;zoom:1.06}
 .orders-purchase-recommendation .planner-purchase-done-form{margin-top:10px}
 .orders-purchase-recommendation .planner-purchase-done-form button{width:100%;justify-content:center;padding:8px 9px;font-size:10px}
 .orders-purchase-recommendation .planner-purchase-unconfigured{font-size:10px;line-height:1.4;margin:10px 0}
+
+
+/* Agenda semanal y recomendación inteligente en dos columnas */
+.orders-agenda-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,.8fr);align-items:start;gap:16px;margin-bottom:24px}
+.orders-agenda-main{min-width:0}
+.orders-agenda-main .planner-week-panel{height:100%;margin:0}
+.orders-agenda-layout>.orders-purchase-recommendation{min-width:0;margin:0;position:static}
+@media(max-width:1100px){.orders-agenda-layout{grid-template-columns:minmax(0,1.5fr) minmax(260px,.9fr);gap:12px}}
+@media(max-width:900px){.orders-agenda-layout{grid-template-columns:1fr}.orders-agenda-layout>.orders-purchase-recommendation{width:100%}}
