@@ -3394,6 +3394,7 @@ body{font-size:16px;zoom:1.06}
 .calendar-event-item{display:block;width:100%;padding:9px 10px;margin:0 0 5px;border:1px solid #edf0f3;border-radius:9px;background:#fff;text-align:left}
 .calendar-event-item .calendar-order-title{font-size:10px}
 .calendar-event-item .calendar-order-meta{display:block;line-height:1.5}
+.calendar-order-action{display:block;text-align:right;color:#6d3cc7;font-weight:700;}
 .calendar-event-item.event-order{border-left:3px solid #7650c5}
 .calendar-event-item.event-delivery{border-left:3px solid #319b78}
 .calendar-event-item.event-purchase{border-left:3px solid #d58b35;background:#fffcf7}
