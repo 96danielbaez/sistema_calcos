@@ -143,7 +143,7 @@
           const button = document.createElement("button");
           button.type = "button";
           button.className = "secondary-button ajustes-group-icon-button " + className;
-          button.textContent = icon;
+          button.innerHTML = icon;
           button.title = label;
           button.setAttribute("aria-label", label);
           button.addEventListener("click", action);
@@ -163,8 +163,8 @@
             render();
           }
         });
-        makeAction("✎", "Cambiar nombre", renameGroup);
-        makeAction("⧉", "Duplicar grupo", () => {
+        makeAction('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>', "Cambiar nombre", renameGroup);
+        makeAction('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>', "Duplicar grupo", () => {
           if (categories.length >= 30 || colors.length + groupColors.length > 100) return window.alert("No hay espacio suficiente para duplicar este grupo.");
           let copyName = (displayGroup(groupName) || "Grupo") + " (copia)", suffix = 2;
           while (categories.some(item => item.toLocaleLowerCase("es") === copyName.toLocaleLowerCase("es"))) copyName = groupName + " (copia " + suffix++ + ")";
@@ -175,7 +175,7 @@
           categories.sort((a, b) => a.localeCompare(b, "es"));
           render();
         });
-        makeAction("×", "Eliminar grupo", () => openGroupModal({
+        makeAction('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>', "Eliminar grupo", () => openGroupModal({
           title: "Eliminar grupo",
           description: '¿Querés eliminar "' + displayGroup(groupName) + '"? Sus colores pasarán a "Sin grupo".',
           showInput: false,
