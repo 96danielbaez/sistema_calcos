@@ -17,6 +17,7 @@ const proveedoresRoutes = require("./routes/proveedores");
 const paquetesRoutes = require("./routes/paquetes");
 const cotizarRoutes = require("./routes/cotizar");
 const menuRoutes = require("./routes/menu");
+const planificadorRoutes = require("./routes/planificador");
 const PreferenciasMenu = require("./models/PreferenciasMenu");
 const PreferenciasPlanificador = require("./models/PreferenciasPlanificador");
 const PreferenciasColores = require("./models/PreferenciasColores");
@@ -242,6 +243,7 @@ app.use("/proveedores", proveedoresRoutes);
 app.use("/paquetes", paquetesRoutes);
 app.use("/cotizar", cotizarRoutes);
 app.use("/menu", menuRoutes);
+app.use("/planificador", planificadorRoutes);
 
 app.use((req, res) => {
   res.status(404).send("Página no encontrada.");
