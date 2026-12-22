@@ -3302,3 +3302,15 @@ body{font-size:16px;zoom:1.06}
     grid-column:1/-1;
   }
 }
+
+
+/* Ventanas emergentes para editar y eliminar grupos de colores */
+.ajustes-group-modal .delete-confirm-icon{background:#f3eefe;color:#7046a7}
+.ajustes-group-modal .delete-confirm-icon.is-danger{background:#fff1f0;color:#d04444}
+.ajustes-group-modal-field{margin:20px 0 0;text-align:left}
+.ajustes-group-modal-field[hidden]{display:none}
+.ajustes-group-modal-field>span{color:#625a70;font-size:11px;font-weight:700}
+.ajustes-group-modal-field input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #ded8e8;border-radius:9px;color:#292436;font:inherit;font-size:13px;outline:none}
+.ajustes-group-modal-field input:focus{border-color:#8052b5;box-shadow:0 0 0 3px rgba(128,82,181,.12)}
+.ajustes-group-modal .ajustes-group-modal-save{border:0;border-radius:9px;padding:10px 18px;min-width:116px;min-height:42px;background:#7046a7;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ajustes-group-modal .ajustes-group-modal-save:hover{background:#5e368f}
