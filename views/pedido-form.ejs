@@ -59,7 +59,7 @@
         <div class="pedido-vinilos" data-vinyl-selector>
           <div class="pedido-vinilos-list" data-vinyl-list></div>
           <button type="button" class="secondary-button pedido-vinilo-add" data-vinyl-add>＋ Agregar vinilo</button>
-          <input type="hidden" name="vinilosJson" value="<%= JSON.stringify(pedido.vinilos || []).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" data-vinyl-json>
+          <input type="hidden" name="vinilosJson" value="<%- JSON.stringify(pedido.vinilos || []).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" data-vinyl-json>
         </div>
         <template data-vinyl-template>
           <div class="pedido-vinilo-row" data-vinyl-row>
