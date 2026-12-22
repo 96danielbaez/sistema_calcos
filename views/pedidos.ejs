@@ -126,6 +126,7 @@
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
                 <div class="order-card-meta">
+<div class="order-card-meta">
                   <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %></span>
                   <span>Pedido: <%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></span>
                   <span><%= pedido.medioPago %></span>
