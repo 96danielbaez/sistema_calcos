@@ -3893,3 +3893,21 @@ button,.primary-button,.new-order-button,.save-order-button,.quick-status-submit
 button:hover,.primary-button:hover,.new-order-button:hover,.save-order-button:hover{background:#6541b5!important;border-color:#6541b5!important;color:#fff!important}
 input,select,textarea{background:#fff!important;color:#625d6d!important;border-color:#eeecf2!important}
 input:focus,select:focus,textarea:focus{border-color:#7652c8!important;box-shadow:0 0 0 3px #7652c81a!important}
+
+
+/* Iconografía y elementos gráficos: violeta, nunca negro o gris oscuro */
+svg:not(button svg):not(.primary-button svg),
+svg:not(button svg):not(.primary-button svg) [fill]:not([fill="none"]),
+i:not(button i):not(.primary-button i),
+[class*="icon"]:not(button [class*="icon"]):not(.primary-button [class*="icon"]),
+.planner-smart-icon,
+.planner-next-purchase>svg,
+.planner-next-purchase>i{
+  color:#7652c8!important;
+}
+svg:not(button svg):not(.primary-button svg) [stroke]:not([stroke="none"]){
+  stroke:#7652c8!important;
+}
+.planner-progress-track{background:#eeecf2!important}
+.planner-progress-track>span{background:#7652c8!important}
+*:focus-visible{outline-color:#7652c8!important}
