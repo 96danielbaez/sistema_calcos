@@ -22,6 +22,7 @@
     categories.forEach(category => categorySelect.add(new Option(category, category)));
     if (categories.includes(selected)) categorySelect.value = selected;
   };
+  let draggedColorIndex = null;
   const render = () => {
     list.replaceChildren();
     const groups = [...categories, ""];
@@ -31,6 +32,7 @@
       if (!groupColors.length && groupName === "") return;
       const section = document.createElement("section");
       section.className = "ajustes-color-group";
+      section.dataset.group = groupName;
       const heading = document.createElement("div");
       heading.className = "ajustes-color-group-heading";
       const title = document.createElement("strong");
@@ -38,11 +40,23 @@
       const count = document.createElement("small");
       count.textContent = groupColors.length + (groupColors.length === 1 ? " color" : " colores");
       heading.append(title, count);
+      section.addEventListener("dragover", event => { event.preventDefault(); section.classList.add("is-drop-target"); });
+      section.addEventListener("dragleave", event => { if (!section.contains(event.relatedTarget)) section.classList.remove("is-drop-target"); });
+      section.addEventListener("drop", event => {
+        event.preventDefault(); section.classList.remove("is-drop-target");
+        if (draggedColorIndex === null || !colors[draggedColorIndex]) return;
+        colors[draggedColorIndex].categoria = groupName;
+        draggedColorIndex = null;
+        render();
+      });
       const items = document.createElement("div");
       items.className = "ajustes-color-group-items";
       groupColors.forEach(({ color, index }) => {
         const item = document.createElement("div");
         item.className = "ajustes-color-item";
+        item.draggable = true;
+        item.addEventListener("dragstart", event => { draggedColorIndex = index; item.classList.add("is-dragging"); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", String(index)); });
+        item.addEventListener("dragend", () => { draggedColorIndex = null; item.classList.remove("is-dragging"); list.querySelectorAll(".is-drop-target").forEach(target => target.classList.remove("is-drop-target")); });
         const swatch = document.createElement("span");
         swatch.className = "ajustes-color-swatch";
         swatch.style.setProperty("--swatch-color", color.hex);
