@@ -182,7 +182,7 @@ app.get("/ajustes", requireAuth, async (req, res, next) => {
   try {
     const [settings, preferenciasColores] = await Promise.all([PreferenciasPlanificador.findOneAndUpdate(
       { userId: req.session.user.id },
-      { $setOnInsert: { diaCompra: 3, diasCompra: [3], modoUmbral: "automatico", umbralPedidos: 4, diasEntregaProveedor: 2, costoEnvio: 0, horarios: [{ dias: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" }], diasLaborables: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" } },
+      { $setOnInsert: { diaCompra: 3, diasCompra: [3], horarios: [{ dias: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" }], diasLaborables: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" } },
       { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     ).lean(), PreferenciasColores.findOne({ userId: req.session.user.id }).lean()]);
     const horariosLaborales = Array.isArray(settings.horarios) && settings.horarios.length
