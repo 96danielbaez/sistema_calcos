@@ -3204,3 +3204,16 @@ body{font-size:16px;zoom:1.06}
 .planner-day-hours{display:block;width:100%;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding:4px 5px}
 .planner-day-heading .planner-day-hours{justify-self:stretch}
 
+
+
+/* Estado de pedidos horizontal sobre los filtros */
+.orders-panel>.orders-mini-summary{margin:0;padding:12px 20px;border-bottom:1px solid #edf0f3}
+.orders-panel>.orders-mini-summary .orders-mini-summary-heading{margin:0 0 8px}
+.orders-panel>.orders-mini-summary .orders-mini-summary-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.orders-panel>.orders-mini-summary .orders-mini-summary-grid>div{padding:8px 10px}
+@media(max-width:700px){
+  .orders-panel>.orders-mini-summary .orders-mini-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .orders-panel>.orders-mini-summary .orders-mini-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
