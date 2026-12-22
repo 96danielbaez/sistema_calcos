@@ -4283,3 +4283,38 @@ body{font-size:16px;zoom:1.06}
   min-width:0;
   padding:0;
 }
+
+
+/* Vista compacta: reducir altura y espacios verticales de cada pedido */
+.orders-card-list.is-compact .order-card-wrapper{
+  min-height:0;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  min-height:0;
+  gap:3px;
+  padding:6px 9px;
+}
+.orders-card-list.is-compact .order-card-main{
+  gap:3px;
+}
+.orders-card-list.is-compact .order-card-heading,
+.orders-card-list.is-compact .order-card-identity{
+  gap:4px;
+}
+.orders-card-list.is-compact .order-card-badges{
+  gap:3px;
+}
+.orders-card-list.is-compact .order-card-meta{
+  line-height:1.15;
+}
+.orders-card-list.is-compact .order-card-compact-materials{
+  gap:5px;
+  min-height:0;
+  margin:0;
+}
+.orders-card-list.is-compact .order-card-finance-details{
+  gap:2px;
+}
+.orders-card-list.is-compact .order-card-finance-details>.payment-state{
+  padding:2px 5px;
+}
