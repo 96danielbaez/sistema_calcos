@@ -109,6 +109,9 @@
             </div>
             <form method="POST" action="/planificador/configuracion" class="planner-settings-form">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <% workingDays.forEach((day) => { %><input type="hidden" name="diasLaborables" value="<%= day %>"><% }) %>
+              <input type="hidden" name="horaInicio" value="<%= settings.horaInicio || '09:00' %>">
+              <input type="hidden" name="horaFin" value="<%= settings.horaFin || '18:00' %>">
               <label class="field-group"><span>Día para comprar</span><select name="diaCompra" required><% dias.forEach((dia, index) => { %><option value="<%= index + 1 %>" <%= settings.diaCompra === index + 1 ? 'selected' : '' %>><%= dia %></option><% }) %></select></label>
               <label class="field-group"><span>Cómo calcular el objetivo</span><select name="modoUmbral" id="planner-threshold-mode"><option value="automatico" <%= settings.modoUmbral === 'automatico' ? 'selected' : '' %>>Automático según mis pedidos</option><option value="manual" <%= settings.modoUmbral === 'manual' ? 'selected' : '' %>>Definir cantidad manualmente</option></select></label>
               <label class="field-group"><span>Pedidos por compra</span><input type="number" name="umbralPedidos" id="planner-order-threshold" min="1" max="100" step="1" value="<%= settings.modoUmbral === 'manual' ? settings.umbralPedidos : recomendacionAutomatica %>"><small class="field-help">En automático se estima en <%= recomendacionAutomatica %> según los últimos 30 días.</small></label>
