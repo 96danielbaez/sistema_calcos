@@ -176,11 +176,18 @@ app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
     const preferenciasAnteriores = await PreferenciasColores.findOne({ userId }).lean();
     const coloresAnteriores = preferenciasAnteriores?.colores || [];
     const clavesActualizadas = new Map();
+    const categoriasNuevas = new Set(categoriasNormalizadas.map(value => value.toLocaleLowerCase("es")));
     for (const anterior of coloresAnteriores) {
-      const actual = normalizados.find(color => color.nombre.toLocaleLowerCase("es") === String(anterior.nombre || "").toLocaleLowerCase("es"));
-      if (!actual) continue;
-      const claveAnterior = (anterior.categoria || "") + "|||" + anterior.nombre;
-      const claveNueva = (actual.categoria || "") + "|||" + actual.nombre;
+      const categoriaAnterior = String(anterior.categoria || "");
+      if (categoriasNuevas.has(categoriaAnterior.toLocaleLowerCase("es"))) continue;
+      const candidatos = normalizados.filter(color =>
+        color.nombre.toLocaleLowerCase("es") === String(anterior.nombre || "").toLocaleLowerCase("es") &&
+        color.hex === String(anterior.hex || "").toUpperCase()
+      );
+      const destino = candidatos.find(color => !color.categoria) || (candidatos.length === 1 ? candidatos[0] : null);
+      if (!destino) continue;
+      const claveAnterior = categoriaAnterior + "|||" + anterior.nombre;
+      const claveNueva = (destino.categoria || "") + "|||" + destino.nombre;
       if (claveAnterior !== claveNueva) clavesActualizadas.set(claveAnterior, claveNueva);
     }
     if (clavesActualizadas.size) {
