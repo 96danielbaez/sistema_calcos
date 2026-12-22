@@ -218,6 +218,12 @@
 
   document.addEventListener("change", (event) => {
     if (event.target.matches("#planner-threshold-mode")) syncThreshold(main);
+    if (event.target.matches('.planner-purchase-days input[name="diasCompra"]')) {
+      const group = event.target.closest(".planner-purchase-days");
+      const anySelected = group?.querySelector('input[name="diasCompra"]:checked');
+      const status = group?.querySelector(".planner-purchase-days-status");
+      if (status) status.hidden = Boolean(anySelected);
+    }
   });
 
   document.addEventListener("submit", (event) => {
