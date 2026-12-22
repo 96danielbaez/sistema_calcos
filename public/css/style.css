@@ -2115,7 +2115,7 @@ body.provider-preview-open{overflow:hidden}
 .planner-week-navigation a:hover{background:#f6f1fc;border-color:#d7c7ec}
 .planner-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
 .planner-day{min-width:0;min-height:205px;padding:11px 9px;border:1px solid #eceef2;border-radius:11px;background:#fcfcfd}
-.planner-day.is-today{border-color:#bda5e4;background:#faf7ff;box-shadow:inset 0 0 0 1px #eee5fa}
+.planner-day.is-today{border-color:#bda5e4;background:#faf7ff;box-shadow:none}
 .planner-day-heading{display:grid;gap:4px;min-height:52px;padding-bottom:9px;border-bottom:1px solid #eceef2}
 .planner-day-heading>span{color:#858c99;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
 .planner-day-heading>strong{color:#252d3d;font:800 13px Manrope,sans-serif;text-transform:capitalize}
@@ -2260,24 +2260,26 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
 .planner-schedule-list{width:100%;grid-column:1/-1}
 
 
-/* Planificador: contraste aplicado a la tarjeta completa de días no laborables */
+/* Planificador: contraste frío para tarjetas completas de días no laborables */
 .planner-day.is-non-working{
-  border-color:#e4d8c5;
-  background:linear-gradient(160deg,#f4eee4 0%,#faf7f1 100%);
-  box-shadow:inset 0 0 0 1px #eee4d5;
+  border-width:1px;
+  border-style:solid;
+  border-color:#cbd8e8;
+  background:linear-gradient(160deg,#eaf1fa 0%,#f5f8fc 100%);
+  box-shadow:none;
 }
-.planner-day.is-non-working .planner-day-heading{border-bottom-color:#e3d7c5}
+.planner-day.is-non-working .planner-day-heading{border-bottom-color:#d5e0ed}
 .planner-day.is-non-working .planner-day-heading>span,
-.planner-day.is-non-working .planner-day-heading>strong{color:#725b3d}
-.planner-day.is-non-working .planner-day-hours.is-off{background:#e9dfcf;color:#765d3c}
-.planner-day.is-non-working .planner-no-events{color:#917d62}
-.planner-day.is-non-working .planner-event{border-color:#e4d7c3;background:#fffaf2}
+.planner-day.is-non-working .planner-day-heading>strong{color:#405b7b}
+.planner-day.is-non-working .planner-day-hours.is-off{background:#dce7f3;color:#405b7b}
+.planner-day.is-non-working .planner-no-events{color:#71859d}
+.planner-day.is-non-working .planner-event{border-color:#d5e0ed;background:#f9fbfe}
 .planner-day.is-non-working .planner-event-no-laborable{
-  border-color:#d8b977;
-  background:linear-gradient(135deg,#f9e8c4 0%,#fff7e8 100%);
+  border-color:#b9cde3;
+  background:linear-gradient(135deg,#e1ecf8 0%,#f4f8fd 100%);
 }
 .planner-day.is-non-working.is-weekend{
-  background:linear-gradient(160deg,#eee5d8 0%,#f8f3eb 100%);
-  border-color:#d9c7ad;
+  background:linear-gradient(160deg,#e0eaf5 0%,#f0f5fb 100%);
+  border-color:#bdcfe2;
 }
-.planner-day.is-non-working.is-weekend .planner-day-heading>span{color:#8a5d2e}
+.planner-day.is-non-working.is-weekend .planner-day-heading>span{color:#365779}
