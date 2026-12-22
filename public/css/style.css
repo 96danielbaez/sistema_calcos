@@ -2515,3 +2515,92 @@ body{font-size:16px;zoom:1.06}
     padding:6px 5px;
   }
 }
+
+
+/* Ajuste extra: liberar ancho real para las acciones rápidas */
+.order-card-wrapper{
+  grid-template-columns:minmax(0,1fr) 66px;
+}
+.order-card-wrapper>.order-card{
+  grid-template-columns:minmax(0,1fr) 108px;
+  gap:6px;
+  padding:8px 9px;
+}
+.order-card-wrapper>.order-card .order-card-main{
+  min-width:0;
+}
+.order-card-wrapper>.order-card .order-card-finance{
+  min-width:0;
+  padding-left:6px;
+  gap:2px;
+}
+.order-card-wrapper>.order-card .order-card-finance>strong{
+  font-size:12px;
+  letter-spacing:-.25px;
+  white-space:nowrap;
+}
+.order-card-wrapper>.order-card .order-card-finance .payment-state,
+.order-card-wrapper>.order-card .order-card-finance>small{
+  font-size:8px;
+  line-height:1.25;
+}
+.order-card-wrapper>.order-card .order-card-description{
+  margin:4px 0;
+  line-height:1.3;
+}
+.order-card-wrapper>.order-card .order-card-meta{
+  gap:3px 9px;
+}
+.order-card-quick-actions{
+  min-width:66px;
+  padding:8px 12px 8px 4px;
+  gap:7px;
+}
+.order-card-wrapper .order-priority-toggle,
+.order-card-wrapper .order-delete-button{
+  flex:0 0 29px;
+  width:29px;
+  height:29px;
+}
+@media(max-width:900px){
+  .order-card-wrapper{
+    grid-template-columns:minmax(0,1fr) 62px;
+  }
+  .order-card-wrapper>.order-card{
+    grid-template-columns:minmax(0,1fr) 100px;
+    gap:5px;
+    padding:8px;
+  }
+  .order-card-quick-actions{
+    min-width:62px;
+    padding-right:9px;
+  }
+}
+@media(max-width:600px){
+  .order-card-wrapper{
+    grid-template-columns:minmax(0,1fr) 54px;
+  }
+  .order-card-wrapper>.order-card{
+    grid-template-columns:minmax(0,1fr);
+    gap:7px;
+    padding:9px;
+  }
+  .order-card-wrapper>.order-card .order-card-finance{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:4px 9px;
+    border-left:0;
+    border-top:1px solid #edf0f3;
+    padding:6px 0 0;
+  }
+  .order-card-wrapper>.order-card .order-card-finance>strong{
+    font-size:12px;
+  }
+  .order-card-quick-actions{
+    min-width:54px;
+    padding:7px 7px 7px 2px;
+    gap:6px;
+  }
+}
