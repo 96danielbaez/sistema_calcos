@@ -3217,3 +3217,13 @@ body{font-size:16px;zoom:1.06}
 @media(max-width:480px){
   .orders-panel>.orders-mini-summary .orders-mini-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Opciones rápidas para calcular fechas de entrega */
+.delivery-date-field{min-width:0}
+.delivery-date-field>[data-delivery-date-input],.delivery-date-field>input[type="date"]{width:100%}
+.delivery-date-quick-options{margin-top:9px}
+.delivery-date-quick-options>span{display:block;margin-bottom:7px;color:#858c99;font-size:10px;font-weight:700}
+.delivery-date-quick-options>div{display:flex;flex-wrap:wrap;gap:6px}
+.delivery-date-quick-button{border:1px solid #e8e1f2;border-radius:8px;background:#faf8fd;color:#7046a7;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.delivery-date-quick-button:hover,.delivery-date-quick-button.is-active{border-color:#cdb8eb;background:#f0e8fb;color:#60359a}
