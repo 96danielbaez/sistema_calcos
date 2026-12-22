@@ -20,6 +20,7 @@ const menuRoutes = require("./routes/menu");
 const PreferenciasMenu = require("./models/PreferenciasMenu");
 const PreferenciasPlanificador = require("./models/PreferenciasPlanificador");
 const PreferenciasColores = require("./models/PreferenciasColores");
+const Insumo = require("./models/Insumo");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -171,8 +172,30 @@ app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
       nombres.add(clave);
       normalizados.push({ nombre, categoria, hex });
     }
+    const userId = req.session.user.id;
+    const preferenciasAnteriores = await PreferenciasColores.findOne({ userId }).lean();
+    const coloresAnteriores = preferenciasAnteriores?.colores || [];
+    const clavesActualizadas = new Map();
+    for (const anterior of coloresAnteriores) {
+      const actual = normalizados.find(color => color.nombre.toLocaleLowerCase("es") === String(anterior.nombre || "").toLocaleLowerCase("es"));
+      if (!actual) continue;
+      const claveAnterior = (anterior.categoria || "") + "|||" + anterior.nombre;
+      const claveNueva = (actual.categoria || "") + "|||" + actual.nombre;
+      if (claveAnterior !== claveNueva) clavesActualizadas.set(claveAnterior, claveNueva);
+    }
+    if (clavesActualizadas.size) {
+      const insumosUsuario = await Insumo.find({ userId });
+      for (const insumo of insumosUsuario) {
+        const actuales = new Set(insumo.coloresPermitidos || []);
+        let cambio = false;
+        for (const [anterior, nueva] of clavesActualizadas) {
+          if (actuales.has(anterior)) { actuales.delete(anterior); actuales.add(nueva); cambio = true; }
+        }
+        if (cambio) { insumo.coloresPermitidos = [...actuales]; await insumo.save(); }
+      }
+    }
     await PreferenciasColores.findOneAndUpdate(
-      { userId: req.session.user.id },
+      { userId },
       { $set: { colores: normalizados, categorias: categoriasNormalizadas } },
       { upsert: true, runValidators: true, setDefaultsOnInsert: true }
     );
