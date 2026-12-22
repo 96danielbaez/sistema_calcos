@@ -19,6 +19,7 @@ const cotizarRoutes = require("./routes/cotizar");
 const planificadorRoutes = require("./routes/planificador");
 const menuRoutes = require("./routes/menu");
 const PreferenciasMenu = require("./models/PreferenciasMenu");
+const PreferenciasPlanificador = require("./models/PreferenciasPlanificador");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -140,6 +141,20 @@ app.get("/", (req, res) => {
 });
 
 app.use("/", authRoutes(loginLimiter));
+
+app.get("/ajustes", requireAuth, async (req, res, next) => {
+  try {
+    const settings = await PreferenciasPlanificador.findOneAndUpdate(
+      { userId: req.session.user.id },
+      { $setOnInsert: { diaCompra: 3, diasCompra: [3], modoUmbral: "automatico", umbralPedidos: 4, diasEntregaProveedor: 2, costoEnvio: 0, horarios: [{ dias: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" }], diasLaborables: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
+    ).lean();
+    const horariosLaborales = Array.isArray(settings.horarios) && settings.horarios.length
+      ? settings.horarios.map(item => ({ dias: Array.isArray(item.dias) ? item.dias : [], horaInicio: item.horaInicio || "09:00", horaFin: item.horaFin || "18:00" }))
+      : [{ dias: settings.diasLaborables || [1, 2, 3, 4, 5], horaInicio: settings.horaInicio || "09:00", horaFin: settings.horaFin || "18:00" }];
+    res.render("ajustes", { settings, horariosLaborales, dias: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] });
+  } catch (error) { next(error); }
+});
 
 app.get("/panel", requireAuth, (req, res) => {
   res.render("dashboard", { user: req.session.user });
