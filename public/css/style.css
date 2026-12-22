@@ -3796,3 +3796,29 @@ body{font-size:16px;zoom:1.06}
   background:#fff3f3;
   color:#bd535d;
 }
+
+
+/* Acciones aún más compactas en la vista de mosaico */
+.orders-card-list.is-compact .order-card-quick-actions{
+  top:8px;
+  right:8px;
+  gap:1px;
+}
+.orders-card-list.is-compact .order-card-quick-actions form{
+  width:19px;
+  height:19px;
+}
+.orders-card-list.is-compact .order-priority-toggle,
+.orders-card-list.is-compact .order-delete-button{
+  width:18px;
+  height:18px;
+  min-width:18px;
+  border:0;
+  border-radius:4px;
+  background:transparent;
+}
+.orders-card-list.is-compact .order-priority-toggle{font-size:11px}
+.orders-card-list.is-compact .order-delete-button{font-size:15px}
+.orders-card-list.is-compact .order-priority-toggle:hover,
+.orders-card-list.is-compact .order-priority-toggle.is-active{background:#fff4e2}
+.orders-card-list.is-compact .order-delete-button:hover{background:#fff0f1}
