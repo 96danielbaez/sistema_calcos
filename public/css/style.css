@@ -4389,3 +4389,17 @@ body{font-size:16px;zoom:1.06}
   overflow:hidden;
   align-content:start;
 }
+
+
+/* WhatsApp discreto en tarjetas compactas */
+.orders-card-list.is-compact .order-card-compact-whatsapp{
+  display:block;
+  max-width:100%;
+  overflow:hidden;
+  color:#827b8e;
+  font-size:9px;
+  font-weight:500;
+  line-height:1.2;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
