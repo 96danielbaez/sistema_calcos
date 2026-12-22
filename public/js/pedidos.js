@@ -210,9 +210,12 @@ document.addEventListener("DOMContentLoaded", () => {
         element.type = "button";
         element.addEventListener("click", () => openOrderDetails(item.order));
       }
+      const titleRow = document.createElement("div");
+      titleRow.className = "calendar-order-title-row";
       const title = document.createElement("span");
       title.className = "calendar-order-title";
       title.textContent = item.title;
+      titleRow.appendChild(title);
       const meta = document.createElement("span");
       meta.className = "calendar-order-meta";
       const detail = document.createElement("span");
@@ -222,9 +225,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const action = document.createElement("span");
         action.className = "calendar-order-action";
         action.textContent = "Ver pedido ↗";
-        meta.appendChild(action);
+        titleRow.appendChild(action);
       }
-      element.append(title,meta);
+      element.append(titleRow,meta);
       eventsList.appendChild(element);
     });
   }
