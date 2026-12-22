@@ -281,10 +281,10 @@ router.post("/configuracion", async (req, res, next) => {
       { $set: data },
       { upsert: true, returnDocument: "after", runValidators: true, setDefaultsOnInsert: true }
     );
+    req.session.toast = { type: "success", message: "Configuración del planificador guardada." };
     if (req.get("X-Requested-With") === "XMLHttpRequest") {
       return res.json({ ok: true, message: "Planificación guardada correctamente." });
     }
-    req.session.toast = { type: "success", message: "Configuración del planificador guardada." };
     res.redirect("/planificador");
   } catch (error) {
     console.error("Error al guardar la planificación:", error);
