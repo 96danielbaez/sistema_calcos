@@ -34,14 +34,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const count = document.getElementById("visible-count");
   const empty = document.getElementById("empty-filter-state");
   const filters = Array.from(document.querySelectorAll(".order-filter"));
-  const cards = Array.from(list.querySelectorAll(".order-card"));
   let activeFilter = "Todos";
 
   function updateList() {
     const query = (search?.value || "").trim().toLocaleLowerCase("es");
     let visible = 0;
 
-    cards.forEach((card) => {
+    Array.from(document.querySelectorAll("#orders-list .order-card")).forEach((card) => {
       const status = card.dataset.status;
       const matchesFilter =
         activeFilter === "Todos" ||
@@ -71,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   search?.addEventListener("input", updateList);
+  document.addEventListener("orders:refreshed", updateList);
   updateList();
 });
 
