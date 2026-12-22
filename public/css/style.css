@@ -2110,6 +2110,7 @@ body.provider-preview-open{overflow:hidden}
 .planner-week-heading h2,.planner-panel-heading h2{margin:0 0 5px;color:#252d3d;font:800 16px Manrope,sans-serif}
 .planner-week-heading p,.planner-panel-heading p:not(.eyebrow){margin:0;color:#858c99;font-size:11px;line-height:1.5}
 .planner-week-navigation{display:flex;gap:7px}
+.planner-week-navigation .planner-current-week-button{width:auto;height:34px;padding:0 12px;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1}
 .planner-week-navigation a{width:34px;height:34px;display:grid;place-items:center;border:1px solid #e5e1ec;border-radius:9px;color:#7046a7;text-decoration:none;font-size:22px;line-height:1}
 .planner-week-navigation a:hover{background:#f6f1fc;border-color:#d7c7ec}
 .planner-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
