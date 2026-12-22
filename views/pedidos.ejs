@@ -187,6 +187,12 @@
                     </div>
                   </div>
                 </div>
+                <div class="order-card-compact-materials">
+                  <strong class="order-card-compact-client"><%= pedido.nombre %></strong>
+                  <% if (Array.isArray(pedido.vinilos) && pedido.vinilos.length) { %>
+                    <div class="order-card-color-swatches" aria-label="Colores del pedido"><% pedido.vinilos.forEach((item) => { %><span title="<%= item.colorNombre %>" style="--vinyl-color:<%= item.colorHex || '#000000' %>"></span><% }) %></div>
+                  <% } %>
+                </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
                 <div class="order-card-meta">
                   <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %></span>
