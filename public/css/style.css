@@ -3232,3 +3232,20 @@ body{font-size:16px;zoom:1.06}
 .orders-agenda-layout>.orders-purchase-recommendation{min-width:0;margin:0;position:static}
 @media(max-width:1100px){.orders-agenda-layout{grid-template-columns:minmax(0,1.5fr) minmax(260px,.9fr);gap:12px}}
 @media(max-width:900px){.orders-agenda-layout{grid-template-columns:1fr}.orders-agenda-layout>.orders-purchase-recommendation{width:100%}}
+
+
+/* Recomendación de compra: versión compacta */
+.orders-purchase-compact{padding:14px;gap:8px}
+.orders-purchase-compact .planner-panel-heading{margin-bottom:0}
+.orders-purchase-compact .planner-panel-heading h2{font-size:15px}
+.orders-purchase-compact .planner-purchase-progress{padding:4px 0 0;margin:0}
+.orders-purchase-compact .planner-progress-label{font-size:10px}
+.orders-purchase-compact .planner-purchase-progress>p{font-size:10px;margin:6px 0 0;line-height:1.35}
+.orders-purchase-compact .planner-next-purchase{display:block;margin:0;padding:8px 10px}
+.orders-purchase-compact .planner-next-purchase>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.orders-purchase-compact .planner-next-purchase>div span{font-size:10px}
+.orders-purchase-compact .planner-next-purchase>div strong{font-size:11px}
+.orders-purchase-compact .planner-next-purchase>div small{font-size:9px}
+.orders-purchase-compact .planner-purchase-done-form{margin-top:0}
+.orders-purchase-compact .planner-purchase-done-form button{width:100%;justify-content:center;padding:7px 9px;font-size:10px}
+.orders-purchase-compact .planner-purchase-unconfigured{font-size:10px;margin:2px 0 0}
