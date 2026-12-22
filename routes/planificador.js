@@ -142,6 +142,7 @@ router.get("/", async (req, res, next) => {
         nombre: DIAS[index + 1],
         fecha: formatDate(key, { day: "numeric", month: "short" }),
         esHoy: key === today,
+        esFinDeSemana: [0, 6].includes(new Date(key + "T12:00:00").getDay()),
         eventos: []
       };
     });
