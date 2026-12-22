@@ -3742,3 +3742,57 @@ body{font-size:16px;zoom:1.06}
   .orders-card-list.is-compact .order-card-meta{width:100%}
   .orders-card-list.is-compact .order-card-side-modules{display:flex}
 }
+
+
+/* Acciones discretas y alineadas en las tarjetas compactas */
+.orders-card-list.is-compact .order-card-quick-actions{
+  top:9px;
+  right:9px;
+  height:23px;
+  align-items:center;
+  gap:3px;
+}
+.orders-card-list.is-compact .order-card-quick-actions form{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:23px;
+  height:23px;
+  margin:0;
+}
+.orders-card-list.is-compact .order-priority-toggle,
+.orders-card-list.is-compact .order-delete-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:22px;
+  height:22px;
+  min-width:22px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:6px;
+  background:#f7f6f9;
+  color:#8b8495;
+  font-size:14px;
+  line-height:1;
+  box-shadow:none;
+}
+.orders-card-list.is-compact .order-priority-toggle{
+  font-size:12px;
+  font-weight:800;
+}
+.orders-card-list.is-compact .order-delete-button{
+  font-size:17px;
+  font-weight:500;
+}
+.orders-card-list.is-compact .order-priority-toggle:hover,
+.orders-card-list.is-compact .order-priority-toggle.is-active{
+  border-color:#f0d9ad;
+  background:#fff7e9;
+  color:#b7791f;
+}
+.orders-card-list.is-compact .order-delete-button:hover{
+  border-color:#f0d5d8;
+  background:#fff3f3;
+  color:#bd535d;
+}
