@@ -2739,3 +2739,18 @@ body{font-size:16px;zoom:1.06}
   flex:0 0 auto;
   white-space:nowrap;
 }
+
+
+/* Colores en vertical, sin partir el nombre de cada uno */
+.order-card-wrapper>.order-card .order-card-materials{
+  display:flex;
+  flex-direction:column;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  overflow:visible;
+  white-space:normal;
+}
+.order-card-wrapper>.order-card .order-card-material{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
