@@ -73,7 +73,9 @@ router.get("/", async (req, res, next) => {
     const paquetesResumen = [...porPaqueteMap.values()].sort((a,b) => b.facturacion - a.facturacion);
     const faltantes = materiales.filter(item => item.sinPrecio || item.precioMetro <= 0);
 
+    const money = value => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(Number(value) || 0);
     res.render("finanzas", {
+      money,
       pedidos, materiales, paquetesResumen, paquetes,
       resumen: { pedidos: pedidos.length, costoTotal, facturacion, cobrado, ganancia, margen },
       faltantes
