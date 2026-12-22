@@ -2474,3 +2474,44 @@ body{font-size:16px;zoom:1.06}
     font-size:12px;
   }
 }
+
+
+/* Más espacio útil para las acciones rápidas de cada pedido */
+.order-card-wrapper{
+  grid-template-columns:minmax(0,1fr) 54px;
+}
+.order-card-wrapper>.order-card{
+  grid-template-columns:minmax(0,1fr) 128px;
+  gap:8px;
+  padding:10px 12px;
+}
+.order-card-finance{
+  padding-left:8px;
+}
+.order-card-quick-actions{
+  min-width:54px;
+  padding:6px 7px;
+  gap:6px;
+}
+@media(max-width:900px){
+  .order-card-wrapper{
+    grid-template-columns:minmax(0,1fr) 54px;
+  }
+  .order-card-wrapper>.order-card{
+    grid-template-columns:minmax(0,1fr) 116px;
+    gap:7px;
+    padding:9px 10px;
+  }
+}
+@media(max-width:600px){
+  .order-card-wrapper{
+    grid-template-columns:minmax(0,1fr) 48px;
+  }
+  .order-card-wrapper>.order-card{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .order-card-quick-actions{
+    min-width:48px;
+    padding:6px 5px;
+  }
+}
