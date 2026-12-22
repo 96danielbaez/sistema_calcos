@@ -4377,3 +4377,15 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list.is-compact .order-card-color-swatches{
   align-self:flex-start;
 }
+
+
+/* Vista compacta: limitar cada tarjeta a 120px de alto */
+.orders-card-list.is-compact .order-card-wrapper{
+  max-height:120px;
+  overflow:hidden;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  max-height:120px;
+  overflow:hidden;
+  align-content:start;
+}
