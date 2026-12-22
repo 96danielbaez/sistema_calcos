@@ -2726,3 +2726,16 @@ body{font-size:16px;zoom:1.06}
     padding-left:10px;
   }
 }
+
+
+/* Mantener cada nombre de color en una sola línea */
+.order-card-wrapper>.order-card .order-card-materials{
+  flex-wrap:nowrap;
+  white-space:nowrap;
+  min-width:0;
+  overflow-x:auto;
+}
+.order-card-wrapper>.order-card .order-card-material{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
