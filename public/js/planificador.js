@@ -173,7 +173,10 @@
           const errorHtml = await response.text();
           const errorPage = new DOMParser().parseFromString(errorHtml, "text/html");
           const serverMessage = errorPage.querySelector("[data-toast-stack] .toast-message")?.textContent?.trim();
-          if (serverMessage) message = serverMessage;
+          const pageTitle = errorPage.querySelector("title")?.textContent?.trim();
+          message = serverMessage || (pageTitle ? pageTitle + " (HTTP " + response.status + ")" : "Error del servidor (HTTP " + response.status + ").");
+        }
+        if (!message || message === "No se pudo guardar la planificación.") message += " (HTTP " + response.status + ")";
         }
         throw new Error(message);
       }
