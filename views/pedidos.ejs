@@ -189,6 +189,9 @@
                 </div>
                 <div class="order-card-compact-materials">
                   <strong class="order-card-compact-client"><%= pedido.nombre %></strong>
+                  <% if (pedido.whatsapp || pedido.contacto) { %>
+                    <span class="order-card-compact-whatsapp">WhatsApp: <%= pedido.whatsapp || pedido.contacto %></span>
+                  <% } %>
                   <% if (Array.isArray(pedido.vinilos) && pedido.vinilos.length) { %>
                     <div class="order-card-color-swatches" aria-label="Colores del pedido"><% pedido.vinilos.forEach((item) => { %><span title="<%= item.colorNombre %>" style="--vinyl-color:<%= item.colorHex || '#000000' %>"></span><% }) %></div>
                   <% } %>
