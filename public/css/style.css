@@ -211,6 +211,11 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .orders-balance-summary strong{font:800 16px Manrope,sans-serif;color:#252d3d}
 @media(max-width:480px){.orders-balance-summary{align-items:flex-start;flex-direction:column;gap:5px}}
 
+/* Saldo pendiente compacto en el panel lateral de Pedidos */
+.orders-balance-mini{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px;padding:10px 11px;border:1px solid #e9e3f2;border-radius:9px;background:#faf8fd}
+.orders-balance-mini span{color:#707887;font-size:10px;font-weight:600}
+.orders-balance-mini strong{color:#7046a7;font:800 15px Manrope,sans-serif;text-align:right}
+
 .quick-status-form{display:flex;align-items:center;gap:6px}
 .quick-status-form select{max-width:130px;min-width:112px}
 .quick-status-submit{border:0;border-radius:7px;background:#f3eefe;color:#6d3cc7;padding:8px 9px;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
