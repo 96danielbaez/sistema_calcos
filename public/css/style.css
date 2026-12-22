@@ -3486,3 +3486,136 @@ body{font-size:16px;zoom:1.06}
 .orders-finance-period-control select{min-width:112px;padding:7px 28px 7px 10px;border:1px solid #e5deef;border-radius:8px;background:#fff;color:#655578;font:inherit;font-size:12px;cursor:pointer}
 .orders-finance-period-control select:focus{outline:2px solid #cbb6e8;outline-offset:1px}
 @media(max-width:520px){.orders-finance-period-control{margin-bottom:0}.orders-finance-period-control select{flex:1;max-width:180px}}
+
+
+/* Vista compacta vertical para el listado de pedidos */
+.orders-view-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  flex:0 0 auto;
+  min-height:38px;
+  padding:8px 12px;
+  white-space:nowrap;
+}
+.orders-view-toggle>span:first-child{font-size:16px;line-height:1}
+.orders-card-list.is-compact{display:flex;flex-direction:column;gap:6px;padding:10px 14px}
+.orders-card-list.is-compact .order-card-wrapper{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:stretch;
+  gap:0;
+  border:1px solid #eeebf2;
+  border-radius:10px;
+  overflow:hidden;
+  background:#fff;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-width:0;
+  min-height:54px;
+  padding:8px 12px;
+  border:0;
+  border-left:3px solid transparent;
+  background:transparent;
+  box-shadow:none;
+  transform:none;
+}
+.orders-card-list.is-compact .order-card-main{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:0;
+  flex:1 1 auto;
+}
+.orders-card-list.is-compact .order-card-heading,
+.orders-card-list.is-compact .order-card-identity{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:9px;
+  width:auto;
+  min-width:0;
+  flex:0 1 auto;
+}
+.orders-card-list.is-compact .order-card-badges{flex:0 0 auto;gap:5px}
+.orders-card-list.is-compact .order-status,
+.orders-card-list.is-compact .priority-badge{padding:4px 7px;font-size:9px;white-space:nowrap}
+.orders-card-list.is-compact .order-client{flex-wrap:nowrap;gap:6px}
+.orders-card-list.is-compact .order-client h3{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orders-card-list.is-compact .order-number{font-size:10px;white-space:nowrap}
+.orders-card-list.is-compact .order-contact-details,
+.orders-card-list.is-compact .order-card-description,
+.orders-card-list.is-compact .order-contact-actions,
+.orders-card-list.is-compact .order-card-materials-module,
+.orders-card-list.is-compact .order-card-meta>span:not(:first-child){display:none!important}
+.orders-card-list.is-compact .order-card-meta{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:0;
+  min-width:0;
+  margin:0 0 0 auto;
+  white-space:nowrap;
+  font-size:10px;
+}
+.orders-card-list.is-compact .order-card-meta>span:first-child{font-weight:650}
+.orders-card-list.is-compact .order-card-side-modules{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  width:auto;
+  flex:0 0 auto;
+  gap:0;
+  padding:0 12px 0 0;
+}
+.orders-card-list.is-compact .order-card-finance-details{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:8px;
+  padding:0;
+  border:0;
+  background:transparent;
+  white-space:nowrap;
+}
+.orders-card-list.is-compact .order-card-finance-details>strong{font-size:12px}
+.orders-card-list.is-compact .order-card-finance-details>small{display:none}
+.orders-card-list.is-compact .order-card-quick-actions{
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  margin:0;
+  padding:0 9px;
+  gap:5px;
+  border-left:1px solid #f0edf4;
+  background:#fcfbfd;
+}
+.orders-card-list.is-compact .order-priority-toggle,
+.orders-card-list.is-compact .order-delete-button{width:27px;height:27px;min-width:27px}
+.orders-card-list.is-compact .order-card-wrapper:has(>.order-card.order-card-overdue){border-color:#f0dada}
+.orders-card-list.is-compact .order-card-wrapper:has(>.order-card.order-card-high-priority){border-color:#eee2d0}
+.orders-card-list.is-compact .order-card-wrapper:hover{border-color:#d8c8ed;box-shadow:0 3px 10px rgba(83,53,125,.06)}
+@media(max-width:760px){
+  .orders-card-list.is-compact .order-card-wrapper>.order-card{gap:8px;padding:8px 9px}
+  .orders-card-list.is-compact .order-card-main{gap:8px;flex-wrap:wrap}
+  .orders-card-list.is-compact .order-card-heading,
+  .orders-card-list.is-compact .order-card-identity{gap:6px}
+  .orders-card-list.is-compact .order-card-meta{margin-left:0}
+  .orders-card-list.is-compact .order-card-side-modules{padding-right:7px}
+  .orders-card-list.is-compact .order-card-finance-details{flex-direction:column;align-items:flex-end;gap:3px}
+}
+@media(max-width:520px){
+  .orders-view-toggle{width:100%}
+  .orders-card-list.is-compact{padding:8px}
+  .orders-card-list.is-compact .order-card-wrapper>.order-card{align-items:flex-start;flex-direction:column}
+  .orders-card-list.is-compact .order-card-main{width:100%}
+  .orders-card-list.is-compact .order-card-meta{width:100%}
+  .orders-card-list.is-compact .order-card-side-modules{display:none}
+  .orders-card-list.is-compact .order-card-quick-actions{padding:0 6px}
+}
