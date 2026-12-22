@@ -317,6 +317,7 @@ router.post("/:id/editar", async (req, res, next) => {
     }
     datos.fechaPedido = pedido.fechaPedido;
     datos.paqueteNombre = pedido.paqueteNombre || "";
+    datos.otroContacto = req.body.otroContacto === undefined ? (pedido.otroContacto || "") : datos.otroContacto;
     const errorValidacion = validar(datos);
     if (errorValidacion) {
       return res.status(400).render("pedido-form", {
