@@ -2475,3 +2475,97 @@ a{accent-color:#9866d5}
 hr{border-color:#393744}
 ::selection{background:#7040b5;color:#fff}
 @media(prefers-color-scheme:light){:root{color-scheme:dark}}
+
+
+/* Cobertura del tema nocturno para componentes secundarios y modales */
+.login-layout,.delivery-calendar-panel,.calendar-order-dialog,
+.delete-confirm-dialog,.paquete-modal-dialog,.insumo-modal-dialog,
+.cut-material-card,.cut-total-panel,.cut-simple,.cut-calculated-cost-card,
+.cut-builder-panel,.cut-cost-panel,.cut-calculated-cost-table,
+.cut-template-modal-dialog,.new-order-dialog,.provider-preview-dialog,
+.insumos-group,.module-sidebar,.cut-template-toolbar,
+.quote-insumo-info,.order-card-wrapper>.order-card.order-card-quick-actions,
+.today-summary-item,.finance-summary-card,.finance-costing-top>div,
+.finance-current-cost>div,.finance-costing-panel,.finance-manual-item{
+  background:#19191f!important;
+  border-color:#302e39!important;
+  color:#e7e5ee;
+}
+.delivery-calendar-nav button,.calendar-order-modal-close,
+.paquete-modal-close,.module-menu-cancel,.quote-line-remove,
+.quote-line-duplicate,.cut-row-duplicate,.cut-row-remove,
+.cut-price-duplicate,.cut-price-remove,.cut-template-modal-cancel,
+.new-order-modal-close,.provider-preview-close,.order-card-wrapper .order-delete-button{
+  background:#24232b!important;
+  border-color:#403d4a!important;
+  color:#c5a2f5!important;
+}
+.insumos-filters select,.paquetes-toolbar select,
+.cut-row-material,.cut-row-main input,.cut-template-controls input,
+.cut-template-controls select,.cut-price-cell input,
+.cut-template-modal-dialog input,.new-order-field input,
+.new-order-field select,.new-order-field textarea,
+.finance-period-filter input,.finance-field input,.finance-field select{
+  background:#222128!important;
+  border-color:#403d4a!important;
+  color:#eeeaf6!important;
+}
+.calendar-order-dialog-heading,.paquete-modal-heading,
+.provider-preview-data,.new-order-dialog-heading,
+.calendar-legend,.cut-calculated-cost-row{
+  border-color:#302e39!important;
+}
+.calendar-order-dialog-heading h2,.paquete-modal-heading h2,
+.provider-preview-heading h2,.cut-template-modal-dialog h2,
+.new-order-dialog-heading h2,.cut-builder-heading h2,
+.cut-material-heading h2,.cut-cost-panel h2,
+.finance-costing-section-heading h2{
+  color:#eeeaf6!important;
+}
+.delivery-calendar-nav strong,.calendar-day,.calendar-legend,
+.today-summary-item span,.cut-template-title,.cut-material-heading,
+.cut-calculated-cost-card>span,.cut-price-cell>span,
+.cut-template-modal-dialog label,.new-order-field label,
+.provider-preview-heading p,.provider-preview-data,
+.finance-period-filter,.finance-field>span{
+  color:#aaa5b7!important;
+}
+.calendar-order-dialog p,.calendar-order-dialog label,
+.paquete-modal-dialog p,.paquete-modal-dialog label,
+.insumo-modal-dialog p,.insumo-modal-dialog label,
+.cut-simple p,.cut-builder-panel p,.cut-cost-panel p,
+.cut-material-card label,.cut-total-panel label,
+.provider-preview-dialog p,.new-order-dialog p{
+  color:#aaa5b7;
+}
+.calendar-order-dialog input,.calendar-order-dialog select,
+.calendar-order-dialog textarea,.paquete-modal-dialog input,
+.paquete-modal-dialog select,.paquete-modal-dialog textarea,
+.insumo-modal-dialog input,.insumo-modal-dialog select,
+.insumo-modal-dialog textarea,.cut-simple input,.cut-simple select,
+.cut-builder-panel input,.cut-builder-panel select,
+.cut-cost-panel input,.cut-cost-panel select,
+.cut-template-modal-dialog input,.new-order-dialog input,
+.new-order-dialog select,.new-order-dialog textarea{
+  background:#222128!important;
+  border-color:#403d4a!important;
+  color:#eeeaf6!important;
+}
+.cut-template-controls button{background:#302440!important;border-color:#49365f!important;color:#d0b1f7!important}
+.quote-insumo-info-title,.cut-row-cost,.cut-result strong:last-child{color:#c5a2f5!important}
+.quote-line-remove:hover,.quote-line-duplicate:hover,
+.cut-row-duplicate:hover,.cut-price-duplicate:hover{
+  background:#35264b!important;border-color:#60428a!important
+}
+.delete-confirm-dialog h2,.delete-confirm-dialog h3,
+.delete-confirm-dialog p,.paquete-modal-dialog h2,
+.insumo-modal-dialog h2,.provider-preview-dialog h2{color:#eeeaf6}
+.delete-confirm-icon{background:#3a252b!important;color:#f0a0aa!important}
+.order-card-wrapper>.order-card.order-card-overdue{background:#261d29!important}
+.order-card-wrapper>.order-card.order-card-quick-actions{background:#19191f!important}
+.order-card-wrapper .order-delete-button:hover{background:#35264b!important}
+.cut-calculated-cost-row{border-bottom-color:#302e39!important}
+.cut-calculated-cost-table{background:#19191f!important}
+.cut-result,.cut-price-row,.cut-material-row{border-color:#302e39!important}
+.finance-summary-card strong,.finance-costing-top strong,
+.finance-current-cost strong{color:#eeeaf6!important}
