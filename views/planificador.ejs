@@ -30,39 +30,10 @@
           </div>
         </div>
 
-        <div class="planner-lower-grid">
-          <section class="planner-smart-panel">
-            <div class="planner-panel-heading">
-              <div><p class="eyebrow">RECOMENDACIÓN INTELIGENTE</p><h2>¿Cuándo conviene comprar?</h2><p>El cálculo se adapta al ritmo de pedidos que recibiste durante los últimos 30 días.</p></div>
-              <span class="planner-smart-icon">✳</span>
-            </div>
-            <div class="planner-smart-stats">
-              <div><span>Pedidos en 30 días</span><strong><%= pedidosUltimos30 %></strong></div>
-              <div><span>Promedio semanal</span><strong><%= promedioSemanal.toLocaleString("es-AR") %></strong></div>
-              <div><span>Objetivo de compra</span><strong><%= umbralActivo %> pedidos</strong></div>
-            </div>
-            <div class="planner-purchase-progress">
-              <div class="planner-progress-label"><span><%= settings.ultimaCompra ? "Pedidos desde la última compra" : "Pedidos de referencia (30 días)" %></span><strong><%= pedidosDesdeCompra %> / <%= umbralActivo %></strong></div>
-              <div class="planner-progress-track"><span style="width:<%= Math.min(100, (pedidosDesdeCompra / umbralActivo) * 100) %>%"></span></div>
-              <% if (faltanPedidos > 0) { %>
-                <p>Te faltan <strong><%= faltanPedidos %> pedido<%= faltanPedidos === 1 ? '' : 's' %></strong> para alcanzar el objetivo orientativo de compra.</p>
-              <% } else { %>
-                <p class="planner-purchase-ready">Ya alcanzaste el objetivo. Conviene revisar los materiales y agrupar el próximo envío.</p>
-              <% } %>
-            </div>
-            <% if (settings.ultimaCompra) { %><p class="planner-last-purchase">Última compra registrada: <strong><%= new Date(settings.ultimaCompra).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }) %></strong></p><% } %>
-            <% if (fechaCompraSugeridaLabel) { %><div class="planner-next-purchase">
-              <div><span>Próximo día programado</span><strong><%= fechaCompraSugeridaLabel %></strong><small><%= settings.diasEntregaProveedor %> día<%= settings.diasEntregaProveedor === 1 ? '' : 's' %> estimados de entrega del proveedor.</small></div>
-              <% if (settings.costoEnvio > 0) { %><div><span>Envío estimado por pedido agrupado</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(costoEnvioPorPedido) %></strong><small>Si agrupás aproximadamente <%= umbralActivo %> pedidos en una compra.</small></div><% } %>
-            </div><% } else { %><p class="field-help planner-purchase-unconfigured" role="status">No configuraste días de compra. Seleccioná al menos un día para programar las compras al proveedor.</p><% } %>
-            <% if (fechaCompraSugeridaLabel) { %><form method="POST" action="/planificador/compra-realizada" class="planner-purchase-done-form" data-confirm-purchase>
-              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-              <button class="secondary-button" type="submit">✓ Registrar compra realizada</button>
-            </form><% } %>
-            <p class="planner-disclaimer">La recomendación usa la cantidad de pedidos como referencia. Como todavía no se registra qué materiales consume cada trabajo, revisá los insumos antes de confirmar una compra.</p>
-          </section>
-
-        </div>
+        <section class="planner-smart-panel">
+          <p>La recomendación de compras ahora está disponible en el panel derecho de Pedidos.</p>
+          <a class="secondary-button" href="/pedidos">Ir a Pedidos</a>
+        </section>
       </div>
     </div>
   </main>
