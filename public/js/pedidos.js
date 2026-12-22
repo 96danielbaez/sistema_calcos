@@ -220,6 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
       meta.appendChild(detail);
       if (item.order) {
         const action = document.createElement("span");
+        action.className = "calendar-order-action";
         action.textContent = "Ver pedido ↗";
         meta.appendChild(action);
       }
