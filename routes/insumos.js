@@ -5,6 +5,7 @@ const Proveedor = require("../models/Proveedor");
 const GrupoInsumo = require("../models/GrupoInsumo");
 const UltimaActualizacionPrecios = require("../models/UltimaActualizacionPrecios");
 const PreferenciasInsumos = require("../models/PreferenciasInsumos");
+const PreferenciasColores = require("../models/PreferenciasColores");
 const requireAuth = require("../middleware/requireAuth");
 const { extraerProducto, safeUrl } = require("../services/extractorProductos");
 
@@ -103,12 +104,14 @@ function datos(body) {
   const unidadIngresada = String(body.unidad || "").trim();
   const unidad = categoria === "VINILO" ? "metros" : categoria === "ACCESORIO" ? "unidad" : unidadIngresada;
   const anchoCm = categoria === "VINILO" && String(body.anchoCm || "").trim() !== "" ? Number(body.anchoCm) : null;
+  const coloresPermitidos = categoria === "VINILO" ? (Array.isArray(body.coloresPermitidos) ? body.coloresPermitidos : body.coloresPermitidos ? [body.coloresPermitidos] : []).map(value => String(value)) : [];
   return {
     nombre: String(body.nombre || "").trim(),
     categoria,
     cantidad,
     unidad,
     anchoCm,
+    coloresPermitidos: [...new Set(coloresPermitidos)].slice(0, 100),
     precioTotal,
     precio: cantidad > 0 ? precioTotal / cantidad : NaN,
     proveedor: String(body.proveedor || "").trim(),
@@ -140,16 +143,17 @@ async function render(req, res, insumo = null, error = null, status = 200) {
   for (const proveedor of iniciales) {
     await Proveedor.findOneAndUpdate({ extractor: proveedor.extractor }, { $setOnInsert: proveedor }, { upsert: true, setDefaultsOnInsert: true });
   }
-  const [insumos, proveedores, grupos, ultimaActualizacionPrecios, preferencias] = await Promise.all([
+  const [insumos, proveedores, grupos, ultimaActualizacionPrecios, preferencias, preferenciasColores] = await Promise.all([
     Insumo.find().sort({ grupo: 1, orden: 1, createdAt: 1, _id: 1 }).lean(),
     Proveedor.find({ activo: true }).sort({ nombre: 1 }).lean(),
     GrupoInsumo.find().sort({ orden: 1, nombre: 1 }).lean(),
     UltimaActualizacionPrecios.findById("global").lean(),
-    PreferenciasInsumos.findOne({ userId: String(req.session.user.id) }).lean()
+    PreferenciasInsumos.findOne({ userId: String(req.session.user.id) }).lean(),
+    PreferenciasColores.findOne({ userId: req.session.user.id }).lean()
   ]);
   const enlacesConUrl = insumos.filter((i) => i.urlProveedor);
   const necesitaVerificarEnlaces = enlacesConUrl.some((i) => !i.enlaceVerificadoEn || Date.now() - new Date(i.enlaceVerificadoEn).getTime() > 24 * 60 * 60 * 1000);
-  res.status(status).render("insumos", { insumos, proveedores, grupos, ultimaActualizacionPrecios: ultimaActualizacionPrecios?.fecha || null, preferenciasInsumos: preferencias || { categoria: "", proveedor: "", orden: "manual" }, insumo: insumo || {}, mostrarFormulario: insumo !== null, necesitaVerificarEnlaces, error });
+  res.status(status).render("insumos", { insumos, proveedores, grupos, coloresCatalogo: preferenciasColores?.colores || [], ultimaActualizacionPrecios: ultimaActualizacionPrecios?.fecha || null, preferenciasInsumos: preferencias || { categoria: "", proveedor: "", orden: "manual" }, insumo: insumo || {}, mostrarFormulario: insumo !== null, necesitaVerificarEnlaces, error });
 }
 router.post("/preferencias", async (req, res) => {
   try {
@@ -611,6 +615,9 @@ router.post("/", async (req, res, next) => {
   try {
     const d = datos(req.body), error = validar(d);
     if (error) return render(req, res, d, error, 400);
+    const catalogo = await PreferenciasColores.findOne({ userId: req.session.user.id }).lean();
+    const claves = new Set((catalogo?.colores || []).map(color => (color.categoria || "") + "|||" + color.nombre));
+    if (d.coloresPermitidos.some(key => !claves.has(key))) return render(req, res, d, "Hay colores asignados que ya no existen. Actualizá la página.", 400);
     await Insumo.create(d);
     req.session.toast = { type: "success", message: "Insumo agregado correctamente." };
     res.redirect("/insumos");
@@ -640,6 +647,7 @@ router.get("/:id/editar", async (req, res, next) => {
     insumo.cantidad = insumo.cantidad ?? 1;
     insumo.precioTotal = insumo.precioTotal ?? insumo.precio;
     if (!["VINILO", "ACCESORIO", "OTROS"].includes(insumo.categoria)) insumo.categoria = "OTROS";
+    insumo.coloresPermitidos = insumo.coloresPermitidos || [];
     await render(req, res, insumo);
   } catch (e) { next(e); }
 });
@@ -648,6 +656,9 @@ router.post("/:id/editar", async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Insumo no encontrado.");
     const d = datos(req.body), error = validar(d);
     if (error) return render(req, res, { ...d, _id: req.params.id }, error, 400);
+    const catalogo = await PreferenciasColores.findOne({ userId: req.session.user.id }).lean();
+    const claves = new Set((catalogo?.colores || []).map(color => (color.categoria || "") + "|||" + color.nombre));
+    if (d.coloresPermitidos.some(key => !claves.has(key))) return render(req, res, { ...d, _id: req.params.id }, "Hay colores asignados que ya no existen. Actualizá la página.", 400);
     const insumo = await Insumo.findByIdAndUpdate(req.params.id, {
       ...d,
       estadoEnlace: "sin_comprobar",
