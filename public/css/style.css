@@ -3742,3 +3742,18 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline-color
 .orders-card-list .order-card-wrapper .order-card-link:focus-visible{
   outline-color:#7652c8!important;
 }
+
+
+/* Planificador semanal: mejorar contraste de las etiquetas de horario */
+.planner-day-hours,
+.planner-day-heading>small{
+  background:#f0ebfb!important;
+  border:1px solid #d8c9f3!important;
+  color:#7652c8!important;
+}
+.planner-day-hours.is-off,
+.planner-day.is-non-working .planner-day-hours.is-off{
+  background:#e8f5fc!important;
+  border-color:#c9e4f1!important;
+  color:#398fbd!important;
+}
