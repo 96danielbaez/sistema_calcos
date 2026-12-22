@@ -82,7 +82,7 @@
               <div><span>Objetivo de compra</span><strong><%= umbralActivo %> pedidos</strong></div>
             </div>
             <div class="planner-purchase-progress">
-              <div class="planner-progress-label"><span>Pedidos desde la última compra</span><strong><%= pedidosDesdeCompra %> / <%= umbralActivo %></strong></div>
+              <div class="planner-progress-label"><span><%= settings.ultimaCompra ? "Pedidos desde la última compra" : "Pedidos de referencia (30 días)" %></span><strong><%= pedidosDesdeCompra %> / <%= umbralActivo %></strong></div>
               <div class="planner-progress-track"><span style="width:<%= Math.min(100, (pedidosDesdeCompra / umbralActivo) * 100) %>%"></span></div>
               <% if (faltanPedidos > 0) { %>
                 <p>Te faltan <strong><%= faltanPedidos %> pedido<%= faltanPedidos === 1 ? '' : 's' %></strong> para alcanzar el objetivo orientativo de compra.</p>
@@ -90,7 +90,7 @@
                 <p class="planner-purchase-ready">Ya alcanzaste el objetivo. Conviene revisar los materiales y agrupar el próximo envío.</p>
               <% } %>
             </div>
-            <div class="planner-next-purchase">
+            <% if (settings.ultimaCompra) { %><p class="planner-last-purchase">Última compra registrada: <strong><%= new Date(settings.ultimaCompra).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }) %></strong></p><% } %>\n            <div class="planner-next-purchase">
               <div><span>Próximo día programado</span><strong><%= fechaCompraSugeridaLabel %></strong><small><%= settings.diasEntregaProveedor %> día<%= settings.diasEntregaProveedor === 1 ? '' : 's' %> estimados de entrega del proveedor.</small></div>
               <% if (settings.costoEnvio > 0) { %><div><span>Envío estimado por pedido agrupado</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(costoEnvioPorPedido) %></strong><small>Si agrupás aproximadamente <%= umbralActivo %> pedidos en una compra.</small></div><% } %>
             </div>
