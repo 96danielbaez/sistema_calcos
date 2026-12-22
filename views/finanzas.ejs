@@ -39,6 +39,13 @@
       </section>
 
       <section class="orders-panel finance-panel">
+        <div class="orders-panel-heading"><h2>Detalle de pedidos</h2><p>Ventas, costos y ganancia estimada por pedido.</p></div>
+        <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia</th></tr></thead><tbody>
+          <% pedidos.forEach(p => { %><tr><td><a href="/pedidos/<%= p._id %>/editar">#<%= String(p.numero).padStart(5,"0") %></a></td><td><%= p.nombre %></td><td><%= p.paqueteNombre %></td><td><%= p.estado %></td><td><%= money(p.precio) %></td><td><%= money(p.costoMateriales) %></td><td class="order-price"><%= money(p.ganancia) %></td></tr><% }) %>
+          <% if (!pedidos.length) { %><tr><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
+        </tbody></table></div>
+      </section>
+      <section class="orders-panel finance-panel">
         <div class="orders-panel-heading"><h2>Rentabilidad por paquete o servicio</h2><p>Se agrupan los pedidos por el nombre del paquete guardado en cada pedido.</p></div>
         <% if (!paquetesResumen.length) { %><div class="empty-state"><p>Todavía no hay pedidos asociados a paquetes.</p></div><% } else { %>
         <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Paquete / servicio</th><th>Pedidos</th><th>Facturación</th><th>Materiales</th><th>Ganancia estimada</th><th>Margen</th></tr></thead><tbody>
@@ -46,13 +53,6 @@
         </tbody></table></div><% } %>
       </section>
 
-      <section class="orders-panel finance-panel">
-        <div class="orders-panel-heading"><h2>Detalle de pedidos</h2><p>Incluye pedidos pendientes, en curso, terminados y entregados. Los cancelados quedan excluidos.</p></div>
-        <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia</th></tr></thead><tbody>
-          <% pedidos.forEach(p => { %><tr><td><a href="/pedidos/<%= p._id %>/editar">#<%= String(p.numero).padStart(5,"0") %></a></td><td><%= p.nombre %></td><td><%= p.paqueteNombre %></td><td><%= p.estado %></td><td><%= money(p.precio) %></td><td><%= money(p.costoMateriales) %></td><td class="order-price"><%= money(p.ganancia) %></td></tr><% }) %>
-          <% if (!pedidos.length) { %><tr><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
-        </tbody></table></div>
-      </section>
       <p class="finance-note">La ganancia es una estimación antes de mano de obra, envíos, comisiones, impuestos y otros gastos. El dinero cobrado se calcula por separado según el estado de pago registrado.</p>
     </div>
   </div></main>
