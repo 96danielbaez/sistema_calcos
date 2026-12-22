@@ -3380,3 +3380,23 @@ body{font-size:16px;zoom:1.06}
 .finance-table tfoot th{padding:9px 10px;font-size:11px}
 .finance-note{margin-top:10px;font-size:11px}
 .finance-warning{padding:10px 13px;margin:10px 0;font-size:12px}
+
+
+/* Marcadores del calendario unificado de pedidos */
+.calendar-day-dots .dot-order,.calendar-dot.dot-order{background:#7650c5}
+.calendar-day-dots .dot-delivery,.calendar-dot.dot-delivery{background:#319b78}
+.calendar-day-dots .dot-purchase,.calendar-dot.dot-purchase{background:#d58b35}
+.calendar-day-dots .dot-holiday,.calendar-dot.dot-holiday{background:#d65a65}
+.calendar-day-dots .dot-off,.calendar-dot.dot-off{background:#9aa1ad}
+.calendar-day.is-selected .calendar-day-dots i{background:#fff}
+.calendar-day.has-holiday:not(.is-selected){background:#fff6f6;color:#b84c57}
+.calendar-day.has-nonworking:not(.is-selected){background:#f4f5f7;color:#858c99}
+.calendar-event-item{display:block;width:100%;padding:9px 10px;margin:0 0 5px;border:1px solid #edf0f3;border-radius:9px;background:#fff;text-align:left}
+.calendar-event-item .calendar-order-title{font-size:10px}
+.calendar-event-item .calendar-order-meta{display:block;line-height:1.5}
+.calendar-event-item.event-order{border-left:3px solid #7650c5}
+.calendar-event-item.event-delivery{border-left:3px solid #319b78}
+.calendar-event-item.event-purchase{border-left:3px solid #d58b35;background:#fffcf7}
+.calendar-event-item.event-holiday{border-left:3px solid #d65a65;background:#fff8f8}
+.calendar-event-item.event-nonworking{border-left:3px solid #9aa1ad;background:#f8f9fa}
+.calendar-event-item.event-order:hover,.calendar-event-item.event-delivery:hover{background:#faf8ff}
