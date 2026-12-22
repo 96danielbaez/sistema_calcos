@@ -47,65 +47,37 @@ function formatDate(key, options = { day: "numeric", month: "long" }) {
   });
 }
 
-function nextPurchaseDate(today, weekdays) {
-  const days = Array.isArray(weekdays) && weekdays.length ? weekdays : [3];
-  const offsets = days.map(weekday => (weekday - dayNumber(today) + 7) % 7);
-  return addDays(today, Math.min(...offsets));
-}
-
 function validarConfiguracion(body) {
-  const rawDiasCompra = body.diasCompra === undefined ? (body.diaCompra === undefined || body.diaCompra === "" ? [] : [body.diaCompra]) : (Array.isArray(body.diasCompra) ? body.diasCompra : [body.diasCompra]);
+  const rawDiasCompra = body.diasCompra === undefined
+    ? (body.diaCompra === undefined || body.diaCompra === "" ? [] : [body.diaCompra])
+    : (Array.isArray(body.diasCompra) ? body.diasCompra : [body.diasCompra]);
   const diasCompra = [...new Set(rawDiasCompra.filter(value => value !== "").map(Number))].sort((a, b) => a - b);
-  const diaCompra = diasCompra[0] ?? null;
-  const modoUmbral = String(body.modoUmbral || "automatico");
-  const umbralPedidos = body.umbralPedidos === undefined || body.umbralPedidos === "" ? 4 : Number(body.umbralPedidos);
-  const diasEntregaProveedor = Number(body.diasEntregaProveedor);
-  const costoEnvio = body.costoEnvio === "" || body.costoEnvio === undefined ? 0 : Number(body.costoEnvio);
   let horarios = [];
-
   try {
-    if (body.horariosJson) {
-      horarios = JSON.parse(body.horariosJson);
-    } else {
+    if (body.horariosJson) horarios = JSON.parse(body.horariosJson);
+    else {
       const rawDias = body.diasLaborables === undefined ? [] : (Array.isArray(body.diasLaborables) ? body.diasLaborables : [body.diasLaborables]);
       horarios = [{ dias: rawDias.map(Number), horaInicio: String(body.horaInicio || ""), horaFin: String(body.horaFin || "") }];
     }
   } catch {
     return { error: "No se pudieron leer los horarios. Revisá la configuración e intentá nuevamente." };
   }
-
   if (diasCompra.some(day => !Number.isInteger(day) || day < 1 || day > 7)) return { error: "Seleccioná días de compra válidos." };
-  if (!["automatico", "manual"].includes(modoUmbral)) return { error: "El modo de cálculo no es válido." };
-  if (!Number.isInteger(umbralPedidos) || umbralPedidos < 1 || umbralPedidos > 100) return { error: "El objetivo debe estar entre 1 y 100 pedidos." };
-  if (!Number.isInteger(diasEntregaProveedor) || diasEntregaProveedor < 0 || diasEntregaProveedor > 30) return { error: "El plazo del proveedor debe estar entre 0 y 30 días." };
-  if (!Number.isFinite(costoEnvio) || costoEnvio < 0 || costoEnvio > 100000000) return { error: "Ingresá un costo de envío válido." };
   if (!Array.isArray(horarios) || !horarios.length || horarios.length > 20) return { error: "Agregá al menos un rango de horario (máximo 20)." };
-
-  horarios = horarios.map((item) => {
+  horarios = horarios.map(item => {
     const rawDays = Array.isArray(item.dias) ? item.dias : String(item.dias || "").split(",");
-    return {
-      dias: [...new Set(rawDays.map(Number))].sort((a, b) => a - b),
-      horaInicio: String(item.horaInicio || ""),
-      horaFin: String(item.horaFin || "")
-    };
+    return { dias: [...new Set(rawDays.map(Number))].sort((a, b) => a - b), horaInicio: String(item.horaInicio || ""), horaFin: String(item.horaFin || "") };
   });
-
   for (const horario of horarios) {
-    if (!horario.dias.length || horario.dias.some(day => !Number.isInteger(day) || day < 1 || day > 7)) {
-      return { error: "Cada rango debe tener al menos un día seleccionado." };
-    }
-    if (!/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(horario.horaInicio) ||
-        !/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(horario.horaFin) ||
-        horario.horaInicio >= horario.horaFin) {
+    if (!horario.dias.length || horario.dias.some(day => !Number.isInteger(day) || day < 1 || day > 7)) return { error: "Cada rango debe tener al menos un día seleccionado." };
+    if (!/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(horario.horaInicio) || !/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(horario.horaFin) || horario.horaInicio >= horario.horaFin) {
       return { error: "Cada rango debe tener una hora de inicio anterior a la hora de cierre." };
     }
   }
-
   const diasLaborables = [...new Set(horarios.flatMap(horario => horario.dias))].sort((a, b) => a - b);
   const horasOrdenadas = [...horarios].sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
   return {
-    diaCompra, diasCompra, modoUmbral, umbralPedidos, diasEntregaProveedor, costoEnvio,
-    horarios, diasLaborables,
+    diaCompra: diasCompra[0] ?? null, diasCompra, horarios, diasLaborables,
     horaInicio: horasOrdenadas[0].horaInicio,
     horaFin: horasOrdenadas.reduce((latest, item) => item.horaFin > latest ? item.horaFin : latest, horasOrdenadas[0].horaFin)
   };
@@ -124,7 +96,7 @@ router.get("/", async (req, res, next) => {
     const weekEnd = addDays(selectedStart, 7);
     const settings = await PreferenciasPlanificador.findOneAndUpdate(
       { userId },
-      { $setOnInsert: { diaCompra: 3, diasCompra: [3], modoUmbral: "automatico", umbralPedidos: 4, diasEntregaProveedor: 2, costoEnvio: 0, horarios: [{ dias: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" }], diasLaborables: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" } },
+      { $setOnInsert: { diaCompra: 3, diasCompra: [3], horarios: [{ dias: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" }], diasLaborables: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" } },
       { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     ).lean();
 
@@ -220,47 +192,13 @@ router.get("/", async (req, res, next) => {
       day.eventos.sort((a, b) => ({ feriado: 0, "no-laborable": 0, compra: 1, entrega: 2, pedido: 3 }[a.tipo] - { feriado: 0, "no-laborable": 0, compra: 1, entrega: 2, pedido: 3 }[b.tipo]));
     }
 
-    const since30 = addDays(today, -29);
-    const queryBase = { estado: { $ne: "Cancelado" } };
-    const pedidosUltimos30 = await Pedido.countDocuments({
-      ...queryBase,
-      createdAt: { $gte: dateFromKey(since30), $lt: dateFromKey(addDays(today, 1)) }
-    });
-    const recomendacionAutomatica = Math.max(2, Math.min(10, Math.ceil((pedidosUltimos30 / 30) * 7) || 4));
-    const umbralActivo = settings.modoUmbral === "manual" ? settings.umbralPedidos : recomendacionAutomatica;
-    const desdeUltimaCompra = settings.ultimaCompra || dateFromKey(since30);
-    const pedidosDesdeCompra = await Pedido.countDocuments({
-      ...queryBase,
-      createdAt: { $gt: desdeUltimaCompra }
-    });
-    const faltanPedidos = Math.max(0, umbralActivo - pedidosDesdeCompra);
-    const diasCompraConfigurados = Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : []);
-    const fechaCompraSugerida = diasCompraConfigurados.length ? nextPurchaseDate(today, diasCompraConfigurados) : null;
-    const fechaCompraSugeridaLabel = fechaCompraSugerida ? formatDate(fechaCompraSugerida, { weekday: "long", day: "numeric", month: "long" }) : null
-    const promedioSemanal = Math.round((pedidosUltimos30 / 30) * 7 * 10) / 10;
-
     res.render("planificador", {
-      days,
-      today,
-      selectedStart,
+      days, today, selectedStart,
       selectedEnd: addDays(selectedStart, 6),
       isCurrentWeek: selectedStart === weekStart,
       weekLabel: formatDate(selectedStart, { day: "numeric", month: "long" }) + " al " + formatDate(addDays(selectedStart, 6), { day: "numeric", month: "long", year: "numeric" }),
-      previousWeek: addDays(selectedStart, -7),
-      nextWeek: addDays(selectedStart, 7),
-      settings,
-      dias: DIAS.slice(1),
-      workingDays,
-      horariosLaborales,
-      pedidosUltimos30,
-      promedioSemanal,
-      recomendacionAutomatica,
-      umbralActivo,
-      pedidosDesdeCompra,
-      faltanPedidos,
-      fechaCompraSugerida,
-      fechaCompraSugeridaLabel,
-      costoEnvioPorPedido: settings.costoEnvio > 0 ? settings.costoEnvio / umbralActivo : 0
+      previousWeek: addDays(selectedStart, -7), nextWeek: addDays(selectedStart, 7),
+      settings, dias: DIAS.slice(1), workingDays, horariosLaborales
     });
   } catch (error) {
     next(error);
@@ -279,7 +217,7 @@ router.post("/configuracion", async (req, res, next) => {
     }
     await PreferenciasPlanificador.findOneAndUpdate(
       { userId: req.session.user.id },
-      { $set: data },
+      { $set: data, $unset: { modoUmbral: 1, umbralPedidos: 1, diasEntregaProveedor: 1, costoEnvio: 1, ultimaCompra: 1 } },
       { upsert: true, returnDocument: "after", runValidators: true, setDefaultsOnInsert: true }
     );
     req.session.toast = { type: "success", message: "Configuración del planificador guardada." };
@@ -296,20 +234,6 @@ router.post("/configuracion", async (req, res, next) => {
         details: error.errors ? Object.values(error.errors).map(item => item.message) : []
       });
     }
-    next(error);
-  }
-});
-
-router.post("/compra-realizada", async (req, res, next) => {
-  try {
-    await PreferenciasPlanificador.findOneAndUpdate(
-      { userId: req.session.user.id },
-      { $set: { ultimaCompra: new Date() } },
-      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
-    );
-    req.session.toast = { type: "success", message: "Compra registrada. El contador vuelve a empezar desde ahora." };
-    res.redirect("/pedidos");
-  } catch (error) {
     next(error);
   }
 });
