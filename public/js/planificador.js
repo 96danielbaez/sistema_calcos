@@ -139,6 +139,58 @@
     loadWeek(url.href);
   });
 
+  let savingSettings = false;
+
+  document.addEventListener("submit", async (event) => {
+    const form = event.target.closest(".planner-settings-form");
+    if (!form) return;
+    event.preventDefault();
+    if (savingSettings) return;
+
+    savingSettings = true;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalLabel = submitButton?.textContent;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Guardando...";
+    }
+    main.setAttribute("aria-busy", "true");
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        credentials: "same-origin",
+        headers: { "Accept": "text/html", "X-Requested-With": "XMLHttpRequest" }
+      });
+      if (!response.ok) throw new Error("No se pudo guardar la planificación.");
+      const html = await response.text();
+      const nextPage = new DOMParser().parseFromString(html, "text/html");
+      const nextWeek = nextPage.querySelector(".planner-week-panel");
+      const nextLower = nextPage.querySelector(".planner-lower-grid");
+      const currentWeek = main.querySelector(".planner-week-panel");
+      const currentLower = main.querySelector(".planner-lower-grid");
+
+      if (!nextWeek || !nextLower || !currentWeek || !currentLower) {
+        throw new Error("No se pudo actualizar la planificación. Recargá la página e intentá nuevamente.");
+      }
+
+      currentWeek.replaceWith(nextWeek);
+      currentLower.replaceWith(nextLower);
+      showPageToast(nextPage);
+      syncThreshold(main);
+    } catch (error) {
+      if (typeof window.showToast === "function") window.showToast(error.message || "Ocurrió un error al guardar.", "error");
+    } finally {
+      savingSettings = false;
+      main.removeAttribute("aria-busy");
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalLabel;
+      }
+    }
+  });
+
   document.addEventListener("change", (event) => {
     if (event.target.matches("#planner-threshold-mode")) syncThreshold(main);
   });
