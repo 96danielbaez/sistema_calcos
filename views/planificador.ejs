@@ -90,7 +90,8 @@
                 <p class="planner-purchase-ready">Ya alcanzaste el objetivo. Conviene revisar los materiales y agrupar el próximo envío.</p>
               <% } %>
             </div>
-            <% if (settings.ultimaCompra) { %><p class="planner-last-purchase">Última compra registrada: <strong><%= new Date(settings.ultimaCompra).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }) %></strong></p><% } %>\n            <div class="planner-next-purchase">
+            <% if (settings.ultimaCompra) { %><p class="planner-last-purchase">Última compra registrada: <strong><%= new Date(settings.ultimaCompra).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }) %></strong></p><% } %>
+            <div class="planner-next-purchase">
               <div><span>Próximo día programado</span><strong><%= fechaCompraSugeridaLabel %></strong><small><%= settings.diasEntregaProveedor %> día<%= settings.diasEntregaProveedor === 1 ? '' : 's' %> estimados de entrega del proveedor.</small></div>
               <% if (settings.costoEnvio > 0) { %><div><span>Envío estimado por pedido agrupado</span><strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(costoEnvioPorPedido) %></strong><small>Si agrupás aproximadamente <%= umbralActivo %> pedidos en una compra.</small></div><% } %>
             </div>
