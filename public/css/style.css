@@ -2310,3 +2310,19 @@ body{font-size:16px;zoom:1.06}
 .orders-mini-summary-grid .mini-summary-finished strong{color:#626b78}
 @media(max-width:900px){.orders-mini-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.orders-mini-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Ajustes generales, independientes del Planificador */
+.topbar-settings-link{color:#7046a7!important;font-weight:800!important}
+.topbar-settings-link.is-current{padding:8px 12px;border-radius:9px;background:#f3eefe}
+.ajustes-content{width:100%;max-width:1180px;margin:0 auto}
+.ajustes-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:17px}
+.ajustes-panel{min-width:0}
+.ajustes-panel .planner-work-form{margin-top:18px}
+.ajustes-panel .ajustes-settings-form{display:grid;gap:12px;margin-top:17px;max-width:680px}
+.ajustes-panel .ajustes-settings-form .field-group{gap:6px}
+.ajustes-panel .ajustes-settings-form .field-group>span{color:#596273;font-size:10px;font-weight:700}
+.ajustes-panel .ajustes-settings-form input,.ajustes-panel .ajustes-settings-form select{width:100%;min-height:39px;padding:9px 11px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;color:#252d3d;font:inherit;font-size:11px}
+.ajustes-panel .ajustes-settings-form .field-group.is-disabled input{background:#f7f7f9;color:#a2a7b1;cursor:not-allowed}
+.planner-lower-grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.ajustes-panel{padding:16px}}
