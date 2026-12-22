@@ -46,6 +46,7 @@
                   <span><%= day.nombre %></span>
                   <strong><%= day.fecha %></strong>
                   <% if (day.esHoy && isCurrentWeek) { %><small>HOY</small><% } %>
+                  <small class="planner-day-hours <%= day.esLaborable ? '' : 'is-off' %>"><%= day.esLaborable ? day.horarioLaboral : 'No laborable' %></small>
                 </header>
                 <div class="planner-day-events">
                   <% if (!day.eventos.length) { %>
@@ -117,6 +118,35 @@
             </form>
           </section>
         </div>
+
+        <section class="planner-work-panel">
+          <div class="planner-panel-heading">
+            <div><p class="eyebrow">HORARIO DEL NEGOCIO</p><h2>Jornada laboral</h2><p>Configurá qué días trabajás y en qué horario. Los feriados argentinos se identifican automáticamente en la agenda.</p></div>
+          </div>
+          <form method="POST" action="/planificador/configuracion" class="planner-work-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="diaCompra" value="<%= settings.diaCompra %>">
+            <input type="hidden" name="modoUmbral" value="<%= settings.modoUmbral %>">
+            <input type="hidden" name="umbralPedidos" value="<%= settings.umbralPedidos %>">
+            <input type="hidden" name="diasEntregaProveedor" value="<%= settings.diasEntregaProveedor %>">
+            <input type="hidden" name="costoEnvio" value="<%= settings.costoEnvio || 0 %>">
+            <div class="planner-work-days">
+              <% dias.forEach((dia, index) => { %>
+                <label class="planner-work-day">
+                  <input type="checkbox" name="diasLaborables" value="<%= index + 1 %>" <%= workingDays.includes(index + 1) ? 'checked' : '' %>>
+                  <span><%= dia.slice(0, 3) %></span>
+                </label>
+              <% }) %>
+            </div>
+            <div class="planner-work-hours">
+              <label class="field-group"><span>Hora de entrada</span><input type="time" name="horaInicio" value="<%= settings.horaInicio || '09:00' %>" required></label>
+              <span class="planner-hours-separator">a</span>
+              <label class="field-group"><span>Hora de salida</span><input type="time" name="horaFin" value="<%= settings.horaFin || '18:00' %>" required></label>
+            </div>
+            <button class="primary-button planner-save-button" type="submit">Guardar jornada laboral</button>
+          </form>
+          <p class="planner-holiday-note"><span class="planner-holiday-dot"></span> Feriados nacionales y días no laborables según el calendario oficial argentino. Los feriados especiales de la Provincia de Buenos Aires también se contemplan cuando corresponden.</p>
+        </section>
       </div>
     </div>
   </main>
