@@ -4,6 +4,7 @@ const preferenciasPlanificadorSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, required: true, unique: true },
   // Lunes = 1 ... Domingo = 7.
   diaCompra: { type: Number, min: 1, max: 7, default: 3 },
+  diasCompra: { type: [Number], default: [3] },
   modoUmbral: { type: String, enum: ["automatico", "manual"], default: "automatico" },
   umbralPedidos: { type: Number, min: 1, max: 100, default: 4 },
   diasEntregaProveedor: { type: Number, min: 0, max: 30, default: 2 },
