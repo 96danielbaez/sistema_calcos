@@ -3,6 +3,8 @@ const mongoose = require("mongoose");
 const Pedido = require("../models/Pedido");
 const Counter = require("../models/Counter");
 const Paquete = require("../models/Paquete");
+const Insumo = require("../models/Insumo");
+const PreferenciasColores = require("../models/PreferenciasColores");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -51,6 +53,26 @@ function etiquetaEntrega(pedido, hoy) {
   return `En ${dias} días`;
 }
 
+async function catalogosVinilos(req) {
+  const [vinilos, preferencias] = await Promise.all([
+    Insumo.find({ categoria: "VINILO" }).sort({ nombre: 1 }).lean(),
+    PreferenciasColores.findOne({ userId: req.session.user.id }).lean()
+  ]);
+  return { vinilos, colores: preferencias?.colores || [] };
+}
+
+function parsearVinilos(body) {
+  try {
+    const value = JSON.parse(String(body.vinilosJson || "[]"));
+    if (!Array.isArray(value) || value.length > 30) return null;
+    return value.map((item) => ({
+      insumoId: String(item?.insumoId || ""),
+      colorNombre: String(item?.colorNombre || "").trim(),
+      colorHex: String(item?.colorHex || "").toUpperCase()
+    }));
+  } catch { return null; }
+}
+
 function datosFormulario(body) {
   const montoAbonadoIngresado = body.montoAbonado === undefined || body.montoAbonado === "" ? 0 : Number(body.montoAbonado);
   const estado = body.estado;
@@ -67,6 +89,7 @@ function datosFormulario(body) {
     correo: String(body.correo || "").trim().toLowerCase(),
     informacionAdicional: String(body.informacionAdicional || "").trim(),
     paqueteNombre: String(body.paqueteNombre || "").trim(),
+    vinilos: parsearVinilos(body),
     medioPago: body.medioPago,
     estado,
     estadoPago,
@@ -77,6 +100,8 @@ function datosFormulario(body) {
 }
 
 function validar(datos) {
+  if (!Array.isArray(datos.vinilos)) return "La selección de vinilos no es válida.";
+  if (datos.vinilos.some((item) => !mongoose.isValidObjectId(item.insumoId) || !item.colorNombre || !/^#[0-9A-F]{6}$/.test(item.colorHex))) return "Elegí un vinilo y un color válido para cada fila.";
   if (!datos.fechaPedido || Number.isNaN(new Date(datos.fechaPedido).getTime())) return "Ingresá una fecha de pedido válida.";
   if (datos.entregaEstimada && Number.isNaN(new Date(datos.entregaEstimada).getTime())) return "Ingresá una fecha de entrega válida.";
   if (datos.entregaEstimada && new Date(datos.entregaEstimada) < new Date(datos.fechaPedido)) return "La entrega estimada no puede ser anterior a la fecha del pedido.";
@@ -112,7 +137,8 @@ function valoresVista(pedido = {}) {
     estadoPago: pedido.estadoPago || (pedido.estado === "Abonado" || (Number(pedido.precio || 0) > 0 && Number(pedido.montoAbonado || 0) >= Number(pedido.precio || 0)) ? "Abonado" : Number(pedido.montoAbonado || 0) > 0 ? "Seña" : "No abonado"),
     prioridad: pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Alta" : "Normal",
     precio: pedido.precio ?? "",
-    montoAbonado: (pedido.estadoPago === "Abonado" || pedido.estado === "Abonado") ? (pedido.precio ?? 0) : (pedido.montoAbonado ?? 0)
+    montoAbonado: (pedido.estadoPago === "Abonado" || pedido.estado === "Abonado") ? (pedido.precio ?? 0) : (pedido.montoAbonado ?? 0),
+    vinilos: Array.isArray(pedido.vinilos) ? pedido.vinilos.map((item) => ({ insumoId: String(item.insumoId || ""), insumoNombre: item.insumoNombre || "", colorNombre: item.colorNombre || "", colorHex: item.colorHex || "#000000" })) : []
   };
 }
 
@@ -142,6 +168,7 @@ router.get("/", async (req, res, next) => {
     const hoy = hoyArgentina();
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
     const paquetes = await Paquete.find().sort({ orden: 1, createdAt: 1, _id: 1 }).lean();
+    const catalogoVinilos = await catalogosVinilos(req);
     const prioridadPeso = { Alta: 0, Normal: 1 };
     pedidos.sort((a, b) =>
       Number(["Entregado", "Cancelado"].includes(a.estado)) - Number(["Entregado", "Cancelado"].includes(b.estado)) ||
@@ -177,29 +204,42 @@ router.get("/", async (req, res, next) => {
       saldoTotal: pedidos.reduce((total, pedido) => total + pedido.saldoPendiente, 0)
     };
 
-    res.render("pedidos", { pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes });
+    res.render("pedidos", { pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos });
   } catch (error) {
     next(error);
   }
 });
 
-router.get("/nuevo", (req, res) => {
+router.get("/nuevo", async (req, res, next) => {
+  try {
+  const catalogoVinilos = await catalogosVinilos(req);
   res.render("pedido-form", {
     titulo: "Nuevo pedido",
     pedidoId: null,
     accion: "/pedidos",
     pedido: valoresVista({ fechaPedido: new Date() }),
+    catalogoVinilos,
     error: null,
     estados: ESTADOS,
     estadosPago: ESTADOS_PAGO,
     mediosPago: MEDIOS_PAGO,
     prioridades: PRIORIDADES
   });
+  } catch (error) { next(error); }
 });
 
 router.post("/", async (req, res, next) => {
   try {
     const datos = datosFormulario(req.body);
+    const catalogoVinilos = await catalogosVinilos(req);
+    if (Array.isArray(datos.vinilos)) {
+      datos.vinilos = datos.vinilos.map((item) => {
+        const insumo = catalogoVinilos.vinilos.find((v) => String(v._id) === item.insumoId);
+        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex);
+        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, colorNombre: color.nombre, colorHex: color.hex } : null;
+      });
+      if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
+    }
     if (req.body.paqueteId) {
       if (!mongoose.isValidObjectId(req.body.paqueteId)) return res.status(400).send("El paquete o servicio seleccionado no es válido.");
       const paquete = await Paquete.findById(req.body.paqueteId).lean();
@@ -212,7 +252,7 @@ router.post("/", async (req, res, next) => {
     if (errorValidacion) {
       return res.status(400).render("pedido-form", {
         titulo: "Nuevo pedido", pedidoId: null, accion: "/pedidos", pedido: valoresVista(datos),
-        error: errorValidacion, estados: ESTADOS, estadosPago: ESTADOS_PAGO, mediosPago: MEDIOS_PAGO, prioridades: PRIORIDADES
+        error: errorValidacion, estados: ESTADOS, estadosPago: ESTADOS_PAGO, mediosPago: MEDIOS_PAGO, prioridades: PRIORIDADES, catalogoVinilos
       });
     }
 
@@ -237,12 +277,14 @@ router.get("/:id/editar", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
     const pedido = await Pedido.findById(req.params.id).lean();
+    const catalogoVinilos = await catalogosVinilos(req);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
     res.render("pedido-form", {
       titulo: `Editar pedido #${String(pedido.numero).padStart(5, "0")}`,
       pedidoId: String(pedido._id),
       accion: `/pedidos/${pedido._id}/editar`,
       pedido: valoresVista(pedido),
+      catalogoVinilos,
       error: null,
       estados: ESTADOS,
       estadosPago: ESTADOS_PAGO,
@@ -261,6 +303,15 @@ router.post("/:id/editar", async (req, res, next) => {
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
 
     const datos = datosFormulario(req.body);
+    const catalogoVinilos = await catalogosVinilos(req);
+    if (Array.isArray(datos.vinilos)) {
+      datos.vinilos = datos.vinilos.map((item) => {
+        const insumo = catalogoVinilos.vinilos.find((v) => String(v._id) === item.insumoId);
+        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex);
+        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, colorNombre: color.nombre, colorHex: color.hex } : null;
+      });
+      if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
+    }
     datos.fechaPedido = pedido.fechaPedido;
     datos.paqueteNombre = pedido.paqueteNombre || "";
     const errorValidacion = validar(datos);
@@ -270,6 +321,7 @@ router.post("/:id/editar", async (req, res, next) => {
         pedidoId: String(pedido._id),
         accion: `/pedidos/${pedido._id}/editar`,
         pedido: valoresVista(datos),
+        catalogoVinilos,
         error: errorValidacion,
         estados: ESTADOS,
         estadosPago: ESTADOS_PAGO,
