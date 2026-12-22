@@ -51,7 +51,7 @@
           actions.append(button);
         };
         makeAction("Duplicar", () => {
-          if (categories.length >= 30) return;
+          if (categories.length >= 30 || colors.length + groupColors.length > 100) return window.alert("No hay espacio suficiente para duplicar este grupo.");
           let copyName = groupName + " (copia)", suffix = 2;
           while (categories.some(item => item.toLocaleLowerCase("es") === copyName.toLocaleLowerCase("es"))) copyName = groupName + " (copia " + suffix++ + ")";
           if (copyName.length > 40) copyName = ("Copia " + groupName).slice(0, 40);
