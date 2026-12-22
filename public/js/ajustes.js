@@ -30,14 +30,14 @@
       const response = await fetch(form.action, {
         method: "POST",
         credentials: "same-origin",
-        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json" },
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
         body
       });
       const responseText = await response.text();
       let result = {};
       try { result = JSON.parse(responseText); }
       catch { throw new Error(response.status === 403 ? "La sesión de seguridad venció. Recargá la página e intentá nuevamente." : "El servidor no devolvió una respuesta válida (HTTP " + response.status + ")."); }
-      if (!response.ok || !result.ok) throw new Error(result.message || "No se pudieron guardar los cambios (HTTP " + response.status + ").");
+      if (!response.ok || result.ok !== true) throw new Error(result.message || "No se pudieron guardar los cambios (HTTP " + response.status + ").");
       savedVersion = version;
       setSaveStatus("Guardado automáticamente", "saved");
     } catch (error) {
@@ -45,7 +45,7 @@
       setSaveStatus(error.message || "Error al guardar. Se reintentará al modificar.", "error");
     } finally {
       saving = false;
-      if (savedVersion !== saveVersion && saveVersion !== version) {
+      if (savedVersion !== saveVersion) {
         clearTimeout(saveTimer);
         saveTimer = setTimeout(saveNow, 250);
       }
