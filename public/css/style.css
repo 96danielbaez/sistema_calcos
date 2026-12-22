@@ -4341,3 +4341,21 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list.is-compact .order-card-finance-details{
   gap:2px;
 }
+
+
+/* Vista compacta: cada tarjeta toma solo la altura de su contenido */
+.orders-card-list.is-compact{
+  align-items:start;
+  grid-auto-rows:max-content;
+}
+.orders-card-list.is-compact .order-card-wrapper{
+  align-self:start;
+  height:fit-content;
+  min-height:0;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  flex:0 0 auto;
+  height:auto;
+  min-height:0;
+  justify-content:flex-start;
+}
