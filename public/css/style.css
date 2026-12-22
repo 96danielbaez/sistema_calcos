@@ -3475,3 +3475,7 @@ body{font-size:16px;zoom:1.06}
 
 .finance-stat-profitability .profitability-meter{height:7px;width:100%;margin:3px 0 1px;overflow:hidden;background:#eee9f5;border-radius:99px}
 .finance-stat-profitability .profitability-meter-fill{height:100%;background:linear-gradient(90deg,#9b78d0,#7046a7);border-radius:inherit;transition:width .25s ease}
+
+.finance-stat-profitability .profitability-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.finance-stat-profitability .profitability-period{width:auto;min-width:82px;padding:4px 24px 4px 8px;border:1px solid #e5deef;border-radius:7px;background:#faf9fc;color:#655578;font:inherit;font-size:11px;cursor:pointer}
+.finance-stat-profitability .profitability-period:focus{outline:2px solid #cbb6e8;outline-offset:1px}
