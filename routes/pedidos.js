@@ -138,7 +138,7 @@ function valoresVista(pedido = {}) {
     prioridad: pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Alta" : "Normal",
     precio: pedido.precio ?? "",
     montoAbonado: (pedido.estadoPago === "Abonado" || pedido.estado === "Abonado") ? (pedido.precio ?? 0) : (pedido.montoAbonado ?? 0),
-    vinilos: Array.isArray(pedido.vinilos) ? pedido.vinilos.map((item) => ({ insumoId: String(item.insumoId || ""), insumoNombre: item.insumoNombre || "", colorNombre: item.colorNombre || "", colorHex: item.colorHex || "#000000" })) : []
+    vinilos: Array.isArray(pedido.vinilos) ? pedido.vinilos.filter(Boolean).map((item) => ({ insumoId: String(item.insumoId || ""), insumoNombre: item.insumoNombre || "", colorNombre: item.colorNombre || "", colorHex: item.colorHex || "#000000" })) : []
   };
 }
 
