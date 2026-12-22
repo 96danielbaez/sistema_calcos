@@ -133,7 +133,7 @@
               <div class="order-card-side-modules">
                 <% if (Array.isArray(pedido.vinilos) && pedido.vinilos.length) { %>
                   <div class="order-card-materials-module">
-                    <div class="order-card-materials" aria-label="Colores del pedido"><% pedido.vinilos.forEach((item) => { %><span class="order-card-material"><i style="--vinyl-color:<%= item.colorHex || '#000000' %>"></i><%= item.colorNombre %></span><% }) %></div>
+                    <div class="order-card-materials" aria-label="Colores del pedido"><% pedido.vinilos.forEach((item) => { %><span class="order-card-material" title="<%= item.colorNombre %>"><i style="--vinyl-color:<%= item.colorHex || '#000000' %>"></i><span class="order-card-material-name"><%= item.colorNombre %></span></span><% }) %></div>
                   </div>
                 <% } %>
                 <div class="order-card-finance-details">
