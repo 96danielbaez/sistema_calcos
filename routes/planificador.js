@@ -58,20 +58,54 @@ function validarConfiguracion(body) {
   const umbralPedidos = body.umbralPedidos === undefined || body.umbralPedidos === "" ? 4 : Number(body.umbralPedidos);
   const diasEntregaProveedor = Number(body.diasEntregaProveedor);
   const costoEnvio = body.costoEnvio === "" || body.costoEnvio === undefined ? 0 : Number(body.costoEnvio);
-  const rawDias = body.diasLaborables === undefined ? [] : (Array.isArray(body.diasLaborables) ? body.diasLaborables : [body.diasLaborables]);
-  const diasLaborables = [...new Set(rawDias.map(Number))].sort((a, b) => a - b);
-  const horaInicio = String(body.horaInicio || "");
-  const horaFin = String(body.horaFin || "");
+  let horarios = [];
+
+  try {
+    if (body.horariosJson) {
+      horarios = JSON.parse(body.horariosJson);
+    } else {
+      const rawDias = body.diasLaborables === undefined ? [] : (Array.isArray(body.diasLaborables) ? body.diasLaborables : [body.diasLaborables]);
+      horarios = [{ dias: rawDias.map(Number), horaInicio: String(body.horaInicio || ""), horaFin: String(body.horaFin || "") }];
+    }
+  } catch {
+    return { error: "No se pudieron leer los horarios. Revisá la configuración e intentá nuevamente." };
+  }
 
   if (!Number.isInteger(diaCompra) || diaCompra < 1 || diaCompra > 7) return { error: "Elegí un día de compra válido." };
   if (!["automatico", "manual"].includes(modoUmbral)) return { error: "El modo de cálculo no es válido." };
   if (!Number.isInteger(umbralPedidos) || umbralPedidos < 1 || umbralPedidos > 100) return { error: "El objetivo debe estar entre 1 y 100 pedidos." };
   if (!Number.isInteger(diasEntregaProveedor) || diasEntregaProveedor < 0 || diasEntregaProveedor > 30) return { error: "El plazo del proveedor debe estar entre 0 y 30 días." };
   if (!Number.isFinite(costoEnvio) || costoEnvio < 0 || costoEnvio > 100000000) return { error: "Ingresá un costo de envío válido." };
-  if (!diasLaborables.length || diasLaborables.some(day => !Number.isInteger(day) || day < 1 || day > 7)) return { error: "Seleccioná al menos un día laborable válido." };
-  if (!/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(horaInicio) || !/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(horaFin) || horaInicio >= horaFin) return { error: "El horario de trabajo debe tener una hora de inicio anterior a la de cierre." };
+  if (!Array.isArray(horarios) || !horarios.length || horarios.length > 20) return { error: "Agregá al menos un rango de horario (máximo 20)." };
 
-  return { diaCompra, modoUmbral, umbralPedidos, diasEntregaProveedor, costoEnvio, diasLaborables, horaInicio, horaFin };
+  horarios = horarios.map((item) => {
+    const rawDays = Array.isArray(item.dias) ? item.dias : String(item.dias || "").split(",");
+    return {
+      dias: [...new Set(rawDays.map(Number))].sort((a, b) => a - b),
+      horaInicio: String(item.horaInicio || ""),
+      horaFin: String(item.horaFin || "")
+    };
+  });
+
+  for (const horario of horarios) {
+    if (!horario.dias.length || horario.dias.some(day => !Number.isInteger(day) || day < 1 || day > 7)) {
+      return { error: "Cada rango debe tener al menos un día seleccionado." };
+    }
+    if (!/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(horario.horaInicio) ||
+        !/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(horario.horaFin) ||
+        horario.horaInicio >= horario.horaFin) {
+      return { error: "Cada rango debe tener una hora de inicio anterior a la hora de cierre." };
+    }
+  }
+
+  const diasLaborables = [...new Set(horarios.flatMap(horario => horario.dias))].sort((a, b) => a - b);
+  const horasOrdenadas = [...horarios].sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
+  return {
+    diaCompra, modoUmbral, umbralPedidos, diasEntregaProveedor, costoEnvio,
+    horarios, diasLaborables,
+    horaInicio: horasOrdenadas[0].horaInicio,
+    horaFin: horasOrdenadas.reduce((latest, item) => item.horaFin > latest ? item.horaFin : latest, horasOrdenadas[0].horaFin)
+  };
 }
 
 router.get("/", async (req, res, next) => {
@@ -87,7 +121,7 @@ router.get("/", async (req, res, next) => {
     const weekEnd = addDays(selectedStart, 7);
     const settings = await PreferenciasPlanificador.findOneAndUpdate(
       { userId },
-      { $setOnInsert: { diaCompra: 3, modoUmbral: "automatico", umbralPedidos: 4, diasEntregaProveedor: 2, costoEnvio: 0, diasLaborables: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" } },
+      { $setOnInsert: { diaCompra: 3, modoUmbral: "automatico", umbralPedidos: 4, diasEntregaProveedor: 2, costoEnvio: 0, horarios: [{ dias: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" }], diasLaborables: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" } },
       { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     ).lean();
 
@@ -111,14 +145,18 @@ router.get("/", async (req, res, next) => {
         eventos: []
       };
     });
-    const workingDays = Array.isArray(settings.diasLaborables) ? settings.diasLaborables : [1, 2, 3, 4, 5];
+    const horariosLaborales = Array.isArray(settings.horarios) && settings.horarios.length
+      ? settings.horarios.map(item => ({ dias: Array.isArray(item.dias) ? item.dias : [], horaInicio: item.horaInicio || "09:00", horaFin: item.horaFin || "18:00" }))
+      : [{ dias: Array.isArray(settings.diasLaborables) ? settings.diasLaborables : [1, 2, 3, 4, 5], horaInicio: settings.horaInicio || "09:00", horaFin: settings.horaFin || "18:00" }];
+    const workingDays = [...new Set(horariosLaborales.flatMap(item => item.dias))].sort((a, b) => a - b);
     const holidays = feriadosArgentina(Number(selectedStart.slice(0, 4)), "Buenos Aires");
     const holidayMap = new Map(holidays.map(item => [item.fecha, item]));
     for (const day of days) {
-      day.esLaborable = workingDays.includes(dayNumber(day.key));
+      const daySchedules = horariosLaborales.filter(item => item.dias.includes(dayNumber(day.key))).sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
+      day.esLaborable = daySchedules.length > 0;
       const holiday = holidayMap.get(day.key);
       if (holiday && holiday.tipo === "feriado") day.esLaborable = false;
-      day.horarioLaboral = day.esLaborable ? `${settings.horaInicio || "09:00"} a ${settings.horaFin || "18:00"}` : "";
+      day.horarioLaboral = day.esLaborable ? daySchedules.map(item => `${item.horaInicio} a ${item.horaFin}`).join(" · ") : "";
       if (holiday) {
         day.feriado = holiday;
         day.eventos.push({
@@ -206,6 +244,7 @@ router.get("/", async (req, res, next) => {
       settings,
       dias: DIAS.slice(1),
       workingDays,
+      horariosLaborales,
       pedidosUltimos30,
       promedioSemanal,
       recomendacionAutomatica,
