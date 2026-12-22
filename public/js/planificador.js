@@ -131,6 +131,11 @@
       if (action === "add" || action === "duplicate") {
         const source = action === "duplicate" ? row : scheduleList.querySelector("[data-schedule-row]");
         const clone = source.cloneNode(true);
+        clone.querySelectorAll(".custom-time-picker").forEach(wrapper => {
+          const nativeInput = wrapper.querySelector('input[type="time"]');
+          if (nativeInput) wrapper.parentNode.insertBefore(nativeInput, wrapper);
+          wrapper.remove();
+        });
         if (action === "duplicate") {
           const originalDays = [...source.querySelectorAll("[data-schedule-day]")];
           clone.querySelectorAll("[data-schedule-day]").forEach((input, index) => {
