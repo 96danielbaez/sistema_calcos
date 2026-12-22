@@ -2285,21 +2285,7 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
 .planner-day.is-non-working.is-weekend .planner-day-heading>span{color:#365779}
 
 
-/* Ajuste global de escala: tipografía y controles ligeramente más cómodos */
+/* Escala global real: amplía de forma uniforme todos los módulos y componentes.
+   El zoom evita que los tamaños en px definidos por cada sección anulen el ajuste. */
 html{font-size:17px}
-body{font-size:16px}
-:where(.page-heading h1,.order-form-main .app-content>h1,.dashboard-main .app-content>h1){font-size:36px}
-:where(.section-title){font-size:20px}
-:where(.field-group label,.field-group input,.field-group textarea,.field-group select,
-.login-form label,.login-form input,.logout-button,.user-label,
-.orders-table td,.orders-table th,.orders-table td strong,.table-subtext,
-.table-action,.order-status,.secondary-button,.back-link,
-.orders-panel-heading p,.orders-panel-heading h2,
-.empty-state h3,.empty-state p,
-.planner-settings-form .field-group>span,.planner-settings-form .field-group input,
-.planner-settings-form .field-group select,.planner-settings-form .field-group .field-help,
-.planner-day-heading,.planner-event,.planner-work-day span,
-.planner-schedule-label,.planner-schedule-hours input,
-.planner-schedule-hours .field-group>span,
-.planner-schedule-actions button){font-size:calc(1em + 1px)}
-:where(.primary-button,.secondary-button,.new-order-button,.planner-save-button){min-height:44px}
+body{font-size:16px;zoom:1.06}
