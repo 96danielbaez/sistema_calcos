@@ -59,7 +59,7 @@
           categories.push(copyName);
           colors.push(...groupColors.map(({ color }) => ({ ...color, categoria: copyName })));
           categories.sort((a, b) => a.localeCompare(b, "es"));
-          renderCategories(); render();
+          render();
         });
         makeAction("Editar nombre", () => {
           const nextName = clean(window.prompt("Nuevo nombre para el grupo:", groupName) || "");
@@ -69,13 +69,13 @@
           categories = categories.map(item => item === groupName ? nextName : item);
           colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = nextName; });
           categories.sort((a, b) => a.localeCompare(b, "es"));
-          renderCategories(); render();
+          render();
         });
         makeAction("Eliminar", () => {
           if (!window.confirm('¿Eliminar el grupo "' + groupName + '"? Sus colores pasarán a "Sin grupo".')) return;
           categories = categories.filter(item => item !== groupName);
           colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = ""; });
-          renderCategories(); render();
+          render();
         }, "planner-schedule-delete");
         heading.append(actions);
       }
