@@ -3262,7 +3262,8 @@ body{font-size:16px;zoom:1.06}
 .ajustes-color-group-actions .secondary-button{padding:5px 8px;font-size:10px}
 .ajustes-color-group-heading{flex-wrap:wrap}
 .ajustes-color-group-heading .is-unnamed-group{min-width:12px;min-height:16px}
-.ajustes-create-group-button{justify-self:start;margin-top:2px}
+.ajustes-create-group-button{justify-self:stretch;width:100%;min-height:48px;margin-top:2px;display:flex;align-items:center;justify-content:center;border:1px dashed #d9cce8;border-radius:11px;background:#faf8fd;color:#76539b;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.ajustes-create-group-button:hover{border-color:#b99cdd;background:#f3edfa;color:#633c91}
 
 
 /* Acciones del catálogo de colores alineadas con los campos */
