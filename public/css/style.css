@@ -29,7 +29,8 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .login-aside h2{font-size:43px;line-height:1.12;margin:0 0 16px;position:relative}
 .login-aside>p:not(.eyebrow){color:#f3cbd0;line-height:1.7;max-width:330px;position:relative}
 .aside-caption{font-size:10px;letter-spacing:2px;color:#e8aeb5;margin-top:50px;position:relative}
-.dashboard-page{background-color:#f5f6fa;background-image:radial-gradient(circle,rgba(109,60,199,.055) 1px,transparent 1.2px);background-size:24px 24px;background-position:12px 12px}
+.dashboard-page{position:relative;isolation:isolate;background:#f5f6fa}
+.dashboard-page::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(109,60,199,.14) 1.15px,transparent 1.35px);background-size:22px 22px;background-position:11px 11px}
 .topbar{height:76px;padding:0 max(5vw,24px);background:#fff;border-bottom:1px solid #e9ebf0;display:flex;align-items:center;justify-content:space-between}
 .dashboard-brand,.topbar-right{display:flex;align-items:center;gap:12px}
 .dashboard-brand{text-decoration:none;color:#182033;font-weight:700}
