@@ -82,6 +82,7 @@
               data-order-status-value="<%= pedido.estado %>"
               data-order-instagram-value="<%= pedido.instagram || '' %>"
               data-order-email-value="<%= pedido.correo || '' %>"
+              data-order-other-contact="<%= pedido.otroContacto || '' %>"
               data-order-notes="<%= pedido.informacionAdicional || '' %>"
               data-order-amount-total="<%= pedido.precio %>"
               data-order-amount="<%= pedido.montoAbonado %>"
@@ -119,6 +120,7 @@
                       <% if (pedido.whatsapp || pedido.contacto) { %><span><strong>WhatsApp</strong> <%= pedido.whatsapp || pedido.contacto %></span><% } %>
                       <% if (pedido.instagram) { %><span><strong>Instagram</strong> <%= pedido.instagram %></span><% } %>
                       <% if (pedido.correo) { %><span><strong>Correo</strong> <%= pedido.correo %></span><% } %>
+                      <% if (pedido.otroContacto) { %><span><strong>Otro</strong> <%= pedido.otroContacto %></span><% } %>
                     </div>
                   </div>
                 </div>
@@ -260,6 +262,7 @@
             <label class="new-order-field"><span>WhatsApp</span><input name="whatsapp" id="edit-order-whatsapp" maxlength="40"></label>
             <label class="new-order-field"><span>Instagram</span><input name="instagram" id="edit-order-instagram" maxlength="60"></label>
             <label class="new-order-field"><span>Correo electrónico</span><input name="correo" id="edit-order-email" type="email" maxlength="254"></label>
+            <label class="new-order-field"><span>Otro contacto</span><input name="otroContacto" id="edit-order-other-contact" maxlength="254"></label>
             <label class="new-order-field new-order-field-wide"><span>Detalle del trabajo <b>*</b></span><textarea name="descripcion" id="edit-order-description" rows="3" maxlength="3000" required></textarea></label>
 
                         <label class="new-order-field new-order-field-wide"><span>Información adicional</span><textarea name="informacionAdicional" id="edit-order-notes" rows="2" maxlength="2000"></textarea></label>
