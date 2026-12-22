@@ -49,9 +49,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const priority = form.matches(".order-priority-toggle-form");
       window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Pedido guardado correctamente.", "success");
     } catch (error) {
-      if (error instanceof TypeError && form.isConnected) {
-        window.showToast?.("No se pudo completar la actualización en segundo plano. Se enviará el formulario de manera normal.", "warning");
+      if (error instanceof TypeError && form.isConnected && !form.matches("#new-order-quick-form")) {
+        window.showToast?.("No se pudo confirmar la respuesta en segundo plano. Se completará la operación de manera normal.", "warning");
         HTMLFormElement.prototype.submit.call(form);
+        return;
+      }
+      if (error instanceof TypeError && form.matches("#new-order-quick-form")) {
+        window.showToast?.("No se pudo confirmar el guardado. Actualizá el listado antes de volver a cargar el pedido para evitar duplicados.", "warning");
         return;
       }
       window.showToast?.(error.message || "Ocurrió un error.", "error");
