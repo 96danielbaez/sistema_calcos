@@ -3,9 +3,6 @@
   if (!form) return;
   const nameInput = document.getElementById("vinyl-color-name");
   const hexInput = document.getElementById("vinyl-color-hex");
-  const categorySelect = document.getElementById("vinyl-color-category");
-  const categoryInput = document.getElementById("vinyl-category-name");
-  const categoryAdd = document.getElementById("vinyl-category-add");
   const addButton = document.getElementById("vinyl-color-add");
   const list = document.getElementById("vinyl-colors-list");
   const hidden = document.getElementById("vinyl-colors-json");
@@ -15,13 +12,11 @@
   let colors = Array.isArray(data) ? data : (data.colores || []);
   let categories = Array.isArray(data.categorias) ? data.categorias : [];
   const clean = value => value.trim().replace(/\s+/g, " ");
+  const isUnnamed = value => value.startsWith("__grupo_vacio_");
+  const displayGroup = value => isUnnamed(value) ? "" : value;
+  const createUnnamedGroup = () => "__grupo_vacio_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  let draggedColorIndex = null;
   const sync = () => { hidden.value = JSON.stringify({ colores: colors, categorias }); empty.hidden = colors.length > 0; };
-  const renderCategories = () => {
-    const selected = categorySelect.value;
-    categorySelect.replaceChildren(new Option("Sin categoría", ""));
-    categories.forEach(category => categorySelect.add(new Option(category, category)));
-    if (categories.includes(selected)) categorySelect.value = selected;
-  };
   const render = () => {
     list.replaceChildren();
     const groups = [...categories, ""];
@@ -35,10 +30,14 @@
       const heading = document.createElement("div");
       heading.className = "ajustes-color-group-heading";
       const title = document.createElement("strong");
-      title.textContent = groupName || "Sin grupo";
+      title.textContent = groupName ? displayGroup(groupName) : "Sin grupo";
+      if (groupName && isUnnamed(groupName)) title.classList.add("is-unnamed-group");
       const count = document.createElement("small");
       count.textContent = groupColors.length + (groupColors.length === 1 ? " color" : " colores");
       heading.append(title, count);
+      section.addEventListener("dragover", event => { event.preventDefault(); section.classList.add("is-drop-target"); });
+      section.addEventListener("dragleave", event => { if (!section.contains(event.relatedTarget)) section.classList.remove("is-drop-target"); });
+      section.addEventListener("drop", event => { event.preventDefault(); section.classList.remove("is-drop-target"); if (draggedColorIndex === null || !colors[draggedColorIndex]) return; colors[draggedColorIndex].categoria = groupName; draggedColorIndex = null; render(); });
       if (groupName) {
         const actions = document.createElement("div");
         actions.className = "ajustes-color-group-actions";
@@ -50,9 +49,10 @@
           button.addEventListener("click", action);
           actions.append(button);
         };
+        makeAction("Cambiar nombre", () => { const nextName = clean(window.prompt("Nombre del grupo:", displayGroup(groupName)) || ""); if (!nextName) return; if (nextName.length > 40) return window.alert("El nombre no puede superar los 40 caracteres."); if (categories.some(item => item !== groupName && !isUnnamed(item) && item.toLocaleLowerCase("es") === nextName.toLocaleLowerCase("es"))) return window.alert("Ya existe un grupo con ese nombre."); categories = categories.map(item => item === groupName ? nextName : item); colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = nextName; }); render(); });
         makeAction("Duplicar", () => {
           if (categories.length >= 30 || colors.length + groupColors.length > 100) return window.alert("No hay espacio suficiente para duplicar este grupo.");
-          let copyName = groupName + " (copia)", suffix = 2;
+          let copyName = (displayGroup(groupName) || "Grupo") + " (copia)", suffix = 2;
           while (categories.some(item => item.toLocaleLowerCase("es") === copyName.toLocaleLowerCase("es"))) copyName = groupName + " (copia " + suffix++ + ")";
           if (copyName.length > 40) copyName = ("Copia " + groupName).slice(0, 40);
           if (categories.some(item => item.toLocaleLowerCase("es") === copyName.toLocaleLowerCase("es"))) return;
@@ -84,6 +84,9 @@
       groupColors.forEach(({ color, index }) => {
         const item = document.createElement("div");
         item.className = "ajustes-color-item";
+        item.draggable = true;
+        item.addEventListener("dragstart", event => { draggedColorIndex = index; item.classList.add("is-dragging"); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", String(index)); });
+        item.addEventListener("dragend", () => { draggedColorIndex = null; item.classList.remove("is-dragging"); list.querySelectorAll(".is-drop-target").forEach(target => target.classList.remove("is-drop-target")); });
         const swatch = document.createElement("span");
         swatch.className = "ajustes-color-swatch";
         swatch.style.setProperty("--swatch-color", color.hex);
@@ -106,20 +109,9 @@
     });
     sync();
   };
-  categoryAdd.addEventListener("click", () => {
-    const name = clean(categoryInput.value);
-    if (!name || categories.length >= 30 || categories.some(item => item.toLocaleLowerCase("es") === name.toLocaleLowerCase("es"))) return categoryInput.focus();
-    categories.push(name);
-    categories.sort((a, b) => a.localeCompare(b, "es"));
-    categoryInput.value = "";
-    renderCategories();
-    categorySelect.value = name;
-    sync();
-    categoryInput.focus();
-  });
-  categoryInput.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); categoryAdd.click(); } });
+  document.getElementById("vinyl-group-create").addEventListener("click", () => { if (categories.length >= 30) return window.alert("Alcanzaste el máximo de 30 grupos."); categories.push(createUnnamedGroup()); render(); });
   addButton.addEventListener("click", () => {
-    const nombre = clean(nameInput.value), categoria = categorySelect.value, hex = hexInput.value.toUpperCase();
+    const nombre = clean(nameInput.value), categoria = "", hex = hexInput.value.toUpperCase();
     if (!nombre) return nameInput.focus();
     if (colors.length >= 100 || colors.some(color => color.nombre.toLocaleLowerCase("es") === nombre.toLocaleLowerCase("es") && (color.categoria || "") === categoria)) return nameInput.focus();
     colors.push({ nombre, categoria, hex });
@@ -129,6 +121,5 @@
   });
   nameInput.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); addButton.click(); } });
   form.addEventListener("submit", sync);
-  renderCategories();
   render();
 })();
