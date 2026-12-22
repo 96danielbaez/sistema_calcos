@@ -318,24 +318,57 @@ router.get("/", async (req, res, next) => {
       diasLaborables: diasLaborablesEntrega,
       feriados: [...new Set(feriadosCalendario.filter(item => item.tipo === "feriado").map(item => item.fecha))]
     };
-    const insumosFinanzas = await Insumo.find().lean();
+    const insumosFinanzas = await Insumo.find().sort({ nombre: 1 }).lean();
     const insumosFinanzasPorId = new Map(insumosFinanzas.map(item => [String(item._id), item]));
     const pedidosFinanzas = pedidos.filter(pedido => pedido.estado !== "Cancelado");
-    let costoMaterialesFinanzas = 0;
-    for (const pedido of pedidosFinanzas) {
+    const materialesFinanzasMap = new Map();
+    const pedidosDetalleFinanzas = pedidosFinanzas.map(pedido => {
       const usados = new Set();
+      let costoMateriales = 0;
       for (const vinilo of (pedido.vinilos || [])) {
         const insumoId = String(vinilo.insumoId || "");
         const color = String(vinilo.colorCategoria || "") + "|||" + String(vinilo.colorNombre || "");
         const clave = insumoId + "::" + color;
         if (!insumoId || !vinilo.colorNombre || usados.has(clave)) continue;
         usados.add(clave);
-        costoMaterialesFinanzas += Number(insumosFinanzasPorId.get(insumoId)?.precio || 0);
+        const insumo = insumosFinanzasPorId.get(insumoId);
+        const material = materialesFinanzasMap.get(clave) || {
+          clave, insumoId, insumo: insumo?.nombre || vinilo.insumoNombre || "Insumo eliminado",
+          color: vinilo.colorNombre, categoriaColor: vinilo.colorCategoria || "",
+          metros: 0, precioMetro: Number(insumo?.precio || 0), costo: 0,
+          sinPrecio: !insumo || Number(insumo?.precio || 0) <= 0
+        };
+        material.metros += 1;
+        material.costo = material.metros * material.precioMetro;
+        material.sinPrecio = !insumo || !Number.isFinite(material.precioMetro) || material.precioMetro <= 0;
+        materialesFinanzasMap.set(clave, material);
+        costoMateriales += Number(insumo?.precio || 0);
       }
-    }
+      return {
+        ...pedido, costoMateriales,
+        ganancia: Number(pedido.precio || 0) - costoMateriales,
+        paqueteNombre: pedido.paqueteNombre || "Sin paquete"
+      };
+    });
+    const materialesFinanzas = [...materialesFinanzasMap.values()].sort((a,b) =>
+      a.insumo.localeCompare(b.insumo, "es") || a.color.localeCompare(b.color, "es")
+    );
+    const costoMaterialesFinanzas = materialesFinanzas.reduce((sum, item) => sum + item.costo, 0);
     const facturacionFinanzas = pedidosFinanzas.reduce((total, pedido) => total + Number(pedido.precio || 0), 0);
     const cobradoFinanzas = pedidosFinanzas.reduce((total, pedido) => total + Math.min(Number(pedido.precio || 0), Number(pedido.montoAbonado || 0)), 0);
     const gananciaFinanzas = facturacionFinanzas - costoMaterialesFinanzas;
+    const porPaqueteFinanzasMap = new Map();
+    for (const pedido of pedidosDetalleFinanzas) {
+      const key = pedido.paqueteNombre;
+      const row = porPaqueteFinanzasMap.get(key) || { nombre: key, cantidad: 0, facturacion: 0, costo: 0, ganancia: 0 };
+      row.cantidad += 1;
+      row.facturacion += Number(pedido.precio || 0);
+      row.costo += pedido.costoMateriales;
+      row.ganancia += pedido.ganancia;
+      porPaqueteFinanzasMap.set(key, row);
+    }
+    const paquetesResumenFinanzas = [...porPaqueteFinanzasMap.values()].sort((a,b) => b.facturacion - a.facturacion);
+    const faltantesFinanzas = materialesFinanzas.filter(item => item.sinPrecio || item.precioMetro <= 0);
     const resumenFinanzas = {
       pedidos: pedidosFinanzas.length, costoTotal: costoMaterialesFinanzas,
       facturacion: facturacionFinanzas, cobrado: cobradoFinanzas,
@@ -354,7 +387,7 @@ router.get("/", async (req, res, next) => {
     };
 
     res.render("pedidos", {
-      pedidos, resumen, resumenHoy, resumenFinanzas, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
+      pedidos, resumen, resumenHoy, resumenFinanzas, pedidosDetalleFinanzas, materialesFinanzas, paquetesResumenFinanzas, faltantesFinanzas, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
       configuracionFechaEntrega, calendarioConfig
     });
   } catch (error) {
