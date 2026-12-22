@@ -2634,3 +2634,5 @@ body{font-size:16px;zoom:1.06}
 .pedido-vinilo-remove:hover{background:#fce4e9}
 .pedido-vinilo-add{justify-self:start;padding:8px 12px;font-size:12px}
 @media(max-width:600px){.pedido-vinilo-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 26px 26px;gap:6px;padding:8px}.pedido-vinilo-preview{width:22px;height:22px}}
+
+.order-card-materials{margin-top:6px;color:#777187;font-size:11px;line-height:1.4}.order-card-materials span{color:#6652a3;font-weight:650}
