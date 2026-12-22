@@ -15,6 +15,50 @@
   const isUnnamed = value => value.startsWith("__grupo_vacio_");
   const displayGroup = value => isUnnamed(value) ? "Sin nombre" : value;
   const createUnnamedGroup = () => "__grupo_vacio_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const groupModal = document.getElementById("ajustes-group-modal");
+  const groupModalTitle = document.getElementById("ajustes-group-modal-title");
+  const groupModalDescription = document.getElementById("ajustes-group-modal-description");
+  const groupModalField = document.getElementById("ajustes-group-modal-field");
+  const groupModalInput = document.getElementById("ajustes-group-modal-input");
+  const groupModalSubmit = document.getElementById("ajustes-group-modal-submit");
+  const groupModalIcon = document.getElementById("ajustes-group-modal-icon");
+  let groupModalAction = null;
+  const closeGroupModal = () => {
+    groupModal.hidden = true;
+    document.body.classList.remove("delete-confirm-open");
+    groupModalAction = null;
+  };
+  const openGroupModal = ({ title, description, inputValue = "", showInput = false, confirmLabel = "Guardar", danger = false, icon = "✎", onConfirm }) => {
+    groupModalTitle.textContent = title;
+    groupModalDescription.textContent = description;
+    groupModalField.hidden = !showInput;
+    groupModalInput.value = inputValue;
+    groupModalSubmit.textContent = confirmLabel;
+    groupModalSubmit.classList.toggle("delete-confirm-submit", danger);
+    groupModalSubmit.classList.toggle("ajustes-group-modal-save", !danger);
+    groupModalIcon.textContent = icon;
+    groupModalIcon.classList.toggle("is-danger", danger);
+    groupModalAction = onConfirm;
+    groupModal.hidden = false;
+    document.body.classList.add("delete-confirm-open");
+    if (showInput) { groupModalInput.focus(); groupModalInput.select(); }
+    else groupModalSubmit.focus();
+  };
+  groupModal.querySelectorAll("[data-group-modal-close]").forEach(button => button.addEventListener("click", closeGroupModal));
+  groupModalSubmit.addEventListener("click", () => {
+    if (!groupModalAction) return;
+    if (groupModalField.hidden) { const action = groupModalAction; closeGroupModal(); action(); return; }
+    const value = clean(groupModalInput.value);
+    if (!value) { groupModalInput.focus(); return; }
+    const action = groupModalAction;
+    closeGroupModal();
+    action(value);
+  });
+  groupModalInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); groupModalSubmit.click(); }
+    if (event.key === "Escape") closeGroupModal();
+  });
+  groupModal.addEventListener("keydown", event => { if (event.key === "Escape") closeGroupModal(); });
   let draggedColorIndex = null;
   const sync = () => { hidden.value = JSON.stringify({ colores: colors, categorias }); empty.hidden = colors.length > 0; };
   const render = () => {
@@ -49,7 +93,21 @@
           button.addEventListener("click", action);
           actions.append(button);
         };
-        makeAction("Cambiar nombre", () => { const nextName = clean(window.prompt("Nombre del grupo:", displayGroup(groupName)) || ""); if (!nextName) return; if (nextName.length > 40) return window.alert("El nombre no puede superar los 40 caracteres."); if (categories.some(item => item !== groupName && !isUnnamed(item) && item.toLocaleLowerCase("es") === nextName.toLocaleLowerCase("es"))) return window.alert("Ya existe un grupo con ese nombre."); categories = categories.map(item => item === groupName ? nextName : item); colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = nextName; }); render(); });
+        const renameGroup = () => openGroupModal({
+          title: isUnnamed(groupName) ? "Nombrar grupo" : "Cambiar nombre",
+          description: "Elegí el nombre que tendrá este grupo. Los colores asignados se conservarán.",
+          inputValue: displayGroup(groupName),
+          showInput: true,
+          confirmLabel: "Guardar nombre",
+          onConfirm: nextName => {
+            if (nextName.length > 40) return window.alert("El nombre no puede superar los 40 caracteres.");
+            if (categories.some(item => item !== groupName && !isUnnamed(item) && item.toLocaleLowerCase("es") === nextName.toLocaleLowerCase("es"))) return window.alert("Ya existe un grupo con ese nombre.");
+            categories = categories.map(item => item === groupName ? nextName : item);
+            colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = nextName; });
+            render();
+          }
+        });
+        makeAction("Cambiar nombre", renameGroup);
         makeAction("Duplicar", () => {
           if (categories.length >= 30 || colors.length + groupColors.length > 100) return window.alert("No hay espacio suficiente para duplicar este grupo.");
           let copyName = (displayGroup(groupName) || "Grupo") + " (copia)", suffix = 2;
@@ -61,22 +119,20 @@
           categories.sort((a, b) => a.localeCompare(b, "es"));
           render();
         });
-        makeAction("Editar nombre", () => {
-          const nextName = clean(window.prompt("Nuevo nombre para el grupo:", groupName) || "");
-          if (!nextName || nextName === groupName) return;
-          if (categories.some(item => item.toLocaleLowerCase("es") === nextName.toLocaleLowerCase("es"))) return window.alert("Ya existe un grupo con ese nombre.");
-          if (nextName.length > 40) return window.alert("El nombre no puede superar los 40 caracteres.");
-          categories = categories.map(item => item === groupName ? nextName : item);
-          colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = nextName; });
-          categories.sort((a, b) => a.localeCompare(b, "es"));
-          render();
-        });
-        makeAction("Eliminar", () => {
-          if (!window.confirm('¿Eliminar el grupo "' + groupName + '"? Sus colores pasarán a "Sin grupo".')) return;
-          categories = categories.filter(item => item !== groupName);
-          colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = ""; });
-          render();
-        }, "planner-schedule-delete");
+        makeAction("Editar", renameGroup);
+        makeAction("Eliminar", () => openGroupModal({
+          title: "Eliminar grupo",
+          description: '¿Querés eliminar "' + displayGroup(groupName) + '"? Sus colores pasarán a "Sin grupo".',
+          showInput: false,
+          confirmLabel: "Eliminar grupo",
+          danger: true,
+          icon: "!",
+          onConfirm: () => {
+            categories = categories.filter(item => item !== groupName);
+            colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = ""; });
+            render();
+          }
+        }), "planner-schedule-delete");
         heading.append(actions);
       }
       const items = document.createElement("div");
