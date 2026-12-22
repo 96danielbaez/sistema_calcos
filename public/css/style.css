@@ -3175,3 +3175,19 @@ body{font-size:16px;zoom:1.06}
 .order-contact-actions .order-instagram-button:hover{background:#f2dfec;border-color:#dca8ca}
 .order-contact-actions svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .order-contact-actions .instagram-dot{fill:currentColor;stroke:none}
+
+
+/* Espaciado de agenda y acciones del listado de pedidos */
+.orders-main .planner-week-panel{margin-bottom:24px}
+.orders-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.orders-toolbar-actions .orders-search{width:min(360px,48%);flex:1 1 260px}
+.orders-toolbar-actions .new-order-button{flex:0 0 auto}
+@media(max-width:760px){
+  .orders-toolbar-actions{width:100%;justify-content:stretch}
+  .orders-toolbar-actions .orders-search{width:auto;flex:1 1 auto;min-width:0}
+  .orders-toolbar-actions .new-order-button{width:auto;flex:0 0 auto;padding-inline:13px}
+}
+@media(max-width:520px){
+  .orders-toolbar-actions{align-items:stretch;flex-direction:column}
+  .orders-toolbar-actions .orders-search,.orders-toolbar-actions .new-order-button{width:100%}
+}
