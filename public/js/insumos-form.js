@@ -6,6 +6,7 @@
   const unitField = document.getElementById("unidad-field");
   const widthField = document.getElementById("ancho-cm-field");
   const widthInput = document.getElementById("anchoCm");
+  const colorsField = document.getElementById("insumo-colors-field");
   const quantity = document.getElementById("cantidad");
   const total = document.getElementById("precioTotal");
   const preview = document.getElementById("precioUnitarioPreview");
@@ -20,6 +21,7 @@
   function updateCategory(clearOtherUnit = false) {
     unit.disabled = false;
     unitField.hidden = false;
+    if (colorsField) colorsField.hidden = category.value !== "VINILO";
     if (widthField && widthInput) {
       const isVinyl = category.value === "VINILO";
       widthField.hidden = !isVinyl;
