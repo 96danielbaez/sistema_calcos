@@ -568,7 +568,8 @@ router.post("/:id/prioridad", async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
     const pedido = await Pedido.findById(req.params.id);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
-    pedido.prioridad = pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Normal" : "Alta";
+    const prioridadSolicitada = PRIORIDADES.includes(req.body.prioridad) ? req.body.prioridad : (pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Normal" : "Alta");
+    pedido.prioridad = prioridadSolicitada;
     await pedido.save();
     req.session.toast = {
       type: "success",
