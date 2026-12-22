@@ -24,28 +24,44 @@
   };
   const render = () => {
     list.replaceChildren();
-    colors.forEach((color, index) => {
-      const item = document.createElement("div");
-      item.className = "ajustes-color-item";
-      const swatch = document.createElement("span");
-      swatch.className = "ajustes-color-swatch";
-      swatch.style.setProperty("--swatch-color", color.hex);
-      const name = document.createElement("span");
-      name.className = "ajustes-color-name";
-      name.textContent = color.nombre;
-      const category = document.createElement("small");
-      category.className = "ajustes-color-category";
-      category.textContent = color.categoria || "Sin categoría";
-      const hex = document.createElement("code");
-      hex.textContent = color.hex;
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "ajustes-color-remove";
-      remove.textContent = "×";
-      remove.setAttribute("aria-label", "Eliminar " + color.nombre);
-      remove.addEventListener("click", () => { colors.splice(index, 1); render(); });
-      item.append(swatch, name, category, hex, remove);
-      list.append(item);
+    const groups = [...categories, ""];
+    groups.forEach(groupName => {
+      const groupColors = colors.map((color, index) => ({ color, index }))
+        .filter(item => (item.color.categoria || "") === groupName);
+      if (!groupColors.length && groupName === "") return;
+      const section = document.createElement("section");
+      section.className = "ajustes-color-group";
+      const heading = document.createElement("div");
+      heading.className = "ajustes-color-group-heading";
+      const title = document.createElement("strong");
+      title.textContent = groupName || "Sin grupo";
+      const count = document.createElement("small");
+      count.textContent = groupColors.length + (groupColors.length === 1 ? " color" : " colores");
+      heading.append(title, count);
+      const items = document.createElement("div");
+      items.className = "ajustes-color-group-items";
+      groupColors.forEach(({ color, index }) => {
+        const item = document.createElement("div");
+        item.className = "ajustes-color-item";
+        const swatch = document.createElement("span");
+        swatch.className = "ajustes-color-swatch";
+        swatch.style.setProperty("--swatch-color", color.hex);
+        const name = document.createElement("span");
+        name.className = "ajustes-color-name";
+        name.textContent = color.nombre;
+        const hex = document.createElement("code");
+        hex.textContent = color.hex;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "ajustes-color-remove";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", "Eliminar " + color.nombre);
+        remove.addEventListener("click", () => { colors.splice(index, 1); render(); });
+        item.append(swatch, name, hex, remove);
+        items.append(item);
+      });
+      section.append(heading, items);
+      list.append(section);
     });
     sync();
   };
