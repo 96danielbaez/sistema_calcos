@@ -61,7 +61,7 @@ app.set("view engine", "ejs");
 app.set("views", "./views");
 app.disable("x-powered-by");
 app.use(helmet());
-app.use(express.urlencoded({ extended: false, limit: "10kb" }));
+app.use(express.urlencoded({ extended: false, limit: "50kb" }));
 app.use(express.static("public"));
 
 app.use(session({
@@ -214,7 +214,8 @@ app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
     req.session.toast = { type: "success", message: "Colores guardados correctamente." };
     res.redirect("/ajustes");
   } catch (error) {
-    if (wantsJson) return res.status(500).json({ ok: false, message: "No se pudieron guardar los cambios." });
+    console.error("[Catálogo de colores] Error al persistir preferencias:", error);
+    if (wantsJson) return res.status(500).json({ ok: false, message: process.env.NODE_ENV === "production" ? "El servidor no pudo guardar los colores. Revisá el registro del servidor." : (error.message || "No se pudieron guardar los cambios.") });
     next(error);
   }
 });
