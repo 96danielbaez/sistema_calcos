@@ -2897,3 +2897,126 @@ input[type=checkbox],input[type=radio]{accent-color:#9866d5}
 .insumos-link-status.is-pending{background:#3b3021!important;color:#e9c17b!important}
 .insumos-link-status.is-unchecked{background:#2a2932!important;color:#aaa5b7!important}
 .empty-state{color:#aaa5b7!important}
+
+
+/* Pedidos: tarjetas y acciones rápidas en tema nocturno */
+.orders-card-list .order-card-wrapper{
+  background:#19191f!important;
+  border:1px solid #302e39!important;
+  border-radius:13px!important;
+  overflow:hidden;
+  box-shadow:0 2px 8px #00000018!important;
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  background:#19191f!important;
+  border:0!important;
+  color:#e7e5ee!important;
+  border-radius:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-high-priority{
+  background:#2b2026!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-overdue{
+  background:#302126!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-delivered,
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished{
+  background:#202027!important;
+  color:#aaa5b7!important;
+  filter:none!important;
+}
+.orders-card-list .order-card-wrapper:hover{
+  transform:translateY(-2px)!important;
+  background:#292333!important;
+  border-color:#684a8e!important;
+  box-shadow:0 8px 22px #00000045,0 0 0 1px #684a8e55!important;
+  z-index:2;
+}
+.orders-card-list .order-card-wrapper:hover>.order-card{
+  background:#292333!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card{
+  background:#35252f!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-overdue):hover>.order-card{
+  background:#3a252d!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered):hover,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished):hover{
+  background:#26252d!important;
+  border-color:#403d4a!important;
+  box-shadow:0 5px 14px #00000030!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered):hover>.order-card,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished):hover>.order-card{
+  background:#26252d!important;
+}
+.orders-card-list .order-card-quick-actions{
+  background:#19191f!important;
+  border:0!important;
+  padding:10px 12px 10px 0!important;
+  transition:background-color .18s ease!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card-quick-actions{
+  background:#2b2026!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-overdue)>.order-card-quick-actions{
+  background:#302126!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered)>.order-card-quick-actions,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished)>.order-card-quick-actions{
+  background:#202027!important;
+}
+.orders-card-list .order-card-wrapper:hover>.order-card-quick-actions{
+  background:#292333!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card-quick-actions{
+  background:#35252f!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-overdue):hover>.order-card-quick-actions{
+  background:#3a252d!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered):hover>.order-card-quick-actions,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished):hover>.order-card-quick-actions{
+  background:#26252d!important;
+}
+.orders-card-list .order-card-wrapper .order-priority-toggle,
+.orders-card-list .order-card-wrapper .order-delete-button{
+  width:30px!important;height:30px!important;
+  border:1px solid #494452!important;
+  border-radius:8px!important;
+  background:#24232b!important;
+  color:#c5a2f5!important;
+  box-shadow:none!important;
+}
+.orders-card-list .order-card-wrapper .order-priority-toggle:hover{
+  background:#3b3021!important;
+  border-color:#80613a!important;
+  color:#f0c77f!important;
+}
+.orders-card-list .order-card-wrapper .order-priority-toggle.is-active{
+  background:#49351f!important;
+  border-color:#9a7139!important;
+  color:#f0c77f!important;
+}
+.orders-card-list .order-card-wrapper .order-priority-toggle.is-active:hover{
+  background:#594127!important;
+  border-color:#bd8b45!important;
+  color:#ffda96!important;
+}
+.orders-card-list .order-card-wrapper .order-delete-button{
+  color:#e0a0a8!important;
+  background:#302329!important;
+  border-color:#67404a!important;
+}
+.orders-card-list .order-card-wrapper .order-delete-button:hover{
+  background:#49262f!important;
+  border-color:#a65362!important;
+  color:#ffb4bd!important;
+}
+.orders-card-list .order-card-wrapper .order-priority-toggle:focus-visible,
+.orders-card-list .order-card-wrapper .order-delete-button:focus-visible{
+  outline:2px solid #a879e2!important;
+  outline-offset:2px!important;
+}
