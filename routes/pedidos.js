@@ -297,6 +297,19 @@ router.get("/", async (req, res, next) => {
       abonados: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "Abonado").length
     };
     const agendaSemanal = await construirAgendaSemanal(req, registros, hoy);
+    const horariosConfigurados = Array.isArray(agendaSemanal.settings?.horarios) && agendaSemanal.settings.horarios.length
+      ? agendaSemanal.settings.horarios
+      : [{ dias: agendaSemanal.settings?.diasLaborables || [1, 2, 3, 4, 5] }];
+    const diasLaborablesEntrega = [...new Set(horariosConfigurados.flatMap(horario => horario.dias || []))].sort((a, b) => a - b);
+    const anioActual = Number(hoy.slice(0, 4));
+    const feriadosEntrega = [anioActual, anioActual + 1].flatMap(anio =>
+      feriadosArgentina(anio, "Buenos Aires").map(feriado => feriado.fecha)
+    );
+    const configuracionFechaEntrega = {
+      fechaBase: hoy,
+      diasLaborables: diasLaborablesEntrega,
+      feriados: [...new Set(feriadosEntrega)]
+    };
     const resumen = {
       total: pedidos.length,
       pendientes: pedidos.filter((pedido) => pedido.estado === "Pendiente").length,
@@ -309,6 +322,7 @@ router.get("/", async (req, res, next) => {
 
     res.render("pedidos", {
       pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
+      configuracionFechaEntrega,
       ...agendaSemanal
     });
   } catch (error) {
