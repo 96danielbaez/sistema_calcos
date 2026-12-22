@@ -5,6 +5,8 @@ const Counter = require("../models/Counter");
 const Paquete = require("../models/Paquete");
 const Insumo = require("../models/Insumo");
 const PreferenciasColores = require("../models/PreferenciasColores");
+const PreferenciasPlanificador = require("../models/PreferenciasPlanificador");
+const feriadosArgentina = require("../utils/feriadosArgentina");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -165,6 +167,103 @@ function prepararPedido(pedido, hoy) {
   };
 }
 
+
+const DIAS_AGENDA = ["", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
+function fechaAgendaValida(key) {
+  const date = new Date(key + "T00:00:00.000Z");
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === key;
+}
+function fechaAgendaDesdeClave(key) { return new Date(key + "T00:00:00.000Z"); }
+function sumarDiasAgenda(key, amount) {
+  const date = fechaAgendaDesdeClave(key);
+  date.setUTCDate(date.getUTCDate() + amount);
+  return date.toISOString().slice(0, 10);
+}
+function numeroDiaAgenda(key) {
+  const day = fechaAgendaDesdeClave(key).getUTCDay();
+  return day === 0 ? 7 : day;
+}
+function lunesAgenda(key) { return sumarDiasAgenda(key, 1 - numeroDiaAgenda(key)); }
+function formatoFechaAgenda(key, options = { day: "numeric", month: "long" }) {
+  return new Date(key + "T12:00:00.000Z").toLocaleDateString("es-AR", { ...options, timeZone: "UTC" });
+}
+
+async function construirAgendaSemanal(req, registros, hoy) {
+  const requestedWeek = typeof req.query.semana === "string" &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(req.query.semana) && fechaAgendaValida(req.query.semana)
+    ? req.query.semana : hoy;
+  const selectedStart = lunesAgenda(requestedWeek);
+  const selectedEnd = sumarDiasAgenda(selectedStart, 7);
+  const settings = await PreferenciasPlanificador.findOneAndUpdate(
+    { userId: req.session.user.id },
+    { $setOnInsert: { diaCompra: 3, diasCompra: [3], horarios: [{ dias: [1,2,3,4,5], horaInicio: "09:00", horaFin: "18:00" }], diasLaborables: [1,2,3,4,5], horaInicio: "09:00", horaFin: "18:00" } },
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
+  ).lean();
+
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const key = sumarDiasAgenda(selectedStart, index);
+    return {
+      key, nombre: DIAS_AGENDA[index + 1],
+      fecha: formatoFechaAgenda(key, { day: "numeric", month: "short" }),
+      esHoy: key === hoy,
+      esFinDeSemana: [0, 6].includes(fechaAgendaDesdeClave(key).getUTCDay()),
+      eventos: []
+    };
+  });
+  const schedules = Array.isArray(settings.horarios) && settings.horarios.length
+    ? settings.horarios.map(item => ({ dias: Array.isArray(item.dias) ? item.dias : [], horaInicio: item.horaInicio || "09:00", horaFin: item.horaFin || "18:00" }))
+    : [{ dias: Array.isArray(settings.diasLaborables) ? settings.diasLaborables : [1,2,3,4,5], horaInicio: settings.horaInicio || "09:00", horaFin: settings.horaFin || "18:00" }];
+  const holidays = feriadosArgentina(Number(selectedStart.slice(0, 4)), "Buenos Aires");
+  const holidayMap = new Map(holidays.map(item => [item.fecha, item]));
+  for (const day of days) {
+    const daySchedules = schedules.filter(item => item.dias.includes(numeroDiaAgenda(day.key))).sort((a,b) => a.horaInicio.localeCompare(b.horaInicio));
+    day.esLaborable = daySchedules.length > 0;
+    const holiday = holidayMap.get(day.key);
+    if (holiday && holiday.tipo === "feriado") day.esLaborable = false;
+    day.horarioLaboral = day.esLaborable ? daySchedules.map(item => item.horaInicio + " a " + item.horaFin).join(" · ") : "";
+    if (holiday) {
+      day.eventos.push({
+        tipo: holiday.tipo === "no-laborable" ? "no-laborable" : "feriado",
+        titulo: holiday.tipo === "no-laborable" ? "Día no laborable" : "Feriado",
+        detalle: holiday.nombre,
+        descripcion: holiday.alcance === "Provincia de Buenos Aires" ? "Provincia de Buenos Aires" : holiday.alcance
+      });
+    } else if (!day.esLaborable) {
+      day.eventos.push({ tipo: "no-laborable", titulo: "Día no laborable", detalle: "Descanso configurado", descripcion: "No trabajás este día." });
+    }
+  }
+  const dayMap = new Map(days.map(day => [day.key, day]));
+  for (const pedido of registros) {
+    if (pedido.estado === "Cancelado") continue;
+    const orderDate = pedido.fechaPedido ? new Date(pedido.fechaPedido).toISOString().slice(0,10) : "";
+    const deliveryDate = pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0,10) : "";
+    const number = String(pedido.numero).padStart(5, "0");
+    if (dayMap.has(orderDate)) dayMap.get(orderDate).eventos.push({
+      tipo: "pedido", titulo: "Pedido #" + number, detalle: pedido.nombre || "Cliente",
+      descripcion: String(pedido.descripcion || "").slice(0,90), href: "/pedidos/" + pedido._id + "/editar"
+    });
+    if (dayMap.has(deliveryDate)) dayMap.get(deliveryDate).eventos.push({
+      tipo: "entrega", titulo: "Entrega #" + number, detalle: pedido.nombre || "Cliente",
+      descripcion: pedido.estado === "Entregado" ? "Ya entregado" : "Estado: " + pedido.estado,
+      href: "/pedidos/" + pedido._id + "/editar"
+    });
+  }
+  const purchaseDays = Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : []);
+  for (const day of days) {
+    if (purchaseDays.includes(numeroDiaAgenda(day.key))) day.eventos.push({
+      tipo: "compra", titulo: "Compra a proveedores", detalle: "Día programado",
+      descripcion: "Agrupá los materiales pendientes en un solo envío."
+    });
+    day.eventos.sort((a,b) => ({ feriado:0, "no-laborable":0, compra:1, entrega:2, pedido:3 }[a.tipo] - { feriado:0, "no-laborable":0, compra:1, entrega:2, pedido:3 }[b.tipo]));
+  }
+  return {
+    days, selectedStart, isCurrentWeek: selectedStart === lunesAgenda(hoy),
+    weekLabel: formatoFechaAgenda(selectedStart, { day:"numeric", month:"long" }) + " al " + formatoFechaAgenda(sumarDiasAgenda(selectedStart,6), { day:"numeric", month:"long", year:"numeric" }),
+    previousWeek: sumarDiasAgenda(selectedStart,-7), nextWeek: sumarDiasAgenda(selectedStart,7)
+  };
+}
+
 router.get("/", async (req, res, next) => {
   try {
     const registros = await Pedido.find().lean();
@@ -197,6 +296,7 @@ router.get("/", async (req, res, next) => {
       senas: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "Seña").length,
       abonados: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "Abonado").length
     };
+    const agendaSemanal = await construirAgendaSemanal(req, registros, hoy);
     const resumen = {
       total: pedidos.length,
       pendientes: pedidos.filter((pedido) => pedido.estado === "Pendiente").length,
@@ -207,7 +307,7 @@ router.get("/", async (req, res, next) => {
       saldoTotal: pedidos.reduce((total, pedido) => total + pedido.saldoPendiente, 0)
     };
 
-    res.render("pedidos", { pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos });
+    res.render("pedidos", { pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos, ...agendaSemanal });
   } catch (error) {
     next(error);
   }
