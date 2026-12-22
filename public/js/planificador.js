@@ -35,13 +35,18 @@
       if (action === "add" || action === "duplicate") {
         const source = action === "duplicate" ? row : scheduleList.querySelector("[data-schedule-row]");
         const clone = source.cloneNode(true);
+        if (action === "duplicate") {
+          const originalDays = [...source.querySelectorAll("[data-schedule-day]")];
+          clone.querySelectorAll("[data-schedule-day]").forEach((input, index) => {
+            input.checked = Boolean(originalDays[index]?.checked);
+          });
+          clone.querySelector("[data-schedule-start]").value = source.querySelector("[data-schedule-start]").value;
+          clone.querySelector("[data-schedule-end]").value = source.querySelector("[data-schedule-end]").value;
+        }
         if (action === "add") {
           clone.querySelectorAll("[data-schedule-day]").forEach(input => { input.checked = false; });
           clone.querySelector("[data-schedule-start]").value = "09:00";
           clone.querySelector("[data-schedule-end]").value = "18:00";
-        }
-        if (action === "duplicate") {
-          clone.querySelectorAll("[data-schedule-day]").forEach(input => { input.checked = input.checked; });
         }
         scheduleList.insertBefore(clone, action === "duplicate" ? row.nextSibling : null);
       } else if (action === "remove" && scheduleList.querySelectorAll("[data-schedule-row]").length > 1) {
