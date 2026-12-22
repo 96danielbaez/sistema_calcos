@@ -26,7 +26,6 @@
           <form method="POST" action="/planificador/configuracion" class="planner-work-form" id="planner-work-form">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="/ajustes">
             <% (Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : [])).forEach(day => { %><input type="hidden" name="diasCompra" value="<%= day %>"><% }) %>
-            <input type="hidden" name="modoUmbral" value="<%= settings.modoUmbral %>"><input type="hidden" name="umbralPedidos" value="<%= settings.umbralPedidos %>"><input type="hidden" name="diasEntregaProveedor" value="<%= settings.diasEntregaProveedor %>"><input type="hidden" name="costoEnvio" value="<%= settings.costoEnvio || 0 %>">
             <input type="hidden" name="horariosJson" id="planner-schedules-json" value="">
             <div class="planner-schedule-list" id="planner-schedule-list">
               <% horariosLaborales.forEach(horario => { %><div class="planner-schedule-row" data-schedule-row>
@@ -40,16 +39,12 @@
           <p class="planner-holiday-note"><span class="planner-holiday-dot"></span> Se contemplan feriados nacionales y días no laborables argentinos. <a href="https://www.argentina.gob.ar/feriados" target="_blank" rel="noopener noreferrer">Consultar calendario oficial</a>.</p>
         </section>
         <section class="planner-settings-panel ajustes-panel">
-          <div class="planner-panel-heading"><div><p class="eyebrow">PREFERENCIAS DE COMPRAS</p><h2>Organizar compras al proveedor</h2><p>Definí los días de compra, el objetivo de pedidos y los costos habituales. El Planificador usará estos datos para sus recomendaciones.</p></div></div>
+          <div class="planner-panel-heading"><div><p class="eyebrow">AGENDA SEMANAL</p><h2>Días de compra</h2><p>Elegí los días en los que solés comprar a proveedores. Se mostrarán como actividades en la agenda semanal de Pedidos.</p></div></div>
           <form method="POST" action="/planificador/configuracion" class="ajustes-settings-form">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="/ajustes">
             <input type="hidden" name="horariosJson" value="<%= JSON.stringify(horariosLaborales) %>">
-            <div class="field-group planner-purchase-days"><span>Días para comprar</span><div class="planner-work-days"><% const selected = Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : []); %><% dias.forEach((dia,i) => { %><label class="planner-work-day"><input type="checkbox" name="diasCompra" value="<%= i + 1 %>" <%= selected.includes(i + 1) ? "checked" : "" %>><span><%= dia.slice(0,3) %></span></label><% }) %></div><small class="field-help">Podés elegir uno o varios días de la semana.</small></div>
-            <label class="field-group"><span>Cómo calcular el objetivo</span><select name="modoUmbral" id="planner-threshold-mode"><option value="automatico" <%= settings.modoUmbral === "automatico" ? "selected" : "" %>>Automático según mis pedidos</option><option value="manual" <%= settings.modoUmbral === "manual" ? "selected" : "" %>>Definir cantidad manualmente</option></select></label>
-            <label class="field-group <%= settings.modoUmbral === "manual" ? "" : "is-disabled" %>"><span>Pedidos por compra</span><input type="number" name="umbralPedidos" id="planner-order-threshold" min="1" max="100" step="1" <%= settings.modoUmbral === "manual" ? "" : "disabled" %> value="<%= settings.umbralPedidos %>"><small class="field-help">En automático se estima según los pedidos recientes.</small></label>
-            <label class="field-group"><span>Demora del proveedor (días)</span><input type="number" name="diasEntregaProveedor" min="0" max="30" step="1" value="<%= settings.diasEntregaProveedor %>"></label>
-            <label class="field-group"><span>Costo de envío habitual (ARS)</span><input type="number" name="costoEnvio" min="0" step="0.01" value="<%= settings.costoEnvio || 0 %>" placeholder="Opcional"></label>
-            <button class="primary-button planner-save-button" type="submit">Guardar preferencias de compras</button>
+            <div class="field-group planner-purchase-days"><span>Días para mostrar en la agenda</span><div class="planner-work-days"><% const selected = Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : []); %><% dias.forEach((dia,i) => { %><label class="planner-work-day"><input type="checkbox" name="diasCompra" value="<%= i + 1 %>" <%= selected.includes(i + 1) ? "checked" : "" %>><span><%= dia.slice(0,3) %></span></label><% }) %></div><small class="field-help">Podés elegir uno o varios días. Solo se usarán para marcar las compras en la agenda.</small></div>
+            <button class="primary-button planner-save-button" type="submit">Guardar días de compra</button>
           </form>
         </section>
         <section class="planner-settings-panel ajustes-panel ajustes-colors-panel">
