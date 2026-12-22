@@ -16,7 +16,12 @@ function fechaArgentina(date = new Date()) {
   return values.year + "-" + values.month + "-" + values.day;
 }
 
-function isValidDateKey(key) {\n  const date = new Date(key + "T00:00:00.000Z");\n  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === key;\n}\n\nfunction dateFromKey(key) {
+function isValidDateKey(key) {
+  const date = new Date(key + "T00:00:00.000Z");
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === key;
+}
+
+function dateFromKey(key) {
   return new Date(key + "T00:00:00.000Z");
 }
 
@@ -67,9 +72,11 @@ router.get("/", async (req, res, next) => {
     const userId = req.session.user.id;
     const today = fechaArgentina();
     const weekStart = mondayOf(today);
-    const selectedStart = typeof req.query.semana === "string" && /^\d{4}-\d{2}-\d{2}$/.test(req.query.semana)
-      ? mondayOf(req.query.semana)
-      : weekStart;
+    const requestedWeek = typeof req.query.semana === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(req.query.semana) && isValidDateKey(req.query.semana)
+      ? req.query.semana
+      : today;
+    const selectedStart = mondayOf(requestedWeek);
     const weekEnd = addDays(selectedStart, 7);
     const settings = await PreferenciasPlanificador.findOneAndUpdate(
       { userId },
