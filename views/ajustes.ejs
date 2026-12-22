@@ -22,7 +22,7 @@
       <div class="page-heading"><div><p class="eyebrow">CONFIGURACIÓN GENERAL</p><h1>Ajustes</h1><p class="muted">Configurá los horarios y las preferencias generales del negocio.</p></div></div>
       <div class="ajustes-grid">
         <section class="planner-work-panel ajustes-panel">
-          <div class="planner-panel-heading"><div><p class="eyebrow">HORARIO DE NEGOCIO</p><h2>Jornada laboral</h2><p>Definí los días y rangos horarios en los que trabajás. El Planificador los utiliza para identificar días laborables y feriados.</p></div></div>
+          <div class="planner-panel-heading"><div><p class="eyebrow">HORARIO DE NEGOCIO</p><h2>Jornada laboral</h2><p>Definí los días y rangos horarios en los que trabajás. Se utilizan para identificar días laborables y feriados en la agenda semanal de Pedidos.</p></div></div>
           <form method="POST" action="/planificador/configuracion" class="planner-work-form" id="planner-work-form">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="/ajustes">
             <% (Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : [])).forEach(day => { %><input type="hidden" name="diasCompra" value="<%= day %>"><% }) %>
