@@ -584,11 +584,14 @@ router.post("/:id/eliminar", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
     const pedido = await Pedido.findByIdAndDelete(req.params.id);
-    if (!pedido) return res.status(404).send("Pedido no encontrado.");
-    req.session.toast = {
-      type: "error",
-      message: `Pedido #${String(pedido.numero).padStart(5, "0")} eliminado correctamente.`
-    };
+    // La eliminación es idempotente: si una petición repetida llega después de borrar,
+    // no se devuelve un 404 que deje la interfaz en un estado inconsistente.
+    if (pedido) {
+      req.session.toast = {
+        type: "error",
+        message: `Pedido #${String(pedido.numero).padStart(5, "0")} eliminado correctamente.`
+      };
+    }
     res.redirect("/pedidos");
   } catch (error) {
     next(error);
