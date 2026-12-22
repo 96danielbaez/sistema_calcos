@@ -124,7 +124,7 @@
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
                 <% if (pedido.vinilos && pedido.vinilos.length) { %>
-                  <div class="order-card-materials"><span>Vinilos:</span> <% pedido.vinilos.forEach((item) => { %><span class="order-card-material"><i style="--vinyl-color:<%= item.colorHex %>"></i><%= item.insumoNombre %> · <%= item.colorNombre %></span><% }) %></div>
+                  <div class="order-card-materials"><% pedido.vinilos.forEach((item) => { %><span class="order-card-material"><i style="--vinyl-color:<%= item.colorHex %>"></i><%= item.colorNombre %></span><% }) %></div>
                 <% } %>
                 <div class="order-card-meta">
                   <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %></span>
