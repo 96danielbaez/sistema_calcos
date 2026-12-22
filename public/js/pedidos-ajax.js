@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("submit", event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
-    if (!form.matches("#new-order-quick-form, #edit-order-quick-form, .order-priority-toggle-form, .order-delete-form")) return;
+    if (!form.matches("#edit-order-quick-form, .order-priority-toggle-form, .order-delete-form")) return;
     event.preventDefault();
     if (form.matches(".order-delete-form")) return;
     send(form);
