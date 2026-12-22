@@ -5,6 +5,7 @@ const insumoSchema = new mongoose.Schema({
   categoria: { type: String, trim: true, maxlength: 80, default: "OTROS" },
   unidad: { type: String, required: true, trim: true, maxlength: 30 },
   anchoCm: { type: Number, min: 1, max: 1000, default: null },
+  coloresPermitidos: { type: [String], default: [] },
   cantidad: { type: Number, required: true, min: 0.01, default: 1 },
   precioTotal: { type: Number, required: true, min: 0, default: 0 },
   // Precio por unidad de medida; es el valor que utiliza el cotizador.
