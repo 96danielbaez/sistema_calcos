@@ -277,7 +277,14 @@
           </div></section>
           <section class="new-order-step" data-step="3" hidden><div class="new-order-step-heading"><h3>Precio y entrega</h3><p>Definí el cobro y cuándo debería estar listo.</p></div><div class="new-order-form-grid">
             <label class="new-order-field"><span>Precio total (ARS) <b>*</b></span><input name="precio" id="quick-order-price" type="number" min="0" step="0.01" placeholder="0,00" required></label>
-            <label class="new-order-field"><span>Fecha de entrega</span><input name="entregaEstimada" type="date"></label>
+            <div class="new-order-field new-order-field-wide delivery-date-field" data-delivery-date-picker data-base-date="<%= configuracionFechaEntrega.fechaBase %>" data-work-days="<%= JSON.stringify(configuracionFechaEntrega.diasLaborables) %>" data-holidays="<%= JSON.stringify(configuracionFechaEntrega.feriados) %>">
+              <span>Fecha de entrega</span>
+              <input name="entregaEstimada" type="date" data-delivery-date-input min="<%= configuracionFechaEntrega.fechaBase %>">
+              <div class="delivery-date-quick-options" aria-label="Plazos de entrega">
+                <span>Calcular por días laborables</span>
+                <div><% [1, 3, 5, 7, 14].forEach(dias => { %><button type="button" class="delivery-date-quick-button" data-delivery-days="<%= dias %>"><%= dias %> días</button><% }) %></div>
+              </div>
+            </div>
             <label class="new-order-field"><span>Estado del pago <b>*</b></span><select name="estadoPago" id="quick-order-payment" required><option value="No abonado">No abonado</option><option value="Seña">Seña</option><option value="Abonado">Abonado</option></select></label>
             <label class="new-order-field"><span>Medio de pago <b>*</b></span><select name="medioPago" required><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option></select></label>
             <label class="new-order-field new-order-deposit-field new-order-field-wide" id="quick-order-deposit-field" hidden><span>Importe de la seña (ARS) <b>*</b></span><input name="montoAbonado" id="quick-order-deposit" type="number" min="0.01" step="0.01" placeholder="Importe recibido" disabled></label>
@@ -348,6 +355,7 @@
       </div>
     </div>
   </main>
+  <script src="/js/fecha-entrega.js" defer></script>
   <script src="/js/pedidos.js" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js" defer></script>
