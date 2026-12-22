@@ -2,6 +2,7 @@ const express = require("express");
 const PreferenciasPlanificador = require("../models/PreferenciasPlanificador");
 const Pedido = require("../models/Pedido");
 const requireAuth = require("../middleware/requireAuth");
+const feriadosArgentina = require("../utils/feriadosArgentina");
 
 const router = express.Router();
 const DIAS = ["", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
@@ -57,6 +58,10 @@ function validarConfiguracion(body) {
   const umbralPedidos = body.umbralPedidos === undefined || body.umbralPedidos === "" ? 4 : Number(body.umbralPedidos);
   const diasEntregaProveedor = Number(body.diasEntregaProveedor);
   const costoEnvio = body.costoEnvio === "" || body.costoEnvio === undefined ? 0 : Number(body.costoEnvio);
+  const rawDias = body.diasLaborables === undefined ? [] : (Array.isArray(body.diasLaborables) ? body.diasLaborables : [body.diasLaborables]);
+  const diasLaborables = [...new Set(rawDias.map(Number))].sort((a, b) => a - b);
+  const horaInicio = String(body.horaInicio || "");
+  const horaFin = String(body.horaFin || "");
 
   if (!Number.isInteger(diaCompra) || diaCompra < 1 || diaCompra > 7) return { error: "Elegí un día de compra válido." };
   if (!["automatico", "manual"].includes(modoUmbral)) return { error: "El modo de cálculo no es válido." };
@@ -80,8 +85,8 @@ router.get("/", async (req, res, next) => {
     const weekEnd = addDays(selectedStart, 7);
     const settings = await PreferenciasPlanificador.findOneAndUpdate(
       { userId },
-      { $setOnInsert: { diaCompra: 3, modoUmbral: "automatico", umbralPedidos: 4, diasEntregaProveedor: 2, costoEnvio: 0 } },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { $setOnInsert: { diaCompra: 3, modoUmbral: "automatico", umbralPedidos: 4, diasEntregaProveedor: 2, costoEnvio: 0, diasLaborables: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     ).lean();
 
     const weekStartDate = dateFromKey(selectedStart);
@@ -104,6 +109,30 @@ router.get("/", async (req, res, next) => {
         eventos: []
       };
     });
+    const workingDays = Array.isArray(settings.diasLaborables) ? settings.diasLaborables : [1, 2, 3, 4, 5];
+    const holidays = feriadosArgentina(Number(selectedStart.slice(0, 4)), "Buenos Aires");
+    const holidayMap = new Map(holidays.map(item => [item.fecha, item]));
+    for (const day of days) {
+      day.esLaborable = workingDays.includes(dayNumber(day.key));
+      day.horarioLaboral = day.esLaborable ? `${settings.horaInicio || "09:00"} a ${settings.horaFin || "18:00"}` : "";
+      const holiday = holidayMap.get(day.key);
+      if (holiday) {
+        day.feriado = holiday;
+        day.eventos.push({
+          tipo: holiday.tipo === "no-laborable" ? "no-laborable" : "feriado",
+          titulo: holiday.tipo === "no-laborable" ? "Día no laborable" : "Feriado",
+          detalle: holiday.nombre,
+          descripcion: holiday.alcance === "Provincia de Buenos Aires" ? "Provincia de Buenos Aires" : holiday.alcance
+        });
+      } else if (!day.esLaborable) {
+        day.eventos.push({
+          tipo: "no-laborable",
+          titulo: "Día no laborable",
+          detalle: "Descanso configurado",
+          descripcion: "No trabajás este día."
+        });
+      }
+    }
     const dayMap = new Map(days.map(day => [day.key, day]));
 
     for (const pedido of pedidosSemana) {
@@ -198,7 +227,7 @@ router.post("/configuracion", async (req, res, next) => {
     await PreferenciasPlanificador.findOneAndUpdate(
       { userId: req.session.user.id },
       { $set: data },
-      { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: "after", runValidators: true, setDefaultsOnInsert: true }
     );
     req.session.toast = { type: "success", message: "Configuración del planificador guardada." };
     res.redirect("/planificador");
@@ -212,7 +241,7 @@ router.post("/compra-realizada", async (req, res, next) => {
     await PreferenciasPlanificador.findOneAndUpdate(
       { userId: req.session.user.id },
       { $set: { ultimaCompra: new Date() } },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     );
     req.session.toast = { type: "success", message: "Compra registrada. El contador vuelve a empezar desde ahora." };
     res.redirect("/planificador");
