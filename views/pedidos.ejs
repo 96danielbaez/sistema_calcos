@@ -88,6 +88,7 @@
               data-order-number="<%= String(pedido.numero).padStart(5, '0') %>"
               data-order-client="<%= pedido.nombre %>"
               data-order-description="<%= pedido.descripcion %>"
+              data-order-vinyls="<%- JSON.stringify(pedido.vinilos || []).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>"
               data-order-whatsapp="<%= pedido.whatsapp || pedido.contacto || '' %>"
               data-order-instagram="<%= pedido.instagram || '' %>"
               data-order-email="<%= pedido.correo || '' %>"
@@ -271,11 +272,47 @@
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <div class="new-order-field"><span>Fecha de pedido</span><input type="date" id="edit-order-date" readonly></div>
           <div class="new-order-form-grid">
+            <div class="new-order-field new-order-field-wide">
+              <span>Vinilos y colores</span>
+              <div class="pedido-vinilos" data-vinyl-selector>
+                <div class="pedido-vinilos-list" data-vinyl-list></div>
+                <button type="button" class="secondary-button pedido-vinilo-add" data-vinyl-add>＋ Agregar vinilo</button>
+                <input type="hidden" name="vinilosJson" value="[]" data-vinyl-json>
+              </div>
+              <template data-vinyl-template>
+                <div class="pedido-vinilo-row" data-vinyl-row>
+                  <label class="new-order-field"><span>Vinilo</span><select data-vinyl-material required><option value="">Elegir vinilo</option><% catalogoVinilos.vinilos.forEach((vinilo) => { %><option value="<%= vinilo._id %>"><%= vinilo.nombre %></option><% }) %></select></label>
+                  <label class="new-order-field"><span>Color</span><select data-vinyl-color required><option value="">Elegir color</option><% catalogoVinilos.colores.forEach((color) => { %><option value="<%= color.nombre %>" data-hex="<%= color.hex %>"><%= color.nombre %></option><% }) %></select></label>
+                  <span class="pedido-vinilo-preview" data-vinyl-preview></span>
+                  <button type="button" class="pedido-vinilo-remove" data-vinyl-remove aria-label="Quitar vinilo">×</button>
+                </div>
+              </template>
+              <% if (!catalogoVinilos.vinilos.length || !catalogoVinilos.colores.length) { %><small class="field-help">Cargá vinilos en Insumos y colores en Ajustes para habilitar la selección.</small><% } %>
+            </div>
             <label class="new-order-field"><span>Nombre del cliente <b>*</b></span><input name="nombre" id="edit-order-name" maxlength="120" required></label>
             <label class="new-order-field"><span>WhatsApp</span><input name="whatsapp" id="edit-order-whatsapp" maxlength="40"></label>
             <label class="new-order-field"><span>Instagram</span><input name="instagram" id="edit-order-instagram" maxlength="60"></label>
             <label class="new-order-field"><span>Correo electrónico</span><input name="correo" id="edit-order-email" type="email" maxlength="254"></label>
             <label class="new-order-field new-order-field-wide"><span>Detalle del trabajo <b>*</b></span><textarea name="descripcion" id="edit-order-description" rows="3" maxlength="3000" required></textarea></label>
+
+            <div class="new-order-field new-order-field-wide">
+              <span>Vinilos y colores</span>
+              <div class="pedido-vinilos" data-vinyl-selector>
+                <div class="pedido-vinilos-list" data-vinyl-list></div>
+                <button type="button" class="secondary-button pedido-vinilo-add" data-vinyl-add>＋ Agregar vinilo</button>
+                <input type="hidden" name="vinilosJson" value="[]" data-vinyl-json>
+              </div>
+              <template data-vinyl-template>
+                <div class="pedido-vinilo-row" data-vinyl-row>
+                  <label class="new-order-field"><span>Vinilo</span><select data-vinyl-material required><option value="">Elegir vinilo</option><% catalogoVinilos.vinilos.forEach((vinilo) => { %><option value="<%= vinilo._id %>"><%= vinilo.nombre %></option><% }) %></select></label>
+                  <label class="new-order-field"><span>Color</span><select data-vinyl-color required><option value="">Elegir color</option><% catalogoVinilos.colores.forEach((color) => { %><option value="<%= color.nombre %>" data-hex="<%= color.hex %>"><%= color.nombre %></option><% }) %></select></label>
+                  <span class="pedido-vinilo-preview" data-vinyl-preview></span>
+                  <button type="button" class="pedido-vinilo-remove" data-vinyl-remove aria-label="Quitar vinilo">×</button>
+                </div>
+              </template>
+              <% if (!catalogoVinilos.vinilos.length || !catalogoVinilos.colores.length) { %><small class="field-help">Cargá vinilos en Insumos y colores en Ajustes para habilitar la selección.</small><% } %>
+            </div>
+
             <label class="new-order-field new-order-field-wide"><span>Información adicional</span><textarea name="informacionAdicional" id="edit-order-notes" rows="2" maxlength="2000"></textarea></label>
             <label class="new-order-field"><span>Estado del pedido</span><select name="estado" id="edit-order-status"><option>Pendiente</option><option>En curso</option><option>Terminado</option><option>Entregado</option><option>Cancelado</option></select></label>
             <label class="new-order-field"><span>Fecha de entrega</span><input name="entregaEstimada" id="edit-order-delivery" type="date"></label>
@@ -304,6 +341,7 @@
     </div>
   </main>
   <script src="/js/pedidos.js" defer></script>
+  <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
