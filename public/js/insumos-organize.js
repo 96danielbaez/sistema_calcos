@@ -136,3 +136,40 @@
     });
   });
 })();
+(() => {
+  const form = document.getElementById("insumos-new-group");
+  if (!form) return;
+  const input = form.querySelector('input[name="nombre"]');
+  const button = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const nombre = input.value.trim().replace(/\\s+/g, " ");
+    if (!nombre) { input.focus(); return; }
+    const original = button.textContent;
+    button.disabled = true;
+    button.textContent = "Creando…";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "Accept": "application/json" },
+        body: new URLSearchParams({ _csrf: form.querySelector('[name="_csrf"]').value, nombre })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || "No se pudo crear el grupo.");
+      window.location.reload();
+    } catch (error) {
+      let status = document.getElementById("insumos-group-create-status");
+      if (!status) {
+        status = document.createElement("p");
+        status.id = "insumos-group-create-status";
+        status.className = "field-help";
+        status.setAttribute("role", "alert");
+        form.insertAdjacentElement("afterend", status);
+      }
+      status.textContent = error.message || "No se pudo crear el grupo.";
+      button.disabled = false;
+      button.textContent = original;
+    }
+  });
+})();
