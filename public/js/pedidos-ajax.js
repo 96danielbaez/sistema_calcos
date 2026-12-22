@@ -62,6 +62,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // La prioridad se procesa desde el clic del botón para que ningún listener
+  // de la tarjeta o del formulario interfiera con la acción.
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".order-priority-toggle");
+    if (!button) return;
+    const form = button.form;
+    if (!form) return;
+    event.preventDefault();
+    event.stopPropagation();
+    send(form);
+  }, true);
+
   document.addEventListener("submit", event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
