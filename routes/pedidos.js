@@ -356,7 +356,7 @@ router.post("/", async (req, res, next) => {
     if (Array.isArray(datos.vinilos)) {
       datos.vinilos = datos.vinilos.map((item) => {
         const insumo = catalogoVinilos.vinilos.find((v) => String(v._id) === item.insumoId);
-        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || ""));
+        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || "") && (insumo?.coloresPermitidos || []).includes((c.categoria || "") + "|||" + c.nombre));
         return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: color.hex } : null;
       });
       if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
@@ -428,7 +428,7 @@ router.post("/:id/editar", async (req, res, next) => {
     if (Array.isArray(datos.vinilos)) {
       datos.vinilos = datos.vinilos.map((item) => {
         const insumo = catalogoVinilos.vinilos.find((v) => String(v._id) === item.insumoId);
-        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || ""));
+        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || "") && (insumo?.coloresPermitidos || []).includes((c.categoria || "") + "|||" + c.nombre));
         return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: color.hex } : null;
       });
       if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
