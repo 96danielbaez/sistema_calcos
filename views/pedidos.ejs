@@ -35,53 +35,6 @@
 
     
 
-    <div class="orders-agenda-layout">
-      <div class="orders-agenda-main">
-            <section class="planner-week-panel">
-          <div class="planner-week-heading">
-            <div><h2>Agenda semanal</h2><p><%= weekLabel %></p></div>
-            <div class="planner-week-navigation">
-              <% if (!isCurrentWeek) { %><a class="secondary-button planner-current-week-button" href="/pedidos" title="Volver a la semana actual">Semana actual</a><% } %>
-              <a href="/pedidos?semana=<%= previousWeek %>" aria-label="Semana anterior" title="Semana anterior">‹</a>
-              <a href="/pedidos?semana=<%= nextWeek %>" aria-label="Semana siguiente" title="Semana siguiente">›</a>
-            </div>
-          </div>
-          <div class="planner-week-grid">
-            <% days.forEach((day) => { %>
-              <article class="planner-day <%= day.esHoy && isCurrentWeek ? 'is-today' : '' %> <%= !day.esLaborable ? 'is-non-working' : '' %> <%= day.esFinDeSemana ? 'is-weekend' : '' %>">
-                <header class="planner-day-heading">
-                  <span><%= day.nombre %></span>
-                  <strong><%= day.fecha %></strong>
-                  <% if (day.esHoy && isCurrentWeek) { %><small>HOY</small><% } %>
-                  <small class="planner-day-hours <%= day.esLaborable ? '' : 'is-off' %>"><%= day.esLaborable ? day.horarioLaboral : 'No laborable' %></small>
-                </header>
-                <div class="planner-day-events">
-                  <% if (!day.eventos.length) { %>
-                    <p class="planner-no-events">Sin actividades</p>
-                  <% } else { %>
-                    <% day.eventos.forEach((evento) => { %>
-                      <% if (evento.href) { %><a class="planner-event planner-event-<%= evento.tipo %>" href="<%= evento.href %>"><% } else { %><div class="planner-event planner-event-<%= evento.tipo %>"><% } %>
-                        <span><%= evento.titulo %></span>
-                        <% if (!["pedido", "entrega", "compra"].includes(evento.tipo)) { %>
-                          <% if (evento.detalle) { %><strong><%= evento.detalle %></strong><% } %>
-                          <% if (evento.descripcion) { %><small><%= evento.descripcion %></small><% } %>
-                        <% } %>
-                      <% if (evento.href) { %></a><% } else { %></div><% } %>
-                    <% }) %>
-                  <% } %>
-                </div>
-              </article>
-            <% }) %>
-          </div>
-          <div class="planner-legend">
-            <span><i class="planner-legend-dot is-order"></i> Pedido tomado</span>
-            <span><i class="planner-legend-dot is-delivery"></i> Entrega estimada</span>
-            <span><i class="planner-legend-dot is-purchase"></i> Compra a proveedores</span>
-          </div>
-        </section>
-      </div>
-    </div>
-
     <div class="orders-workspace">
     <section class="orders-panel">
       <div class="orders-panel-heading orders-toolbar">
@@ -238,11 +191,11 @@
     </section>
     <aside class="delivery-calendar-panel" aria-label="Calendario de entregas">
 
-      <div class="delivery-calendar-heading"><div><h2>Calendario</h2><p>Fechas de entrega</p></div><span class="calendar-icon">▦</span></div>
+      <div class="delivery-calendar-heading"><div><h2>Calendario</h2><p>Actividad y organización</p></div><span class="calendar-icon">▦</span></div>
       <div class="delivery-calendar-nav"><button type="button" id="calendar-prev" aria-label="Mes anterior">‹</button><strong id="calendar-month-label"></strong><button type="button" id="calendar-next" aria-label="Mes siguiente">›</button></div>
       <div class="delivery-calendar-grid" id="delivery-calendar-grid" aria-label="Días del mes"></div>
-      <div class="calendar-legend"><span><i class="calendar-dot calendar-dot-pending"></i> Pendiente / En curso</span><span><i class="calendar-dot calendar-dot-done"></i> Terminado</span></div>
-      <div class="calendar-day-orders"><h3 id="calendar-selected-label">Próximas entregas</h3><div id="calendar-orders-list"><p class="calendar-empty">Seleccioná un día para ver sus entregas.</p></div></div>
+      <div class="calendar-legend"><span><i class="calendar-dot dot-order"></i> Pedido tomado</span><span><i class="calendar-dot dot-delivery"></i> Entrega</span><span><i class="calendar-dot dot-purchase"></i> Compra</span><span><i class="calendar-dot dot-off"></i> No laborable / feriado</span></div>
+      <div class="calendar-day-orders"><h3 id="calendar-selected-label">Actividad del día</h3><div id="calendar-orders-list"><p class="calendar-empty">Seleccioná un día para ver la actividad.</p></div></div>
     </aside>
     </div>
 
@@ -355,6 +308,7 @@
       </div>
     </div>
   </main>
+  <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
   <script src="/js/pedidos.js" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
