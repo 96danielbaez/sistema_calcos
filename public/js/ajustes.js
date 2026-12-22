@@ -13,7 +13,6 @@
   let saveVersion = 0;
   let savedVersion = 0;
   let saving = false;
-  let initialized = false;
   const setSaveStatus = (message, state = "") => {
     if (!saveStatus) return;
     saveStatus.textContent = message;
@@ -52,7 +51,6 @@
     }
   };
   const scheduleSave = () => {
-    if (!initialized) return;
     saveVersion++;
     setSaveStatus("Cambios pendientes…", "pending");
     clearTimeout(saveTimer);
@@ -235,5 +233,4 @@
   nameInput.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); addButton.click(); } });
   form.addEventListener("submit", event => event.preventDefault());
   render();
-  initialized = true;
 })();
