@@ -68,8 +68,10 @@ function validarConfiguracion(body) {
   if (!Number.isInteger(umbralPedidos) || umbralPedidos < 1 || umbralPedidos > 100) return { error: "El objetivo debe estar entre 1 y 100 pedidos." };
   if (!Number.isInteger(diasEntregaProveedor) || diasEntregaProveedor < 0 || diasEntregaProveedor > 30) return { error: "El plazo del proveedor debe estar entre 0 y 30 días." };
   if (!Number.isFinite(costoEnvio) || costoEnvio < 0 || costoEnvio > 100000000) return { error: "Ingresá un costo de envío válido." };
+  if (!diasLaborables.length || diasLaborables.some(day => !Number.isInteger(day) || day < 1 || day > 7)) return { error: "Seleccioná al menos un día laborable válido." };
+  if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(horaInicio) || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(horaFin) || horaInicio >= horaFin) return { error: "El horario de trabajo debe tener una hora de inicio anterior a la de cierre." };
 
-  return { diaCompra, modoUmbral, umbralPedidos, diasEntregaProveedor, costoEnvio };
+  return { diaCompra, modoUmbral, umbralPedidos, diasEntregaProveedor, costoEnvio, diasLaborables, horaInicio, horaFin };
 }
 
 router.get("/", async (req, res, next) => {
@@ -170,7 +172,7 @@ router.get("/", async (req, res, next) => {
     }
 
     for (const day of days) {
-      day.eventos.sort((a, b) => ({ compra: 0, entrega: 1, pedido: 2 }[a.tipo] - { compra: 0, entrega: 1, pedido: 2 }[b.tipo]));
+      day.eventos.sort((a, b) => ({ feriado: 0, "no-laborable": 0, compra: 1, entrega: 2, pedido: 3 }[a.tipo] - { feriado: 0, "no-laborable": 0, compra: 1, entrega: 2, pedido: 3 }[b.tipo]));
     }
 
     const since30 = addDays(today, -29);
@@ -202,6 +204,7 @@ router.get("/", async (req, res, next) => {
       nextWeek: addDays(selectedStart, 7),
       settings,
       dias: DIAS.slice(1),
+      workingDays,
       pedidosUltimos30,
       promedioSemanal,
       recomendacionAutomatica,
