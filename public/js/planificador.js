@@ -274,26 +274,8 @@
       const result = contentType.includes("application/json") ? await response.json() : null;
       if (result && result.ok === false) throw new Error(result.message || "No se pudo guardar la planificación.");
 
-      const refreshResponse = await fetch("/planificador", {
-        method: "GET",
-        credentials: "same-origin",
-        headers: { "Accept": "text/html", "X-Requested-With": "XMLHttpRequest" }
-      });
-      if (!refreshResponse.ok) throw new Error("La planificación se guardó, pero no se pudo actualizar la agenda.");
-      const html = await refreshResponse.text();
-      const nextPage = new DOMParser().parseFromString(html, "text/html");
-      const nextWeek = nextPage.querySelector(".planner-week-panel");
-      const nextLower = nextPage.querySelector(".planner-lower-grid");
-      const currentWeek = main.querySelector(".planner-week-panel");
-      const currentLower = main.querySelector(".planner-lower-grid");
-
-      if (!nextWeek || !nextLower || !currentWeek || !currentLower) {
-        throw new Error("No se pudo actualizar la planificación. Recargá la página e intentá nuevamente.");
-      }
-
-      currentWeek.replaceWith(nextWeek);
-      currentLower.replaceWith(nextLower);
-      showPageToast(nextPage);
+      if (typeof window.showToast === "function") window.showToast("Horario de negocio guardado correctamente.", "success");
+      window.location.reload();
     } catch (error) {
       if (typeof window.showToast === "function") window.showToast(error.message || "Ocurrió un error al guardar.", "error");
     } finally {
