@@ -275,7 +275,7 @@ router.post("/configuracion", async (req, res, next) => {
         return res.status(400).json({ ok: false, message: data.error });
       }
       req.session.toast = { type: "error", message: data.error };
-      return res.redirect("/planificador");
+      return res.redirect(req.body.returnTo === "/ajustes" ? "/ajustes" : "/planificador");
     }
     await PreferenciasPlanificador.findOneAndUpdate(
       { userId: req.session.user.id },
@@ -286,7 +286,7 @@ router.post("/configuracion", async (req, res, next) => {
     if (req.get("X-Requested-With") === "XMLHttpRequest") {
       return res.json({ ok: true, message: "Planificación guardada correctamente." });
     }
-    res.redirect("/planificador");
+    res.redirect(req.body.returnTo === "/ajustes" ? "/ajustes" : "/planificador");
   } catch (error) {
     console.error("Error al guardar la planificación:", error);
     if (req.get("X-Requested-With") === "XMLHttpRequest") {
