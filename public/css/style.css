@@ -3254,3 +3254,12 @@ body{font-size:16px;zoom:1.06}
 .ajustes-color-group-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ajustes-color-group-actions .secondary-button{padding:5px 8px;font-size:10px}
 .ajustes-color-group-heading{flex-wrap:wrap}
+
+.ajustes-color-item[draggable="true"]{cursor:grab;touch-action:pan-y}
+.ajustes-color-item.is-dragging{opacity:.4}
+.ajustes-color-group.is-drop-target{border-color:#a982d5;background:#faf7ff;box-shadow:0 0 0 2px #eee5f8}
+.ajustes-color-group-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ajustes-color-group-actions .secondary-button{padding:5px 8px;font-size:10px}
+.ajustes-color-group-heading{flex-wrap:wrap}
+.ajustes-color-group-heading .is-unnamed-group{min-width:12px;min-height:16px}
+.ajustes-create-group-button{justify-self:start;margin-top:2px}
