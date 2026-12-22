@@ -4425,3 +4425,18 @@ body{font-size:16px;zoom:1.06}
   line-height:1.25;
   letter-spacing:.2px;
 }
+
+
+/* Tarjetas compactas: el cuadro se adapta a todo su contenido */
+.orders-card-list.is-compact .order-card-wrapper{
+  height:auto;
+  max-height:none;
+  min-height:0;
+  overflow:visible;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  height:auto;
+  max-height:none;
+  min-height:0;
+  overflow:visible;
+}
