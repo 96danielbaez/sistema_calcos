@@ -13,6 +13,25 @@ document.addEventListener("DOMContentLoaded", () => {
       const nextPanel = parsed.querySelector(".orders-panel");
       if (panel && nextPanel) panel.replaceWith(nextPanel);
     }
+
+    // El HTML nuevo del servidor trae la vista completa por defecto.
+    // Restauramos la preferencia compacta después de reemplazar el listado.
+    const refreshedList = document.getElementById("orders-list");
+    const viewToggle = document.getElementById("orders-view-toggle");
+    let compactView = false;
+    try {
+      compactView = localStorage.getItem("sistema-calcos:orders-view:v1") === "compact";
+    } catch {}
+    refreshedList?.classList.toggle("is-compact", compactView);
+    if (viewToggle) {
+      viewToggle.setAttribute("aria-pressed", String(compactView));
+      viewToggle.title = compactView ? "Cambiar a vista completa" : "Cambiar a vista compacta";
+      const label = viewToggle.querySelector(".orders-view-toggle-label");
+      const icon = viewToggle.querySelector("[aria-hidden='true']");
+      if (label) label.textContent = compactView ? "Vista completa" : "Vista compacta";
+      if (icon) icon.textContent = compactView ? "▦" : "☷";
+    }
+
     const currentStats = document.querySelector(".orders-finance-stats");
     const nextStats = parsed.querySelector(".orders-finance-stats");
     if (currentStats && nextStats) currentStats.replaceWith(nextStats);
