@@ -2241,7 +2241,11 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
 .planner-schedule-hours{display:flex;align-items:end;gap:9px}
 .planner-schedule-hours .field-group{width:112px;gap:6px}
 .planner-schedule-hours .field-group>span{color:#596273;font-size:10px;font-weight:700}
-.planner-schedule-hours input{width:100%;min-height:39px;padding:8px 10px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;color:#252d3d;font:inherit;font-size:11px}
+.planner-schedule-hours input{width:100%;min-height:42px;padding:8px 12px;border:1px solid #e1def0;border-radius:10px;background:linear-gradient(180deg,#fff 0%,#faf9ff 100%);color:#37304f;font:inherit;font-size:13px;font-weight:650;letter-spacing:.3px;box-shadow:0 2px 5px rgba(48,35,90,.04);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease; accent-color:#7655c8; color-scheme:light}
+.planner-schedule-hours input:hover{border-color:#c9bce9;background:#fff}
+.planner-schedule-hours input:focus{outline:none;border-color:#8b6bd1;background:#fff;box-shadow:0 0 0 3px rgba(139,107,209,.14)}
+.planner-schedule-hours input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.72;filter:invert(34%) sepia(17%) saturate(1500%) hue-rotate(220deg)}
+.ajustes-panel .planner-schedule-hours .field-group>span{font-size:10px;font-weight:700;color:#77718a}
 .planner-schedule-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .planner-schedule-actions button{min-height:36px;padding:0 10px;font-size:10px;white-space:nowrap}
 .planner-schedule-actions button:disabled{opacity:.4;cursor:not-allowed}
