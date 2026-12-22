@@ -34,7 +34,7 @@
       <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
     </div>
 
-    <div class="orders-balance-summary">Saldo pendiente de cobro: <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumen.saldoTotal) %></strong></div>
+    
 
     <div class="orders-workspace">
     <section class="orders-panel">
@@ -156,6 +156,10 @@
       <% } %>
     </section>
     <aside class="delivery-calendar-panel" aria-label="Calendario de entregas">
+      <section class="orders-balance-mini" aria-label="Saldo pendiente de cobro">
+        <span>Saldo pendiente de cobro</span>
+        <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(resumen.saldoTotal) %></strong>
+      </section>
       <section class="orders-mini-summary" aria-label="Resumen de pedidos">
         <div class="orders-mini-summary-heading">Estado de pedidos</div>
         <div class="orders-mini-summary-grid">
