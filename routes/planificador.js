@@ -270,6 +270,9 @@ router.post("/configuracion", async (req, res, next) => {
   try {
     const data = validarConfiguracion(req.body);
     if (data.error) {
+      if (req.get("X-Requested-With") === "XMLHttpRequest") {
+        return res.status(400).json({ ok: false, message: data.error });
+      }
       req.session.toast = { type: "error", message: data.error };
       return res.redirect("/planificador");
     }
@@ -278,9 +281,21 @@ router.post("/configuracion", async (req, res, next) => {
       { $set: data },
       { upsert: true, returnDocument: "after", runValidators: true, setDefaultsOnInsert: true }
     );
+    if (req.get("X-Requested-With") === "XMLHttpRequest") {
+      return res.json({ ok: true, message: "Planificación guardada correctamente." });
+    }
     req.session.toast = { type: "success", message: "Configuración del planificador guardada." };
     res.redirect("/planificador");
   } catch (error) {
+    console.error("Error al guardar la planificación:", error);
+    if (req.get("X-Requested-With") === "XMLHttpRequest") {
+      return res.status(500).json({
+        ok: false,
+        message: error.name === "ValidationError"
+          ? "La configuración contiene datos no válidos: " + error.message
+          : "No se pudo guardar la planificación. " + (process.env.NODE_ENV === "development" ? error.message : "Revisá los datos e intentá nuevamente.")
+      });
+    }
     next(error);
   }
 });
