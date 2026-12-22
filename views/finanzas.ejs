@@ -31,6 +31,13 @@
       <% } %>
 
       <section class="orders-panel finance-panel">
+        <div class="orders-panel-heading"><h2>Detalle de pedidos</h2><p>Ventas, costos y ganancia estimada por pedido.</p></div>
+        <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia</th></tr></thead><tbody>
+          <% pedidos.forEach(p => { %><tr><td><a href="/pedidos/<%= p._id %>/editar">#<%= String(p.numero).padStart(5,"0") %></a></td><td><%= p.nombre %></td><td><%= p.paqueteNombre %></td><td><%= p.estado %></td><td><%= money(p.precio) %></td><td><%= money(p.costoMateriales) %></td><td class="order-price"><%= money(p.ganancia) %></td></tr><% }) %>
+          <% if (!pedidos.length) { %><tr><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
+        </tbody></table></div>
+      </section>
+      <section class="orders-panel finance-panel">
         <div class="orders-panel-heading"><h2>Materiales necesarios</h2><p>Se cuenta 1 metro por pedido y por combinación de vinilo/color. Repeticiones dentro del mismo pedido no se duplican.</p></div>
         <% if (!materiales.length) { %><div class="empty-state"><h3>No hay materiales para calcular</h3><p>Agregá vinilos y colores a tus pedidos para ver la compra estimada.</p><a class="secondary-button" href="/pedidos">Ver pedidos</a></div><% } else { %>
         <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Insumo</th><th>Color</th><th>Metros</th><th>Precio / metro</th><th>Costo estimado</th></tr></thead><tbody>
@@ -38,13 +45,6 @@
         </tbody><tfoot><tr><th colspan="4">Total estimado de materiales</th><th class="order-price"><%= money(resumen.costoTotal) %></th></tr></tfoot></table></div><% } %>
       </section>
 
-      <section class="orders-panel finance-panel">
-        <div class="orders-panel-heading"><h2>Detalle de pedidos</h2><p>Ventas, costos y ganancia estimada por pedido.</p></div>
-        <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia</th></tr></thead><tbody>
-          <% pedidos.forEach(p => { %><tr><td><a href="/pedidos/<%= p._id %>/editar">#<%= String(p.numero).padStart(5,"0") %></a></td><td><%= p.nombre %></td><td><%= p.paqueteNombre %></td><td><%= p.estado %></td><td><%= money(p.precio) %></td><td><%= money(p.costoMateriales) %></td><td class="order-price"><%= money(p.ganancia) %></td></tr><% }) %>
-          <% if (!pedidos.length) { %><tr><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
-        </tbody></table></div>
-      </section>
       <section class="orders-panel finance-panel">
         <div class="orders-panel-heading"><h2>Rentabilidad por paquete o servicio</h2><p>Se agrupan los pedidos por el nombre del paquete guardado en cada pedido.</p></div>
         <% if (!paquetesResumen.length) { %><div class="empty-state"><p>Todavía no hay pedidos asociados a paquetes.</p></div><% } else { %>
