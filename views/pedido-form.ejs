@@ -11,8 +11,8 @@
   <%- include("partials/toast") %>
   <header class="topbar">
     <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
-    <div class="topbar-right">
-      <a class="back-link" href="/pedidos">Volver a pedidos</a>
+    <div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a>
+      <a class="back-link" href="/pedidos">Pedidos</a>
       <span class="user-label"><%= currentUser.name %></span>
       <form action="/logout" method="POST">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
