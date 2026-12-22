@@ -201,90 +201,31 @@
           <button type="button" class="new-order-modal-close" data-close-new-order aria-label="Cerrar">×</button>
         </div>
         <form action="/pedidos" method="POST" class="new-order-quick-form" id="new-order-quick-form">
-          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-          <input type="hidden" name="fechaPedido" value="<%= new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) %>">
-          <input type="hidden" name="estado" value="Pendiente">
-          <input type="hidden" name="prioridad" value="Normal">
-          <div class="new-order-form-grid">
-            <label class="new-order-field">
-              <span>Nombre del cliente <b>*</b></span>
-              <input name="nombre" type="text" maxlength="120" placeholder="Nombre y apellido" autocomplete="name" required>
-            </label>
-            <label class="new-order-field">
-              <span>WhatsApp</span>
-              <input name="whatsapp" type="tel" maxlength="40" placeholder="11 1234-5678" autocomplete="tel">
-            </label>
-            <label class="new-order-field new-order-field-wide">
-              <span>Paquete o servicio <small>(opcional)</small></span>
-              <div class="quick-order-package-row">
-                <select name="paqueteId" id="quick-order-package">
-                  <option value="">Elegir un paquete o servicio (opcional)</option>
-                  <% paquetes.forEach((paquete) => { %>
-                    <option value="<%= paquete._id %>" data-price="<%= paquete.precio %>"><%= paquete.nombre %> · <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(paquete.precio) %></option>
-                  <% }) %>
-                </select>
-                <button type="button" class="secondary-button quick-order-package-clear" id="quick-order-package-clear" hidden>Quitar</button>
-              </div>
-              <small class="quick-order-package-help">Al elegir uno, el precio se completa automáticamente.</small>
-            </label>
-            <label class="new-order-field new-order-field-wide">
-              <span>Detalle del trabajo <small>(opcional)</small></span>
-              <textarea name="descripcion" id="quick-order-description" rows="3" maxlength="3000" placeholder="Qué hay que hacer, cantidad, medidas, colores..."></textarea>
-            </label>
-            <label class="new-order-field">
-              <span>Fecha de entrega</span>
-              <input name="entregaEstimada" type="date">
-            </label>
-            <label class="new-order-field">
-              <span>Precio total (ARS) <b>*</b></span>
-              <input name="precio" type="number" min="0" step="0.01" placeholder="0,00" required>
-            </label>
-            <label class="new-order-field">
-              <span>Estado del pago</span>
-              <select name="estadoPago" id="quick-order-payment">
-                <option value="No abonado">No abonado</option>
-                <option value="Seña">Seña</option>
-                <option value="Abonado">Abonado</option>
-              </select>
-            </label>
-            <label class="new-order-field">
-              <span>Medio de pago</span>
-              <select name="medioPago">
-                <option value="Efectivo">Efectivo</option>
-                <option value="Transferencia">Transferencia</option>
-              </select>
-            </label>
-            <label class="new-order-field new-order-deposit-field" id="quick-order-deposit-field" hidden>
-              <span>Importe de la seña (ARS) <b>*</b></span>
-              <input name="montoAbonado" id="quick-order-deposit" type="number" min="0.01" step="0.01" placeholder="Importe recibido" disabled>
-            </label>
-          </div>
-<div class="new-order-field new-order-field-wide">
-              <span>Vinilos y colores</span>
-              <div class="pedido-vinilos" data-vinyl-selector>
-                <div class="pedido-vinilos-list" data-vinyl-list></div>
-                <button type="button" class="secondary-button pedido-vinilo-add" data-vinyl-add>＋ Agregar vinilo</button>
-                <input type="hidden" name="vinilosJson" value="[]" data-vinyl-json>
-              </div>
-              <template data-vinyl-template>
-                <div class="pedido-vinilo-row" data-vinyl-row>
-                  <label class="new-order-field"><span>Vinilo</span><select data-vinyl-material required><option value="">Elegir vinilo</option><% catalogoVinilos.vinilos.forEach((vinilo) => { %><option value="<%= vinilo._id %>"><%= vinilo.nombre %></option><% }) %></select></label>
-                  <label class="new-order-field"><span>Color</span><select data-vinyl-color required><option value="">Elegir color</option><% catalogoVinilos.colores.forEach((color) => { %><option value="<%= color.nombre %>" data-hex="<%= color.hex %>"><%= color.nombre %></option><% }) %></select></label>
-                  <span class="pedido-vinilo-preview" data-vinyl-preview></span>
-                  <button type="button" class="pedido-vinilo-remove" data-vinyl-remove aria-label="Quitar vinilo">×</button>
-                </div>
-              </template>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="fechaPedido" value="<%= new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) %>"><input type="hidden" name="estado" value="Pendiente"><input type="hidden" name="prioridad" value="Normal">
+          <div class="new-order-step-progress" aria-label="Progreso del formulario"><div class="new-order-step-indicator is-active" data-step-indicator="1"><i>1</i><span>Cliente</span></div><b></b><div class="new-order-step-indicator" data-step-indicator="2"><i>2</i><span>Pedido</span></div><b></b><div class="new-order-step-indicator" data-step-indicator="3"><i>3</i><span>Precio y entrega</span></div></div>
+          <section class="new-order-step" data-step="1"><div class="new-order-step-heading"><h3>Datos del cliente</h3><p>¿Quién realiza el pedido y cómo podemos contactarlo?</p></div><div class="new-order-form-grid">
+            <label class="new-order-field new-order-field-wide"><span>Nombre del cliente <b>*</b></span><input name="nombre" type="text" maxlength="120" placeholder="Nombre y apellido" autocomplete="name" required></label>
+            <label class="new-order-field"><span>Tipo de contacto <b>*</b></span><select id="quick-order-contact-type" required><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="otro">Otro</option></select></label>
+            <label class="new-order-field"><span id="quick-order-contact-label">Número de WhatsApp <b>*</b></span><input id="quick-order-contact-value" type="text" maxlength="254" placeholder="11 1234-5678" required></label>
+            <input type="hidden" name="whatsapp" id="quick-order-whatsapp"><input type="hidden" name="instagram" id="quick-order-instagram"><input type="hidden" name="otroContacto" id="quick-order-other-contact">
+          </div></section>
+          <section class="new-order-step" data-step="2" hidden><div class="new-order-step-heading"><h3>Contenido del pedido</h3><p>Elegí un paquete existente o describí un trabajo personalizado.</p></div><div class="new-order-form-grid">
+            <label class="new-order-field new-order-field-wide"><span>Paquete o servicio</span><div class="quick-order-package-row"><select name="paqueteId" id="quick-order-package"><option value="">Pedido personalizado (sin paquete)</option><% paquetes.forEach((paquete) => { %><option value="<%= paquete._id %>" data-price="<%= paquete.precio %>" data-description="<%= paquete.descripcion || paquete.caracteristicas || '' %>"><%= paquete.nombre %> · <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(paquete.precio) %></option><% }) %></select><button type="button" class="secondary-button quick-order-package-clear" id="quick-order-package-clear" hidden>Quitar</button></div></label>
+            <label class="new-order-field new-order-field-wide" id="quick-order-description-field"><span>Detalle del trabajo <b>*</b></span><textarea name="descripcion" id="quick-order-description" rows="3" maxlength="3000" placeholder="Cantidad, medidas, características y otros detalles..."></textarea></label>
+            <div class="new-order-field new-order-field-wide"><span>Vinilos y colores</span><div class="pedido-vinilos" data-vinyl-selector><div class="pedido-vinilos-list" data-vinyl-list></div><button type="button" class="secondary-button pedido-vinilo-add" data-vinyl-add>＋ Agregar vinilo</button><input type="hidden" name="vinilosJson" value="[]" data-vinyl-json></div>
+              <template data-vinyl-template><div class="pedido-vinilo-row" data-vinyl-row><label class="new-order-field"><span>Vinilo</span><select data-vinyl-material><option value="">Elegir vinilo</option><% catalogoVinilos.vinilos.forEach((vinilo) => { %><option value="<%= vinilo._id %>"><%= vinilo.nombre %></option><% }) %></select></label><label class="new-order-field"><span>Color</span><select data-vinyl-color><option value="">Elegir color</option><% catalogoVinilos.colores.forEach((color) => { %><option value="<%= color.nombre %>" data-hex="<%= color.hex %>"><%= color.nombre %></option><% }) %></select></label><span class="pedido-vinilo-preview" data-vinyl-preview></span><button type="button" class="pedido-vinilo-remove" data-vinyl-remove aria-label="Quitar vinilo">×</button></div></template>
               <% if (!catalogoVinilos.vinilos.length || !catalogoVinilos.colores.length) { %><small class="field-help">Cargá vinilos en Insumos y colores en Ajustes para habilitar la selección.</small><% } %>
             </div>
-          <div class="new-order-form-footer">
-            <span>El pedido se crea como <strong>Pendiente</strong> y prioridad <strong>Normal</strong>.</span>
-            <div>
-              <button type="button" class="secondary-button" data-close-new-order>Cancelar</button>
-              <button type="submit" class="primary-button">Guardar pedido</button>
-            </div>
-          </div>
-        </form>
-      </section>
+          </div></section>
+          <section class="new-order-step" data-step="3" hidden><div class="new-order-step-heading"><h3>Precio y entrega</h3><p>Definí el cobro y cuándo debería estar listo.</p></div><div class="new-order-form-grid">
+            <label class="new-order-field"><span>Precio total (ARS) <b>*</b></span><input name="precio" id="quick-order-price" type="number" min="0" step="0.01" placeholder="0,00" required></label>
+            <label class="new-order-field"><span>Fecha de entrega</span><input name="entregaEstimada" type="date"></label>
+            <label class="new-order-field"><span>Estado del pago <b>*</b></span><select name="estadoPago" id="quick-order-payment" required><option value="No abonado">No abonado</option><option value="Seña">Seña</option><option value="Abonado">Abonado</option></select></label>
+            <label class="new-order-field"><span>Medio de pago <b>*</b></span><select name="medioPago" required><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option></select></label>
+            <label class="new-order-field new-order-deposit-field new-order-field-wide" id="quick-order-deposit-field" hidden><span>Importe de la seña (ARS) <b>*</b></span><input name="montoAbonado" id="quick-order-deposit" type="number" min="0.01" step="0.01" placeholder="Importe recibido" disabled></label>
+          </div></section>
+          <div class="new-order-form-footer"><span id="new-order-step-caption">Paso 1 de 3 · Datos del cliente</span><div><button type="button" class="secondary-button" data-close-new-order>Cancelar</button><button type="button" class="secondary-button" id="new-order-step-back" hidden>Anterior</button><button type="button" class="primary-button" id="new-order-step-next">Continuar</button><button type="submit" class="primary-button" id="new-order-submit" hidden>Guardar pedido</button></div></div>
+        </form>     </section>
     </div>
 
     <div class="new-order-modal" id="edit-order-modal" hidden>
