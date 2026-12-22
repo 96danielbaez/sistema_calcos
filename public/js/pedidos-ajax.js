@@ -23,8 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function send(form) {
-    if (busy) return;
+    if (busy || form.dataset.ajaxBusy === "true") return;
     busy = true;
+    form.dataset.ajaxBusy = "true";
     const buttons = [...form.querySelectorAll('button[type="submit"]')];
     buttons.forEach(button => { button.disabled = true; });
     try {
@@ -32,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
         method: (form.method || "POST").toUpperCase(),
         body: new URLSearchParams(new FormData(form)),
         credentials: "same-origin",
-        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html", "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "X-CSRF-Token": csrf }
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html", "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "X-CSRF-Token": form.querySelector('input[name="_csrf"]')?.value || csrf }
       });
       if (!response.ok) {
         const body = await response.text();
@@ -56,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.showToast?.(error.message || "Ocurrió un error.", "error");
     } finally {
       buttons.forEach(button => { button.disabled = false; });
+      form.dataset.ajaxBusy = "false";
       busy = false;
     }
   }
