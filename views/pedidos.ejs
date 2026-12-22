@@ -42,7 +42,7 @@
     </section>
     <div class="orders-finance-details-trigger"><button type="button" class="secondary-button" id="open-finance-details">Ver más detalles financieros <span aria-hidden="true">↗</span></button></div>
 
-    <div class="orders-finance-modal" id="orders-finance-modal" hidden>
+    <dialog class="orders-finance-modal" id="orders-finance-modal" aria-labelledby="orders-finance-title">
       <button type="button" class="orders-finance-backdrop" data-close-finance-details aria-label="Cerrar detalles financieros"></button>
       <section class="orders-finance-dialog" role="dialog" aria-modal="true" aria-labelledby="orders-finance-title">
         <header class="orders-finance-dialog-heading">
@@ -75,7 +75,7 @@
         </section>
         <p class="finance-note">La ganancia es una estimación antes de mano de obra, envíos, comisiones, impuestos y otros gastos. El dinero cobrado se calcula por separado según el estado de pago registrado.</p>
       </section>
-    </div>
+    </dialog>
 
     <div class="orders-workspace">
     <section class="orders-panel">
@@ -354,11 +354,16 @@
     (() => {
       const modal = document.getElementById("orders-finance-modal");
       const open = document.getElementById("open-finance-details");
-      if (!modal || !open) return;
-      const close = () => { modal.hidden = true; document.body.classList.remove("orders-finance-open"); };
-      open.addEventListener("click", () => { modal.hidden = false; document.body.classList.add("orders-finance-open"); });
-      modal.querySelectorAll("[data-close-finance-details]").forEach(button => button.addEventListener("click", close));
-      document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) close(); });
+      if (!modal || !open || typeof modal.showModal !== "function") return;
+      open.addEventListener("click", () => {
+        if (!modal.open) modal.showModal();
+      });
+      modal.querySelectorAll("[data-close-finance-details]").forEach(button => {
+        button.addEventListener("click", () => modal.close());
+      });
+      modal.addEventListener("click", event => {
+        if (event.target === modal) modal.close();
+      });
     })();
   </script>
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
