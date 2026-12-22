@@ -4002,3 +4002,13 @@ body{font-size:16px;zoom:1.06}
     flex-direction:row;
   }
 }
+
+
+/* Vista compacta: ocultar el módulo de acciones y dejar solo las tarjetas */
+.orders-card-list.is-compact .order-card-quick-actions{
+  display:none!important;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  padding-top:8px;
+  min-height:76px;
+}
