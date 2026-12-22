@@ -20,8 +20,11 @@
       if (show) visible++;
     });
     groups.querySelectorAll(".insumos-group").forEach((section) => {
-      const count = Array.from(section.querySelectorAll("tr[data-id]")).filter(row => !row.hidden).length;
-      section.hidden = count === 0;
+      const sectionRows = Array.from(section.querySelectorAll("tr[data-id]"));
+      const count = sectionRows.filter(row => !row.hidden).length;
+      // Los grupos vacíos deben seguir visibles para poder usarlos como destino
+      // de materiales; solo ocultamos grupos que tienen materiales filtrados.
+      section.hidden = sectionRows.length > 0 && count === 0;
       const label = section.querySelector(".insumos-group-heading span");
       if (label) label.textContent = count + " materiales";
     });
