@@ -80,32 +80,6 @@
           </div>
         </section>
       </div>
-            <section class="planner-smart-panel orders-purchase-recommendation orders-purchase-compact" aria-label="Recomendación de compra">
-        <div class="planner-panel-heading">
-          <div><p class="eyebrow">RECOMENDACIÓN DE COMPRA</p><h2>Próxima reposición</h2></div>
-          <span class="planner-smart-icon">✳</span>
-        </div>
-        <div class="planner-purchase-progress">
-          <div class="planner-progress-label"><span>Pedidos acumulados</span><strong><%= pedidosDesdeCompra %> / <%= umbralActivo %></strong></div>
-          <div class="planner-progress-track"><span style="width:<%= Math.min(100, (pedidosDesdeCompra / umbralActivo) * 100) %>%"></span></div>
-          <% if (faltanPedidos > 0) { %>
-            <p>Faltan <strong><%= faltanPedidos %></strong> pedido<%= faltanPedidos === 1 ? "" : "s" %> para comprar.</p>
-          <% } else { %>
-            <p class="planner-purchase-ready">Objetivo alcanzado. Ya podés agrupar la compra.</p>
-          <% } %>
-        </div>
-        <% if (fechaCompraSugeridaLabel) { %>
-          <div class="planner-next-purchase">
-            <div><span>Próxima compra</span><strong><%= fechaCompraSugeridaLabel %></strong><small>Entrega estimada: <%= settings.diasEntregaProveedor %> día<%= settings.diasEntregaProveedor === 1 ? "" : "s" %></small></div>
-          </div>
-          <form method="POST" action="/planificador/compra-realizada" class="planner-purchase-done-form" data-confirm-purchase>
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <button class="secondary-button" type="submit">✓ Registrar compra</button>
-          </form>
-        <% } else { %>
-          <p class="field-help planner-purchase-unconfigured" role="status">Configurá los días de compra desde Ajustes.</p>
-        <% } %>
-      </section>
     </div>
 
     <div class="orders-workspace">
