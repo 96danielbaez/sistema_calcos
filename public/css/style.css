@@ -3163,3 +3163,15 @@ body{font-size:16px;zoom:1.06}
 .order-whatsapp-button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .order-whatsapp-button span{white-space:nowrap}
 .order-card-meta .order-whatsapp-button{align-self:flex-start;flex:0 0 auto;margin-right:100%;}
+
+
+/* Accesos directos a redes sociales en las tarjetas */
+.order-contact-actions{display:flex;align-items:center;gap:7px;margin-top:5px;flex-wrap:wrap}
+.order-contact-actions .order-whatsapp-button,
+.order-contact-actions .order-instagram-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:25px;padding:3px 8px;border:1px solid;border-radius:7px;font:inherit;font-size:9px;font-weight:750;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.order-contact-actions .order-whatsapp-button{margin:0;background:#eaf8ef;border-color:#b9e5c8;color:#168447}
+.order-contact-actions .order-whatsapp-button:hover{background:#d8f2e2;border-color:#8ed3a7}
+.order-contact-actions .order-instagram-button{background:#f8eef6;border-color:#e8c9df;color:#a33b79}
+.order-contact-actions .order-instagram-button:hover{background:#f2dfec;border-color:#dca8ca}
+.order-contact-actions svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.order-contact-actions .instagram-dot{fill:currentColor;stroke:none}
