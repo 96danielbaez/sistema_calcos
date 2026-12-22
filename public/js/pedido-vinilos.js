@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const option = color.selectedOptions[0];
         return {
           insumoId: material.value,
-          colorNombre: color.value,
+          colorNombre: option?.dataset.name || color.value,
           colorCategoria: option?.dataset.category || "",
           colorHex: option?.dataset.hex || ""
         };
@@ -29,11 +29,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const color = row.querySelector("[data-vinyl-color]");
       const preview = row.querySelector("[data-vinyl-preview]");
       material.value = value.insumoId || "";
-      color.value = value.colorNombre || "";
+      const matchingOption = Array.from(color.options).find(option => option.dataset.name === (value.colorNombre || "") && (option.dataset.category || "") === (value.colorCategoria || ""));
+      if (matchingOption) color.value = matchingOption.value;
+      else color.value = value.colorNombre || "";
       function paint() {
-        const hex = color.selectedOptions[0]?.dataset.hex || "transparent";
+        const option = color.selectedOptions[0];
+        const hex = option?.dataset.hex || "transparent";
         preview.style.backgroundColor = hex;
-        preview.title = color.value ? color.value + " · " + hex : "Sin color seleccionado";
+        preview.title = option?.dataset.name ? (option.dataset.category ? option.dataset.category + " · " : "") + option.dataset.name + " · " + hex : "Sin color seleccionado";
         sync();
       }
       material.addEventListener("change", sync);
