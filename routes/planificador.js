@@ -16,7 +16,7 @@ function fechaArgentina(date = new Date()) {
   return values.year + "-" + values.month + "-" + values.day;
 }
 
-function dateFromKey(key) {
+function isValidDateKey(key) {\n  const date = new Date(key + "T00:00:00.000Z");\n  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === key;\n}\n\nfunction dateFromKey(key) {
   return new Date(key + "T00:00:00.000Z");
 }
 
@@ -49,7 +49,7 @@ function nextPurchaseDate(today, weekday) {
 function validarConfiguracion(body) {
   const diaCompra = Number(body.diaCompra);
   const modoUmbral = String(body.modoUmbral || "automatico");
-  const umbralPedidos = Number(body.umbralPedidos);
+  const umbralPedidos = body.umbralPedidos === undefined || body.umbralPedidos === "" ? 4 : Number(body.umbralPedidos);
   const diasEntregaProveedor = Number(body.diasEntregaProveedor);
   const costoEnvio = body.costoEnvio === "" || body.costoEnvio === undefined ? 0 : Number(body.costoEnvio);
 
