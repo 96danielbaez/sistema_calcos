@@ -2111,24 +2111,26 @@ body.provider-preview-open{overflow:hidden}
 .planner-page-heading{align-items:center}
 .planner-today-button{white-space:nowrap}
 .planner-week-panel,.planner-smart-panel,.planner-settings-panel{background:#fff;border:1px solid #e9ebf0;border-radius:16px}
-.planner-week-panel{padding:21px}
-.planner-week-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}
+.planner-week-panel{padding:17px}
+.planner-week-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:13px}
 .planner-week-heading h2,.planner-panel-heading h2{margin:0 0 5px;color:#252d3d;font:800 16px Manrope,sans-serif}
 .planner-week-heading p,.planner-panel-heading p:not(.eyebrow){margin:0;color:#858c99;font-size:11px;line-height:1.5}
 .planner-week-navigation{display:flex;gap:7px}
 .planner-week-navigation .planner-current-week-button{width:auto;height:34px;padding:0 12px;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1}
 .planner-week-navigation a{width:34px;height:34px;display:grid;place-items:center;border:1px solid #e5e1ec;border-radius:9px;color:#7046a7;text-decoration:none;font-size:22px;line-height:1}
 .planner-week-navigation a:hover{background:#f6f1fc;border-color:#d7c7ec}
-.planner-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
-.planner-day{min-width:0;min-height:205px;padding:11px 9px;border:1px solid #eceef2;border-radius:11px;background:#fcfcfd}
+.planner-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.planner-day{min-width:0;min-height:155px;padding:9px 7px;border:1px solid #eceef2;border-radius:10px;background:#fcfcfd}
 .planner-day.is-today{border-color:#bda5e4;background:#faf7ff;box-shadow:none}
-.planner-day-heading{display:grid;gap:4px;min-height:52px;padding-bottom:9px;border-bottom:1px solid #eceef2}
+.planner-day-heading{display:grid;gap:3px;min-height:46px;padding-bottom:7px;border-bottom:1px solid #eceef2}
 .planner-day-heading>span{color:#858c99;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
 .planner-day-heading>strong{color:#252d3d;font:800 13px Manrope,sans-serif;text-transform:capitalize}
 .planner-day-heading>small{width:max-content;padding:3px 6px;border-radius:10px;background:#eee5ff;color:#7046a7;font-size:8px;font-weight:800}
-.planner-day-events{display:grid;align-content:start;gap:7px;padding-top:9px}
-.planner-no-events{margin:4px 0;color:#b0b5bf;font-size:9px;text-align:center}
-.planner-event{display:grid;gap:4px;padding:8px 7px;border:1px solid #e9ebf0;border-left:3px solid #8c6bc0;border-radius:7px;background:#fff;color:inherit;text-decoration:none;min-width:0}
+.planner-day-events{display:grid;align-content:start;gap:4px;padding-top:7px}
+.planner-no-events{margin:3px 0;color:#b0b5bf;font-size:9px;text-align:center}
+.planner-event{display:grid;gap:2px;padding:5px 6px;border:1px solid #e9ebf0;border-left:3px solid #8c6bc0;border-radius:6px;background:#fff;color:inherit;text-decoration:none;min-width:0}
+.planner-event-pedido,.planner-event-entrega{padding:5px 6px}
+.planner-event-pedido>span,.planner-event-entrega>span{font-size:8px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
 .planner-event>span{font-size:9px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
 .planner-event>strong{color:#515a69;font-size:9px;line-height:1.35;overflow-wrap:anywhere}
