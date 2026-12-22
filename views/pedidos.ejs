@@ -33,7 +33,13 @@
       </div>
     </div>
 
-    
+    <section class="finance-stats orders-finance-stats" aria-label="Resumen financiero">
+      <article class="finance-stat"><span>Costo de materiales</span><strong><%= money(resumenFinanzas.costoTotal) %></strong><small>Materiales calculados para los pedidos</small></article>
+      <article class="finance-stat"><span>Facturación estimada</span><strong><%= money(resumenFinanzas.facturacion) %></strong><small><%= resumenFinanzas.pedidos %> pedidos no cancelados</small></article>
+      <article class="finance-stat"><span>Ganancia estimada</span><strong class="<%= resumenFinanzas.ganancia >= 0 ? 'is-positive' : 'is-negative' %>"><%= money(resumenFinanzas.ganancia) %></strong><small>Facturación menos materiales</small></article>
+      <article class="finance-stat"><span>Rentabilidad</span><strong><%= resumenFinanzas.margen.toLocaleString("es-AR", {maximumFractionDigits:1}) %>%</strong><small>Ganancia sobre facturación</small></article>
+      <article class="finance-stat"><span>Dinero cobrado</span><strong><%= money(resumenFinanzas.cobrado) %></strong><small>Según señas y pagos registrados</small></article>
+    </section>
 
     <div class="orders-workspace">
     <section class="orders-panel">
@@ -308,6 +314,7 @@
       </div>
     </div>
   </main>
+  <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
   <script src="/js/pedidos.js" defer></script>
