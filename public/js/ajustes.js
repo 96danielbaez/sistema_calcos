@@ -7,6 +7,48 @@
   const list = document.getElementById("vinyl-colors-list");
   const hidden = document.getElementById("vinyl-colors-json");
   const empty = document.getElementById("vinyl-colors-empty");
+  const saveStatus = document.getElementById("vinyl-colors-save-status");
+  const csrfToken = form.querySelector('[name="_csrf"]').value;
+  let saveTimer = null;
+  let saveVersion = 0;
+  let savedVersion = 0;
+  let saving = false;
+  let initialized = false;
+  const setSaveStatus = (message, state = "") => {
+    if (!saveStatus) return;
+    saveStatus.textContent = message;
+    saveStatus.dataset.state = state;
+  };
+  const saveNow = async () => {
+    if (saving || savedVersion === saveVersion) return;
+    saving = true;
+    const version = saveVersion;
+    const payload = hidden.value;
+    setSaveStatus("Guardando…", "saving");
+    try {
+      const body = new URLSearchParams({ _csrf: csrfToken, coloresJson: payload });
+      const response = await fetch(form.action, { method: "POST", headers: { "X-Requested-With": "XMLHttpRequest" }, body });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || "No se pudieron guardar los cambios.");
+      savedVersion = version;
+      setSaveStatus("Guardado automáticamente", "saved");
+    } catch (error) {
+      setSaveStatus(error.message || "Error al guardar. Se reintentará al modificar.", "error");
+    } finally {
+      saving = false;
+      if (savedVersion !== saveVersion && saveVersion !== version) {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveNow, 250);
+      }
+    }
+  };
+  const scheduleSave = () => {
+    if (!initialized) return;
+    saveVersion++;
+    setSaveStatus("Cambios pendientes…", "pending");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 450);
+  };
   let data = {};
   try { data = JSON.parse(hidden.dataset.initial || "{}"); } catch {}
   let colors = Array.isArray(data) ? data : (data.colores || []);
@@ -165,6 +207,7 @@
       list.append(section);
     });
     sync();
+    scheduleSave();
   };
   document.getElementById("vinyl-group-create").addEventListener("click", () => { if (categories.length >= 30) return window.alert("Alcanzaste el máximo de 30 grupos."); categories.push(createUnnamedGroup()); render(); });
   addButton.addEventListener("click", () => {
@@ -177,6 +220,7 @@
     nameInput.focus();
   });
   nameInput.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); addButton.click(); } });
-  form.addEventListener("submit", sync);
+  form.addEventListener("submit", event => event.preventDefault());
   render();
+  initialized = true;
 })();
