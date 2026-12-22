@@ -350,30 +350,6 @@
       </div>
     </div>
   </main>
-  <script>
-    (() => {
-      const modal = document.getElementById("orders-finance-modal");
-      const open = document.getElementById("open-finance-details");
-      if (!modal || !open) return;
-      const closeModal = () => {
-        modal.hidden = true;
-        document.body.classList.remove("orders-finance-open");
-      };
-      open.addEventListener("click", () => {
-        modal.hidden = false;
-        document.body.classList.add("orders-finance-open");
-      });
-      modal.querySelectorAll("[data-close-finance-details]").forEach(button => {
-        button.addEventListener("click", closeModal);
-      });
-      modal.addEventListener("click", event => {
-        if (event.target === modal) closeModal();
-      });
-      document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && !modal.hidden) closeModal();
-      });
-    })();
-  </script>
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
