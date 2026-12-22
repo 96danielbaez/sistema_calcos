@@ -69,6 +69,19 @@
       </div>
     </div>
   </main>
+    <div class="delete-confirm-modal ajustes-group-modal" id="ajustes-group-modal" hidden>
+      <button type="button" class="delete-confirm-backdrop" data-group-modal-close aria-label="Cerrar ventana"></button>
+      <section class="delete-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="ajustes-group-modal-title">
+        <div class="delete-confirm-icon" id="ajustes-group-modal-icon">✎</div>
+        <h2 id="ajustes-group-modal-title">Editar grupo</h2>
+        <p id="ajustes-group-modal-description"></p>
+        <label class="field-group ajustes-group-modal-field" id="ajustes-group-modal-field"><span>Nombre del grupo</span><input type="text" id="ajustes-group-modal-input" maxlength="40" autocomplete="off"></label>
+        <div class="delete-confirm-actions">
+          <button type="button" class="secondary-button" data-group-modal-close>Cancelar</button>
+          <button type="button" class="delete-confirm-submit" id="ajustes-group-modal-submit">Guardar</button>
+        </div>
+      </section>
+    </div>
   <script src="/js/planificador.js" defer></script><script src="/js/ajustes.js" defer></script><script src="/js/toast.js" defer></script>
 </body>
 </html>
