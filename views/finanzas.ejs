@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa"><title>Finanzas | Sistema Calcos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+  <%- include("partials/toast") %>
+  <header class="topbar">
+    <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
+    <div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span>
+      <form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form>
+    </div>
+  </header>
+  <main class="dashboard-main orders-main"><div class="app-shell">
+    <%- include("partials/sidebar", { activeSection: "finanzas" }) %>
+    <div class="app-content">
+      <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Finanzas</h1><p class="muted">Costos estimados de materiales, facturación y rentabilidad de tus pedidos.</p></div></div>
+
+      <section class="finance-stats">
+        <article class="finance-stat"><span>Costo de materiales</span><strong><%= money(resumen.costoTotal) %></strong><small>Materiales calculados para los pedidos</small></article>
+        <article class="finance-stat"><span>Facturación estimada</span><strong><%= money(resumen.facturacion) %></strong><small><%= resumen.pedidos %> pedidos no cancelados</small></article>
+        <article class="finance-stat"><span>Ganancia estimada</span><strong class="<%= resumen.ganancia >= 0 ? 'is-positive' : 'is-negative' %>"><%= money(resumen.ganancia) %></strong><small>Facturación menos materiales</small></article>
+        <article class="finance-stat"><span>Rentabilidad</span><strong><%= resumen.margen.toLocaleString("es-AR", {maximumFractionDigits:1}) %>%</strong><small>Ganancia sobre facturación</small></article>
+        <article class="finance-stat"><span>Dinero cobrado</span><strong><%= money(resumen.cobrado) %></strong><small>Según señas y pagos registrados</small></article>
+      </section>
+
+      <% if (faltantes.length) { %>
+        <div class="finance-warning"><strong>Hay materiales que necesitan revisión</strong><span><%= faltantes.length %> combinación(es) no tienen un precio de compra válido. Su costo se muestra como $0 hasta cargarlo.</span><a href="/insumos">Revisar insumos →</a></div>
+      <% } %>
+
+      <section class="orders-panel finance-panel">
+        <div class="orders-panel-heading"><h2>Materiales necesarios</h2><p>Se cuenta 1 metro por pedido y por combinación de vinilo/color. Repeticiones dentro del mismo pedido no se duplican.</p></div>
+        <% if (!materiales.length) { %><div class="empty-state"><h3>No hay materiales para calcular</h3><p>Agregá vinilos y colores a tus pedidos para ver la compra estimada.</p><a class="secondary-button" href="/pedidos">Ver pedidos</a></div><% } else { %>
+        <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Insumo</th><th>Color</th><th>Metros</th><th>Precio / metro</th><th>Costo estimado</th></tr></thead><tbody>
+          <% materiales.forEach(item => { %><tr><td><strong><%= item.insumo %></strong></td><td><%= item.categoriaColor ? item.categoriaColor + " · " : "" %><%= item.color %></td><td><%= item.metros %> m</td><td><%= money(item.precioMetro) %></td><td class="order-price"><%= money(item.costo) %></td></tr><% }) %>
+        </tbody><tfoot><tr><th colspan="4">Total estimado de materiales</th><th class="order-price"><%= money(resumen.costoTotal) %></th></tr></tfoot></table></div><% } %>
+      </section>
+
+      <section class="orders-panel finance-panel">
+        <div class="orders-panel-heading"><h2>Rentabilidad por paquete o servicio</h2><p>Se agrupan los pedidos por el nombre del paquete guardado en cada pedido.</p></div>
+        <% if (!paquetesResumen.length) { %><div class="empty-state"><p>Todavía no hay pedidos asociados a paquetes.</p></div><% } else { %>
+        <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Paquete / servicio</th><th>Pedidos</th><th>Facturación</th><th>Materiales</th><th>Ganancia estimada</th><th>Margen</th></tr></thead><tbody>
+          <% paquetesResumen.forEach(item => { const margen = item.facturacion > 0 ? item.ganancia / item.facturacion * 100 : 0; %><tr><td><strong><%= item.nombre %></strong></td><td><%= item.cantidad %></td><td><%= money(item.facturacion) %></td><td><%= money(item.costo) %></td><td class="order-price"><%= money(item.ganancia) %></td><td><%= margen.toLocaleString("es-AR", {maximumFractionDigits:1}) %>%</td></tr><% }) %>
+        </tbody></table></div><% } %>
+      </section>
+
+      <section class="orders-panel finance-panel">
+        <div class="orders-panel-heading"><h2>Detalle de pedidos</h2><p>Incluye pedidos pendientes, en curso, terminados y entregados. Los cancelados quedan excluidos.</p></div>
+        <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia</th></tr></thead><tbody>
+          <% pedidos.forEach(p => { %><tr><td><a href="/pedidos/<%= p._id %>/editar">#<%= String(p.numero).padStart(5,"0") %></a></td><td><%= p.nombre %></td><td><%= p.paqueteNombre %></td><td><%= p.estado %></td><td><%= money(p.precio) %></td><td><%= money(p.costoMateriales) %></td><td class="order-price"><%= money(p.ganancia) %></td></tr><% }) %>
+          <% if (!pedidos.length) { %><tr><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
+        </tbody></table></div>
+      </section>
+      <p class="finance-note">La ganancia es una estimación antes de mano de obra, envíos, comisiones, impuestos y otros gastos. El dinero cobrado se calcula por separado según el estado de pago registrado.</p>
+    </div>
+  </div></main>
+  <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
+  <script src="/js/toast.js" defer></script>
+</body></html>
