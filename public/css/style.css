@@ -3566,3 +3566,76 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline-color
 .field-group input:disabled,.field-group select:disabled,.field-group textarea:disabled{
   background:#eef6fa!important;color:#718397!important
 }
+
+
+/* Menú lateral: paleta exclusivamente blanca, celeste y violeta */
+.module-sidebar,
+.module-sidebar-editor{
+  background:#fff!important;
+  border-color:#cce8f6!important;
+  color:#7652c8!important;
+  box-shadow:0 5px 18px rgba(89,166,211,.08)!important;
+}
+.module-sidebar-label,
+.module-menu-status{
+  color:#7652c8!important;
+}
+.module-nav-link,
+.module-nav-link:visited{
+  background:#fff!important;
+  color:#438fbd!important;
+  border-color:#d7edf8!important;
+}
+.module-nav-link:hover{
+  background:#e8f6fd!important;
+  color:#7652c8!important;
+}
+.module-nav-link.is-active,
+.module-nav-link.is-active:visited{
+  background:#f0eafd!important;
+  color:#7652c8!important;
+  border-color:#d8c9f3!important;
+}
+.module-nav-icon{
+  background:#e8f6fd!important;
+  color:#438fbd!important;
+}
+.module-nav-link:hover .module-nav-icon,
+.module-nav-link.is-active .module-nav-icon{
+  background:#e6dcfa!important;
+  color:#7652c8!important;
+}
+.module-nav-link small{
+  color:#65a9d0!important;
+}
+.module-sidebar-editor{
+  border-top-color:#cce8f6!important;
+}
+.module-menu-edit,
+.module-menu-cancel,
+.module-menu-save{
+  background:#e8f6fd!important;
+  border-color:#c5e5f4!important;
+  color:#438fbd!important;
+}
+.module-menu-edit:hover,
+.module-menu-cancel:hover,
+.module-menu-save:hover{
+  background:#f0eafd!important;
+  border-color:#d8c9f3!important;
+  color:#7652c8!important;
+}
+.module-sidebar-nav.is-reordering .module-nav-link{
+  background:#f3faff!important;
+  border-color:#a9d9ef!important;
+}
+.module-sidebar-nav.is-reordering .module-nav-link.is-active{
+  background:#f0eafd!important;
+  border-color:#cbb8ef!important;
+}
+.module-nav-drag{
+  color:#7652c8!important;
+}
+.module-sidebar-nav .module-nav-link.is-dragging{
+  opacity:.55;
+}
