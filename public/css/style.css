@@ -3479,3 +3479,10 @@ body{font-size:16px;zoom:1.06}
 .finance-stat-profitability .profitability-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .finance-stat-profitability .profitability-period{width:auto;min-width:82px;padding:4px 24px 4px 8px;border:1px solid #e5deef;border-radius:7px;background:#faf9fc;color:#655578;font:inherit;font-size:11px;cursor:pointer}
 .finance-stat-profitability .profitability-period:focus{outline:2px solid #cbb6e8;outline-offset:1px}
+
+/* Selector único para el período de todo el resumen financiero */
+.orders-finance-period-control{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:14px 0 -7px}
+.orders-finance-period-control label{font-size:12px;font-weight:600;color:#777184}
+.orders-finance-period-control select{min-width:112px;padding:7px 28px 7px 10px;border:1px solid #e5deef;border-radius:8px;background:#fff;color:#655578;font:inherit;font-size:12px;cursor:pointer}
+.orders-finance-period-control select:focus{outline:2px solid #cbb6e8;outline-offset:1px}
+@media(max-width:520px){.orders-finance-period-control{margin-bottom:0}.orders-finance-period-control select{flex:1;max-width:180px}}
