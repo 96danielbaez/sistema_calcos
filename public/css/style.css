@@ -3425,3 +3425,23 @@ body{font-size:16px;zoom:1.06}
   .orders-finance-dialog-heading h2{font-size:19px}
   .orders-finance-details-trigger{margin-bottom:14px}
 }
+
+
+/* Ajustes del diálogo nativo de detalles financieros */
+dialog.orders-finance-modal{
+  width:min(1224px,calc(100vw - 44px));
+  max-width:none;
+  max-height:calc(100vh - 44px);
+  margin:auto;
+  padding:22px;
+  border:0;
+  overflow:visible;
+  background:transparent;
+  color:inherit;
+}
+dialog.orders-finance-modal::backdrop{background:rgba(20,18,30,.62);backdrop-filter:blur(4px)}
+dialog.orders-finance-modal .orders-finance-backdrop{z-index:0}
+dialog.orders-finance-modal .orders-finance-dialog{z-index:1}
+@media(max-width:700px){
+  dialog.orders-finance-modal{width:calc(100vw - 16px);max-height:calc(100vh - 16px);padding:8px}
+}
