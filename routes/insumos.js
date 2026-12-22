@@ -437,15 +437,23 @@ router.post("/grupos", async (req, res, next) => {
       return res.redirect("/insumos");
     }
     const existentes = await GrupoInsumo.find().select("nombre").lean();
-    if (existentes.some((g) => g.nombre.toLowerCase() === nombre.toLowerCase())) {
-      req.session.toast = { type: "error", message: "Ya existe un grupo con ese nombre." };
+    if (existentes.some((g) => g.nombre.toLocaleLowerCase("es") === nombre.toLocaleLowerCase("es"))) {
+      const message = "Ya existe un grupo con ese nombre.";
+      if (req.accepts("json")) return res.status(409).json({ ok: false, error: message });
+      req.session.toast = { type: "error", message };
       return res.redirect("/insumos");
     }
     const ultimo = await GrupoInsumo.findOne().sort({ orden: -1 }).select("orden").lean();
-    await GrupoInsumo.create({ nombre, orden: (ultimo?.orden || 0) + 1 });
+    const grupo = await GrupoInsumo.create({ nombre, orden: (ultimo?.orden || 0) + 1 });
+    if (req.accepts("json")) return res.status(201).json({ ok: true, grupo: { id: String(grupo._id), nombre: grupo.nombre } });
     req.session.toast = { type: "success", message: "Grupo creado. Arrastrá insumos para organizarlos." };
-    res.redirect("/insumos");
-  } catch (e) { next(e); }
+    return res.redirect("/insumos");
+  } catch (e) {
+    console.error("Error al crear grupo de insumos:", e);
+    if (e && e.code === 11000) return res.status(409).json({ ok: false, error: "Ya existe un grupo con ese nombre." });
+    if (req.accepts("json")) return res.status(500).json({ ok: false, error: "No se pudo crear el grupo. Revisá e intentá nuevamente." });
+    next(e);
+  }
 });
 
 router.post("/grupos/:id/renombrar", async (req, res, next) => {
