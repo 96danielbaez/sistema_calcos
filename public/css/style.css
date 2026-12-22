@@ -4546,3 +4546,52 @@ body{font-size:16px;zoom:1.06}
   line-height:1.25;
   letter-spacing:.15px;
 }
+
+
+/* Vista compacta: acciones en una fila propia debajo de todo el contenido */
+.orders-card-list.is-compact .order-card-wrapper{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  height:auto;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  width:100%;
+  flex:0 0 auto;
+}
+.orders-card-list.is-compact .order-card-quick-actions{
+  position:static;
+  inset:auto;
+  display:flex!important;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  width:100%;
+  height:auto;
+  padding:5px 8px 7px;
+  margin:0;
+  border-top:1px solid #eeeaf3;
+  transform:none;
+  background:transparent;
+}
+.orders-card-list.is-compact .order-card-quick-actions form{
+  display:flex;
+  flex:0 0 24px;
+  width:24px;
+  height:24px;
+  margin:0;
+}
+.orders-card-list.is-compact .order-card-quick-actions .order-priority-toggle,
+.orders-card-list.is-compact .order-card-quick-actions .order-delete-button{
+  display:inline-flex;
+  flex:0 0 24px;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  min-width:24px;
+  height:24px;
+  padding:0;
+  border-radius:7px;
+  font-size:13px;
+}
