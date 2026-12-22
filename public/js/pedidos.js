@@ -23,7 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
         (activeFilter === "Finalizados" && ["Entregado", "Cancelado"].includes(status));
       const matchesSearch = (card.dataset.search || "").includes(query);
       const show = matchesFilter && matchesSearch;
-      card.hidden = !show;
+      // Ocultar la tarjeta completa, incluyendo los botones laterales de prioridad y eliminar.
+      const wrapper = card.closest(".order-card-wrapper");
+      if (wrapper) wrapper.hidden = !show;
+      else card.hidden = !show;
       if (show) visible += 1;
     });
 
