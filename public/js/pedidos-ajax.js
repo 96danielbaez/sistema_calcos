@@ -1,0 +1,69 @@
+document.addEventListener("DOMContentLoaded", () => {
+  let busy = false;
+  const csrf = document.querySelector('input[name="_csrf"]')?.value || "";
+
+  function refreshPageParts(html) {
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    const currentList = document.getElementById("orders-list");
+    const nextList = parsed.getElementById("orders-list");
+    if (currentList && nextList) currentList.replaceWith(nextList);
+    else if (currentList && !nextList) currentList.remove();
+    else if (!currentList && nextList) {
+      const panel = document.querySelector(".orders-panel");
+      const nextPanel = parsed.querySelector(".orders-panel");
+      if (panel && nextPanel) panel.replaceWith(nextPanel);
+    }
+    const currentStats = document.querySelector(".orders-finance-stats");
+    const nextStats = parsed.querySelector(".orders-finance-stats");
+    if (currentStats && nextStats) currentStats.replaceWith(nextStats);
+    const currentConfig = document.getElementById("calendar-config");
+    const nextConfig = parsed.getElementById("calendar-config");
+    if (currentConfig && nextConfig) currentConfig.textContent = nextConfig.textContent;
+    document.dispatchEvent(new CustomEvent("orders:refreshed"));
+  }
+
+  async function send(form) {
+    if (busy) return;
+    busy = true;
+    const buttons = [...form.querySelectorAll('button[type="submit"]')];
+    buttons.forEach(button => { button.disabled = true; });
+    try {
+      const response = await fetch(form.action || location.href, {
+        method: (form.method || "POST").toUpperCase(),
+        body: new FormData(form),
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html", "X-CSRF-Token": csrf }
+      });
+      if (!response.ok) {
+        const body = await response.text();
+        const message = body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+        throw new Error(message || "No se pudo completar la operación.");
+      }
+      const html = await response.text();
+      refreshPageParts(html);
+      document.getElementById("new-order-modal")?.setAttribute("hidden", "");
+      document.getElementById("edit-order-modal")?.setAttribute("hidden", "");
+      document.body.classList.remove("new-order-modal-open");
+      const deleted = form.matches(".order-delete-form");
+      const priority = form.matches(".order-priority-toggle-form");
+      window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Pedido guardado correctamente.", "success");
+    } catch (error) {
+      window.showToast?.(error.message || "Ocurrió un error.", "error");
+    } finally {
+      buttons.forEach(button => { button.disabled = false; });
+      busy = false;
+    }
+  }
+
+  document.addEventListener("submit", event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    if (!form.matches("#new-order-quick-form, #edit-order-quick-form, .order-priority-toggle-form, .order-delete-form")) return;
+    event.preventDefault();
+    if (form.matches(".order-delete-form")) {
+      const number = form.dataset.confirmDelete || "";
+      if (!window.confirm("¿Eliminar el pedido #" + number + "? Esta acción no se puede deshacer.")) return;
+    }
+    send(form);
+  });
+});
