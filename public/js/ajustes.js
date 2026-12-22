@@ -22,7 +22,6 @@
     categories.forEach(category => categorySelect.add(new Option(category, category)));
     if (categories.includes(selected)) categorySelect.value = selected;
   };
-  let draggedColorIndex = null;
   const render = () => {
     list.replaceChildren();
     const groups = [...categories, ""];
@@ -40,23 +39,51 @@
       const count = document.createElement("small");
       count.textContent = groupColors.length + (groupColors.length === 1 ? " color" : " colores");
       heading.append(title, count);
-      section.addEventListener("dragover", event => { event.preventDefault(); section.classList.add("is-drop-target"); });
-      section.addEventListener("dragleave", event => { if (!section.contains(event.relatedTarget)) section.classList.remove("is-drop-target"); });
-      section.addEventListener("drop", event => {
-        event.preventDefault(); section.classList.remove("is-drop-target");
-        if (draggedColorIndex === null || !colors[draggedColorIndex]) return;
-        colors[draggedColorIndex].categoria = groupName;
-        draggedColorIndex = null;
-        render();
-      });
+      if (groupName) {
+        const actions = document.createElement("div");
+        actions.className = "ajustes-color-group-actions";
+        const makeAction = (label, action, className = "") => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "secondary-button " + className;
+          button.textContent = label;
+          button.addEventListener("click", action);
+          actions.append(button);
+        };
+        makeAction("Duplicar", () => {
+          if (categories.length >= 30) return;
+          let copyName = groupName + " (copia)", suffix = 2;
+          while (categories.some(item => item.toLocaleLowerCase("es") === copyName.toLocaleLowerCase("es"))) copyName = groupName + " (copia " + suffix++ + ")";
+          if (copyName.length > 40) copyName = ("Copia " + groupName).slice(0, 40);
+          if (categories.some(item => item.toLocaleLowerCase("es") === copyName.toLocaleLowerCase("es"))) return;
+          categories.push(copyName);
+          colors.push(...groupColors.map(({ color }) => ({ ...color, categoria: copyName })));
+          categories.sort((a, b) => a.localeCompare(b, "es"));
+          renderCategories(); render();
+        });
+        makeAction("Editar nombre", () => {
+          const nextName = clean(window.prompt("Nuevo nombre para el grupo:", groupName) || "");
+          if (!nextName || nextName === groupName) return;
+          if (categories.some(item => item.toLocaleLowerCase("es") === nextName.toLocaleLowerCase("es"))) return window.alert("Ya existe un grupo con ese nombre.");
+          if (nextName.length > 40) return window.alert("El nombre no puede superar los 40 caracteres.");
+          categories = categories.map(item => item === groupName ? nextName : item);
+          colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = nextName; });
+          categories.sort((a, b) => a.localeCompare(b, "es"));
+          renderCategories(); render();
+        });
+        makeAction("Eliminar", () => {
+          if (!window.confirm('¿Eliminar el grupo "' + groupName + '"? Sus colores pasarán a "Sin grupo".')) return;
+          categories = categories.filter(item => item !== groupName);
+          colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = ""; });
+          renderCategories(); render();
+        }, "planner-schedule-delete");
+        heading.append(actions);
+      }
       const items = document.createElement("div");
       items.className = "ajustes-color-group-items";
       groupColors.forEach(({ color, index }) => {
         const item = document.createElement("div");
         item.className = "ajustes-color-item";
-        item.draggable = true;
-        item.addEventListener("dragstart", event => { draggedColorIndex = index; item.classList.add("is-dragging"); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", String(index)); });
-        item.addEventListener("dragend", () => { draggedColorIndex = null; item.classList.remove("is-dragging"); list.querySelectorAll(".is-drop-target").forEach(target => target.classList.remove("is-drop-target")); });
         const swatch = document.createElement("span");
         swatch.className = "ajustes-color-swatch";
         swatch.style.setProperty("--swatch-color", color.hex);
