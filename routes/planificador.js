@@ -116,8 +116,9 @@ router.get("/", async (req, res, next) => {
     const holidayMap = new Map(holidays.map(item => [item.fecha, item]));
     for (const day of days) {
       day.esLaborable = workingDays.includes(dayNumber(day.key));
-      day.horarioLaboral = day.esLaborable ? `${settings.horaInicio || "09:00"} a ${settings.horaFin || "18:00"}` : "";
       const holiday = holidayMap.get(day.key);
+      if (holiday && holiday.tipo === "feriado") day.esLaborable = false;
+      day.horarioLaboral = day.esLaborable ? `${settings.horaInicio || "09:00"} a ${settings.horaFin || "18:00"}` : "";
       if (holiday) {
         day.feriado = holiday;
         day.eventos.push({
