@@ -398,3 +398,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+
+// Selector del período para el indicador de rentabilidad.
+document.addEventListener("DOMContentLoaded", () => {
+  const card = document.querySelector(".finance-stat-profitability");
+  const selector = document.getElementById("profitability-period");
+  const value = document.getElementById("profitability-value");
+  const meter = document.getElementById("profitability-meter");
+  const fill = document.getElementById("profitability-meter-fill");
+  const caption = document.getElementById("profitability-caption");
+  if (!card || !selector || !value || !meter || !fill || !caption) return;
+
+  const config = {
+    dia: { margin: "marginDay", count: "countDay", label: "del día" },
+    semana: { margin: "marginWeek", count: "countWeek", label: "de la semana" },
+    mes: { margin: "marginMonth", count: "countMonth", label: "del mes" }
+  };
+  const format = number => Number(number || 0).toLocaleString("es-AR", { maximumFractionDigits: 1 });
+  const update = () => {
+    const selected = config[selector.value] || config.mes;
+    const margin = Number(card.dataset[selected.margin] || 0);
+    const count = Number(card.dataset[selected.count] || 0);
+    const width = Math.max(0, Math.min(100, margin));
+    value.textContent = format(margin) + "%";
+    fill.style.width = width + "%";
+    meter.setAttribute("aria-valuenow", String(width));
+    caption.textContent = count + " pedidos " + selected.label + " · Ganancia sobre facturación";
+  };
+  selector.addEventListener("change", update);
+  selector.addEventListener("pointerdown", event => event.stopPropagation());
+  selector.addEventListener("mousedown", event => event.stopPropagation());
+  selector.addEventListener("click", event => event.stopPropagation());
+  update();
+});
