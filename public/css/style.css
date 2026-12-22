@@ -2365,3 +2365,12 @@ body{font-size:16px;zoom:1.06}
 .custom-time-option.is-selected{border-color:#8061c2;background:#8061c2;color:#fff;box-shadow:0 2px 5px rgba(89,62,151,.2)}
 .custom-time-divider{align-self:center;padding-top:20px;color:#a99cbd;font-size:17px;font-weight:800;text-align:center}
 @media(max-width:650px){.custom-time-popover{min-width:180px}}
+
+/* Alineación vertical uniforme de los elementos del encabezado */
+.topbar-right{display:flex;align-items:center}
+.topbar-right>.back-link,
+.topbar-right>.user-label,
+.topbar-right>form{display:flex;align-items:center;align-self:center;margin:0}
+.topbar-right>.back-link,
+.topbar-right>.user-label{min-height:36px;line-height:36px}
+.topbar-right>form .logout-button{display:flex;align-items:center;justify-content:center;min-height:36px;line-height:1;padding:0 13px}
