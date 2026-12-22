@@ -308,7 +308,7 @@ router.post("/compra-realizada", async (req, res, next) => {
       { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     );
     req.session.toast = { type: "success", message: "Compra registrada. El contador vuelve a empezar desde ahora." };
-    res.redirect("/planificador");
+    res.redirect("/pedidos");
   } catch (error) {
     next(error);
   }
