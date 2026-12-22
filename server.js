@@ -16,6 +16,7 @@ const insumosRoutes = require("./routes/insumos");
 const proveedoresRoutes = require("./routes/proveedores");
 const paquetesRoutes = require("./routes/paquetes");
 const cotizarRoutes = require("./routes/cotizar");
+const planificadorRoutes = require("./routes/planificador");
 const menuRoutes = require("./routes/menu");
 const PreferenciasMenu = require("./models/PreferenciasMenu");
 
@@ -110,7 +111,8 @@ const MENU_ITEMS = [
   { id: "insumos", label: "Insumos y materiales", icon: "▦", href: "/insumos" },
   { id: "proveedores", label: "Proveedores", icon: "♧", href: "/proveedores" },
   { id: "paquetes", label: "Paquetes y servicios", icon: "◇", href: "/paquetes" },
-  { id: "cotizar", label: "Cotizar", icon: "$", href: "/cotizar" }
+  { id: "cotizar", label: "Cotizar", icon: "$", href: "/cotizar" },
+  { id: "planificador", label: "Planificador", icon: "▦", href: "/planificador" }
 ];
 
 app.use(async (req, res, next) => {
@@ -148,6 +150,7 @@ app.use("/insumos", insumosRoutes);
 app.use("/proveedores", proveedoresRoutes);
 app.use("/paquetes", paquetesRoutes);
 app.use("/cotizar", cotizarRoutes);
+app.use("/planificador", planificadorRoutes);
 app.use("/menu", menuRoutes);
 
 app.use((req, res) => {
