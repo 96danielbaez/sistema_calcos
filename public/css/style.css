@@ -2223,3 +2223,5 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
   .planner-work-day span{width:100%}
   .planner-work-hours .field-group{flex:1;min-width:0}
 }
+
+.planner-holiday-note a{color:#7046a7;font-weight:700;text-decoration:none}.planner-holiday-note a:hover{text-decoration:underline}
