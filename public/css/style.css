@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root{font-family:'DM Sans',sans-serif;color:#625d6d;background:#f7f6f9;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
@@ -4398,7 +4398,6 @@ button.primary-button:hover,button[type="submit"]:hover{
   background:#fff1f2!important;border-color:#f2c8cc!important;color:#c94b55!important;
 }
 *:focus-visible{outline-color:#7652c8!important}
-
 
 /* Restauración de paleta y tipografías de referencia (f3c589c). Solo propiedades visuales. */
 .login-page{background:#111827 !important}
