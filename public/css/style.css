@@ -3619,3 +3619,126 @@ body{font-size:16px;zoom:1.06}
   .orders-card-list.is-compact .order-card-side-modules{display:none}
   .orders-card-list.is-compact .order-card-quick-actions{padding:0 6px}
 }
+
+
+/* La vista compacta organiza varios pedidos por fila en formato de mosaico. */
+.orders-card-list.is-compact{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));
+  align-items:stretch;
+  gap:9px;
+  padding:10px 14px;
+}
+.orders-card-list.is-compact .order-card-wrapper{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:112px;
+  border:1px solid #eeebf2;
+  border-radius:10px;
+  overflow:hidden;
+  background:#fff;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:9px;
+  min-width:0;
+  min-height:0;
+  padding:11px 76px 10px 12px;
+  border:0;
+  border-left:3px solid transparent;
+  background:transparent;
+  box-shadow:none;
+  transform:none;
+}
+.orders-card-list.is-compact .order-card-main{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:8px;
+  width:100%;
+  min-width:0;
+}
+.orders-card-list.is-compact .order-card-heading,
+.orders-card-list.is-compact .order-card-identity{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  width:100%;
+  min-width:0;
+}
+.orders-card-list.is-compact .order-card-badges{display:flex;flex-wrap:wrap;gap:4px}
+.orders-card-list.is-compact .order-status,
+.orders-card-list.is-compact .priority-badge{padding:3px 6px;font-size:9px;white-space:nowrap}
+.orders-card-list.is-compact .order-client{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;max-width:100%}
+.orders-card-list.is-compact .order-client h3{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orders-card-list.is-compact .order-number{font-size:10px;white-space:nowrap}
+.orders-card-list.is-compact .order-contact-details,
+.orders-card-list.is-compact .order-card-description,
+.orders-card-list.is-compact .order-contact-actions,
+.orders-card-list.is-compact .order-card-materials-module{display:none!important}
+.orders-card-list.is-compact .order-card-meta{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:0;
+  width:100%;
+  min-width:0;
+  margin:0;
+  white-space:nowrap;
+  font-size:10px;
+}
+.orders-card-list.is-compact .order-card-meta>span:first-child{font-weight:650;overflow:hidden;text-overflow:ellipsis}
+.orders-card-list.is-compact .order-card-side-modules{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+}
+.orders-card-list.is-compact .order-card-finance-details{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:7px;
+  padding:0;
+  border:0;
+  background:transparent;
+  white-space:nowrap;
+}
+.orders-card-list.is-compact .order-card-finance-details>strong{font-size:11px}
+.orders-card-list.is-compact .order-card-finance-details>small{display:none}
+.orders-card-list.is-compact .order-card-quick-actions{
+  position:absolute;
+  top:7px;
+  right:7px;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-end;
+  min-width:0;
+  margin:0;
+  padding:0;
+  gap:4px;
+  background:transparent;
+}
+.orders-card-list.is-compact .order-priority-toggle,
+.orders-card-list.is-compact .order-delete-button{width:25px;height:25px;min-width:25px}
+.orders-card-list.is-compact .order-card-wrapper:has(>.order-card.order-card-overdue){border-color:#f0dada}
+.orders-card-list.is-compact .order-card-wrapper:has(>.order-card.order-card-high-priority){border-color:#eee2d0}
+.orders-card-list.is-compact .order-card-wrapper:hover{border-color:#d8c8ed;box-shadow:0 3px 10px rgba(83,53,125,.06)}
+@media(max-width:520px){
+  .orders-card-list.is-compact{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+  .orders-card-list.is-compact .order-card-wrapper>.order-card{align-items:stretch;flex-direction:column}
+  .orders-card-list.is-compact .order-card-main{width:100%}
+  .orders-card-list.is-compact .order-card-meta{width:100%}
+  .orders-card-list.is-compact .order-card-side-modules{display:flex}
+}
