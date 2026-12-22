@@ -41,7 +41,7 @@
           </div>
           <div class="planner-week-grid">
             <% days.forEach((day) => { %>
-              <article class="planner-day <%= day.esHoy && isCurrentWeek ? 'is-today' : '' %>">
+              <article class="planner-day <%= day.esHoy && isCurrentWeek ? 'is-today' : '' %> <%= !day.esLaborable ? 'is-non-working' : '' %> <%= day.esFinDeSemana ? 'is-weekend' : '' %>">
                 <header class="planner-day-heading">
                   <span><%= day.nombre %></span>
                   <strong><%= day.fecha %></strong>
