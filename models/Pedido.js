@@ -11,6 +11,7 @@ const pedidoSchema = new mongoose.Schema({
   whatsapp: { type: String, trim: true, maxlength: 40, default: "" },
   instagram: { type: String, trim: true, maxlength: 60, default: "" },
   correo: { type: String, trim: true, lowercase: true, maxlength: 254, default: "" },
+  otroContacto: { type: String, trim: true, maxlength: 254, default: "" },
   informacionAdicional: { type: String, trim: true, maxlength: 2000, default: "" },
   medioPago: { type: String, enum: ["Efectivo", "Transferencia"], required: true },
   estado: {
