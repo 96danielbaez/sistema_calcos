@@ -4214,3 +4214,187 @@ button:not(.primary-button):not(.new-order-button):not(.save-order-button):not([
 .planner-progress-track{background:var(--surface-muted)!important}
 .planner-progress-track>span{background:var(--accent-violet)!important}
 *:focus-visible{outline-color:var(--accent-violet)!important}
+
+
+/* === RESTAURAR COLORES DEL TEMA VIOLETA ORIGINAL === */
+:root{
+  --ui-bg:#f5f7fa;
+  --ui-surface:#ffffff;
+  --ui-surface-soft:#f0f8fd;
+  --ui-surface-blue:#e8f5fc;
+  --ui-surface-violet:#f0ebfb;
+  --ui-border:#d9e8f1;
+  --ui-border-strong:#c9e4f1;
+  --ui-text:#526174;
+  --ui-muted:#718397;
+  --ui-violet:#7652c8;
+  --ui-violet-soft:#f0ebfb;
+  --ui-cyan:#398fbd;
+  --ui-cyan-soft:#e8f5fc;
+  --ui-green:#269b68;
+  --ui-green-soft:#edf8f3;
+  --ui-red:#c94b55;
+  --ui-red-soft:#fff1f2;
+}
+html,body,.dashboard-page,.app-shell,.app-content,.login-page{
+  background-color:#f5f7fa!important;color:#526174!important;
+}
+.topbar,.module-card,.orders-panel,.order-form-panel,.summary-card,
+.orders-balance-summary,.delivery-calendar-panel,.planner-panel,
+.planner-settings-card,.planner-work-card,.planner-purchase-panel,
+.insumos-link-panel,.provider-analyzer-panel,.extractors-panel,
+.paquete-modal-dialog,.insumo-modal-dialog,.new-order-dialog,
+.calendar-order-dialog,.delete-confirm-dialog,.provider-preview-dialog,
+.cut-template-modal-dialog,.cut-template-toolbar,.cut-builder-panel,
+.cut-cost-panel,.cut-price-panel,.cut-simple,.cut-material-card,
+.cut-total-panel,.cut-calculated-cost-card,.cut-calculated-cost-table,
+.insumos-group,.module-sidebar,.module-sidebar-editor,
+.login-layout,.login-card,.login-aside,.modal,.modal-content,.dialog,.dialog-content,
+.order-card,.order-card-wrapper,.order-card-quick-actions{
+  background-color:#fff!important;
+  border-color:#d9e8f1!important;
+  color:#526174!important;
+}
+*{border-color:#d9e8f1!important}
+h1,h2,h3,h4,h5,h6,.dashboard-brand,
+.orders-panel-heading h2,.form-section-title h2,
+.planner-panel h2,.planner-panel h3,.cut-builder-heading h2,
+.cut-cost-heading h2,.insumos-group-heading h3{
+  color:#465164!important;
+}
+p,span,small,label,td,th,li,strong,b,em,
+.muted,.field-help,.table-subtext,.order-contact,
+.order-card-description,.order-card-meta,.planner-progress-label{
+  color:#526174!important;
+}
+.eyebrow,.panel-kicker,.section-kicker,
+.module-sidebar-label,.module-menu-status,
+.summary-card>strong,.order-number,.order-client h3,
+.order-card-finance>strong,.planner-smart-stats strong,
+.cut-cost-breakdown .cut-cost-grand strong{
+  color:#7652c8!important;
+}
+a,a:visited,.table-action,.back-link,
+.module-nav-link:hover,.module-nav-link.is-active,
+svg,i,[class*="icon"]{color:#398fbd!important}
+svg [fill]:not([fill="none"]){fill:#398fbd!important}
+svg [stroke]:not([stroke="none"]){stroke:#398fbd!important}
+.orders-toolbar,.order-filters,.orders-table th,
+.insumos-group-table th,.insumos-group-heading,
+.insumos-filters,.planner-smart-stats>div,
+.planner-event,.planner-work-day span,.planner-day-hours,
+.cut-material-row,.cut-material-details,.cut-result,
+.cut-price-row,.cut-quantity-per-meter,.cut-calculated-cost-row,
+.module-state,.order-filter,.priority-badge,.order-status,
+.payment-badge,.payment-state,.planner-next-purchase,
+.calendar-day,.insumos-drop-placeholder td{
+  background:#f0f8fd!important;
+  border-color:#d9e8f1!important;
+  color:#526174!important;
+}
+.module-icon,.brand-mark,.empty-state-icon,.form-section-title>span,
+.cut-step,.cut-material-icon,.cut-template-chip-mark,
+.module-nav-icon,.transfer-icon,.planner-smart-icon{
+  background:#e8f5fc!important;color:#398fbd!important;
+}
+.module-nav-link,.module-nav-link:visited{
+  background:#fff!important;color:#596476!important;border-color:#d9e8f1!important;
+}
+.module-nav-link:hover{background:#e8f5fc!important;color:#398fbd!important}
+.module-nav-link.is-active,.module-nav-link.is-active:visited{
+  background:#f0ebfb!important;color:#7652c8!important;border-color:#d8c9f3!important;
+}
+.module-nav-link.is-active *{color:#7652c8!important}
+input,select,textarea,.field-group input,.field-group select,
+.field-group textarea,.orders-search,.quick-status-form select,
+.quick-payment-form select,.quick-deposit-input{
+  background:#fff!important;color:#526174!important;border-color:#cfe1ec!important;
+}
+input::placeholder,textarea::placeholder{color:#8b98a9!important}
+input:focus,select:focus,textarea:focus{
+  border-color:#7652c8!important;box-shadow:0 0 0 3px #7652c81a!important;
+}
+.primary-button,.new-order-button,.save-order-button,
+.form-footer .primary-button,.welcome-panel .primary-button,
+button.primary-button,button[type="submit"],
+.quick-status-submit,.quick-payment-submit,.quick-payment-confirm{
+  background:#7652c8!important;border-color:#7652c8!important;color:#fff!important;
+}
+.primary-button *, .new-order-button *, .save-order-button *,
+button.primary-button *,button[type="submit"] *,
+.quick-status-submit *, .quick-payment-submit *, .quick-payment-confirm *{
+  color:#fff!important;
+}
+.primary-button:hover,.new-order-button:hover,.save-order-button:hover,
+button.primary-button:hover,button[type="submit"]:hover{
+  background:#6845b4!important;border-color:#6845b4!important;color:#fff!important;
+}
+.secondary-button,.logout-button,.module-menu-edit,.module-menu-cancel,
+.module-menu-save,.delivery-calendar-nav button,
+.calendar-order-modal-close,.cut-row-duplicate,.cut-price-duplicate,
+.cut-add-button,.planner-schedule-delete{
+  background:#e8f5fc!important;border-color:#c9e4f1!important;color:#398fbd!important;
+}
+.secondary-button:hover,.logout-button:hover,.module-menu-edit:hover,
+.module-menu-cancel:hover,.module-menu-save:hover,
+.delivery-calendar-nav button:hover,.cut-row-duplicate:hover,
+.cut-add-button:hover,.planner-schedule-delete:hover{
+  background:#f0ebfb!important;border-color:#d9cdf2!important;color:#7652c8!important;
+}
+.order-filter.active,.calendar-day.is-selected,
+.cut-template-chip.is-active,.planner-work-day input:checked+span{
+  background:#f0ebfb!important;border-color:#cdbced!important;color:#7652c8!important;
+}
+.calendar-day{background:#f0f8fd!important}
+.calendar-day.is-today{background:#e8f5fc!important;border-color:#82c3df!important;color:#398fbd!important}
+.planner-day.is-weekend,.planner-day.is-non-working,
+.planner-day-hours.is-off,.planner-event-no-laborable{
+  background:#e8f5fc!important;border-color:#c9e4f1!important;color:#398fbd!important;
+}
+.planner-day.is-today,.planner-event-feriado{
+  background:#f0ebfb!important;border-color:#d8c9f3!important;color:#7652c8!important;
+}
+.cut-template-chip,.cut-row-duplicate,.cut-price-duplicate,.cut-add-button{
+  background:#f0ebfb!important;border-color:#d9cdf2!important;color:#7652c8!important;
+}
+.cut-material-row,.cut-material-details,.cut-result,.cut-calculated-cost-row{
+  background:#f5faff!important;border-color:#d9e8f1!important;
+}
+.cut-price-row,.cut-quantity-per-meter{background:#eaf5fc!important;border-color:#cfe6f2!important}
+.cut-cost-breakdown .cut-cost-grand{background:#f0ebfb!important}
+.cut-cost-breakdown .cut-cost-grand span,.cut-cost-breakdown .cut-cost-grand strong{color:#6243ad!important}
+.orders-card-list .order-card-wrapper,
+.orders-card-list .order-card-wrapper>.order-card,
+.orders-card-list .order-card-wrapper>.order-card-quick-actions{
+  background:#fff!important;border-color:#d5eaf5!important;color:#438fbd!important;
+}
+.orders-card-list .order-card-wrapper .order-card *,
+.orders-card-list .order-card-wrapper .order-card-description,
+.orders-card-list .order-card-wrapper .order-card-meta{color:#438fbd!important}
+.orders-card-list .order-card-wrapper .order-client h3,
+.orders-card-list .order-card-wrapper .order-card-finance>strong,
+.orders-card-list .order-card-wrapper .order-number{color:#7652c8!important}
+.orders-card-list .order-card-wrapper:hover,
+.orders-card-list .order-card-wrapper:hover>.order-card,
+.orders-card-list .order-card-wrapper:hover>.order-card-quick-actions{
+  background:#f0eafd!important;
+}
+.planner-progress-track{background:#e8f5fc!important}
+.planner-progress-track>span{background:#7652c8!important}
+/* Feedback de acciones: éxito verde y eliminación/error rojo */
+.toast-success,.toast-success .toast-icon,.alert-success,
+.notification-success{background:#edf8f3!important;border-color:#bfe5d2!important;color:#269b68!important}
+.toast-success *,.alert-success *,.notification-success *{color:#269b68!important}
+.toast-error,.toast-error .toast-icon,.alert-danger,
+.notification-error,.delete-confirm-icon{
+  background:#fff1f2!important;border-color:#f2c8cc!important;color:#c94b55!important;
+}
+.toast-error *,.alert-danger *,.notification-error *{color:#c94b55!important}
+.delete-order-button,.order-delete-button,.cut-row-remove,.cut-price-remove{
+  color:#c94b55!important;
+}
+.delete-order-button:hover,.order-delete-button:hover,
+.cut-row-remove:hover,.cut-price-remove:hover{
+  background:#fff1f2!important;border-color:#f2c8cc!important;color:#c94b55!important;
+}
+*:focus-visible{outline-color:#7652c8!important}
