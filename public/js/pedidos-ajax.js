@@ -64,14 +64,16 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("new-order-modal")?.setAttribute("hidden", "");
       document.getElementById("edit-order-modal")?.setAttribute("hidden", "");
       document.body.classList.remove("new-order-modal-open");
+      const created = form.matches("#new-order-quick-form");
       const deleted = form.matches(".order-delete-form");
       const priority = form.matches(".order-priority-toggle-form");
-      window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Pedido guardado correctamente.", "success");
+      if (created) form.reset();
+      window.showToast?.(created ? "Pedido creado correctamente." : deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Pedido guardado correctamente.", "success");
     } catch (error) {
       // Nunca reenviar el POST de prioridad/eliminación de forma nativa:
       // podría duplicar la operación y recargar la página. Si la respuesta
       // del POST se perdió, sincronizamos el listado con un GET seguro.
-      if (error instanceof TypeError && !form.matches("#new-order-quick-form")) {
+      if (error instanceof TypeError) {
         try {
           const syncResponse = await fetch("/pedidos", {
             method: "GET",
@@ -81,9 +83,10 @@ document.addEventListener("DOMContentLoaded", () => {
           });
           if (!syncResponse.ok) throw new Error("No se pudo sincronizar el listado.");
           refreshPageParts(await syncResponse.text());
+          const created = form.matches("#new-order-quick-form");
           const deleted = form.matches(".order-delete-form");
           const priority = form.matches(".order-priority-toggle-form");
-          window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", "success");
+          window.showToast?.(created ? "Listado actualizado. Verificá si el pedido se creó antes de volver a enviarlo." : deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", created ? "warning" : "success");
           return;
         } catch (syncError) {
           window.showToast?.("No se pudo actualizar el listado. Revisá tu conexión e intentá actualizarlo.", "error");
@@ -113,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("submit", event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
-    if (!form.matches("#edit-order-quick-form, .order-priority-toggle-form, .order-delete-form")) return;
+    if (!form.matches("#new-order-quick-form, #edit-order-quick-form, .order-priority-toggle-form, .order-delete-form")) return;
     event.preventDefault();
     if (form.matches(".order-delete-form")) return;
     send(form);
