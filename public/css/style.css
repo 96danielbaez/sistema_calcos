@@ -3108,3 +3108,15 @@ body{font-size:16px;zoom:1.06}
 .order-card-wrapper:has(>.order-card.order-card-high-priority):hover > .order-card-quick-actions{
   background:#e7d9ff!important;
 }
+
+
+/* Dar aire entre las tarjetas de pedidos y el fondo blanco del panel */
+.orders-card-list{
+  padding:12px 14px;
+  box-sizing:border-box;
+}
+@media(max-width:600px){
+  .orders-card-list{
+    padding:9px 10px;
+  }
+}
