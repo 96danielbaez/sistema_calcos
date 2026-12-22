@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     const edit = (id) => document.getElementById(id);
     const fields = {
       date: edit("edit-order-date"), name: edit("edit-order-name"), whatsapp: edit("edit-order-whatsapp"),
-      instagram: edit("edit-order-instagram"), email: edit("edit-order-email"), description: edit("edit-order-description"),
+      instagram: edit("edit-order-instagram"), email: edit("edit-order-email"), otherContact: edit("edit-order-other-contact"), description: edit("edit-order-description"),
       notes: edit("edit-order-notes"), delivery: edit("edit-order-delivery"),
       status: edit("edit-order-status"), priority: edit("edit-order-priority"), price: edit("edit-order-price"),
       payment: edit("edit-order-payment"), method: edit("edit-order-method"), deposit: edit("edit-order-deposit"),
@@ -44,6 +44,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       fields.whatsapp.value = card.dataset.orderWhatsapp || "";
       fields.instagram.value = card.dataset.orderInstagramValue || "";
       fields.email.value = card.dataset.orderEmailValue || "";
+      fields.otherContact.value = card.dataset.orderOtherContact || "";
       fields.description.value = card.dataset.orderDescription || "";
       fields.notes.value = card.dataset.orderNotes || "";
       fields.delivery.value = card.dataset.orderDeliveryDate || "";
