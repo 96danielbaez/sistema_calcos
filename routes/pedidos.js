@@ -297,19 +297,26 @@ router.get("/", async (req, res, next) => {
       senas: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "Seña").length,
       abonados: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "Abonado").length
     };
-    const agendaSemanal = await construirAgendaSemanal(req, registros, hoy);
-    const horariosConfigurados = Array.isArray(agendaSemanal.settings?.horarios) && agendaSemanal.settings.horarios.length
-      ? agendaSemanal.settings.horarios
-      : [{ dias: agendaSemanal.settings?.diasLaborables || [1, 2, 3, 4, 5] }];
+    const settings = await PreferenciasPlanificador.findOneAndUpdate(
+      { userId: req.session.user.id },
+      { $setOnInsert: { diaCompra: 3, diasCompra: [3], horarios: [{ dias: [1,2,3,4,5], horaInicio: "09:00", horaFin: "18:00" }], diasLaborables: [1,2,3,4,5], horaInicio: "09:00", horaFin: "18:00" } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
+    ).lean();
+    const horariosConfigurados = Array.isArray(settings.horarios) && settings.horarios.length
+      ? settings.horarios : [{ dias: settings.diasLaborables || [1, 2, 3, 4, 5] }];
     const diasLaborablesEntrega = [...new Set(horariosConfigurados.flatMap(horario => horario.dias || []))].sort((a, b) => a - b);
     const anioActual = Number(hoy.slice(0, 4));
-    const feriadosEntrega = [anioActual, anioActual + 1].flatMap(anio =>
-      feriadosArgentina(anio, "Buenos Aires").map(feriado => feriado.fecha)
-    );
+    const feriadosCalendario = [anioActual - 1, anioActual, anioActual + 1, anioActual + 2]
+      .flatMap(anio => feriadosArgentina(anio, "Buenos Aires"));
+    const calendarioConfig = {
+      diasLaborables: diasLaborablesEntrega,
+      diasCompra: Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : []),
+      feriados: feriadosCalendario
+    };
     const configuracionFechaEntrega = {
       fechaBase: hoy,
       diasLaborables: diasLaborablesEntrega,
-      feriados: [...new Set(feriadosEntrega)]
+      feriados: [...new Set(feriadosCalendario.filter(item => item.tipo === "feriado").map(item => item.fecha))]
     };
     const resumen = {
       total: pedidos.length,
@@ -323,8 +330,7 @@ router.get("/", async (req, res, next) => {
 
     res.render("pedidos", {
       pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
-      configuracionFechaEntrega,
-      ...agendaSemanal
+      configuracionFechaEntrega, calendarioConfig
     });
   } catch (error) {
     next(error);
