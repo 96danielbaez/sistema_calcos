@@ -3,13 +3,25 @@
   if (!form) return;
   const nameInput = document.getElementById("vinyl-color-name");
   const hexInput = document.getElementById("vinyl-color-hex");
+  const categorySelect = document.getElementById("vinyl-color-category");
+  const categoryInput = document.getElementById("vinyl-category-name");
+  const categoryAdd = document.getElementById("vinyl-category-add");
   const addButton = document.getElementById("vinyl-color-add");
   const list = document.getElementById("vinyl-colors-list");
   const hidden = document.getElementById("vinyl-colors-json");
   const empty = document.getElementById("vinyl-colors-empty");
-  let colors = [];
-  try { colors = JSON.parse(hidden.dataset.initial || "[]"); } catch { colors = []; }
-  const sync = () => { hidden.value = JSON.stringify(colors); empty.hidden = colors.length > 0; };
+  let data = {};
+  try { data = JSON.parse(hidden.dataset.initial || "{}"); } catch {}
+  let colors = Array.isArray(data) ? data : (data.colores || []);
+  let categories = Array.isArray(data.categorias) ? data.categorias : [];
+  const clean = value => value.trim().replace(/\s+/g, " ");
+  const sync = () => { hidden.value = JSON.stringify({ colores: colors, categorias }); empty.hidden = colors.length > 0; };
+  const renderCategories = () => {
+    const selected = categorySelect.value;
+    categorySelect.replaceChildren(new Option("Sin categoría", ""));
+    categories.forEach(category => categorySelect.add(new Option(category, category)));
+    if (categories.includes(selected)) categorySelect.value = selected;
+  };
   const render = () => {
     list.replaceChildren();
     colors.forEach((color, index) => {
@@ -21,6 +33,9 @@
       const name = document.createElement("span");
       name.className = "ajustes-color-name";
       name.textContent = color.nombre;
+      const category = document.createElement("small");
+      category.className = "ajustes-color-category";
+      category.textContent = color.categoria || "Sin categoría";
       const hex = document.createElement("code");
       hex.textContent = color.hex;
       const remove = document.createElement("button");
@@ -29,24 +44,34 @@
       remove.textContent = "×";
       remove.setAttribute("aria-label", "Eliminar " + color.nombre);
       remove.addEventListener("click", () => { colors.splice(index, 1); render(); });
-      item.append(swatch, name, hex, remove);
+      item.append(swatch, name, category, hex, remove);
       list.append(item);
     });
     sync();
   };
+  categoryAdd.addEventListener("click", () => {
+    const name = clean(categoryInput.value);
+    if (!name || categories.length >= 30 || categories.some(item => item.toLocaleLowerCase("es") === name.toLocaleLowerCase("es"))) return categoryInput.focus();
+    categories.push(name);
+    categories.sort((a, b) => a.localeCompare(b, "es"));
+    categoryInput.value = "";
+    renderCategories();
+    categorySelect.value = name;
+    sync();
+    categoryInput.focus();
+  });
+  categoryInput.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); categoryAdd.click(); } });
   addButton.addEventListener("click", () => {
-    const nombre = nameInput.value.trim().replace(/\s+/g, " ");
-    const hex = hexInput.value.toUpperCase();
+    const nombre = clean(nameInput.value), categoria = categorySelect.value, hex = hexInput.value.toUpperCase();
     if (!nombre) return nameInput.focus();
-    if (colors.length >= 50 || colors.some(color => color.nombre.toLocaleLowerCase("es") === nombre.toLocaleLowerCase("es"))) return nameInput.focus();
-    colors.push({ nombre, hex });
+    if (colors.length >= 100 || colors.some(color => color.nombre.toLocaleLowerCase("es") === nombre.toLocaleLowerCase("es") && (color.categoria || "") === categoria)) return nameInput.focus();
+    colors.push({ nombre, categoria, hex });
     nameInput.value = "";
     render();
     nameInput.focus();
   });
-  nameInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") { event.preventDefault(); addButton.click(); }
-  });
+  nameInput.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); addButton.click(); } });
   form.addEventListener("submit", sync);
+  renderCategories();
   render();
 })();
