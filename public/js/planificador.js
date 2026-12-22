@@ -24,7 +24,7 @@
       trigger.className = "custom-time-trigger";
       trigger.setAttribute("aria-haspopup", "dialog");
       trigger.setAttribute("aria-expanded", "false");
-      trigger.innerHTML = '<span class="custom-time-value"></span><span class="custom-time-chevron" aria-hidden="true">⌄</span>';
+      trigger.innerHTML = '<span class="custom-time-value"></span><span class="custom-time-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>';
       wrapper.appendChild(trigger);
 
       const popover = document.createElement("div");
