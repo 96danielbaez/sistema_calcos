@@ -60,11 +60,16 @@ document.addEventListener("DOMContentLoaded", () => {
         throw new Error(message || "No se pudo completar la operación.");
       }
       const html = await response.text();
-      refreshPageParts(html);
-      document.getElementById("new-order-modal")?.setAttribute("hidden", "");
-      document.getElementById("edit-order-modal")?.setAttribute("hidden", "");
-      document.body.classList.remove("new-order-modal-open");
       const created = form.matches("#new-order-quick-form");
+      // Cerrar el modal antes de refrescar el listado: así un error de algún
+      // listener de actualización no deja el formulario abierto en "Guardando".
+      if (created) {
+        document.getElementById("new-order-modal")?.setAttribute("hidden", "");
+        document.body.classList.remove("new-order-modal-open");
+      }
+      refreshPageParts(html);
+      document.getElementById("edit-order-modal")?.setAttribute("hidden", "");
+      if (!created) document.body.classList.remove("new-order-modal-open");
       const deleted = form.matches(".order-delete-form");
       const priority = form.matches(".order-priority-toggle-form");
       if (created) form.reset();
@@ -96,6 +101,10 @@ document.addEventListener("DOMContentLoaded", () => {
       window.showToast?.(error.message || "Ocurrió un error.", "error");
     } finally {
       buttons.forEach(button => { button.disabled = false; });
+      if (form.matches("#new-order-quick-form")) {
+        const saveButton = form.querySelector("#new-order-submit");
+        if (saveButton) saveButton.textContent = "Guardar pedido";
+      }
       form.dataset.ajaxBusy = "false";
       busy = false;
     }
