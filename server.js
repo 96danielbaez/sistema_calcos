@@ -18,7 +18,6 @@ const paquetesRoutes = require("./routes/paquetes");
 const cotizarRoutes = require("./routes/cotizar");
 const menuRoutes = require("./routes/menu");
 const planificadorRoutes = require("./routes/planificador");
-const finanzasRoutes = require("./routes/finanzas");
 const PreferenciasMenu = require("./models/PreferenciasMenu");
 const PreferenciasPlanificador = require("./models/PreferenciasPlanificador");
 const PreferenciasColores = require("./models/PreferenciasColores");
@@ -115,8 +114,7 @@ const MENU_ITEMS = [
   { id: "insumos", label: "Insumos y materiales", icon: "▦", href: "/insumos" },
   { id: "proveedores", label: "Proveedores", icon: "♧", href: "/proveedores" },
   { id: "paquetes", label: "Paquetes y servicios", icon: "◇", href: "/paquetes" },
-  { id: "cotizar", label: "Cotizar", icon: "$", href: "/cotizar" },
-  { id: "finanzas", label: "Finanzas", icon: "◈", href: "/finanzas" }
+  { id: "cotizar", label: "Cotizar", icon: "$", href: "/cotizar" }
 ];
 
 app.use(async (req, res, next) => {
@@ -247,7 +245,6 @@ app.use("/paquetes", paquetesRoutes);
 app.use("/cotizar", cotizarRoutes);
 app.use("/menu", menuRoutes);
 app.use("/planificador", planificadorRoutes);
-app.use("/finanzas", finanzasRoutes);
 
 app.use((req, res) => {
   res.status(404).send("Página no encontrada.");
