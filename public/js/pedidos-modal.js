@@ -137,6 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
       fields.payment.value = card.dataset.orderPayment || "No abonado";
       fields.method.value = card.dataset.orderMethod || "Efectivo";
       fields.deposit.value = card.dataset.orderAmount || "0";
+      try { window.PedidoVinilos?.set(editForm, JSON.parse(card.dataset.orderVinyls || "[]")); } catch { window.PedidoVinilos?.set(editForm, []); }
       updateEditDeposit();
       editModal.hidden = false;
       document.body.classList.add("new-order-modal-open");
