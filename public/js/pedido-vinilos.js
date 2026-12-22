@@ -29,9 +29,28 @@ document.addEventListener("DOMContentLoaded", () => {
       const color = row.querySelector("[data-vinyl-color]");
       const preview = row.querySelector("[data-vinyl-preview]");
       material.value = value.insumoId || "";
-      const matchingOption = Array.from(color.options).find(option => option.dataset.name === (value.colorNombre || "") && (option.dataset.category || "") === (value.colorCategoria || ""));
+      function filterColors() {
+        const selectedMaterial = material.selectedOptions[0];
+        let allowed = [];
+        try { allowed = JSON.parse(selectedMaterial?.dataset.colors || "[]"); } catch {}
+        Array.from(color.options).forEach(option => {
+          if (!option.dataset.name) return;
+          const key = (option.dataset.category || "") + "|||" + option.dataset.name;
+          const visible = allowed.includes(key);
+          option.hidden = !visible;
+          option.disabled = !visible;
+        });
+        const placeholder = color.options[0];
+        if (placeholder) placeholder.textContent = material.value
+          ? (allowed.length ? "Elegir color" : "Este insumo no tiene colores asignados")
+          : "Primero elegí un vinilo";
+        if (color.selectedOptions[0]?.disabled) color.value = "";
+        color.disabled = !material.value || allowed.length === 0;
+      }
+      filterColors();
+      const matchingOption = Array.from(color.options).find(option => !option.disabled && option.dataset.name === (value.colorNombre || "") && (option.dataset.category || "") === (value.colorCategoria || ""));
       if (matchingOption) color.value = matchingOption.value;
-      else color.value = value.colorNombre || "";
+      else color.value = "";
       function paint() {
         const option = color.selectedOptions[0];
         const hex = option?.dataset.hex || "transparent";
@@ -39,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
         preview.title = option?.dataset.name ? (option.dataset.category ? option.dataset.category + " · " : "") + option.dataset.name + " · " + hex : "Sin color seleccionado";
         sync();
       }
-      material.addEventListener("change", sync);
+      material.addEventListener("change", () => { filterColors(); paint(); });
       color.addEventListener("change", paint);
       row.querySelector("[data-vinyl-remove]").addEventListener("click", () => { row.remove(); sync(); });
       list.appendChild(row);
