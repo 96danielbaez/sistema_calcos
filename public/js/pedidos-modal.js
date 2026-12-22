@@ -82,6 +82,15 @@ document.addEventListener("DOMContentLoaded",()=>{
         if (number.length >= 11) window.open("https://wa.me/" + number, "_blank", "noopener,noreferrer");
       });
     });
+    document.querySelectorAll(".order-instagram-button").forEach(button => {
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        let profile = (button.dataset.orderInstagramLink || "").trim();
+        profile = profile.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@+/, "").split(/[/?#]/)[0];
+        if (profile) window.open("https://www.instagram.com/" + encodeURIComponent(profile) + "/", "_blank", "noopener,noreferrer");
+      });
+    });
     document.querySelectorAll(".order-card-link").forEach(card => {
       card.addEventListener("click", event => {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
