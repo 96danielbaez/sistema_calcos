@@ -126,3 +126,66 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   update();
 });
+
+
+// Búsqueda, filtros y ordenamiento del detalle de pedidos.
+document.addEventListener("DOMContentLoaded", () => {
+  const body = document.getElementById("finance-orders-body");
+  if (!body) return;
+
+  const search = document.getElementById("finance-order-search");
+  const status = document.getElementById("finance-order-status");
+  const sort = document.getElementById("finance-order-sort");
+  const direction = document.getElementById("finance-order-direction");
+  const count = document.getElementById("finance-order-result-count");
+  const total = document.getElementById("finance-orders-total");
+  const noResults = document.getElementById("finance-orders-no-results");
+  const rows = Array.from(body.querySelectorAll(".finance-order-row"));
+  let descending = true;
+
+  const render = () => {
+    const term = (search?.value || "").trim().toLocaleLowerCase("es");
+    const selectedStatus = status?.value || "";
+    const sortBy = sort?.value || "default";
+    const visible = rows.filter(row => {
+      const number = String(row.dataset.orderNumber || "").toLocaleLowerCase("es");
+      const id = String(row.dataset.orderId || "").toLocaleLowerCase("es");
+      const padded = number.padStart(5, "0");
+      const matchesSearch = !term || number.includes(term) || padded.includes(term) || id.includes(term);
+      const matchesStatus = !selectedStatus || row.dataset.orderStatus === selectedStatus;
+      return matchesSearch && matchesStatus;
+    });
+
+    visible.sort((a, b) => {
+      if (sortBy === "default") return Number(a.dataset.orderIndex) - Number(b.dataset.orderIndex);
+      const key = sortBy === "venta" ? "orderSale" : sortBy === "materiales" ? "orderMaterials" : "orderProfit";
+      const difference = Number(a.dataset[key] || 0) - Number(b.dataset[key] || 0);
+      return descending ? -difference : difference;
+    });
+
+    rows.forEach(row => { row.hidden = true; });
+    visible.forEach(row => {
+      row.hidden = false;
+      body.insertBefore(row, noResults);
+    });
+
+    if (noResults) noResults.hidden = visible.length > 0;
+    if (count) count.textContent = visible.length + (visible.length === 1 ? " resultado" : " resultados");
+    if (total) total.textContent = visible.length + (visible.length === 1 ? " pedido" : " pedidos");
+    if (direction) {
+      direction.querySelector("span[aria-hidden]")?.replaceChildren(document.createTextNode(descending ? "↓" : "↑"));
+      const label = direction.querySelector("span:not([aria-hidden])");
+      if (label) label.textContent = descending ? "Mayor a menor" : "Menor a mayor";
+      direction.disabled = sortBy === "default";
+    }
+  };
+
+  search?.addEventListener("input", render);
+  status?.addEventListener("change", render);
+  sort?.addEventListener("change", render);
+  direction?.addEventListener("click", () => {
+    descending = !descending;
+    render();
+  });
+  render();
+});
