@@ -14,7 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     Array.from(document.querySelectorAll("#orders-list .order-card")).forEach((card) => {
       const status = card.dataset.status;
-      const matchesFilter = activeFilter === "Todos" || status === activeFilter ||
+      const matchesFilter =
+        activeFilter === "Todos" ||
+        status === activeFilter ||
         (activeFilter === "Alta" && card.dataset.priority === "Alta") ||
         (activeFilter === "Atrasados" && card.dataset.overdue === "true") ||
         (activeFilter === "Finalizados" && ["Entregado", "Cancelado"].includes(status));
@@ -31,11 +33,13 @@ document.addEventListener("DOMContentLoaded", () => {
     empty.hidden = visible !== 0;
   }
 
-  filters.forEach(button => button.addEventListener("click", () => {
-    activeFilter = button.dataset.filter;
-    filters.forEach(item => item.classList.toggle("active", item === button));
-    updateList();
-  }));
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      filters.forEach((item) => item.classList.toggle("active", item === button));
+      updateList();
+    });
+  });
 
   search?.addEventListener("input", updateList);
   document.addEventListener("orders:refreshed", updateList);
