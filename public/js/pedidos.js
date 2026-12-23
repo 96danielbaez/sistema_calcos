@@ -1,55 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
   const list = document.getElementById("orders-list");
-  const toggle = document.getElementById("orders-view-toggle");
-  if (!list || !toggle) return;
-
-  const storageKey = "sistema-calcos:orders-view:v1";
-  const label = toggle.querySelector(".orders-view-toggle-label");
-  const icon = toggle.querySelector("[aria-hidden='true']");
-
-  const applyView = compact => {
-    list.classList.toggle("is-compact", compact);
-    toggle.setAttribute("aria-pressed", String(compact));
-    toggle.title = compact ? "Cambiar a vista completa" : "Cambiar a vista compacta";
-    if (label) label.textContent = compact ? "Vista completa" : "Vista compacta";
-    if (icon) icon.textContent = compact ? "▦" : "☷";
-  };
-
-  let compact = false;
-  try { compact = localStorage.getItem(storageKey) === "compact"; } catch {}
-  applyView(compact);
-
-  toggle.addEventListener("click", () => {
-    compact = !list.classList.contains("is-compact");
-    applyView(compact);
-    try { localStorage.setItem(storageKey, compact ? "compact" : "full"); } catch {}
-  });
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  const list = document.getElementById("orders-list");
   if (!list) return;
 
   const search = document.getElementById("order-search");
   const count = document.getElementById("visible-count");
   const empty = document.getElementById("empty-filter-state");
-  const filters = Array.from(document.querySelectorAll(".order-filter"));
-  let activeFilter = "Todos";
 
   function updateList() {
     const query = (search?.value || "").trim().toLocaleLowerCase("es");
     let visible = 0;
 
     Array.from(document.querySelectorAll("#orders-list .order-card")).forEach((card) => {
-      const status = card.dataset.status;
-      const matchesFilter =
-        activeFilter === "Todos" ||
-        status === activeFilter ||
-        (activeFilter === "Alta" && card.dataset.priority === "Alta") ||
-        (activeFilter === "Atrasados" && card.dataset.overdue === "true") ||
-        (activeFilter === "Finalizados" && ["Entregado", "Cancelado"].includes(status));
       const matchesSearch = (card.dataset.search || "").includes(query);
-      const show = matchesFilter && matchesSearch;
+      const show = matchesSearch;
       // Ocultar la tarjeta completa, incluyendo los botones laterales de prioridad y eliminar.
       const wrapper = card.closest(".order-card-wrapper");
       if (wrapper) wrapper.hidden = !show;
