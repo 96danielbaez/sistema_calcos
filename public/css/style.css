@@ -5200,3 +5200,40 @@ body{font-size:16px;zoom:1.06}
 .finance-orders-table .finance-order-client{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
 .finance-orders-table .finance-order-id{white-space:nowrap}
 .finance-orders-table .order-status{display:inline-block;white-space:nowrap;max-width:100%}
+
+
+/* Finanzas: dar espacio real a las columnas de importes y evitar saltos de línea */
+.finance-orders-panel .table-scroll{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+}
+.finance-orders-table{
+  width:100%;
+  min-width:1120px;
+  table-layout:fixed;
+}
+.finance-orders-table thead th:nth-child(n+5),
+.finance-orders-table tbody tr.finance-order-row td:nth-child(n+5){
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+}
+.finance-orders-table thead th:nth-child(n+5){
+  min-width:0;
+  padding-left:12px;
+  padding-right:16px;
+}
+.finance-orders-table tbody tr.finance-order-row td:nth-child(n+5){
+  padding-left:12px;
+  padding-right:16px;
+  font-size:12px;
+}
+.finance-orders-table .finance-sale-value,
+.finance-orders-table .finance-material-value,
+.finance-orders-table .finance-profit-value{
+  display:table-cell!important;
+  white-space:nowrap!important;
+  overflow:visible;
+}
