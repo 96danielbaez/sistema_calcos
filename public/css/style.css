@@ -4828,3 +4828,70 @@ body{font-size:16px;zoom:1.06}
 @media(max-width:760px){
   .orders-card-list .order-card-wrapper>.order-card{grid-template-columns:1fr;padding:17px 15px;gap:12px}
 }
+
+
+/* Ajuste de contactos y acciones rápidas en tarjetas horizontales */
+.orders-card-list .order-card-wrapper{
+  position:relative;
+  display:block;
+  min-width:0;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 376px;
+  width:100%;
+}
+.orders-card-list .order-card-identity{
+  padding-right:82px;
+}
+.orders-card-list .order-card-quick-actions{
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:4;
+  display:flex!important;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+  min-width:0;
+  padding:0;
+  background:transparent!important;
+}
+.orders-card-list .order-card-quick-actions form{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+}
+.orders-card-list .order-card-quick-actions .order-priority-toggle,
+.orders-card-list .order-card-quick-actions .order-delete-button{
+  width:29px;
+  min-width:29px;
+  height:29px;
+}
+.orders-card-list .order-contact-actions{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.orders-card-list .order-contact-actions .order-whatsapp-button,
+.orders-card-list .order-contact-actions .order-instagram-button{
+  margin:0;
+}
+.orders-card-list .order-card-compact-whatsapp-action{display:none!important}
+@media(max-width:900px){
+  .orders-card-list .order-card-wrapper>.order-card{
+    grid-template-columns:minmax(0,1fr) 145px;
+  }
+}
+@media(max-width:760px){
+  .orders-card-list .order-card-wrapper>.order-card{
+    grid-template-columns:1fr;
+    padding:17px 15px;
+  }
+  .orders-card-list .order-card-identity{padding-right:82px}
+  .orders-card-list .order-card-quick-actions{top:11px;right:11px}
+}
