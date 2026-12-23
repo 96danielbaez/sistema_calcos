@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261223-3">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -373,7 +373,7 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
-  <script src="/js/pedidos.js" defer></script>
+  <script src="/js/pedidos.js?v=20261223-3" defer></script>
   <script src="/js/pedidos-ajax.js?v=20261222-4" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js" defer></script>
