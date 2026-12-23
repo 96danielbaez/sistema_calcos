@@ -204,9 +204,7 @@
                 </div>
                 <% if (pedido.whatsapp || pedido.contacto || pedido.instagram) { %>
                   <div class="order-contact-actions">
-                    <% if (pedido.whatsapp || pedido.contacto) { %>
-                      <button type="button" class="order-whatsapp-button" data-order-whatsapp="<%= pedido.whatsapp || pedido.contacto %>" aria-label="Abrir WhatsApp de <%= pedido.nombre %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.1Z"/><path d="M8.8 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.8 1.2 1.4 2 1.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .3-.2 1-.7 1.4-.5.4-1 .6-1.6.5-.6-.1-1.4-.3-2.4-.9-1.1-.6-2-1.6-2.7-2.7-.7-1.1-.9-1.9-.9-2.5 0-.6.3-1.1.6-1.4Z"/></svg><span>WhatsApp</span></button>
-                    <% } %>
+                    
                     <% if (pedido.instagram) { %>
                       <button type="button" class="order-instagram-button" data-order-instagram-link="<%= pedido.instagram %>" aria-label="Abrir Instagram de <%= pedido.nombre %>"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" class="instagram-dot"/></svg><span>Instagram</span></button>
                     <% } %>
@@ -231,7 +229,11 @@
                   <% } %>
                 </div>
               </div>
-
+              <% if (pedido.whatsapp || pedido.contacto) { %>
+                <div class="order-card-compact-whatsapp-action">
+                  <button type="button" class="order-whatsapp-button" data-order-whatsapp="<%= pedido.whatsapp || pedido.contacto %>" aria-label="Abrir WhatsApp de <%= pedido.nombre %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.1Z"/><path d="M8.8 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.8 1.2 1.4 2 1.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .3-.2 1-.7 1.4-.5.4-1 .6-1.6.5-.6-.1-1.4-.3-2.4-.9-1.1-.6-2-1.6-2.7-2.7-.7-1.1-.9-1.9-.9-2.5 0-.6.3-1.1.6-1.4Z"/></svg><span>WhatsApp</span></button>
+                </div>
+              <% } %>
             </a>
               <div class="order-card-quick-actions">
                 <form method="POST" action="/pedidos/<%= pedido._id %>/prioridad" class="order-priority-toggle-form">
