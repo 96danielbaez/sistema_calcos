@@ -17,7 +17,7 @@
       <form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form>
     </div>
   </header>
-  <main class="dashboard-main">
+  <main class="dashboard-main orders-main">
     <div class="app-shell">
       <%- include("partials/sidebar", { activeSection: "finanzas" }) %>
       <div class="app-content">
