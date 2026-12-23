@@ -5082,3 +5082,20 @@ body{font-size:16px;zoom:1.06}
   border-color: #e9c4c8 !important;
 }
 */
+
+/* Limpieza final: las acciones ya no forman parte de las tarjetas.
+   El contenedor vuelve a ocupar una sola columna, sin reservar el
+   antiguo panel lateral ni dejar un bloque vacío con otro fondo. */
+.orders-card-list .order-card-wrapper{
+  display:block!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  overflow:hidden;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  grid-column:auto!important;
+  grid-row:auto!important;
+  width:100%!important;
+}
+.orders-card-list .order-card-wrapper>.order-card-quick-actions{
+  display:none!important;
+}
