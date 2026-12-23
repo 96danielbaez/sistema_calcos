@@ -4976,43 +4976,50 @@ body{font-size:16px;zoom:1.06}
 
 /* ==========================================================
    PERSONALIZACIÓN VISUAL DE LAS TARJETAS DE PEDIDOS
-   Editá únicamente los valores de este bloque para cambiar
-   fondos, bordes, sombras y botones sin tocar la estructura.
+   Paleta: neutros + lavanda.
+   Modificá estos valores para cambiar la apariencia sin tocar
+   la estructura, distribución ni dimensiones de las tarjetas.
    ========================================================== */
 
-/* TARJETA NORMAL */
+/* ----------------------------------------------------------
+   1. TARJETA NORMAL
+   ---------------------------------------------------------- */
 .orders-card-list .order-card-wrapper {
-  /* Fondo, borde y esquinas de todas las tarjetas */
-  background: #ffffff !important;
-  border: 1px solid #dfe2e8 !important;
-  border-radius: 11px !important;
-
-  /* Sombra y animación */
-  box-shadow: 0 1px 2px rgba(25, 30, 45, .035) !important;
+  background: #ffffff !important;             /* Fondo */
+  border: 1px solid #e5e1eb !important;        /* Borde */
+  border-radius: 11px !important;             /* Esquinas */
+  box-shadow: 0 1px 3px rgba(40, 28, 58, .045) !important; /* Sombra */
   transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease !important;
 }
 
-/* Hover de tarjeta normal */
+/* Normal: al pasar el mouse */
 .orders-card-list .order-card-wrapper:hover {
-  background: #fcfbfe !important;       /* Fondo al pasar el mouse */
-  border-color: #c9c2d6 !important;     /* Color del borde al pasar el mouse */
-  box-shadow: 0 2px 7px rgba(45, 30, 70, .055) !important;
+  background: #faf8fd !important;             /* Fondo hover */
+  border-color: #cfc3df !important;           /* Borde hover */
+  box-shadow: 0 3px 9px rgba(75, 48, 110, .075) !important;
 }
 
-/* TARJETA CON PRIORIDAD ALTA */
+/* ----------------------------------------------------------
+   2. TARJETA CON PRIORIDAD ALTA
+   Lavanda más intensa para destacarla sin usar amarillo.
+   ---------------------------------------------------------- */
 .orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority) {
-  background: #f8f5ff !important;       /* Fondo de prioridad alta */
-  border-color: #cbb8ed !important;     /* Borde de prioridad alta */
+  background: #f6f0ff !important;             /* Fondo prioridad alta */
+  border-color: #cbb5eb !important;           /* Borde prioridad alta */
 }
 
-/* Hover de tarjeta con prioridad alta */
+/* Prioridad alta: al pasar el mouse */
 .orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority):hover {
-  background: #eee7fb !important;
-  border-color: #a98bdc !important;
-  box-shadow: 0 3px 9px rgba(109, 60, 199, .10) !important;
+  background: #eee3ff !important;             /* Fondo hover */
+  border-color: #ad8bdc !important;           /* Borde hover */
+  box-shadow: 0 3px 10px rgba(109, 60, 199, .12) !important;
 }
 
-/* El contenido y el panel lateral usan el fondo de la tarjeta */
+/* ----------------------------------------------------------
+   3. CONTENIDO Y PANEL LATERAL
+   Ambos heredan visualmente el fondo de la tarjeta.
+   Así se evita que el módulo derecho quede amarillo o blanco.
+   ---------------------------------------------------------- */
 .orders-card-list .order-card-wrapper > .order-card,
 .orders-card-list .order-card-wrapper > .order-card-quick-actions {
   background: transparent !important;
@@ -5020,41 +5027,58 @@ body{font-size:16px;zoom:1.06}
   box-shadow: none !important;
 }
 
-/* BOTÓN DE PRIORIDAD: tarjeta normal */
+/* Separador sutil del panel lateral */
+.orders-card-list .order-card-wrapper > .order-card-quick-actions {
+  border-left: 1px solid rgba(120, 98, 150, .10) !important;
+}
+
+/* ----------------------------------------------------------
+   4. BOTÓN DE PRIORIDAD — TARJETA NORMAL
+   ---------------------------------------------------------- */
 .orders-card-list .order-card-wrapper .order-priority-toggle {
-  background: #f1f2f5 !important;       /* Fondo del botón */
-  border: 1px solid #e1e4e9 !important; /* Borde del botón */
-  color: #687080 !important;            /* Color del icono */
-  border-radius: 7px !important;
+  background: #f2eff6 !important;             /* Fondo */
+  border: 1px solid #e4deeb !important;       /* Borde */
+  color: #756b82 !important;                  /* Icono */
+  border-radius: 7px !important;             /* Esquinas */
   box-shadow: none !important;
   transition: background-color .16s ease, border-color .16s ease, color .16s ease !important;
 }
 
-/* Hover del botón en tarjeta normal */
+/* Botón normal: hover */
 .orders-card-list .order-card-wrapper .order-priority-toggle:hover {
-  background: #e7e9ee !important;
-  border-color: #d3d7df !important;
-  color: #505969 !important;
+  background: #e9e2f1 !important;
+  border-color: #d4c8e2 !important;
+  color: #5f4c75 !important;
 }
 
-/* BOTÓN DE PRIORIDAD: tarjeta con prioridad alta */
+/* ----------------------------------------------------------
+   5. BOTÓN DE PRIORIDAD — TARJETA CON PRIORIDAD ALTA
+   ---------------------------------------------------------- */
 .orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority) .order-priority-toggle {
-  background: #eee7fa !important;
-  border-color: #d9c9f1 !important;
-  color: #7048b5 !important;
+  background: #eadef8 !important;             /* Fondo */
+  border-color: #d2bfed !important;           /* Borde */
+  color: #7048a8 !important;                  /* Icono */
 }
 
-/* Hover del botón en tarjeta con prioridad alta */
+/* Botón prioridad alta: hover */
 .orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority) .order-priority-toggle:hover {
-  background: #e2d6f5 !important;
-  border-color: #c7b0e9 !important;
-  color: #5f359f !important;
+  background: #d9c8f1 !important;
+  border-color: #bea3e5 !important;
+  color: #58358f !important;
 }
 
-/* Si querés personalizar también el botón de eliminar, hacelo acá.
-   .orders-card-list .order-card-wrapper .order-delete-button {
-     background: #fff1f1;
-     border-color: #f2dada;
-     color: #a64d59;
-   }
+/* ----------------------------------------------------------
+   6. BOTÓN DE ELIMINAR (opcional)
+   Descomentá este bloque si querés personalizarlo.
+   ---------------------------------------------------------- */
+/*
+.orders-card-list .order-card-wrapper .order-delete-button {
+  background: #fff3f3 !important;
+  border: 1px solid #f0dddd !important;
+  color: #ad5962 !important;
+}
+.orders-card-list .order-card-wrapper .order-delete-button:hover {
+  background: #ffe8e9 !important;
+  border-color: #e9c4c8 !important;
+}
 */
