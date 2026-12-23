@@ -12,6 +12,7 @@ const authRoutes = require("./routes/auth");
 const requireAuth = require("./middleware/requireAuth");
 const csrfProtection = require("./middleware/csrfProtection");
 const pedidosRoutes = require("./routes/pedidos");
+const finanzasRoutes = require("./routes/finanzas");
 const insumosRoutes = require("./routes/insumos");
 const proveedoresRoutes = require("./routes/proveedores");
 const paquetesRoutes = require("./routes/paquetes");
@@ -111,6 +112,7 @@ app.use((req, res, next) => {
 // Orden personalizado del menú lateral, guardado por usuario.
 const MENU_ITEMS = [
   { id: "pedidos", label: "Pedidos", icon: "▤", href: "/pedidos" },
+  { id: "finanzas", label: "Finanzas", icon: "$", href: "/finanzas" },
   { id: "insumos", label: "Insumos y materiales", icon: "▦", href: "/insumos" },
   { id: "proveedores", label: "Proveedores", icon: "♧", href: "/proveedores" },
   { id: "paquetes", label: "Paquetes y servicios", icon: "◇", href: "/paquetes" },
@@ -239,6 +241,7 @@ app.get("/panel", requireAuth, (req, res) => {
 });
 
 app.use("/pedidos", pedidosRoutes);
+app.use("/finanzas", finanzasRoutes);
 app.use("/insumos", insumosRoutes);
 app.use("/proveedores", proveedoresRoutes);
 app.use("/paquetes", paquetesRoutes);
