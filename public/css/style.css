@@ -5157,3 +5157,37 @@ body{font-size:16px;zoom:1.06}
   .finance-order-results{padding:8px 12px}
   .finance-order-results span:last-child{display:none}
 }
+
+
+/* Finanzas: corrección de alineación del detalle de pedidos */
+.finance-orders-panel,.finance-orders-panel *{box-sizing:border-box}
+.finance-orders-heading{min-height:76px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between}
+.finance-orders-heading h2{margin:0 0 5px}
+.finance-orders-heading p{margin:0;line-height:1.45}
+.finance-order-filters{grid-template-columns:minmax(220px,1.55fr) minmax(155px,1fr) minmax(155px,1fr) 160px;gap:12px;padding:14px 20px}
+.finance-order-filters label{width:100%;min-width:0;margin:0}
+.finance-order-filters input,.finance-order-filters select{display:block;width:100%;height:40px;margin:0;line-height:normal}
+.finance-sort-direction{width:100%;height:40px;margin:0;align-self:end}
+.finance-order-results{min-height:36px;padding:8px 20px}
+.finance-orders-table{width:100%;min-width:900px;table-layout:fixed}
+.finance-orders-table th,.finance-orders-table td{vertical-align:middle}
+.finance-orders-table th:nth-child(4),.finance-orders-table td:nth-child(4){text-align:center}
+.finance-orders-table th:nth-child(n+5),.finance-orders-table td:nth-child(n+5){text-align:right}
+.finance-orders-table td:nth-child(2),.finance-orders-table td:nth-child(3){overflow:hidden;text-overflow:ellipsis}
+.finance-orders-table td:nth-child(5),.finance-orders-table td:nth-child(6),.finance-orders-table td:nth-child(7){font-variant-numeric:tabular-nums}
+.finance-orders-table .finance-order-id{align-items:flex-start}
+@media(max-width:1050px){
+  .finance-order-filters{grid-template-columns:minmax(180px,1.4fr) minmax(140px,1fr) minmax(140px,1fr); }
+  .finance-sort-direction{grid-column:1/-1;justify-self:end;width:190px}
+}
+@media(max-width:700px){
+  .finance-orders-heading{min-height:0;padding:16px}
+  .finance-order-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px;gap:10px}
+  .finance-filter-search{grid-column:1/-1}
+  .finance-sort-direction{grid-column:1/-1;width:100%}
+  .finance-order-results{padding:8px 12px}
+}
+@media(max-width:420px){
+  .finance-order-filters{grid-template-columns:minmax(0,1fr)}
+  .finance-filter-search,.finance-sort-direction{grid-column:auto}
+}
