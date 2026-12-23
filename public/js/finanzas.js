@@ -1,4 +1,4 @@
-// Reordenar las tarjetas del resumen financiero mediante arrastrar y soltar. del resumen financiero mediante arrastrar y soltar.
+// Reordenar las tarjetas del resumen financiero mediante arrastrar y soltar.
 document.addEventListener("DOMContentLoaded", () => {
   const panel = document.querySelector(".orders-finance-stats");
   if (!panel) return;
