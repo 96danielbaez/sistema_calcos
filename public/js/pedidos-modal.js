@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  syncContact();syncPackage();syncDeposit();show(1);
   const editModal = document.getElementById("edit-order-modal");
   const editForm = document.getElementById("edit-order-quick-form");
+  const editDeleteForm = document.getElementById("edit-order-delete-form");
   if (editModal && editForm) {
     const edit = (id) => document.getElementById(id);
     const fields = {
@@ -38,6 +39,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     function openEdit(card) {
       editPreviousFocus = document.activeElement;
       editForm.action = card.dataset.orderEditUrl;
+      if (editDeleteForm) editDeleteForm.action = card.dataset.orderEditUrl.replace(/\/editar(?:[?#].*)?$/, "/eliminar");
       fields.subtitle.textContent = "Pedido #" + card.dataset.orderNumber + " · " + card.dataset.orderClient;
       fields.date.value = card.dataset.orderDate || "";
       fields.name.value = card.dataset.orderClient || "";
