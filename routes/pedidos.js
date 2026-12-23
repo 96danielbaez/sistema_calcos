@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Pedido = require("../models/Pedido");
+const Insumo = require("../models/Insumo");
 const Counter = require("../models/Counter");
 const Paquete = require("../models/Paquete");
 const PreferenciasColores = require("../models/PreferenciasColores");
