@@ -5191,3 +5191,12 @@ body{font-size:16px;zoom:1.06}
   .finance-order-filters{grid-template-columns:minmax(0,1fr)}
   .finance-filter-search,.finance-sort-direction{grid-column:auto}
 }
+
+
+/* Finanzas: mantener cada pedido en una sola línea */
+.finance-orders-table tbody tr.finance-order-row>td{white-space:nowrap}
+.finance-orders-table tbody tr.finance-order-row>td:nth-child(2),
+.finance-orders-table tbody tr.finance-order-row>td:nth-child(3){min-width:0;overflow:hidden;text-overflow:ellipsis}
+.finance-orders-table .finance-order-client{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
+.finance-orders-table .finance-order-id{white-space:nowrap}
+.finance-orders-table .order-status{display:inline-block;white-space:nowrap;max-width:100%}
