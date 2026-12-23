@@ -55,7 +55,7 @@
       <section class="orders-finance-dialog">
         <header class="orders-finance-dialog-heading">
           <div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h2 id="orders-finance-title">Detalles financieros</h2><p>Ventas, costos de materiales y rentabilidad de tus pedidos.</p></div>
-          <button type="button" class="orders-finance-close" data-close-finance-details aria-label="Cerrar">×</button>
+          <button type="button" class="orders-finance-close" data-close-finance-details aria-label="Cerrar">X ELIMINAR</button>
         </header>
         <% if (faltantesFinanzas.length) { %>
           <div class="finance-warning"><strong>Hay materiales que necesitan revisión</strong><span><%= faltantesFinanzas.length %> combinación(es) no tienen un precio de compra válido. Su costo se muestra como $0 hasta cargarlo.</span><a href="/insumos">Revisar insumos →</a></div>
@@ -234,7 +234,7 @@
                 <form method="POST" action="/pedidos/<%= pedido._id %>/prioridad" class="order-priority-toggle-form">
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <input type="hidden" name="prioridad" value="<%= pedido.prioridadCalculada === 'Alta' ? 'Normal' : 'Alta' %>">
-                  <button type="submit" class="order-priority-toggle <%= pedido.prioridadCalculada === 'Alta' ? 'is-active' : '' %>" aria-label="<%= pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta' %>" aria-pressed="<%= pedido.prioridadCalculada === 'Alta' ? 'true' : 'false' %>" title="<%= pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta' %>">!</button>
+                  <button type="submit" class="order-priority-toggle <%= pedido.prioridadCalculada === 'Alta' ? 'is-active' : '' %>" aria-label="<%= pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta' %>" aria-pressed="<%= pedido.prioridadCalculada === 'Alta' ? 'true' : 'false' %>" title="<%= pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta' %>">! PRIORIDAD</button>
                 </form>
                 <form method="POST" action="/pedidos/<%= pedido._id %>/eliminar" class="order-delete-form" data-ajax-delete="true">
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
