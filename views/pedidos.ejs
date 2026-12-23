@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261223-2">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -98,15 +98,6 @@
         </div>
       </div>
 
-      <div class="order-filters" role="group" aria-label="Filtrar pedidos">
-        <button type="button" class="order-filter active" data-filter="Todos">Todos</button>
-        <button type="button" class="order-filter" data-filter="Pendiente">Pendientes</button>
-        <button type="button" class="order-filter" data-filter="En curso">En curso</button>
-        <button type="button" class="order-filter" data-filter="Alta">Prioridad alta</button>
-        <button type="button" class="order-filter" data-filter="Atrasados">Atrasados</button>
-        <button type="button" class="order-filter" data-filter="Finalizados">Finalizados</button>
-      </div>
-
       <section class="orders-mini-summary" aria-label="Resumen de pedidos">
         <div class="orders-mini-summary-heading">Estado de pedidos</div>
         <div class="orders-mini-summary-grid">
@@ -117,6 +108,15 @@
           <div class="mini-summary-finished"><span>Finalizados</span><strong><%= resumen.finalizados %></strong></div>
         </div>
       </section>
+      <div class="order-filters" role="group" aria-label="Filtrar pedidos">
+        <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
+        <button type="button" class="order-filter" data-filter="Pendiente">Pendientes <span><%= resumen.pendientes %></span></button>
+        <button type="button" class="order-filter" data-filter="En curso">En curso <span><%= resumen.enCurso %></span></button>
+        <button type="button" class="order-filter" data-filter="Alta">Prioridad alta</button>
+        <button type="button" class="order-filter" data-filter="Terminado">Por entregar <span><%= resumen.porEntregar %></span></button>
+        <button type="button" class="order-filter" data-filter="Atrasados">Atrasados <span><%= resumen.atrasados %></span></button>
+        <button type="button" class="order-filter" data-filter="Finalizados">Finalizados</button>
+      </div>
 
       <% if (pedidos.length === 0) { %>
         <div class="empty-state">
@@ -373,8 +373,8 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
-  <script src="/js/pedidos.js?v=20261223-2" defer></script>
-  <script src="/js/pedidos-ajax.js?v=20261223-1" defer></script>
+  <script src="/js/pedidos.js" defer></script>
+  <script src="/js/pedidos-ajax.js?v=20261222-4" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js" defer></script>
   <script src="/js/toast.js" defer></script>
