@@ -1,0 +1,105 @@
+const express = require("express");
+const Pedido = require("../models/Pedido");
+const Insumo = require("../models/Insumo");
+const requireAuth = require("../middleware/requireAuth");
+
+const router = express.Router();
+router.use(requireAuth);
+
+router.get("/", async (req, res, next) => {
+  try {
+    const pedidos = await Pedido.find().lean();
+    const pedidosFinanzas = pedidos.filter(pedido => pedido.estado !== "Cancelado");
+    const insumos = await Insumo.find().sort({ nombre: 1 }).lean();
+    const insumosPorId = new Map(insumos.map(item => [String(item._id), item]));
+    const materialesMap = new Map();
+
+    const pedidosDetalleFinanzas = pedidosFinanzas.map(pedido => {
+      const usados = new Set();
+      let costoMateriales = 0;
+      for (const vinilo of (pedido.vinilos || [])) {
+        const insumoId = String(vinilo.insumoId || "");
+        const color = String(vinilo.colorCategoria || "") + "|||" + String(vinilo.colorNombre || "");
+        const clave = insumoId + "::" + color;
+        if (!insumoId || !vinilo.colorNombre || usados.has(clave)) continue;
+        usados.add(clave);
+        const insumo = insumosPorId.get(insumoId);
+        const precioMetro = Number(insumo?.precio || 0);
+        const material = materialesMap.get(clave) || {
+          clave, insumoId, insumo: insumo?.nombre || vinilo.insumoNombre || "Insumo eliminado",
+          color: vinilo.colorNombre, categoriaColor: vinilo.colorCategoria || "",
+          metros: 0, precioMetro, costo: 0,
+          sinPrecio: !insumo || precioMetro <= 0
+        };
+        material.metros += 1;
+        material.costo = material.metros * material.precioMetro;
+        material.sinPrecio = !insumo || !Number.isFinite(material.precioMetro) || material.precioMetro <= 0;
+        materialesMap.set(clave, material);
+        costoMateriales += precioMetro;
+      }
+      return {
+        ...pedido,
+        costoMateriales,
+        ganancia: Number(pedido.precio || 0) - costoMateriales,
+        paqueteNombre: pedido.paqueteNombre || "Sin paquete"
+      };
+    });
+
+    const materialesFinanzas = [...materialesMap.values()].sort((a,b) =>
+      a.insumo.localeCompare(b.insumo, "es") || a.color.localeCompare(b.color, "es")
+    );
+    const costoTotal = materialesFinanzas.reduce((sum, item) => sum + item.costo, 0);
+    const facturacion = pedidosFinanzas.reduce((sum, pedido) => sum + Number(pedido.precio || 0), 0);
+    const cobrado = pedidosFinanzas.reduce((sum, pedido) => sum + Math.min(Number(pedido.precio || 0), Number(pedido.montoAbonado || 0)), 0);
+    const ganancia = facturacion - costoTotal;
+
+    const paquetesMap = new Map();
+    for (const pedido of pedidosDetalleFinanzas) {
+      const key = pedido.paqueteNombre;
+      const row = paquetesMap.get(key) || { nombre: key, cantidad: 0, facturacion: 0, costo: 0, ganancia: 0 };
+      row.cantidad += 1;
+      row.facturacion += Number(pedido.precio || 0);
+      row.costo += pedido.costoMateriales;
+      row.ganancia += pedido.ganancia;
+      paquetesMap.set(key, row);
+    }
+    const paquetesResumenFinanzas = [...paquetesMap.values()].sort((a,b) => b.facturacion - a.facturacion);
+    const faltantesFinanzas = materialesFinanzas.filter(item => item.sinPrecio || item.precioMetro <= 0);
+    const resumenFinanzas = {
+      pedidos: pedidosFinanzas.length, costoTotal, facturacion, cobrado, ganancia,
+      margen: facturacion > 0 ? ganancia / facturacion * 100 : 0
+    };
+
+    // Resumen diario, semanal y mensual según la fecha en que se tomó cada pedido.
+    const ahora = new Date();
+    const inicioDia = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+    const inicioSemana = new Date(inicioDia);
+    inicioSemana.setDate(inicioSemana.getDate() - ((inicioSemana.getDay() + 6) % 7));
+    const inicioMes = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
+    const rentabilidadPorPeriodo = {};
+    for (const [periodo, inicio] of [["dia", inicioDia], ["semana", inicioSemana], ["mes", inicioMes]]) {
+      const pedidosPeriodo = pedidosDetalleFinanzas.filter(pedido => {
+        const fecha = new Date(pedido.fechaPedido);
+        return !Number.isNaN(fecha.getTime()) && fecha >= inicio && fecha <= ahora;
+      });
+      const totalFacturacion = pedidosPeriodo.reduce((sum, pedido) => sum + Number(pedido.precio || 0), 0);
+      const totalCosto = pedidosPeriodo.reduce((sum, pedido) => sum + Number(pedido.costoMateriales || 0), 0);
+      const totalCobrado = pedidosPeriodo.reduce((sum, pedido) => sum + Math.min(Number(pedido.precio || 0), Number(pedido.montoAbonado || 0)), 0);
+      const totalGanancia = totalFacturacion - totalCosto;
+      rentabilidadPorPeriodo[periodo] = {
+        margen: totalFacturacion > 0 ? totalGanancia / totalFacturacion * 100 : 0,
+        facturacion: totalFacturacion, cobrado: totalCobrado, costo: totalCosto,
+        ganancia: totalGanancia, pedidos: pedidosPeriodo.length
+      };
+    }
+
+    res.render("finanzas", {
+      resumenFinanzas, rentabilidadPorPeriodo, pedidosDetalleFinanzas,
+      materialesFinanzas, paquetesResumenFinanzas, faltantesFinanzas
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+module.exports = router;
