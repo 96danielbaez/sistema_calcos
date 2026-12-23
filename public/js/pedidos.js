@@ -5,14 +5,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const search = document.getElementById("order-search");
   const count = document.getElementById("visible-count");
   const empty = document.getElementById("empty-filter-state");
+  const filters = Array.from(document.querySelectorAll(".order-filter"));
+  let activeFilter = "Todos";
 
   function updateList() {
     const query = (search?.value || "").trim().toLocaleLowerCase("es");
     let visible = 0;
 
     Array.from(document.querySelectorAll("#orders-list .order-card")).forEach((card) => {
+      const status = card.dataset.status;
+      const matchesFilter = activeFilter === "Todos" || status === activeFilter ||
+        (activeFilter === "Alta" && card.dataset.priority === "Alta") ||
+        (activeFilter === "Atrasados" && card.dataset.overdue === "true") ||
+        (activeFilter === "Finalizados" && ["Entregado", "Cancelado"].includes(status));
       const matchesSearch = (card.dataset.search || "").includes(query);
-      const show = matchesSearch;
+      const show = matchesFilter && matchesSearch;
       // Ocultar la tarjeta completa, incluyendo los botones laterales de prioridad y eliminar.
       const wrapper = card.closest(".order-card-wrapper");
       if (wrapper) wrapper.hidden = !show;
@@ -23,6 +30,12 @@ document.addEventListener("DOMContentLoaded", () => {
     count.textContent = String(visible);
     empty.hidden = visible !== 0;
   }
+
+  filters.forEach(button => button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+    filters.forEach(item => item.classList.toggle("active", item === button));
+    updateList();
+  }));
 
   search?.addEventListener("input", updateList);
   document.addEventListener("orders:refreshed", updateList);
