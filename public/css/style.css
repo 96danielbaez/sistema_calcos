@@ -4927,7 +4927,6 @@ body{font-size:16px;zoom:1.06}
   margin:0;
   padding:12px 10px;
   border:0!important;
-  border-left:1px solid #e8e0f0!important;
   border-radius:0!important;
   background:#fff!important;
   box-shadow:none!important;
@@ -4975,7 +4974,12 @@ body{font-size:16px;zoom:1.06}
 }
 
 
-/* El módulo de acciones conserva un único separador fino; solo cambia a violeta al pasar el cursor. */
-.orders-card-list .order-card-wrapper:hover>.order-card-quick-actions{
-  border-left-color:#6d3cc7!important;
+/* Las acciones acompañan el fondo de la tarjeta de prioridad alta, sin bordes propios. */
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card-quick-actions{
+  border:0!important;
+  background:#fff6f6!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card-quick-actions{
+  border:0!important;
+  background:#f3eefe!important;
 }
