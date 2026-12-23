@@ -4975,12 +4975,7 @@ body{font-size:16px;zoom:1.06}
 }
 
 
-/* Prioridad alta: el separador del módulo de acciones replica el borde de 4px de la tarjeta */
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card-quick-actions{
-  border-left:4px solid #d97777!important;
-  background:#fff6f6!important;
-}
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card-quick-actions{
+/* El módulo de acciones conserva un único separador fino; solo cambia a violeta al pasar el cursor. */
+.orders-card-list .order-card-wrapper:hover>.order-card-quick-actions{
   border-left-color:#6d3cc7!important;
-  background:#f3eefe!important;
 }
