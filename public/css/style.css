@@ -4974,159 +4974,87 @@ body{font-size:16px;zoom:1.06}
 }
 
 
-/* Las acciones acompañan el fondo de la tarjeta de prioridad alta, sin bordes propios. */
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card-quick-actions{
-  border:0!important;
-  background:#fff6f6!important;
-}
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card-quick-actions{
-  border:0!important;
-  background:#f3eefe!important;
+/* ==========================================================
+   PERSONALIZACIÓN VISUAL DE LAS TARJETAS DE PEDIDOS
+   Editá únicamente los valores de este bloque para cambiar
+   fondos, bordes, sombras y botones sin tocar la estructura.
+   ========================================================== */
+
+/* TARJETA NORMAL */
+.orders-card-list .order-card-wrapper {
+  /* Fondo, borde y esquinas de todas las tarjetas */
+  background: #ffffff !important;
+  border: 1px solid #dfe2e8 !important;
+  border-radius: 11px !important;
+
+  /* Sombra y animación */
+  box-shadow: 0 1px 2px rgba(25, 30, 45, .035) !important;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease !important;
 }
 
-/* Contorno y hover unificados: tarjeta y acciones forman una sola pieza */
-.orders-card-list .order-card-wrapper{
-  border:2px solid #d8cce8!important;
-  border-radius:11px!important;
-  background:#fff!important;
-  overflow:hidden!important;
-  box-shadow:none;
-  transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
-}
-.orders-card-list .order-card-wrapper>.order-card,
-.orders-card-list .order-card-wrapper>.order-card-quick-actions{
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-}
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){
-  border-color:#b995eb!important;
-  background:#fff6f6!important;
-}
-.orders-card-list .order-card-wrapper:hover{
-  border-color:#6d3cc7!important;
-  background:#f3eefe!important;
-  box-shadow:0 8px 22px #6d3cc71c;
-}
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover{
-  border-color:#7841c8!important;
-  background:#e7d9ff!important;
-}
-.orders-card-list .order-card-wrapper:hover>.order-card,
-.orders-card-list .order-card-wrapper:hover>.order-card-quick-actions,
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card,
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card-quick-actions{
-  background:transparent!important;
+/* Hover de tarjeta normal */
+.orders-card-list .order-card-wrapper:hover {
+  background: #fcfbfe !important;       /* Fondo al pasar el mouse */
+  border-color: #c9c2d6 !important;     /* Color del borde al pasar el mouse */
+  box-shadow: 0 2px 7px rgba(45, 30, 70, .055) !important;
 }
 
-/* Ajuste fino del contorno: sin amarillo en prioridad alta ni borde chillón al hover */
-.orders-card-list .order-card-wrapper{
-  border:1px solid #ded6e8!important;
-  background:#fff!important;
-  box-shadow:0 1px 3px rgba(35,20,55,.04)!important;
-}
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){
-  border-color:#e5caca!important;
-  background:#fff6f6!important;
-}
-.orders-card-list .order-card-wrapper:hover{
-  border-color:#ded6e8!important;
-  background:#faf8fd!important;
-  box-shadow:0 2px 8px rgba(83,53,125,.07)!important;
-}
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover{
-  border-color:#d9c7f4!important;
-  background:#f3eefe!important;
-}
-.orders-card-list .order-card-wrapper>.order-card,
-.orders-card-list .order-card-wrapper>.order-card-quick-actions{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-.orders-card-list .order-card-wrapper .order-priority-toggle,
-.orders-card-list .order-card-wrapper .order-priority-toggle.is-active,
-.orders-card-list .order-card-wrapper .order-priority-toggle.is-active:hover{
-  background:transparent!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-}
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-priority-toggle,
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-priority-toggle.is-active,
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-delete-button{
-  background:transparent!important;
-  border-color:transparent!important;
+/* TARJETA CON PRIORIDAD ALTA */
+.orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority) {
+  background: #f8f5ff !important;       /* Fondo de prioridad alta */
+  border-color: #cbb8ed !important;     /* Borde de prioridad alta */
 }
 
-
-/* Estado visual definitivo de las tarjetas de pedidos */
-.orders-card-list .order-card-wrapper{
-  border:1px solid #dfe2e8!important;
-  border-radius:11px!important;
-  background:#fff!important;
-  box-shadow:0 1px 2px rgba(25,30,45,.035)!important;
-  transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease!important;
-}
-.orders-card-list .order-card-wrapper:hover{
-  border-color:#c9c2d6!important;
-  background:#fcfbfe!important;
-  box-shadow:0 2px 7px rgba(45,30,70,.055)!important;
+/* Hover de tarjeta con prioridad alta */
+.orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority):hover {
+  background: #eee7fb !important;
+  border-color: #a98bdc !important;
+  box-shadow: 0 3px 9px rgba(109, 60, 199, .10) !important;
 }
 
-/* Prioridad alta: mismo diseño, con acento violeta sutil */
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){
-  border-color:#cbb8ed!important;
-  background:#f8f5ff!important;
-  box-shadow:0 1px 3px rgba(109,60,199,.06)!important;
-}
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover{
-  border-color:#a98bdc!important;
-  background:#eee7fb!important;
-  box-shadow:0 3px 9px rgba(109,60,199,.10)!important;
+/* El contenido y el panel lateral usan el fondo de la tarjeta */
+.orders-card-list .order-card-wrapper > .order-card,
+.orders-card-list .order-card-wrapper > .order-card-quick-actions {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
-/* El contenido y el módulo de acciones acompañan el fondo de la tarjeta */
-.orders-card-list .order-card-wrapper>.order-card,
-.orders-card-list .order-card-wrapper>.order-card-quick-actions,
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card,
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card-quick-actions{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-.orders-card-list .order-card-wrapper>.order-card.order-card-high-priority{
-  border-left:0!important;
+/* BOTÓN DE PRIORIDAD: tarjeta normal */
+.orders-card-list .order-card-wrapper .order-priority-toggle {
+  background: #f1f2f5 !important;       /* Fondo del botón */
+  border: 1px solid #e1e4e9 !important; /* Borde del botón */
+  color: #687080 !important;            /* Color del icono */
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease !important;
 }
 
-
-/* Botón de prioridad a tono con el estado de cada tarjeta */
-.orders-card-list .order-card-wrapper .order-priority-toggle,
-.orders-card-list .order-card-wrapper .order-priority-toggle.is-active{
-  background:#f1f2f5!important;
-  border:1px solid #e1e4e9!important;
-  color:#687080!important;
-  border-radius:7px!important;
-  box-shadow:none!important;
-  transition:background-color .16s ease,border-color .16s ease,color .16s ease!important;
-}
-.orders-card-list .order-card-wrapper .order-priority-toggle:hover,
-.orders-card-list .order-card-wrapper .order-priority-toggle.is-active:hover{
-  background:#e7e9ee!important;
-  border-color:#d3d7df!important;
-  color:#505969!important;
+/* Hover del botón en tarjeta normal */
+.orders-card-list .order-card-wrapper .order-priority-toggle:hover {
+  background: #e7e9ee !important;
+  border-color: #d3d7df !important;
+  color: #505969 !important;
 }
 
-/* En prioridad alta, el botón usa la misma gama violeta de la tarjeta */
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-priority-toggle,
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-priority-toggle.is-active{
-  background:#eee7fa!important;
-  border-color:#d9c9f1!important;
-  color:#7048b5!important;
+/* BOTÓN DE PRIORIDAD: tarjeta con prioridad alta */
+.orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority) .order-priority-toggle {
+  background: #eee7fa !important;
+  border-color: #d9c9f1 !important;
+  color: #7048b5 !important;
 }
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-priority-toggle:hover,
-.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-priority-toggle.is-active:hover{
-  background:#e2d6f5!important;
-  border-color:#c7b0e9!important;
-  color:#5f359f!important;
+
+/* Hover del botón en tarjeta con prioridad alta */
+.orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority) .order-priority-toggle:hover {
+  background: #e2d6f5 !important;
+  border-color: #c7b0e9 !important;
+  color: #5f359f !important;
 }
+
+/* Si querés personalizar también el botón de eliminar, hacelo acá.
+   .orders-card-list .order-card-wrapper .order-delete-button {
+     background: #fff1f1;
+     border-color: #f2dada;
+     color: #a64d59;
+   }
+*/
