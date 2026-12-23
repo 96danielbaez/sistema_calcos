@@ -24,14 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
     empty.hidden = visible !== 0;
   }
 
-  filters.forEach((button) => {
-    button.addEventListener("click", () => {
-      activeFilter = button.dataset.filter;
-      filters.forEach((item) => item.classList.toggle("active", item === button));
-      updateList();
-    });
-  });
-
   search?.addEventListener("input", updateList);
   document.addEventListener("orders:refreshed", updateList);
   updateList();
