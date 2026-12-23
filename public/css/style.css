@@ -5019,3 +5019,42 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card-quick-actions{
   background:transparent!important;
 }
+
+/* Ajuste fino del contorno: sin amarillo en prioridad alta ni borde chillón al hover */
+.orders-card-list .order-card-wrapper{
+  border:1px solid #ded6e8!important;
+  background:#fff!important;
+  box-shadow:0 1px 3px rgba(35,20,55,.04)!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){
+  border-color:#e5caca!important;
+  background:#fff6f6!important;
+}
+.orders-card-list .order-card-wrapper:hover{
+  border-color:#ded6e8!important;
+  background:#faf8fd!important;
+  box-shadow:0 2px 8px rgba(83,53,125,.07)!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover{
+  border-color:#d9c7f4!important;
+  background:#f3eefe!important;
+}
+.orders-card-list .order-card-wrapper>.order-card,
+.orders-card-list .order-card-wrapper>.order-card-quick-actions{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.orders-card-list .order-card-wrapper .order-priority-toggle,
+.orders-card-list .order-card-wrapper .order-priority-toggle.is-active,
+.orders-card-list .order-card-wrapper .order-priority-toggle.is-active:hover{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-priority-toggle,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-priority-toggle.is-active,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority) .order-delete-button{
+  background:transparent!important;
+  border-color:transparent!important;
+}
