@@ -5099,3 +5099,10 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list .order-card-wrapper>.order-card-quick-actions{
   display:none!important;
 }
+
+/* Los filtros usan el atributo hidden en el contenedor de cada pedido.
+   Esta regla debe prevalecer sobre el display:grid!important de las tarjetas. */
+.orders-card-list .order-card-wrapper[hidden],
+#orders-list .order-card[hidden]{
+  display:none!important;
+}
