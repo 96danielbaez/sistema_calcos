@@ -55,7 +55,7 @@
       <section class="orders-finance-dialog">
         <header class="orders-finance-dialog-heading">
           <div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h2 id="orders-finance-title">Detalles financieros</h2><p>Ventas, costos de materiales y rentabilidad de tus pedidos.</p></div>
-          <button type="button" class="orders-finance-close" data-close-finance-details aria-label="Cerrar">ELIMINAR</button>
+          <button type="button" class="orders-finance-close" data-close-finance-details aria-label="Cerrar">×</button>
         </header>
         <% if (faltantesFinanzas.length) { %>
           <div class="finance-warning"><strong>Hay materiales que necesitan revisión</strong><span><%= faltantesFinanzas.length %> combinación(es) no tienen un precio de compra válido. Su costo se muestra como $0 hasta cargarlo.</span><a href="/insumos">Revisar insumos →</a></div>
@@ -238,7 +238,7 @@
                 </form>
                 <form method="POST" action="/pedidos/<%= pedido._id %>/eliminar" class="order-delete-form" data-ajax-delete="true">
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                  <button type="submit" class="order-delete-button" aria-label="Eliminar pedido" title="Eliminar pedido">×</button>
+                  <button type="submit" class="order-delete-button" aria-label="Eliminar pedido" title="Eliminar pedido">ELIMINAR</button>
                 </form>
               </div>
             </div>
