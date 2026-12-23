@@ -4771,3 +4771,173 @@ body{font-size:16px;zoom:1.06}
   stroke-linejoin:round;
 }
 
+
+
+/* Vista única de pedidos: tarjetas horizontales (sin modo compacto) */
+.orders-card-list{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.orders-card-list .order-card-wrapper{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 38px;
+  grid-template-rows:auto auto;
+  align-items:stretch;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  max-height:none;
+  padding:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid #e9e4f0;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:none;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  grid-column:1;
+  grid-row:1;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(150px,220px);
+  align-items:center;
+  gap:16px;
+  width:100%;
+  min-width:0;
+  min-height:104px;
+  height:auto;
+  max-height:none;
+  padding:13px 16px;
+  margin:0;
+  overflow:visible;
+  border:0!important;
+  border-left:3px solid transparent!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:left;
+}
+.orders-card-list .order-card-main{
+  display:flex!important;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  gap:7px;
+  min-width:0;
+  width:auto;
+}
+.orders-card-list .order-card-heading,
+.orders-card-list .order-card-identity{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:7px;
+  width:100%;
+  min-width:0;
+}
+.orders-card-list .order-card-badges{display:flex;flex-wrap:wrap;gap:6px}
+.orders-card-list .order-client{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.orders-card-list .order-client h3{display:block;font-size:14px;white-space:normal}
+.orders-card-list .order-contact-details{display:flex;flex-wrap:wrap;gap:5px 13px}
+.orders-card-list .order-card-compact-materials{display:none!important}
+.orders-card-list .order-card-description{display:block;margin:2px 0;font-size:12px;line-height:1.45}
+.orders-card-list .order-card-meta{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px 14px;margin:0;white-space:normal}
+.orders-card-list .order-contact-actions{display:flex;align-items:center;gap:8px}
+.orders-card-list .order-card-side-modules{
+  display:flex!important;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+}
+.orders-card-list .order-card-materials-module{display:block;width:100%;text-align:right}
+.orders-card-list .order-card-materials{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.orders-card-list .order-card-finance-details{
+  display:flex!important;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  gap:4px;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  text-align:right;
+  white-space:normal;
+}
+.orders-card-list .order-card-finance-details>strong{font-size:17px;line-height:1.25;white-space:nowrap}
+.orders-card-list .order-card-finance-details>.payment-state{font-size:10px}
+.orders-card-list .order-card-finance-details>small{display:block!important}
+.orders-card-list .order-card-quick-actions{
+  grid-column:2;
+  grid-row:1;
+  position:static!important;
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:38px;
+  height:auto;
+  margin:0;
+  padding:6px 4px;
+  border:0!important;
+  background:transparent!important;
+  transform:none!important;
+}
+.orders-card-list .order-card-quick-actions form{display:flex;width:25px;height:25px;flex:0 0 25px;margin:0}
+.orders-card-list .order-card-quick-actions .order-priority-toggle,
+.orders-card-list .order-card-quick-actions .order-delete-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:25px;
+  min-width:25px;
+  height:25px;
+  padding:0;
+  border:0!important;
+  border-radius:7px;
+  font-size:14px;
+}
+.orders-card-list .order-card-compact-whatsapp-action{
+  grid-column:1/-1;
+  grid-row:2;
+  display:flex!important;
+  align-items:center;
+  justify-content:flex-start;
+  width:100%;
+  padding:7px 13px;
+  border-top:1px solid #f0edf4;
+}
+.orders-card-list .order-card-compact-whatsapp-action .order-whatsapp-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:27px;
+  padding:5px 10px;
+  border:0;
+  border-radius:7px;
+  background:#edf8f1;
+  color:#247447;
+  font-size:10px;
+  font-weight:700;
+}
+@media(max-width:760px){
+  .orders-card-list .order-card-wrapper{grid-template-columns:minmax(0,1fr) 34px}
+  .orders-card-list .order-card-wrapper>.order-card{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+  .orders-card-list .order-card-side-modules{flex-direction:row;align-items:center;justify-content:space-between}
+  .orders-card-list .order-card-materials-module{text-align:left}
+  .orders-card-list .order-card-materials{justify-content:flex-start}
+  .orders-card-list .order-card-finance-details{align-items:flex-start;text-align:left}
+}
