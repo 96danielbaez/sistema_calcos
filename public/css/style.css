@@ -3501,7 +3501,7 @@ body{font-size:16px;zoom:1.06}
 }
 .orders-view-toggle>span:first-child{font-size:16px;line-height:1}
 .orders-card-list.is-compact{display:flex;flex-direction:column;gap:6px;padding:10px 14px}
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
   align-items:stretch;
@@ -3511,7 +3511,7 @@ body{font-size:16px;zoom:1.06}
   overflow:hidden;
   background:#fff;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -3598,11 +3598,11 @@ body{font-size:16px;zoom:1.06}
 }
 .orders-card-list.is-compact .order-priority-toggle,
 .orders-card-list.is-compact .order-delete-button{width:27px;height:27px;min-width:27px}
-.orders-card-list.is-compact .order-card-wrapper:has(>.order-card.order-card-overdue){border-color:#f0dada}
-.orders-card-list.is-compact .order-card-wrapper:has(>.order-card.order-card-high-priority){border-color:#eee2d0}
-.orders-card-list.is-compact .order-card-wrapper:hover{border-color:#d8c8ed;box-shadow:0 3px 10px rgba(83,53,125,.06)}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-overdue){border-color:#f0dada}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){border-color:#eee2d0}
+.orders-card-list .order-card-wrapper:hover{border-color:#d8c8ed;box-shadow:0 3px 10px rgba(83,53,125,.06)}
 @media(max-width:760px){
-  .orders-card-list.is-compact .order-card-wrapper>.order-card{gap:8px;padding:8px 9px}
+  .orders-card-list .order-card-wrapper>.order-card{gap:8px;padding:8px 9px}
   .orders-card-list.is-compact .order-card-main{gap:8px;flex-wrap:wrap}
   .orders-card-list.is-compact .order-card-heading,
   .orders-card-list.is-compact .order-card-identity{gap:6px}
@@ -3613,7 +3613,7 @@ body{font-size:16px;zoom:1.06}
 @media(max-width:520px){
   .orders-view-toggle{width:100%}
   .orders-card-list.is-compact{padding:8px}
-  .orders-card-list.is-compact .order-card-wrapper>.order-card{align-items:flex-start;flex-direction:column}
+  .orders-card-list .order-card-wrapper>.order-card{align-items:flex-start;flex-direction:column}
   .orders-card-list.is-compact .order-card-main{width:100%}
   .orders-card-list.is-compact .order-card-meta{width:100%}
   .orders-card-list.is-compact .order-card-side-modules{display:none}
@@ -3629,7 +3629,7 @@ body{font-size:16px;zoom:1.06}
   gap:9px;
   padding:10px 14px;
 }
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   position:relative;
   display:flex;
   flex-direction:column;
@@ -3640,7 +3640,7 @@ body{font-size:16px;zoom:1.06}
   overflow:hidden;
   background:#fff;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   display:flex;
   flex:1 1 auto;
   flex-direction:column;
@@ -3732,12 +3732,12 @@ body{font-size:16px;zoom:1.06}
 }
 .orders-card-list.is-compact .order-priority-toggle,
 .orders-card-list.is-compact .order-delete-button{width:25px;height:25px;min-width:25px}
-.orders-card-list.is-compact .order-card-wrapper:has(>.order-card.order-card-overdue){border-color:#f0dada}
-.orders-card-list.is-compact .order-card-wrapper:has(>.order-card.order-card-high-priority){border-color:#eee2d0}
-.orders-card-list.is-compact .order-card-wrapper:hover{border-color:#d8c8ed;box-shadow:0 3px 10px rgba(83,53,125,.06)}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-overdue){border-color:#f0dada}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){border-color:#eee2d0}
+.orders-card-list .order-card-wrapper:hover{border-color:#d8c8ed;box-shadow:0 3px 10px rgba(83,53,125,.06)}
 @media(max-width:520px){
   .orders-card-list.is-compact{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
-  .orders-card-list.is-compact .order-card-wrapper>.order-card{align-items:stretch;flex-direction:column}
+  .orders-card-list .order-card-wrapper>.order-card{align-items:stretch;flex-direction:column}
   .orders-card-list.is-compact .order-card-main{width:100%}
   .orders-card-list.is-compact .order-card-meta{width:100%}
   .orders-card-list.is-compact .order-card-side-modules{display:flex}
@@ -3825,10 +3825,10 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: solo cliente, estado, entrega e importe */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   min-height:0;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
   align-items:center;
@@ -3917,7 +3917,7 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list.is-compact .order-priority-toggle,
 .orders-card-list.is-compact .order-delete-button{width:17px;height:17px;min-width:17px}
 @media(max-width:520px){
-  .orders-card-list.is-compact .order-card-wrapper>.order-card{
+  .orders-card-list .order-card-wrapper>.order-card{
     min-height:72px;
     padding:7px 39px 7px 9px;
   }
@@ -3928,10 +3928,10 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: acciones en una única fila superior */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   position:relative;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   min-height:84px;
   padding:31px 10px 8px;
 }
@@ -3992,7 +3992,7 @@ body{font-size:16px;zoom:1.06}
   color:#bd535d;
 }
 @media(max-width:520px){
-  .orders-card-list.is-compact .order-card-wrapper>.order-card{
+  .orders-card-list .order-card-wrapper>.order-card{
     min-height:82px;
     padding:30px 9px 7px;
   }
@@ -4008,7 +4008,7 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list.is-compact .order-card-quick-actions{
   display:none!important;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   padding-top:8px;
   min-height:76px;
 }
@@ -4057,7 +4057,7 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: fijar el bloque de precio y pago al extremo derecho */
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   display:grid;
   grid-template-columns:minmax(0,1fr) max-content;
   align-items:center;
@@ -4154,7 +4154,7 @@ body{font-size:16px;zoom:1.06}
   display:none!important;
 }
 @media(max-width:520px){
-  .orders-card-list.is-compact .order-card-wrapper>.order-card{
+  .orders-card-list .order-card-wrapper>.order-card{
     grid-template-columns:minmax(0,1fr) max-content;
     column-gap:7px;
     min-height:72px;
@@ -4172,7 +4172,7 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Compacta: evitar que precio y estado de pago se encimen */
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   display:flex;
   flex-direction:column;
   align-items:stretch;
@@ -4238,7 +4238,7 @@ body{font-size:16px;zoom:1.06}
   display:none!important;
 }
 @media(max-width:520px){
-  .orders-card-list.is-compact .order-card-wrapper>.order-card{
+  .orders-card-list .order-card-wrapper>.order-card{
     display:flex;
     flex-direction:column;
     align-items:stretch;
@@ -4259,11 +4259,11 @@ body{font-size:16px;zoom:1.06}
   grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),245px));
   justify-content:start;
 }
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   width:100%;
   max-width:245px;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   width:100%;
   gap:5px;
   padding:8px 9px;
@@ -4286,10 +4286,10 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: reducir altura y espacios verticales de cada pedido */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   min-height:0;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   min-height:0;
   gap:3px;
   padding:6px 9px;
@@ -4325,12 +4325,12 @@ body{font-size:16px;zoom:1.06}
   grid-template-columns:repeat(auto-fill,minmax(min(100%,185px),215px));
   gap:8px;
 }
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   width:100%;
   max-width:215px;
   align-self:start;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   min-height:0;
   gap:3px;
   padding:6px 8px;
@@ -4348,12 +4348,12 @@ body{font-size:16px;zoom:1.06}
   align-items:start;
   grid-auto-rows:max-content;
 }
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   align-self:start;
   height:fit-content;
   min-height:0;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   flex:0 0 auto;
   height:auto;
   min-height:0;
@@ -4380,11 +4380,11 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: limitar cada tarjeta a 120px de alto */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   max-height:120px;
   overflow:hidden;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   max-height:120px;
   overflow:hidden;
   align-content:start;
@@ -4428,13 +4428,13 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Tarjetas compactas: el cuadro se adapta a todo su contenido */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   height:auto;
   max-height:none;
   min-height:0;
   overflow:visible;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   height:auto;
   max-height:none;
   min-height:0;
@@ -4443,14 +4443,14 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Compacta: quitar el espacio inferior sobrante del contenido */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   display:block;
   padding:0;
   margin:0;
   height:auto;
   min-height:0;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   display:flex;
   flex-direction:column;
   justify-content:flex-start;
@@ -4487,7 +4487,7 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: dar un poco más de aire entre los datos */
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   gap:4px;
   padding-top:7px;
   padding-bottom:6px;
@@ -4504,7 +4504,7 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: más aire tipográfico y separación entre bloques */
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   gap:6px;
   padding:9px 10px 8px;
 }
@@ -4549,13 +4549,13 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: acciones en una fila propia debajo de todo el contenido */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   display:flex;
   flex-direction:column;
   align-items:stretch;
   height:auto;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   width:100%;
   flex:0 0 auto;
 }
@@ -4598,7 +4598,7 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Integrar la fila de acciones dentro del mismo marco de la tarjeta compacta */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   box-sizing:border-box;
   overflow:hidden;
   border:1px solid #e9e4f0;
@@ -4606,7 +4606,7 @@ body{font-size:16px;zoom:1.06}
   background:#fff;
   box-shadow:0 1px 3px rgba(35,20,55,.04);
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   box-sizing:border-box;
   border:0!important;
   border-radius:0!important;
@@ -4621,12 +4621,12 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: acciones flotantes en la esquina superior derecha */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   position:relative;
   display:block;
   overflow:hidden;
 }
-.orders-card-list.is-compact .order-card-wrapper>.order-card{
+.orders-card-list .order-card-wrapper>.order-card{
   width:100%;
 }
 .orders-card-list.is-compact .order-card-quick-actions{
@@ -4736,18 +4736,18 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Vista compacta: borde más marcado y acceso a WhatsApp en una fila inferior */
-.orders-card-list.is-compact .order-card-wrapper{
+.orders-card-list .order-card-wrapper{
   border:2px solid #d8cce8;
   border-radius:11px;
   box-shadow:0 1px 3px rgba(35,20,55,.05);
 }
-.orders-card-list.is-compact .order-card-compact-whatsapp-action{
+.orders-card-list .order-card-compact-whatsapp-action{
   display:flex;
   align-items:center;
   width:100%;
   padding:0 10px 9px;
 }
-.orders-card-list.is-compact .order-card-compact-whatsapp-action .order-whatsapp-button{
+.orders-card-list .order-card-compact-whatsapp-action .order-whatsapp-button{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -4761,7 +4761,7 @@ body{font-size:16px;zoom:1.06}
   font-size:10px;
   font-weight:700;
 }
-.orders-card-list.is-compact .order-card-compact-whatsapp-action .order-whatsapp-button svg{
+.orders-card-list .order-card-compact-whatsapp-action .order-whatsapp-button svg{
   width:13px;
   height:13px;
   fill:none;
@@ -4770,4 +4770,4 @@ body{font-size:16px;zoom:1.06}
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-.orders-card-list:not(.is-compact) .order-card-compact-whatsapp-action{display:none}
+
