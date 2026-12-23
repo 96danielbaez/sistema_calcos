@@ -94,7 +94,6 @@
         </div>
         <div class="orders-toolbar-actions">
           <label class="orders-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Buscar por ID, cliente o contacto..." autocomplete="off"></label>
-          <button type="button" class="secondary-button orders-view-toggle" id="orders-view-toggle" aria-pressed="false" title="Cambiar a vista compacta"><span aria-hidden="true">☷</span><span class="orders-view-toggle-label">Vista compacta</span></button>
           <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
         </div>
       </div>
@@ -109,15 +108,6 @@
           <div class="mini-summary-finished"><span>Finalizados</span><strong><%= resumen.finalizados %></strong></div>
         </div>
       </section>
-      <div class="order-filters" role="group" aria-label="Filtrar pedidos">
-        <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
-        <button type="button" class="order-filter" data-filter="Pendiente">Pendientes <span><%= resumen.pendientes %></span></button>
-        <button type="button" class="order-filter" data-filter="En curso">En curso <span><%= resumen.enCurso %></span></button>
-        <button type="button" class="order-filter" data-filter="Alta">Prioridad alta</button>
-        <button type="button" class="order-filter" data-filter="Terminado">Por entregar <span><%= resumen.porEntregar %></span></button>
-        <button type="button" class="order-filter" data-filter="Atrasados">Atrasados <span><%= resumen.atrasados %></span></button>
-        <button type="button" class="order-filter" data-filter="Finalizados">Finalizados</button>
-      </div>
 
       <% if (pedidos.length === 0) { %>
         <div class="empty-state">
