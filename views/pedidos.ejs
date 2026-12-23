@@ -337,7 +337,13 @@
             <label class="new-order-field"><span>Medio de pago</span><select name="medioPago" id="edit-order-method"><option>Efectivo</option><option>Transferencia</option></select></label>
             <label class="new-order-field new-order-deposit-field" id="edit-order-deposit-field" hidden><span>Importe abonado / seña (ARS) <b>*</b></span><input name="montoAbonado" id="edit-order-deposit" type="number" min="0.01" step="0.01"></label>
           </div>
-          <div class="new-order-form-footer"><span>Los cambios se reflejan en el listado y calendario.</span><div><button type="button" class="secondary-button" data-close-edit-order>Cancelar</button><button type="submit" class="primary-button">Guardar cambios</button></div></div>
+          <div class="new-order-form-footer">
+            <button type="submit" form="edit-order-delete-form" class="delete-order-button">Eliminar</button>
+            <div><button type="button" class="secondary-button" data-close-edit-order>Cancelar</button><button type="submit" class="primary-button">Guardar cambios</button></div>
+          </div>
+        </form>
+        <form id="edit-order-delete-form" method="POST" class="order-delete-form" data-ajax-delete="true" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este pedido? Esta acción no se puede deshacer.">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         </form>
       </section>
     </div>
