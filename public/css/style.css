@@ -4895,3 +4895,81 @@ body{font-size:16px;zoom:1.06}
   .orders-card-list .order-card-identity{padding-right:82px}
   .orders-card-list .order-card-quick-actions{top:11px;right:11px}
 }
+
+
+/* Acciones en columna independiente a la derecha del módulo financiero */
+.orders-card-list .order-card-wrapper{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 142px;
+  align-items:stretch;
+  overflow:hidden;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  grid-column:1;
+  grid-row:1;
+  width:100%;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr) 376px;
+}
+.orders-card-list .order-card-quick-actions{
+  position:static!important;
+  grid-column:2;
+  grid-row:1;
+  transform:none!important;
+  width:auto!important;
+  min-height:0;
+  align-self:stretch;
+  display:flex!important;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  gap:10px;
+  margin:0;
+  padding:12px 10px;
+  border:0!important;
+  border-left:1px solid #e8e0f0!important;
+  border-radius:0!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+.orders-card-list .order-card-quick-actions form,
+.orders-card-list .order-card-quick-actions form+form{
+  display:block;
+  width:100%;
+  margin:0;
+  padding:0;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.orders-card-list .order-card-quick-actions button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%!important;
+  min-width:0!important;
+  height:36px!important;
+  padding:0 5px!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:7px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.015em;
+  white-space:nowrap;
+}
+.orders-card-list .order-card-quick-actions .order-priority-toggle{color:#8b6a26}
+.orders-card-list .order-card-quick-actions .order-priority-toggle.is-active{color:#b7791f;background:#fff7e6!important}
+.orders-card-list .order-card-quick-actions .order-delete-button{color:#a64d59}
+@media(max-width:900px){
+  .orders-card-list .order-card-wrapper{grid-template-columns:minmax(0,1fr) 124px}
+  .orders-card-list .order-card-wrapper>.order-card{grid-template-columns:minmax(0,1fr) 145px}
+}
+@media(max-width:760px){
+  .orders-card-list .order-card-wrapper{grid-template-columns:minmax(0,1fr) 112px}
+  .orders-card-list .order-card-wrapper>.order-card{grid-template-columns:1fr;padding:17px 12px}
+  .orders-card-list .order-card-quick-actions{padding:8px 5px}
+  .orders-card-list .order-card-quick-actions button{font-size:9px}
+}
