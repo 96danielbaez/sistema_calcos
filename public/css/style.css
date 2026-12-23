@@ -4983,3 +4983,39 @@ body{font-size:16px;zoom:1.06}
   border:0!important;
   background:#f3eefe!important;
 }
+
+/* Contorno y hover unificados: tarjeta y acciones forman una sola pieza */
+.orders-card-list .order-card-wrapper{
+  border:2px solid #d8cce8!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  overflow:hidden!important;
+  box-shadow:none;
+  transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.orders-card-list .order-card-wrapper>.order-card,
+.orders-card-list .order-card-wrapper>.order-card-quick-actions{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){
+  border-color:#b995eb!important;
+  background:#fff6f6!important;
+}
+.orders-card-list .order-card-wrapper:hover{
+  border-color:#6d3cc7!important;
+  background:#f3eefe!important;
+  box-shadow:0 8px 22px #6d3cc71c;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover{
+  border-color:#7841c8!important;
+  background:#e7d9ff!important;
+}
+.orders-card-list .order-card-wrapper:hover>.order-card,
+.orders-card-list .order-card-wrapper:hover>.order-card-quick-actions,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-card-quick-actions{
+  background:transparent!important;
+}
