@@ -5058,3 +5058,43 @@ body{font-size:16px;zoom:1.06}
   background:transparent!important;
   border-color:transparent!important;
 }
+
+
+/* Estado visual definitivo de las tarjetas de pedidos */
+.orders-card-list .order-card-wrapper{
+  border:1px solid #dfe2e8!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  box-shadow:0 1px 2px rgba(25,30,45,.035)!important;
+  transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease!important;
+}
+.orders-card-list .order-card-wrapper:hover{
+  border-color:#c9c2d6!important;
+  background:#fcfbfe!important;
+  box-shadow:0 2px 7px rgba(45,30,70,.055)!important;
+}
+
+/* Prioridad alta: mismo diseño, con acento violeta sutil */
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){
+  border-color:#cbb8ed!important;
+  background:#f8f5ff!important;
+  box-shadow:0 1px 3px rgba(109,60,199,.06)!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover{
+  border-color:#a98bdc!important;
+  background:#eee7fb!important;
+  box-shadow:0 3px 9px rgba(109,60,199,.10)!important;
+}
+
+/* El contenido y el módulo de acciones acompañan el fondo de la tarjeta */
+.orders-card-list .order-card-wrapper>.order-card,
+.orders-card-list .order-card-wrapper>.order-card-quick-actions,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card,
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card-quick-actions{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-high-priority{
+  border-left:0!important;
+}
