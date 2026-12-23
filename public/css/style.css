@@ -4994,9 +4994,9 @@ body{font-size:16px;zoom:1.06}
 
 /* Normal: al pasar el mouse */
 .orders-card-list .order-card-wrapper:hover {
-  background: #faf8fd !important;             /* Fondo hover */
-  border-color: #cfc3df !important;           /* Borde hover */
-  box-shadow: 0 3px 9px rgba(75, 48, 110, .075) !important;
+  background: #f2f3f5 !important;             /* Gris claro hover */
+  border-color: #d2d5da !important;           /* Borde gris hover */
+  box-shadow: 0 3px 9px rgba(40, 45, 55, .07) !important;
 }
 
 /* ----------------------------------------------------------
