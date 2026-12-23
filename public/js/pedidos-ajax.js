@@ -88,10 +88,21 @@ document.addEventListener("DOMContentLoaded", () => {
             if (modal) modal.hidden = true;
           }
           document.body.classList.remove("new-order-modal-open");
+
+          // Si el POST se completó pero el navegador perdió su respuesta,
+          // el GET de sincronización puede ejecutarse antes de que MongoDB
+          // termine de reflejar el nuevo pedido. Hacemos una recarga
+          // automática breve para mostrar el listado definitivo.
+          if (created) {
+            window.showToast?.("Pedido creado correctamente. Actualizando listado…", "success");
+            window.setTimeout(() => window.location.reload(), 500);
+            return;
+          }
+
           refreshPageParts(syncedHtml);
           const deleted = form.matches(".order-delete-form");
           const priority = form.matches(".order-priority-toggle-form");
-          window.showToast?.(created ? "Listado actualizado. Revisá si el pedido aparece en la lista." : deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", created ? "warning" : "success");
+          window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", "success");
           return;
         } catch (syncError) {
           window.showToast?.("No se pudo actualizar el listado. Revisá tu conexión e intentá actualizarlo.", "error");
