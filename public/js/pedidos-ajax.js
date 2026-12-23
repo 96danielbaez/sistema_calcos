@@ -14,24 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (panel && nextPanel) panel.replaceWith(nextPanel);
     }
 
-    // El HTML nuevo del servidor trae la vista completa por defecto.
-    // Restauramos la preferencia compacta después de reemplazar el listado.
-    const refreshedList = document.getElementById("orders-list");
-    const viewToggle = document.getElementById("orders-view-toggle");
-    let compactView = false;
-    try {
-      compactView = localStorage.getItem("sistema-calcos:orders-view:v1") === "compact";
-    } catch {}
-    refreshedList?.classList.toggle("is-compact", compactView);
-    if (viewToggle) {
-      viewToggle.setAttribute("aria-pressed", String(compactView));
-      viewToggle.title = compactView ? "Cambiar a vista completa" : "Cambiar a vista compacta";
-      const label = viewToggle.querySelector(".orders-view-toggle-label");
-      const icon = viewToggle.querySelector("[aria-hidden='true']");
-      if (label) label.textContent = compactView ? "Vista completa" : "Vista compacta";
-      if (icon) icon.textContent = compactView ? "▦" : "☷";
-    }
-
     const currentStats = document.querySelector(".orders-finance-stats");
     const nextStats = parsed.querySelector(".orders-finance-stats");
     if (currentStats && nextStats) currentStats.replaceWith(nextStats);
@@ -68,11 +50,11 @@ document.addEventListener("DOMContentLoaded", () => {
       // listener de actualización no deja el formulario abierto en "Guardando".
       if (created) {
         document.getElementById("new-order-modal")?.setAttribute("hidden", "");
-        document.body.classList.remove("new-order-modal-open");
+      } else {
+        document.getElementById("edit-order-modal")?.setAttribute("hidden", "");
       }
+      document.body.classList.remove("new-order-modal-open");
       refreshPageParts(html);
-      document.getElementById("edit-order-modal")?.setAttribute("hidden", "");
-      if (!created) document.body.classList.remove("new-order-modal-open");
       const deleted = form.matches(".order-delete-form");
       const priority = form.matches(".order-priority-toggle-form");
       if (created) form.reset();
@@ -99,9 +81,13 @@ document.addEventListener("DOMContentLoaded", () => {
             requestSucceeded = true;
             const modal = document.getElementById("new-order-modal");
             if (modal) modal.hidden = true;
-            document.body.classList.remove("new-order-modal-open");
             form.reset();
+          } else {
+            requestSucceeded = true;
+            const modal = document.getElementById("edit-order-modal");
+            if (modal) modal.hidden = true;
           }
+          document.body.classList.remove("new-order-modal-open");
           refreshPageParts(syncedHtml);
           const deleted = form.matches(".order-delete-form");
           const priority = form.matches(".order-priority-toggle-form");
