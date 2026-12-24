@@ -107,39 +107,61 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function animateCardReflow(previousPositions, previousGroupNames = new Set()) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     document.querySelectorAll("#orders-list > .orders-card-group").forEach(group => {
       const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
       if (!previousGroupNames.has(heading)) {
         group.animate([
-          { opacity: 0, transform: "translateY(14px) scale(.99)" },
-          { opacity: 1, transform: "translateY(0) scale(1)" }
-        ], { duration: 460, easing: "cubic-bezier(.16,1,.3,1)" });
+          { opacity: 0, transform: "translate3d(0,18px,0) scale(.985)" },
+          { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }
+        ], { duration: 560, easing: "cubic-bezier(.2,.9,.25,1)", fill: "both" });
       }
     });
-    let cardIndex = 0;
-    document.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper > .order-card").forEach(card => {
-      const key = card.dataset.orderId || card.dataset.orderNumber;
-      const before = key && previousPositions.get(key);
-      const wrapper = card.closest(".order-card-wrapper");
-      if (!wrapper) return;
-      const after = wrapper.getBoundingClientRect();
-      const delay = Math.min(cardIndex * 55, 275);
-      cardIndex++;
-      // Pedido recién creado o restaurado: no existe una posición anterior.
+
+    // FLIP real: cada tarjeta superviviente arranca visualmente en su
+    // coordenada anterior y recorre el espacio que quedó libre. El pequeño
+    // desfase entre tarjetas hace perceptible el efecto de arrastre en cadena.
+    let movedIndex = 0;
+    document.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper").forEach(wrapper => {
+      const card = wrapper.querySelector(":scope > .order-card");
+      const key = card?.dataset.orderId || card?.dataset.orderNumber;
+      if (!key) return;
+      const before = previousPositions.get(key);
       if (!before) {
         wrapper.animate([
-          { opacity: 0, transform: "translateY(13px) scale(.985)" },
-          { opacity: 1, transform: "translateY(0) scale(1)" }
-        ], { duration: 560, delay, easing: "cubic-bezier(.2,1.45,.35,1)", fill: "both" });
+          { opacity: 0, transform: "translate3d(0,20px,0) scale(.96)" },
+          { opacity: 1, transform: "translate3d(0,-3px,0) scale(1.015)", offset: .78 },
+          { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }
+        ], { duration: 620, delay: Math.min(movedIndex * 55, 220), easing: "cubic-bezier(.2,.85,.25,1)", fill: "both" });
+        movedIndex++;
         return;
       }
+
+      const after = wrapper.getBoundingClientRect();
       const dx = before.left - after.left;
       const dy = before.top - after.top;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-      wrapper.animate([
-        { transform: "translate(" + dx + "px, " + dy + "px)", opacity: .86 },
-        { transform: "translate(0, 0)", opacity: 1 }
-      ], { duration: 720, delay: Math.min(delay, 220), easing: "cubic-bezier(.22,1.45,.36,1)" });
+
+      wrapper.getAnimations().forEach(animation => animation.cancel());
+      wrapper.style.willChange = "transform";
+      const duration = 920;
+      const delay = Math.min(movedIndex * 75, 300);
+      movedIndex++;
+      const animation = wrapper.animate([
+        { transform: `translate3d(${dx}px,${dy}px,0)`, opacity: .92, offset: 0 },
+        { transform: `translate3d(${-dx * .035}px,${-dy * .035}px,0)`, opacity: 1, offset: .84 },
+        { transform: "translate3d(0,0,0)", opacity: 1, offset: 1 }
+      ], {
+        duration,
+        delay,
+        easing: "cubic-bezier(.18,.82,.22,1)",
+        fill: "both",
+        composite: "replace"
+      });
+      animation.onfinish = () => {
+        wrapper.style.willChange = "";
+        animation.cancel();
+      };
     });
   }
 
