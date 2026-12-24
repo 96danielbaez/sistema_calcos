@@ -6208,3 +6208,30 @@ body,button,input,select,textarea{
     padding-right:11px!important;
   }
 }
+
+/* Corrección definitiva del separador: dibujarlo respecto de la cabecera,
+   extendiéndolo por fuera del padding lateral de la tarjeta. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline{
+  position:relative!important;
+  width:100%!important;
+  margin:0 0 7px 0!important;
+  padding:0 0 8px 0!important;
+  border-bottom:0!important;
+  box-sizing:border-box!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline::after{
+  content:""!important;
+  position:absolute!important;
+  left:-12px!important;
+  right:-12px!important;
+  bottom:0!important;
+  height:1px!important;
+  background:#e9e9ed!important;
+  pointer-events:none!important;
+}
+@media(max-width:600px){
+  .orders-card-list .order-card-wrapper>.order-card .order-card-topline::after{
+    left:-11px!important;
+    right:-11px!important;
+  }
+}
