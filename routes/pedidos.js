@@ -548,13 +548,27 @@ router.post("/:id/archivar", async (req, res, next) => {
 router.post("/:id/restaurar", async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
-    const pedido = await Pedido.findById(req.params.id);
+
+    // Actualizar directamente en MongoDB para garantizar que archivadoEn
+    // quede persistido como null y el pedido vuelva a entrar en Pizarra.
+    const pedido = await Pedido.findById(req.params.id).select("numero estado").lean();
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
-    pedido.archivadoEn = null;
-    if (["Entregado", "Cancelado"].includes(pedido.estado)) pedido.estadoFinalizadoEn = new Date();
-    await pedido.save();
+
+    const cambios = { archivadoEn: null };
+    if (["Entregado", "Cancelado"].includes(pedido.estado)) {
+      cambios.estadoFinalizadoEn = new Date();
+    }
+
+    const resultado = await Pedido.updateOne(
+      { _id: pedido._id },
+      { $set: cambios },
+      { runValidators: true }
+    );
+    if (!resultado.matchedCount) return res.status(404).send("Pedido no encontrado.");
+
     req.session.toast = { type: "success", message: `Pedido #${String(pedido.numero).padStart(5, "0")} restaurado a la pizarra.` };
-    res.redirect("/pedidos?vista=archivados");
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    res.redirect(302, "/pedidos?vista=archivados");
   } catch (error) { next(error); }
 });
 
