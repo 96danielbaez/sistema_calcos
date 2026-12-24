@@ -590,7 +590,8 @@ router.post("/:id/eliminar", async (req, res, next) => {
     res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
     // Si se elimina desde Archivados, conservar esa vista mientras queden
     // registros; al borrar el último, volver a Pizarra como al restaurarlo.
-    const vistaArchivados = req.get("Referer") && new URL(req.get("Referer")).searchParams.get("vista") === "archivados";
+    const referer = req.get("Referer");
+    const vistaArchivados = req.get("X-Orders-View") === "archivados" || (referer && new URL(referer).searchParams.get("vista") === "archivados");
     const quedanArchivados = vistaArchivados
       ? await Pedido.countDocuments({ archivadoEn: { $ne: null } })
       : null;
