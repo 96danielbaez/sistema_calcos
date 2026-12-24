@@ -5749,3 +5749,19 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list .order-card-wrapper>.order-card .order-contact-actions{
   display:flex!important;
 }
+
+
+/* Mejorar legibilidad del contenido principal de las tarjetas de pedidos. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-description{
+  font-size:15px!important;
+  line-height:1.5!important;
+  margin:8px 0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-meta{
+  font-size:12px!important;
+  line-height:1.45!important;
+  gap:6px 12px!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-meta>span:first-child{
+  font-weight:750!important;
+}
