@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
         method: (form.method || "POST").toUpperCase(),
         body: new URLSearchParams(new FormData(form)),
         credentials: "same-origin",
-        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html", "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "X-CSRF-Token": form.querySelector('input[name="_csrf"]')?.value || csrf }
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html", "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "X-CSRF-Token": form.querySelector('input[name="_csrf"]')?.value || csrf, "X-Orders-View": new URL(location.href).searchParams.get("vista") || "pizarra" }
       });
       if (!response.ok) {
         const body = await response.text();
@@ -222,6 +222,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
       requestSucceeded = true;
+      // Al borrar desde Archivados, una navegación completa evita mantener
+      // contadores o pestañas obsoletas cuando desaparece el último registro.
+      if (form.matches(".order-delete-form") && deletingArchived) {
+        window.location.assign(response.url || "/pedidos");
+        return;
+      }
       const created = isNewOrderForm;
       // Cerrar el modal antes de refrescar el listado: así un error de algún
       // listener de actualización no deja el formulario abierto en "Guardando".
@@ -285,7 +291,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
           const syncedUrl = new URL(syncResponse.url || location.href, location.origin);
           const deletingArchived = form.matches(".order-delete-form") && new URL(location.href).searchParams.get("vista") === "archivados";
-          if (form.matches(".order-archive-form") || deletingArchived) {
+          if (deletingArchived) {
+            window.location.assign(syncedUrl.href);
+            return;
+          }
+          if (form.matches(".order-archive-form")) {
             replaceOrdersWorkspace(syncedHtml);
             if (syncedUrl.pathname !== location.pathname || syncedUrl.search !== location.search) history.replaceState({ ordersBoard: true }, "", syncedUrl.href);
           } else refreshPageParts(syncedHtml);
