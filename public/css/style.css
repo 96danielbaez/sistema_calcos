@@ -6804,3 +6804,41 @@ body,button,input,select,textarea{
 @media(max-width:700px){
   .orders-card-list.is-list>.order-card-wrapper{min-width:900px!important}
 }
+
+
+/* Pedidos en lista: filas reales, como la tabla de Finanzas. */
+.orders-card-list.is-list>.order-card-wrapper{
+  display:block!important;min-width:0!important;width:100%!important;
+  min-height:0!important;padding:0!important;margin:0!important;
+  border:0!important;border-bottom:1px solid #eee!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+.orders-card-list.is-list>.order-card-wrapper>.order-card,
+.orders-card-list.is-list>.order-card-wrapper>.order-show-details-button{display:none!important}
+.orders-card-list.is-list>.order-card-wrapper>.order-plain-row{
+  display:grid!important;
+  grid-template-columns:105px minmax(125px,1.05fr) minmax(150px,1.5fr) minmax(130px,1.2fr) 145px 150px!important;
+  align-items:center!important;column-gap:12px!important;
+  width:100%!important;min-height:37px!important;padding:5px 10px!important;
+  margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#514b58!important;text-decoration:none!important;
+  font:400 11px/1.35 Inter,sans-serif!important;
+}
+.orders-card-list.is-list>.order-card-wrapper>.order-plain-row:hover{
+  background:#f7f6f8!important;color:#393440!important;
+}
+.orders-card-list.is-list .order-plain-row>span{
+  display:block!important;min-width:0!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+.orders-card-list.is-list .plain-order-id{color:#77717d!important;font-size:10px!important}
+.orders-card-list.is-list .plain-order-client{color:#393440!important;font-weight:600!important}
+.orders-card-list.is-list .plain-order-description{color:#5d5763!important}
+.orders-card-list.is-list .plain-order-contact,
+.orders-card-list.is-list .plain-order-payment,
+.orders-card-list.is-list .plain-order-delivery{color:#817b87!important;font-size:10px!important}
+@media(max-width:900px){
+  .orders-card-list.is-list{overflow-x:auto!important}
+  .orders-card-list.is-list>.order-card-wrapper>.order-plain-row{min-width:850px!important}
+}
