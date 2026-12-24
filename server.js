@@ -111,7 +111,7 @@ app.use((req, res, next) => {
 
 // Orden personalizado del menú lateral, guardado por usuario.
 const MENU_ITEMS = [
-  { id: "pedidos", label: "Carga de pedidos", icon: "▤", href: "/pedidos" },
+  { id: "pedidos", label: "Pedidos", icon: "▤", href: "/pedidos" },
   { id: "finanzas", label: "Detalle de pedidos", icon: "$", href: "/detalles" },
   { id: "insumos", label: "Insumos y materiales", icon: "▦", href: "/insumos" },
   { id: "proveedores", label: "Proveedores", icon: "♧", href: "/proveedores" },
