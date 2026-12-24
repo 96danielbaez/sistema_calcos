@@ -8201,3 +8201,10 @@ input,select,textarea{
   min-height:34px!important;
   height:34px!important;
 }
+
+
+/* Pequeño margen interior para que las tarjetas no queden pegadas a los bordes del grupo. */
+#orders-list.orders-card-list.is-compact:not(.is-list)>.orders-card-group>.orders-card-group-grid{
+  padding:5px 6px 6px!important;
+  box-sizing:border-box!important;
+}
