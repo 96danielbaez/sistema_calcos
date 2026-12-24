@@ -8598,3 +8598,15 @@ input,select,textarea{
   .insumos-group-actions{gap:4px}
   .insumos-group-actions button{padding:4px 6px;font-size:9px}
 }
+
+
+/* Encabezados de grupos sin acciones: evitar el hueco lateral reservado a botones. */
+.insumos-group-heading:not(:has(.insumos-group-actions)){
+  justify-content:flex-start;
+  padding-right:16px;
+}
+.insumos-group-heading:not(:has(.insumos-group-actions))>div:first-child{
+  flex:0 1 auto;
+  width:max-content;
+  max-width:100%;
+}
