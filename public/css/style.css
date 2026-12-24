@@ -8332,3 +8332,38 @@ input,select,textarea{
   .insumos-group-table th:nth-child(10),.insumos-group-table td:nth-child(10){width:19%!important}
   .insumos-group-table th:nth-child(2),.insumos-group-table td:nth-child(2){width:13%!important}
 }
+
+
+/* Herramientas del catálogo de vinilos: alta manual e importación en paralelo */
+.ajustes-colors-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.ajustes-color-tool-card{display:flex;flex-direction:column;gap:14px;min-width:0;padding:16px;border:1px solid #eceaf3;border-radius:13px;background:#fcfbfe}
+.ajustes-color-tool-heading{display:flex;flex-direction:column;gap:4px}
+.ajustes-color-tool-heading strong{font-size:13px;color:#302b3d}
+.ajustes-color-tool-heading>span{font-size:11px;line-height:1.45;color:#817b90}
+.ajustes-color-add-row{grid-template-columns:minmax(0,1fr) 76px auto;gap:9px}
+.ajustes-color-add-row>button{min-height:40px;white-space:nowrap}
+.ajustes-color-picker input[type="color"]{height:40px}
+.ajustes-color-scrape-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:9px}
+.ajustes-color-scrape-controls .field-group{min-width:0;margin:0}
+.ajustes-color-scrape-controls select{width:100%;min-width:0}
+.ajustes-color-scrape-controls>button{min-height:40px;white-space:nowrap}
+.ajustes-color-scrape-help{min-height:16px;margin:0}
+.ajustes-color-scrape-help[data-state="error"]{color:#bd3546}
+.ajustes-color-scrape-help[data-state="success"]{color:#27845a}
+.ajustes-color-scrape-help[data-state="loading"]{color:#7162a0}
+.ajustes-color-scrape-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:7px;max-height:250px;overflow:auto;padding:2px}
+.ajustes-color-scrape-summary{grid-column:1/-1;font-size:11px;font-weight:700;color:#696278}
+.ajustes-color-scrape-item{display:flex;align-items:center;gap:7px;min-width:0;padding:7px 8px;border:1px solid #eceaf3;border-radius:9px;background:#fff;cursor:pointer}
+.ajustes-color-scrape-item>input[type="checkbox"]{flex:0 0 auto;accent-color:#7454b5}
+.ajustes-color-scrape-swatch{flex:0 0 25px;width:25px;height:25px;padding:2px;border:1px solid #e1dce9;border-radius:7px;background:#fff;cursor:pointer}
+.ajustes-color-scrape-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:600;color:#383345}
+.ajustes-color-scrape-item small{flex:0 0 auto;font-size:9px;color:#898397}
+.ajustes-color-import-button{align-self:flex-start;min-height:36px;padding:8px 13px;font-size:11px}
+@media(max-width:850px){.ajustes-colors-tools{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .ajustes-color-tool-card{padding:12px}
+  .ajustes-color-add-row{grid-template-columns:minmax(0,1fr) 66px}
+  .ajustes-color-add-row>button{grid-column:1/-1}
+  .ajustes-color-scrape-controls{grid-template-columns:minmax(0,1fr)}
+  .ajustes-color-scrape-controls>button{width:100%}
+}
