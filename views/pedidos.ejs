@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-60">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-61">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -89,7 +89,7 @@
             <% const fechaCalendario = pedido.entregaEstimada; %>
             <form class="order-archive-form" action="/pedidos/<%= pedido._id %>/<%= vistaArchivados ? 'restaurar' : 'archivar' %>" method="POST">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-              <button type="submit" class="order-archive-button"><%= vistaArchivados ? "↶ Restaurar a la pizarra" : "↓ Archivar" %></button>
+              <button type="submit" class="order-archive-button"><%= vistaArchivados ? "↶ Restaurar a la pizarra" : "↓ Archivar pedido" %></button>
             </form>
             <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %> <%= pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-high-priority' : '' %> <%= ['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-finished' : pedido.estado === 'Por entregar' ? 'order-card-ready' : pedido.estado === 'En curso' ? 'order-card-production' : 'order-card-pending' %> <%= pedido.estado === 'Entregado' ? 'order-card-delivered' : '' %>"
               data-status="<%= pedido.estado %>"
