@@ -231,14 +231,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const currentConfig = document.getElementById("calendar-config");
       const nextConfig = parsed.getElementById("calendar-config");
       if (currentConfig && nextConfig) currentConfig.textContent = nextConfig.textContent;
-      document.dispatchEvent(new CustomEvent("orders:refreshed"));
+      document.dispatchEvent(new CustomEvent("orders:refreshed", { detail: { previousPositions } }));
   
     });
     // WAAPI FLIP: anima la geometría real de las tarjetas después del cambio
     // del DOM. No depende de que el navegador soporte View Transitions.
     requestAnimationFrame(() => {
       animateRemovedCards(removedGhosts);
-      animateCardReflow(previousPositions, previousGroupNames);
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
     });
@@ -276,12 +275,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (currentTitle && nextTitle) currentTitle.textContent = nextTitle.textContent;
       if (currentSummary && nextSummary) currentSummary.innerHTML = nextSummary.innerHTML;
   
-      document.dispatchEvent(new CustomEvent("orders:refreshed"));
+      document.dispatchEvent(new CustomEvent("orders:refreshed", { detail: { previousPositions } }));
   
     });
     requestAnimationFrame(() => {
       animateRemovedCards(removedGhosts);
-      animateCardReflow(previousPositions, previousGroupNames);
       animateGroupReflow(previousGroupRects);
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
