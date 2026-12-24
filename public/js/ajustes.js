@@ -263,6 +263,7 @@
       swatch.value = color.hex || "#B8B8B8";
       swatch.className = "ajustes-color-scrape-swatch";
       swatch.title = "Ajustar muestra de color";
+      if (scrapedVariantType === "Modelo") swatch.hidden = true;
       swatch.addEventListener("click", event => event.stopPropagation());
       swatch.addEventListener("change", () => { color.hex = swatch.value.toUpperCase(); });
       const name = document.createElement("span");
@@ -317,10 +318,10 @@
       colors.push({ nombre: clean(color.nombre), categoria: "", hex: String(color.hex || "#B8B8B8").toUpperCase() });
       added++;
     });
-    if (!added) { setScrapeStatus("No hay colores nuevos seleccionados para importar.", "error"); return; }
+    if (!added) { setScrapeStatus("No hay " + (scrapedVariantType === "Modelo" ? "modelos" : "colores") + " nuevos seleccionados para importar.", "error"); return; }
     render();
     renderScrapeResults();
-    setScrapeStatus(added + (added === 1 ? " color agregado" : " colores agregados") + ". Se guardarán automáticamente.", "success");
+    setScrapeStatus(added + (added === 1 ? (scrapedVariantType === "Modelo" ? " modelo agregado" : " color agregado") : (scrapedVariantType === "Modelo" ? " modelos agregados" : " colores agregados")) + ". Se guardarán automáticamente.", "success");
   });
   form.addEventListener("submit", event => event.preventDefault());
   render();
