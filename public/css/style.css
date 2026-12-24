@@ -6601,3 +6601,17 @@ body,button,input,select,textarea{
 @media(max-width:1050px){.orders-card-group-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:800px){.orders-card-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:480px){.orders-card-group-grid{grid-template-columns:minmax(0,1fr);}.orders-card-group-header{padding:12px 14px;}}
+
+
+/* Resumen financiero destacado al pie del ticket. */
+.order-details-financial-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  margin:18px 20px 20px;padding:16px 0 0;border-top:1px solid #e8e3ef;
+}
+.order-details-financial-item{
+  display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;
+  padding:13px 14px;border:1px solid #e8e2f0;border-radius:10px;background:#faf9fc;
+}
+.order-details-financial-item span{font-size:10px;font-weight:750;letter-spacing:.35px;text-transform:uppercase;color:#777080}
+.order-details-financial-item strong{font-size:17px;font-weight:800;color:#30263c;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:640px){.order-details-financial-summary{grid-template-columns:1fr;gap:8px}.order-details-financial-item{padding:11px 13px;flex-direction:row;align-items:center;justify-content:space-between}}
