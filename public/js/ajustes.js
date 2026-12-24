@@ -138,6 +138,22 @@
       const count = document.createElement("small");
       count.textContent = groupColors.length + (isSupplyGroup ? (groupColors.length === 1 ? " variante" : " variantes") : (groupColors.length === 1 ? " color" : " colores"));
       heading.append(title, count);
+      heading.classList.add("ajustes-color-group-toggle");
+      heading.tabIndex = 0;
+      heading.setAttribute("role", "button");
+      heading.setAttribute("aria-expanded", "false");
+      heading.setAttribute("aria-label", "Mostrar variantes de " + title.textContent);
+      const toggleGroup = () => {
+        const expanded = section.classList.toggle("is-expanded");
+        heading.setAttribute("aria-expanded", String(expanded));
+      };
+      heading.addEventListener("click", event => {
+        if (event.target.closest("button")) return;
+        toggleGroup();
+      });
+      heading.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleGroup(); }
+      });
       section.addEventListener("dragover", event => { event.preventDefault(); section.classList.add("is-drop-target"); });
       section.addEventListener("dragleave", event => { if (!section.contains(event.relatedTarget)) section.classList.remove("is-drop-target"); });
       section.addEventListener("drop", event => { event.preventDefault(); section.classList.remove("is-drop-target"); if (draggedColorIndex === null || !colors[draggedColorIndex]) return; colors[draggedColorIndex].categoria = groupName; draggedColorIndex = null; render(); });
@@ -195,6 +211,21 @@
         }), "planner-schedule-delete");
         heading.append(actions);
       }
+      const preview = document.createElement("div");
+      preview.className = "ajustes-color-group-preview";
+      groupColors.slice(0, 7).forEach(({ color }) => {
+        const dot = document.createElement("span");
+        dot.className = "ajustes-color-group-preview-swatch";
+        dot.style.setProperty("--swatch-color", color.hex);
+        dot.title = color.nombre;
+        preview.append(dot);
+      });
+      if (groupColors.length > 7) {
+        const more = document.createElement("span");
+        more.className = "ajustes-color-group-preview-more";
+        more.textContent = "+" + (groupColors.length - 7);
+        preview.append(more);
+      }
       const items = document.createElement("div");
       items.className = "ajustes-color-group-items";
       groupColors.forEach(({ color, index }) => {
@@ -220,7 +251,7 @@
         item.append(swatch, name, hex, remove);
         items.append(item);
       });
-      section.append(heading, items);
+      section.append(heading, preview, items);
       list.append(section);
     });
     sync();
