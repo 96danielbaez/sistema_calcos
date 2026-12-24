@@ -64,19 +64,19 @@ document.addEventListener("DOMContentLoaded",()=>{
       editGrid.remove();
       const footer=document.createElement("div");footer.className="new-order-form-footer edit-order-form-footer";
       const caption=document.createElement("span");caption.id="edit-order-step-caption";
-      const actions=document.createElement("div");
+      const leftActions=document.createElement("div");leftActions.className="edit-order-footer-secondary";
+      const actions=document.createElement("div");actions.className="edit-order-footer-primary";
       const deleteButton=originalFooter.querySelector(".delete-order-button");
       const cancelButton=originalFooter.querySelector("[data-close-edit-order]");
       const back=document.createElement("button");back.type="button";back.className="secondary-button";back.id="edit-order-step-back";back.textContent="Anterior";back.hidden=true;
       const next=document.createElement("button");next.type="button";next.className="primary-button";next.id="edit-order-step-next";next.textContent="Continuar";
       const save=document.createElement("button");save.type="submit";save.className="primary-button";save.id="edit-order-submit";save.textContent="Guardar cambios";save.hidden=true;
+      if(deleteButton) leftActions.appendChild(deleteButton);
+      if(cancelButton) leftActions.appendChild(cancelButton);
       actions.append(back,next,save);
-      footer.append(caption,actions);
-      originalFooter.replaceChildren();
-      originalFooter.append(deleteButton,cancelButton,back,next,save);
+      footer.append(caption,leftActions,actions);
       originalFooter.remove();
       editForm.appendChild(footer);
-      editForm.insertBefore(footer,editForm.querySelector(".order-delete-form"));
       let activeStep=1;
       const showEditStep=(number)=>{
         activeStep=number;
