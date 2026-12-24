@@ -47,11 +47,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       else dialogHeading?.appendChild(navigation);
       const formTop=document.createElement("div");formTop.className="edit-order-steps";
 
-      const navigation=document.createElement("div");navigation.className="edit-order-step-navigation";
-      const back=document.createElement("button");back.type="button";back.className="edit-order-step-arrow";back.setAttribute("aria-label","Paso anterior");back.title="Paso anterior";back.innerHTML="&#8592;";
-      const next=document.createElement("button");next.type="button";next.className="edit-order-step-arrow";next.setAttribute("aria-label","Paso siguiente");next.title="Paso siguiente";next.innerHTML="&#8594;";
-      navigation.append(back,progress,next);
-      editGrid.before(navigation,formTop);
+      editGrid.before(formTop);
       if(dateField) steps[0].grid.appendChild(dateField);
       allFields.forEach(field=>{
         const control=field.querySelector("input,select,textarea"),id=control?.id||"",target=steps.find(step=>step.definition.ids.includes(id)),vinyl=field.querySelector("[data-vinyl-selector]");
@@ -72,9 +68,6 @@ document.addEventListener("DOMContentLoaded",()=>{
       const showEditStep=number=>{
         activeStep=Math.max(1,Math.min(3,number));
         steps.forEach((step,index)=>step.section.hidden=index+1!==activeStep);
-        progress.querySelectorAll("[data-edit-step-indicator]").forEach(item=>{
-          const value=Number(item.dataset.editStepIndicator);item.classList.toggle("is-active",value===activeStep);item.classList.toggle("is-complete",value<activeStep);item.setAttribute("aria-current",value===activeStep?"step":"false");
-        });
         back.disabled=activeStep===1;next.disabled=activeStep===3;
         back.classList.toggle("is-disabled",activeStep===1);next.classList.toggle("is-disabled",activeStep===3);
         editModal.querySelector(".edit-order-dialog").scrollTop=0;
@@ -91,7 +84,6 @@ document.addEventListener("DOMContentLoaded",()=>{
       };
       next.addEventListener("click",()=>{if(validateEditStep())showEditStep(activeStep+1);});
       back.addEventListener("click",()=>showEditStep(activeStep-1));
-      progress.querySelectorAll("[data-edit-step-indicator]").forEach(item=>item.addEventListener("click",()=>showEditStep(Number(item.dataset.editStepIndicator))));
       editForm.showEditStep=showEditStep;
       showEditStep(1);
     }
