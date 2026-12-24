@@ -9,15 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const search = document.getElementById("order-search");
   const statusFilter = document.getElementById("order-status-filter");
   const pageSizeSelect = document.getElementById("order-page-size");
-  let currentPage = 1;
-
   const list = document.getElementById("orders-list");
-  const originalOrder = new WeakMap();
-  const getCards = () => Array.from(document.querySelectorAll("#orders-list .order-card"));
+  let currentPage = 1;
+  const getCards = () => Array.from(list?.querySelectorAll(".order-card-wrapper > .order-card") || []);
   const getGroup = card => {
     const status = card.dataset.status || "Otros";
-    const isActiveHigh = card.dataset.priority === "Alta" && !["Entregado", "Cancelado"].includes(status);
-    if (isActiveHigh) return "PRIORIDAD ALTA";
+    if (card.dataset.priority === "Alta" && !["Entregado", "Cancelado"].includes(status)) return "PRIORIDAD ALTA";
     if (status === "Pendiente") return "PENDIENTE";
     if (status === "En curso") return "EN CURSO";
     if (status === "Por entregar") return "POR ENTREGAR";
@@ -27,79 +24,67 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const groupOrder = ["PRIORIDAD ALTA", "PENDIENTE", "EN CURSO", "POR ENTREGAR", "ENTREGADO", "CANCELADO"];
   const render = () => {
+    if (!list) return;
     const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
     const selectedStatus = statusFilter?.value || "";
     const cards = getCards();
-    cards.forEach((card, index) => {
-      if (!originalOrder.has(card)) originalOrder.set(card, index);
-    });
     const visible = cards.filter(card => {
       const number = String(card.dataset.orderNumber || "").toLocaleLowerCase("es");
       const id = String(card.dataset.orderId || "").toLocaleLowerCase("es");
-      const padded = number.padStart(5, "0");
-      const matchesSearch = !query || number.includes(query) || padded.includes(query) || id.includes(query);
-      const matchesStatus = !selectedStatus
-        || (selectedStatus === "Prioridad"
-          ? card.dataset.priority === "Alta"
-          : card.dataset.status === selectedStatus);
+      const matchesSearch = !query || number.includes(query) || number.padStart(5, "0").includes(query) || id.includes(query);
+      const matchesStatus = !selectedStatus || (selectedStatus === "Prioridad"
+        ? card.dataset.priority === "Alta" : card.dataset.status === selectedStatus);
       return matchesSearch && matchesStatus;
     });
-
     const pageSize = Math.max(1, Number(pageSizeSelect?.value || 30));
     const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
     currentPage = Math.min(currentPage, pageCount);
     const start = (currentPage - 1) * pageSize;
     const pageCards = visible.slice(start, start + pageSize);
-    const visibleSet = new Set(pageCards);
+    const pageSet = new Set(pageCards);
+    const fragment = document.createDocumentFragment();
 
-    if (list) {
-      const fragment = document.createDocumentFragment();
-      const showGroups = !selectedStatus;
-      if (showGroups) {
-        const grouped = new Map();
-        pageCards.forEach(card => {
-          const group = getGroup(card);
-          if (!grouped.has(group)) grouped.set(group, []);
-          grouped.get(group).push(card);
-        });
-        const orderedGroups = [...grouped.keys()].sort((a, b) => {
-          const ai = groupOrder.indexOf(a);
-          const bi = groupOrder.indexOf(b);
-          return (ai < 0 ? groupOrder.length : ai) - (bi < 0 ? groupOrder.length : bi)
-            || a.localeCompare(b, "es");
-        });
-        orderedGroups.forEach(group => {
-          const heading = document.createElement("div");
-          heading.className = "orders-group-heading";
-          heading.textContent = group;
-          fragment.appendChild(heading);
-          grouped.get(group).forEach(card => {
-            const wrapper = card.closest(".order-card-wrapper");
-            if (wrapper) {
-              wrapper.hidden = false;
-              fragment.appendChild(wrapper);
-            }
-          });
-        });
-        const hiddenCards = cards.filter(card => !visibleSet.has(card));
-        hiddenCards.forEach(card => {
+    if (!selectedStatus) {
+      const grouped = new Map();
+      pageCards.forEach(card => {
+        const name = getGroup(card);
+        if (!grouped.has(name)) grouped.set(name, []);
+        grouped.get(name).push(card);
+      });
+      [...grouped.keys()].sort((a,b) => {
+        const ai = groupOrder.indexOf(a), bi = groupOrder.indexOf(b);
+        return (ai < 0 ? groupOrder.length : ai) - (bi < 0 ? groupOrder.length : bi) || a.localeCompare(b,"es");
+      }).forEach(name => {
+        const section = document.createElement("section");
+        section.className = "orders-card-group";
+        const heading = document.createElement("h3");
+        heading.className = "orders-group-heading";
+        heading.textContent = name;
+        const grid = document.createElement("div");
+        grid.className = "orders-card-group-grid";
+        grouped.get(name).forEach(card => {
           const wrapper = card.closest(".order-card-wrapper");
-          if (wrapper) {
-            wrapper.hidden = true;
-            fragment.appendChild(wrapper);
-          }
+          if (wrapper) { wrapper.hidden = false; grid.appendChild(wrapper); }
         });
-      } else {
-        cards.slice().sort((a, b) => originalOrder.get(a) - originalOrder.get(b)).forEach(card => {
-          const wrapper = card.closest(".order-card-wrapper");
-          if (wrapper) {
-            wrapper.hidden = !visibleSet.has(card);
-            fragment.appendChild(wrapper);
-          }
-        });
-      }
-      list.replaceChildren(fragment);
+        section.append(heading, grid);
+        fragment.appendChild(section);
+      });
+    } else {
+      pageCards.forEach(card => {
+        const wrapper = card.closest(".order-card-wrapper");
+        if (wrapper) { wrapper.hidden = false; fragment.appendChild(wrapper); }
+      });
     }
+
+    const hiddenWrappers = document.createElement("div");
+    hiddenWrappers.className = "orders-card-hidden";
+    hiddenWrappers.hidden = true;
+    cards.filter(card => !pageSet.has(card)).forEach(card => {
+      const wrapper = card.closest(".order-card-wrapper");
+      if (wrapper) { wrapper.hidden = false; hiddenWrappers.appendChild(wrapper); }
+    });
+    if (hiddenWrappers.childElementCount) fragment.appendChild(hiddenWrappers);
+    list.replaceChildren(fragment);
 
     if (count) count.textContent = String(visible.length);
     if (resultCount) resultCount.textContent = visible.length
@@ -111,31 +96,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pagePrev) pagePrev.disabled = currentPage <= 1;
     if (pageNext) pageNext.disabled = currentPage >= pageCount;
   };
-
   document.addEventListener("input", event => {
-    if (!event.target.matches("#order-search")) return;
-    currentPage = 1;
-    render();
+    if (event.target.matches("#order-search")) { currentPage = 1; render(); }
   });
   document.addEventListener("change", event => {
-    if (event.target.matches("#order-status-filter, #order-page-size")) {
-      currentPage = 1;
-      render();
-    }
+    if (event.target.matches("#order-status-filter, #order-page-size")) { currentPage = 1; render(); }
   });
   document.addEventListener("click", event => {
-    if (event.target.closest("#orders-page-prev")) {
-      currentPage = Math.max(1, currentPage - 1);
-      render();
-    } else if (event.target.closest("#orders-page-next")) {
-      currentPage += 1;
-      render();
-    }
+    if (event.target.closest("#orders-page-prev")) { currentPage = Math.max(1, currentPage - 1); render(); }
+    else if (event.target.closest("#orders-page-next")) { currentPage++; render(); }
   });
-  document.addEventListener("orders:refreshed", () => {
-    currentPage = 1;
-    render();
-  });
+  document.addEventListener("orders:refreshed", () => { currentPage = 1; render(); });
   render();
 });
 
