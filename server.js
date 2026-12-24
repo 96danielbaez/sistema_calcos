@@ -245,26 +245,50 @@ function scrapeVinylColors(html) {
     if (!found.has(key)) found.set(key, { nombre, hex });
   };
 
+  const getSelectType = (attrs, before) => {
+    const attrType = attrs.match(/(?:name|id|class|aria-label|data-option-name|data-attribute-name)=["'][^"']*(color|colour|modelo|model)[^"']*["']/i);
+    if (attrType) return /modelo|model/i.test(attrType[1]) ? "Modelo" : "Color";
+
+    // Leer el label asociado inmediatamente antes del select, no palabras
+    // encontradas en cualquier parte de la ficha.
+    const lastOpen = before.toLowerCase().lastIndexOf("<label");
+    const lastClose = before.toLowerCase().lastIndexOf("</label>");
+    let labelHtml = "";
+    if (lastOpen > lastClose) {
+      labelHtml = before.slice(lastOpen).replace(/^<label\b[^>]*>/i, "");
+    } else if (lastClose >= 0) {
+      const open = before.toLowerCase().lastIndexOf("<label", lastClose);
+      if (open >= 0) labelHtml = before.slice(open).replace(/^<label\b[^>]*>/i, "").replace(/<\/label>[\s\S]*$/i, "");
+    }
+    const label = decodeColorHtml(labelHtml.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim().replace(/:$/, "");
+    if (/^modelo$/i.test(label)) return "Modelo";
+    if (/^colou?r$/i.test(label)) return "Color";
+
+    // Algunas plantillas asocian el nombre por atributos en el contenedor
+    // inmediato; se limita la lectura a una ventana pequeña del selector.
+    const nearby = before.slice(-220);
+    const nearbyLabel = nearby.match(/(?:^|>|\s)(Color|Modelo)\s*:?\s*(?:<\/(?:span|strong|div|p)>[\s]*)*$/i);
+    if (nearbyLabel) return /^modelo$/i.test(nearbyLabel[1]) ? "Modelo" : "Color";
+    return "";
+  };
+
   const selectRe = /<select\b([^>]*)>([\s\S]*?)<\/select>/gi;
   const selects = [];
   let match;
   while ((match = selectRe.exec(html))) {
-    const attrs = match[1];
-    const before = html.slice(Math.max(0, match.index - 900), match.index);
-    const after = html.slice(match.index, Math.min(html.length, match.index + 180));
-    const context = attrs + " " + before + " " + after;
-    const isModel = /modelo|model/i.test(context);
-    const isColor = /color|colour/i.test(context);
-    const isVariant = isModel || isColor || /variante|variant/i.test(context);
-    if (isVariant) selects.push({ html: match[2], isModel });
+    const before = html.slice(Math.max(0, match.index - 700), match.index);
+    const tipo = getSelectType(match[1], before);
+    if (tipo) selects.push({ html: match[2], tipo });
   }
 
-  // Si la publicación ofrece un selector MODELO, usar exclusivamente ese
-  // grupo. Solo recurrir a Color cuando no existe selector de modelo.
-  const modelSelects = selects.filter(item => item.isModel);
-  const selectedGroups = modelSelects.length ? modelSelects : selects;
-  for (const item of selectedGroups) {
-    const options = item.html.match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
+  // Un producto tiene un único atributo de variante relevante para este
+  // importador. Si existe MODELO, priorizarlo; de lo contrario usar COLOR.
+  const selected = selects.find(item => item.tipo === "Modelo")
+    || selects.find(item => item.tipo === "Color");
+  const tipo = selected?.tipo || "";
+
+  if (selected) {
+    const options = selected.html.match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
     for (const option of options) {
       const label = (option.match(/>([\s\S]*?)<\/option>/i) || [])[1] || "";
       const value = (option.match(/\bvalue=["']([^"']+)["']/i) || [])[1] || "";
@@ -272,11 +296,8 @@ function scrapeVinylColors(html) {
       const hex = (option.match(/(?:data-color|data-hex|style)=["'][^"']*(#[0-9a-f]{3,6})/i) || [])[1] || "";
       add(optionName, hex);
     }
-  }
-
-  // Swatches y datos estructurados se consultan únicamente cuando no hay
-  // selector MODELO, para no mezclar colores de otro grupo de variantes.
-  if (!modelSelects.length) {
+  } else {
+    // Respaldo para proveedores que publican swatches sin un <select>.
     const swatchRe = /<(?:button|a|label|li|span)\b([^>]*(?:data-option-name|data-attribute-name|data-option)=["']color["'][^>]*)>/gi;
     while ((match = swatchRe.exec(html))) {
       const attrs = match[1];
@@ -284,21 +305,8 @@ function scrapeVinylColors(html) {
       const hex = (attrs.match(/(?:data-color|data-hex|background-color\s*:)\s*["']?([^;"']+)/i) || [])[1] || "";
       if (name) add(name, hex);
     }
-
-    const scripts = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi) || [];
-    const visit = (node) => {
-      if (!node || typeof node !== "object") return;
-      if (Array.isArray(node)) { node.forEach(visit); return; }
-      const label = String(node.name || node.label || node.title || node.option || "");
-      const values = node.values || node.options || node.variants;
-      if (/^colou?r$/i.test(label) && Array.isArray(values)) values.forEach(value => add(typeof value === "string" ? value : value?.name || value?.value || value?.label, value?.hex || value?.color || ""));
-      Object.values(node).forEach(visit);
-    };
-    for (const script of scripts) {
-      try { visit(JSON.parse(script.replace(/^<script[^>]*>/i, "").replace(/<\/script>$/i, ""))); } catch {}
-    }
   }
-  return [...found.values()].slice(0, 30);
+  return { tipo: tipo || "Color", variantes: [...found.values()].slice(0, 100) };
 }
 
 app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
@@ -319,9 +327,10 @@ app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
     if (!/^text\/(html|xhtml)\b/i.test(response.headers.get("content-type") || "")) return res.status(422).json({ ok: false, message: "El enlace del insumo no devolvió una página HTML." });
     const html = await response.text();
     if (html.length > 5000000) return res.status(413).json({ ok: false, message: "La página del proveedor es demasiado grande para analizarla." });
-    const colores = scrapeVinylColors(html);
+    const resultadoVariantes = scrapeVinylColors(html);
+    const colores = resultadoVariantes.variantes;
     if (!colores.length) return res.status(422).json({ ok: false, message: "No pude detectar una lista de variantes de color en este producto. El proveedor puede estar cargándolas dinámicamente." });
-    return res.json({ ok: true, insumo: insumo.nombre, proveedor: insumo.proveedor || url.hostname, colores });
+    return res.json({ ok: true, insumo: insumo.nombre, proveedor: insumo.proveedor || url.hostname, tipo: resultadoVariantes.tipo, colores });
   } catch (error) {
     console.error("[Catálogo de colores] Error al extraer colores:", error);
     return res.status(502).json({ ok: false, message: error.message || "No se pudieron extraer los colores del proveedor." });
