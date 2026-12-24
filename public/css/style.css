@@ -6847,3 +6847,12 @@ body,button,input,select,textarea{
 /* La fila plana existe exclusivamente en la vista Lista; la vista Tarjetas conserva su diseño original. */
 .orders-card-list .order-plain-row{display:none!important}
 .orders-card-list:not(.is-list)>.order-card-wrapper>.order-card{display:block}
+
+
+/* En vista Tarjetas se mantiene visible el acceso al detalle completo de cada pedido. */
+.orders-card-list:not(.is-list)>.order-card-wrapper>.order-show-details-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.orders-card-list:not(.is-list)>.order-card-wrapper>.order-plain-row{display:none!important}
