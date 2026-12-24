@@ -122,10 +122,17 @@ document.addEventListener("DOMContentLoaded", () => {
       header.append(heading, total);
       const grid = document.createElement("div");
       grid.className = "orders-card-group-grid";
-      visible.slice(from, from + pageSize).forEach(card => {
-        const wrapper = card.closest(".order-card-wrapper");
-        if (wrapper) { wrapper.hidden = false; grid.appendChild(wrapper); }
-      });
+      if (visible.length) {
+        visible.slice(from, from + pageSize).forEach(card => {
+          const wrapper = card.closest(".order-card-wrapper");
+          if (wrapper) { wrapper.hidden = false; grid.appendChild(wrapper); }
+        });
+      } else {
+        const noResults = document.createElement("div");
+        noResults.className = "orders-group-empty";
+        noResults.textContent = "No hay pedidos para este filtro.";
+        grid.appendChild(noResults);
+      }
       section.append(header, grid);
       fragment.appendChild(section);
     }
@@ -145,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (resultCount) resultCount.textContent = !selectedStatus
       ? visible.length + " pedidos distribuidos en sus grupos"
       : visible.length ? ((currentPage - 1) * pageSize + 1) + "–" + Math.min(currentPage * pageSize, visible.length) + " de " + visible.length + " resultados" : "0 resultados";
-    if (empty) empty.hidden = visible.length !== 0;
+    if (empty) empty.hidden = selectedStatus || visible.length !== 0;
     if (pagination) pagination.hidden = !selectedStatus || visible.length <= pageSize;
     if (pageIndicator) pageIndicator.textContent = "Página " + currentPage + " de " + pageCount;
     if (pagePrev) pagePrev.disabled = currentPage <= 1;
