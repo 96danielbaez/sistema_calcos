@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return status.toLocaleUpperCase("es") || "OTROS";
   };
   const groupOrder = ["PRIORIDAD ALTA", "PENDIENTE", "EN CURSO", "POR ENTREGAR", "ENTREGADO", "CANCELADO"];
-  const render = () => {
+  const render = (options = {}) => {
     syncElements();
     if (!list) {
       if (count) count.textContent = "0";
@@ -44,6 +44,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
     const selectedStatus = statusFilter?.value || "";
     const cards = getCards();
+    // Guardar las posiciones ANTES de mover las tarjetas al fragmento.
+    // Si se mide después de construirlo, ya perdieron su posición original.
+    const reduceMotion = options.skipAnimations || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const previousCards = new Map();
+    const previousGroups = new Map();
+    if (!reduceMotion) {
+      list.querySelectorAll(".order-card-wrapper > .order-card").forEach(card => {
+        const key = card.dataset.orderId || card.dataset.orderNumber;
+        const wrapper = card.closest(".order-card-wrapper");
+        if (key && wrapper) previousCards.set(key, wrapper.getBoundingClientRect());
+      });
+      list.querySelectorAll(":scope > .orders-card-group").forEach(section => {
+        const name = section.querySelector(".orders-group-heading")?.textContent || "";
+        if (name) previousGroups.set(name, section);
+      });
+    }
     const visible = cards.filter(card => {
       const number = String(card.dataset.orderNumber || "").toLocaleLowerCase("es");
       const id = String(card.dataset.orderId || "").toLocaleLowerCase("es");
@@ -160,22 +176,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (wrapper) { wrapper.hidden = false; hiddenWrappers.appendChild(wrapper); }
     });
     if (hiddenWrappers.childElementCount) fragment.appendChild(hiddenWrappers);
-    // Captura posiciones anteriores para animar grupos y tarjetas que cambian de lugar.
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const previousCards = new Map();
-    const previousGroups = new Map();
-    if (!reduceMotion) {
-      list.querySelectorAll(".order-card-wrapper > .order-card").forEach(card => {
-        const key = card.dataset.orderId || card.dataset.orderNumber;
-        const wrapper = card.closest(".order-card-wrapper");
-        if (key && wrapper) previousCards.set(key, wrapper.getBoundingClientRect());
-      });
-      list.querySelectorAll(":scope > .orders-card-group").forEach(section => {
-        const name = section.querySelector(".orders-group-heading")?.textContent || "";
-        if (name) previousGroups.set(name, section);
-      });
-    }
-
     const preservedListScroll = list.scrollTop;
     const preservedWindowScroll = window.scrollY;
     list.replaceChildren(fragment);
@@ -226,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
           wrapper.animate([
             {opacity:0, transform:"translateY(13px) scale(.985)"},
             {opacity:1, transform:"translateY(0) scale(1)"}
-          ], {duration:340, delay, easing:"cubic-bezier(.2,.75,.25,1)", fill:"both"});
+          ], {duration:480, delay, easing:"cubic-bezier(.16,1,.3,1)", fill:"both"});
           return;
         }
         const dx = before.left - after.left;
@@ -235,7 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
         wrapper.animate([
           {transform:"translate("+dx+"px, "+dy+"px)", opacity:.82},
           {transform:"translate(0, 0)", opacity:1}
-        ], {duration:420, delay:Math.min(delay, 180), easing:"cubic-bezier(.2,.75,.25,1)"});
+        ], {duration:620, delay:Math.min(delay, 220), easing:"cubic-bezier(.16,1,.3,1)"});
       });
     }
 
@@ -268,7 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.addEventListener("orders:refreshed", () => {
     syncElements();
-    render();
+    render({ skipAnimations: true });
   });
   render();
 });
