@@ -8033,3 +8033,19 @@ input,select,textarea{
 #orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper{
   row-gap:8px!important;
 }
+
+
+/* Las acciones conservan el contacto con la tarjeta, pero ganan aire por arriba. */
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper{
+  row-gap:0!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid .order-card-top-actions{
+  height:48px!important;
+  min-height:48px!important;
+  padding:8px 14px 0!important;
+}
+@media(max-width:560px){
+  #orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid .order-card-top-actions{
+    padding:8px 10px 0!important;
+  }
+}
