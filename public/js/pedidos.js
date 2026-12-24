@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const search = document.getElementById("order-search");
   const statusFilter = document.getElementById("order-status-filter");
   const pageSizeSelect = document.getElementById("order-page-size");
-  const list = document.getElementById("orders-list");
+  let list = document.getElementById("orders-list");
   let currentPage = 1;
   const groupPages = new Map();
   const getCards = () => Array.from(list?.querySelectorAll(".order-card-wrapper > .order-card") || []);
@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const groupOrder = ["PRIORIDAD ALTA", "PENDIENTE", "EN CURSO", "POR ENTREGAR", "ENTREGADO", "CANCELADO"];
   const render = () => {
+    list = document.getElementById("orders-list");
     if (!list) return;
     const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
     const selectedStatus = statusFilter?.value || "";
