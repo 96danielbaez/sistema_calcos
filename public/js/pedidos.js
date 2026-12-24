@@ -14,9 +14,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     Array.from(document.querySelectorAll("#orders-list .order-card")).forEach((card) => {
       const status = card.dataset.status;
+      const isHighPriority = (card.dataset.priority || card.dataset.orderPriority || "").trim().toLocaleLowerCase("es") === "alta";
       const matchesFilter =
         activeFilter === "Todos" ||
-        status === activeFilter;
+        (activeFilter === "Alta"
+          ? isHighPriority && status !== "Entregado" && status !== "Cancelado"
+          : status === activeFilter);
       const matchesSearch = (card.dataset.search || "").includes(query);
       const show = matchesFilter && matchesSearch;
       // Ocultar la tarjeta completa, incluyendo los botones laterales de prioridad y eliminar.
