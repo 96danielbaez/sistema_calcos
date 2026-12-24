@@ -53,6 +53,9 @@
     form.dataset.confirmed = "true";
     closeModal();
     if (form.hasAttribute("data-ajax-delete")) {
+      // La confirmación es de un solo uso: permitir volver a confirmar
+      // si el mismo formulario se reutiliza para eliminar otro pedido.
+      form.removeAttribute("data-confirmed");
       form.dispatchEvent(new CustomEvent("delete-confirmed", { bubbles: true, detail: { form } }));
       return;
     }
