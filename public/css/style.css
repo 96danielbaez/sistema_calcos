@@ -5704,3 +5704,20 @@ body{font-size:16px;zoom:1.06}
 @media(max-width:420px){
   .orders-card-list .order-card-wrapper>.order-card .order-card-topline{gap:4px!important}
 }
+
+
+/* Orden definitivo de la cabecera: ID, estado y prioridad. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline .order-number{
+  order:1!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline .order-status{
+  order:2!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline .priority-badge{
+  order:3!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline{
+  justify-content:flex-start!important;
+}
