@@ -6805,3 +6805,52 @@ body,button,input,select,textarea{
 .order-archive-button{border:0;background:transparent;color:#8065a1;padding:6px 9px;border-radius:7px;font:600 11px 'Inter',sans-serif;cursor:pointer;transition:background .15s,color .15s}
 .order-archive-button:hover{background:#f2edf8;color:#5f398e}
 @media(max-width:560px){.orders-board-tabs{margin-bottom:12px}.orders-board-tabs a{padding:7px 9px}.order-archive-form{margin-bottom:9px}}
+
+
+/* Acción lateral de archivo: ocupa toda la altura de la tarjeta y su pie. */
+.orders-card-list .order-card-wrapper{
+  grid-template-columns:minmax(0,1fr) 42px!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+  align-items:stretch!important;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  grid-column:1!important;
+  grid-row:1!important;
+}
+.orders-card-list .order-card-wrapper>.order-show-details-button{
+  grid-column:1!important;
+  grid-row:2!important;
+  justify-self:start!important;
+}
+.orders-card-list .order-card-wrapper>.order-archive-form{
+  grid-column:2!important;
+  grid-row:1 / span 2!important;
+  display:flex!important;
+  align-self:stretch!important;
+  justify-content:stretch!important;
+  margin:0!important;
+  min-width:42px!important;
+  padding:0!important;
+  border-left:1px solid #eee8f4!important;
+}
+.orders-card-list .order-card-wrapper>.order-archive-form>.order-archive-button{
+  display:flex!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:12px 5px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#f8f5fc!important;
+  color:#8065a1!important;
+  font:700 10px Manrope,sans-serif!important;
+  letter-spacing:1.1px!important;
+  writing-mode:vertical-rl!important;
+  transform:rotate(180deg)!important;
+}
+.orders-card-list .order-card-wrapper>.order-archive-form>.order-archive-button:hover{
+  background:#eee6fa!important;
+  color:#5f398e!important;
+}
