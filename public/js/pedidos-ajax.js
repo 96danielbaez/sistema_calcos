@@ -52,9 +52,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function replaceOrdersWorkspace(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
-    const current = document.querySelector(".orders-workspace");
-    const next = parsed.querySelector(".orders-workspace");
-    // Mantener los filtros y el tamaño de página al reemplazar las tarjetas.
+    const current = document.querySelector(".orders-panel");
+    const next = parsed.querySelector(".orders-panel");
+    // Reemplazar únicamente el panel de pedidos. El calendario es independiente
+    // de la pestaña y debe conservar su DOM, estado y controles entre cambios.
+    // Mantener los filtros y el tamaño de página al actualizar el listado.
     const filterState = {
       search: document.getElementById("order-search")?.value || "",
       status: document.getElementById("order-status-filter")?.value || "",
@@ -68,23 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (nextStatus) nextStatus.value = filterState.status;
     if (nextPageSize) nextPageSize.value = filterState.pageSize;
 
-    // Sincronizar los contadores desde el HTML recién recibido. Se busca
-    // nuevamente después del reemplazo para cubrir ambas ubicaciones del menú.
-    const currentTabs = document.querySelector(".orders-board-tabs");
-    const nextTabs = parsed.querySelector(".orders-board-tabs");
-    if (currentTabs && nextTabs) {
-      for (const tab of currentTabs.querySelectorAll("a")) {
-        const tabUrl = new URL(tab.href, location.origin);
-        const target = [...nextTabs.querySelectorAll("a")].find(item => {
-          const nextUrl = new URL(item.href, location.origin);
-          return nextUrl.pathname === tabUrl.pathname &&
-            nextUrl.searchParams.get("vista") === tabUrl.searchParams.get("vista");
-        });
-        const currentCount = tab.querySelector("span");
-        const nextCount = target?.querySelector("span");
-        if (currentCount && nextCount) currentCount.textContent = nextCount.textContent;
-      }
-    }
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
   }
 
