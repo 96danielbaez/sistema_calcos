@@ -5667,3 +5667,40 @@ body{font-size:16px;zoom:1.06}
 @media(max-width:360px){
   .orders-card-list .order-card-wrapper>.order-card .order-card-topline{padding-right:60px!important}
 }
+
+
+/* Cabecera de pedidos: prioridad, estado e ID en una única fila ordenada. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  width:100%!important;
+  min-height:28px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline .order-card-badges{
+  display:contents!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline .priority-badge{
+  order:1!important;
+  flex:0 0 auto!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline .order-status{
+  order:2!important;
+  flex:0 0 auto!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline .order-number{
+  order:3!important;
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  margin-left:auto!important;
+  flex:0 0 auto!important;
+  justify-self:auto!important;
+}
+@media(max-width:420px){
+  .orders-card-list .order-card-wrapper>.order-card .order-card-topline{gap:4px!important}
+}
