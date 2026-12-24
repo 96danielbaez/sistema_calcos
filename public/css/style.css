@@ -7317,3 +7317,29 @@ html body #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>
   letter-spacing:0!important;
   line-height:1.2!important;
 }
+
+
+/* Archivo/restauración: acción horizontal a todo el ancho de la tarjeta. */
+#orders-list.orders-card-list>.order-card-wrapper{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto 42px 42px!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card{
+  grid-column:1!important;
+  grid-row:1!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form{
+  grid-column:1!important;
+  grid-row:2!important;
+  width:100%!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>.order-archive-button{
+  width:100%!important;
+  max-width:none!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-show-details-button{
+  grid-column:1!important;
+  grid-row:3!important;
+  width:100%!important;
+}
+.orders-workspace.is-refreshing{opacity:.72;pointer-events:none;transition:opacity .12s ease}
