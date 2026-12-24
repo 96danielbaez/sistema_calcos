@@ -77,73 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function animateCardReflow(previousPositions, previousGroupNames = new Set()) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    document.querySelectorAll("#orders-list > .orders-card-group").forEach((group, index) => {
-      const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
-      if (!previousGroupNames.has(heading)) {
-        group.animate?.([
-          { opacity: 0, transform: "translateY(14px)" },
-          { opacity: 1, transform: "translateY(0)" }
-        ], { duration: 420, delay: Math.min(index * 40, 160), easing: "ease-out" });
-      }
-    });
-
-    // FLIP por transición CSS forzada: primero colocamos cada tarjeta superviviente
-    // exactamente en su posición anterior y, en el siguiente frame, la llevamos
-    // a su posición nueva. Los estilos inline !important evitan interferencias
-    // de hover, transform y transiciones heredadas del diseño de las tarjetas.
-    let chainIndex = 0;
-    document.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper").forEach(wrapper => {
-      const card = wrapper.querySelector(":scope > .order-card");
-      const key = card?.dataset.orderId || card?.dataset.orderNumber;
-      if (!key) return;
-
-      const before = previousPositions.get(key);
-      const after = wrapper.getBoundingClientRect();
-      if (!before) {
-        wrapper.animate?.([
-          { opacity: 0, transform: "translateY(18px) scale(.98)" },
-          { opacity: 1, transform: "translateY(0) scale(1)" }
-        ], { duration: 480, delay: Math.min(chainIndex * 50, 200), easing: "cubic-bezier(.2,.8,.25,1)" });
-        chainIndex++;
-        return;
-      }
-
-      const dx = before.left - after.left;
-      const dy = before.top - after.top;
-      if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
-
-      const delay = Math.min(chainIndex * 90, 360);
-      chainIndex++;
-
-      // Cancelar cualquier animación anterior y establecer el punto de partida.
-      wrapper.getAnimations().forEach(animation => animation.cancel());
-      wrapper.style.setProperty("transition", "none", "important");
-      wrapper.style.setProperty("transform", "translate3d(" + dx + "px," + dy + "px,0)", "important");
-      wrapper.style.setProperty("will-change", "transform", "important");
-
-      // Forzar el cálculo de estilo para que el navegador registre la posición inicial.
-      void wrapper.getBoundingClientRect();
-
-      window.setTimeout(() => {
-        if (!wrapper.isConnected) return;
-        wrapper.style.setProperty("transition", "transform 920ms cubic-bezier(.2,.82,.25,1) " + delay + "ms, opacity 920ms ease " + delay + "ms", "important");
-        wrapper.style.setProperty("transform", "translate3d(0,0,0)", "important");
-        wrapper.style.setProperty("opacity", "1", "important");
-
-        window.setTimeout(() => {
-          if (!wrapper.isConnected) return;
-          wrapper.style.removeProperty("transition");
-          wrapper.style.removeProperty("transform");
-          wrapper.style.removeProperty("will-change");
-          wrapper.style.removeProperty("opacity");
-        }, 1100 + delay);
-      }, 40);
-    });
-  }
-
   function refreshPageParts(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const currentList = document.getElementById("orders-list");
@@ -151,7 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const preservedListScroll = currentList?.scrollTop || 0;
     const preservedWindowScroll = window.scrollY;
     const previousPositions = captureCardPositions();
-    const previousGroupNames = captureGroupNames();
 
     const removedGhosts = captureRemovedCardGhosts(nextList);
 
@@ -228,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const removedGhosts = captureRemovedCardGhosts(nextList);
 
     const previousPositions = captureCardPositions();
-    const previousGroupNames = captureGroupNames();
+
     const currentTabs = document.querySelector(".orders-board-tabs");
     const nextTabs = parsed.querySelector(".orders-board-tabs");
     const currentTitle = document.querySelector(".orders-panel-heading.orders-toolbar h2");
