@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const baseDate = picker.dataset.baseDate || input.min;
     const buttons = Array.from(picker.querySelectorAll("[data-delivery-days]"));
+    const noDateButton = picker.querySelector("[data-delivery-no-date]");
 
     function addWorkingDays(amount) {
       const parts = baseDate.split("-").map(Number);
@@ -38,6 +39,13 @@ document.addEventListener("DOMContentLoaded", () => {
         String(date.getUTCDate()).padStart(2, "0");
     }
 
+    noDateButton?.addEventListener("click", () => {
+      input.value = "";
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      buttons.forEach((item) => item.classList.remove("is-active"));
+      noDateButton.classList.add("is-active");
+    });
+
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
         const days = Number(button.dataset.deliveryDays);
@@ -49,7 +57,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     input.addEventListener("change", () => {
-      buttons.forEach((button) => button.classList.remove("is-active"));
+      if (input.value) {
+        buttons.forEach((button) => button.classList.remove("is-active"));
+        noDateButton?.classList.remove("is-active");
+      } else {
+        buttons.forEach((button) => button.classList.remove("is-active"));
+        noDateButton?.classList.add("is-active");
+      }
     });
   });
 });
