@@ -21,7 +21,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const id = String(card.dataset.orderId || "").toLocaleLowerCase("es");
       const padded = number.padStart(5, "0");
       const matchesSearch = !query || number.includes(query) || padded.includes(query) || id.includes(query);
-      const matchesStatus = !selectedStatus || card.dataset.status === selectedStatus;
+      const matchesStatus = !selectedStatus
+        || (selectedStatus === "Prioridad"
+          ? card.dataset.priority === "Alta"
+          : card.dataset.status === selectedStatus);
       return matchesSearch && matchesStatus;
     });
 
