@@ -8055,3 +8055,25 @@ input,select,textarea{
 .orders-board-content>.orders-card-list.is-compact:not(.is-list){
   overscroll-behavior-y:auto!important;
 }
+
+
+/* Scrollbar violeta de la pizarra de pedidos, a juego con los controles de la interfaz. */
+.orders-board-content>.orders-card-list.is-compact:not(.is-list){
+  scrollbar-width:thin!important;
+  scrollbar-color:#cfc2e8 #f7f5fb!important;
+}
+.orders-board-content>.orders-card-list.is-compact:not(.is-list)::-webkit-scrollbar{
+  width:8px;
+}
+.orders-board-content>.orders-card-list.is-compact:not(.is-list)::-webkit-scrollbar-track{
+  background:#f7f5fb;
+  border-radius:10px;
+}
+.orders-board-content>.orders-card-list.is-compact:not(.is-list)::-webkit-scrollbar-thumb{
+  background:#cfc2e8;
+  border:2px solid #f7f5fb;
+  border-radius:10px;
+}
+.orders-board-content>.orders-card-list.is-compact:not(.is-list)::-webkit-scrollbar-thumb:hover{
+  background:#a98acb;
+}
