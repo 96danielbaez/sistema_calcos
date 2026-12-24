@@ -7134,3 +7134,75 @@ body,button,input,select,textarea{
 @media(max-width:760px){
   #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form{padding:8px 15px 0!important}
 }
+
+
+/* ARCHIVAR / RESTAURAR: acción flotante horizontal, sin sumar altura a la tarjeta. */
+#orders-list.orders-card-list>.order-card-wrapper{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card{
+  width:100%!important;
+  min-width:0!important;
+  padding-bottom:58px!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form{
+  position:absolute!important;
+  right:22px!important;
+  bottom:12px!important;
+  z-index:3!important;
+  display:block!important;
+  width:auto!important;
+  height:34px!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>.order-archive-button{
+  display:inline-flex!important;
+  width:auto!important;
+  min-width:0!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:0 13px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  transform:none!important;
+  rotate:0deg!important;
+  border:1px solid #ded3ef!important;
+  border-radius:8px!important;
+  background:#f8f5fc!important;
+  color:#7047ad!important;
+  font:700 11px Manrope,sans-serif!important;
+  letter-spacing:0!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>.order-archive-button:hover{
+  background:#eee6fa!important;
+  border-color:#cbb8e5!important;
+  color:#603b96!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-show-details-button{
+  margin:0 0 12px 22px!important;
+}
+@media(max-width:760px){
+  #orders-list.orders-card-list>.order-card-wrapper>.order-card{
+    padding-bottom:58px!important;
+  }
+  #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form{
+    right:15px!important;
+    bottom:12px!important;
+  }
+  #orders-list.orders-card-list>.order-card-wrapper>.order-show-details-button{
+    margin-left:15px!important;
+  }
+}
