@@ -6498,3 +6498,68 @@ body,button,input,select,textarea{
   padding-top:0!important;
   padding-bottom:0!important;
 }
+
+
+/* Pedidos: filtros y paginación con el mismo patrón visual que Detalle de pedidos. */
+.orders-list-filters{
+  grid-template-columns:minmax(220px,1.55fr) minmax(155px,1fr);
+  gap:12px;
+  padding:14px 20px;
+}
+.orders-list-filters label{width:100%;min-width:0;margin:0}
+.orders-list-filters input,.orders-list-filters select{
+  display:block;
+  width:100%;
+  height:40px;
+  margin:0;
+  padding:0 34px 0 11px;
+  border:1px solid #e5dfed;
+  border-radius:9px;
+  background-color:#fff;
+  color:#383143;
+  font:500 12px Manrope,sans-serif;
+  outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.orders-list-filters select{
+  -webkit-appearance:none;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23744bb0%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 11px center;
+  background-size:14px 14px;
+  cursor:pointer;
+}
+.orders-list-filters input:focus,.orders-list-filters select:focus{
+  border-color:#9a7acb;
+  box-shadow:0 0 0 3px rgba(126,87,177,.10);
+}
+.orders-list-filters input::placeholder{color:#aaa3b3}
+.orders-list-results{min-height:38px;padding:8px 20px;color:#81788b;font-size:12px}
+.orders-list-results>span{font-weight:700;color:#6d5a85}
+.orders-list-results .finance-order-pagination-tools select{
+  height:37px;min-height:37px;min-width:64px;padding:0 25px 0 11px;
+  border:1px solid #e5dfed;border-radius:9px;background:#fff;color:#383143;
+  font:500 12px Manrope,sans-serif;outline:none;
+}
+.orders-list-pagination{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:15px 8px 18px;color:#655b70;font-size:12px;font-weight:650;
+}
+.orders-list-pagination[hidden]{display:none}
+.orders-list-pagination .finance-page-button{
+  min-height:32px;padding:0 13px;border:1px solid #e5deed;border-radius:8px;
+  background:#fff;color:#6940a5;font:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+.orders-list-pagination .finance-page-button:hover:not(:disabled){background:#f4effa;border-color:#cdb9e4}
+.orders-list-pagination .finance-page-button:disabled{opacity:.4;cursor:default}
+@media(max-width:700px){
+  .orders-list-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px;gap:10px}
+  .orders-list-filters label>span{font-size:9px}
+  .orders-list-filters input,.orders-list-filters select{font-size:11px;padding:0 8px}
+  .orders-list-results{padding:8px 12px}
+}
+@media(max-width:420px){
+  .orders-list-filters{grid-template-columns:minmax(0,1fr)}
+}
