@@ -5809,3 +5809,27 @@ body{font-size:16px;zoom:1.06}
 body,button,input,select,textarea{
   font-family:'Inter',sans-serif;
 }
+
+
+/* Borde lateral grueso en todas las tarjetas, codificado por estado/prioridad. */
+.orders-card-list .order-card-wrapper{
+  border-left:6px solid #8060b0!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-pending){
+  border-left-color:#d6a13b!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-production){
+  border-left-color:#5686c5!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-ready){
+  border-left-color:#8060c5!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){
+  border-left-color:#6d3cc7!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered){
+  border-left-color:#aeb5bf!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished[data-status="Cancelado"]){
+  border-left-color:#d96a72!important;
+}
