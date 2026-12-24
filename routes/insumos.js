@@ -254,6 +254,17 @@ async function render(req, res, insumo = null, error = null, status = 200) {
     PreferenciasColores.findOne({ userId: req.session.user.id }).lean()
   ]);
   const enlacesConUrl = insumos.filter((i) => i.urlProveedor);
+  const clavesColores = new Set((preferenciasColores?.colores || []).map(color => (color.categoria || "") + "|||" + color.nombre));
+  insumos.forEach(i => {
+    let host = "";
+    try { host = new URL(i.urlProveedor).hostname.toLowerCase().replace(/^www\\./, ""); } catch {}
+    const requiereVariantes = i.categoria === "VINILO" && ["insumospolgraf.com.ar", "capta.com.ar"].includes(host);
+    const tieneTitulo = Boolean(String(i.nombre || "").trim());
+    const tienePrecio = Number.isFinite(Number(i.precioTotal ?? i.precio)) && Number(i.precioTotal ?? i.precio) > 0;
+    const tieneVariantes = !requiereVariantes || (i.coloresPermitidos || []).some(key => clavesColores.has(key));
+    i.scrapCompleto = Boolean(i.urlProveedor && tieneTitulo && tienePrecio && tieneVariantes);
+    i.scrapFaltantes = [!tieneTitulo ? "título" : "", !tienePrecio ? "precio" : "", !tieneVariantes ? "color/modelo" : ""].filter(Boolean);
+  });
   const necesitaVerificarEnlaces = enlacesConUrl.some((i) => !i.enlaceVerificadoEn || Date.now() - new Date(i.enlaceVerificadoEn).getTime() > 24 * 60 * 60 * 1000);
   res.status(status).render("insumos", { insumos, proveedores, grupos, coloresCatalogo: preferenciasColores?.colores || [], ultimaActualizacionPrecios: ultimaActualizacionPrecios?.fecha || null, preferenciasInsumos: preferencias || { categoria: "", proveedor: "", orden: "manual" }, insumo: insumo || {}, mostrarFormulario: insumo !== null, necesitaVerificarEnlaces, error });
 }
