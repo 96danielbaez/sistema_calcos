@@ -160,6 +160,82 @@ document.addEventListener("finance:refresh", () => {
 
   const dateFrom = document.getElementById("finance-date-from");
   const dateTo = document.getElementById("finance-date-to");
+  const dateTriggers = Array.from(document.querySelectorAll(".finance-date-trigger"));
+  const dateFormatter = new Intl.DateTimeFormat("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const parseISODate = value => {
+    if (!value) return null;
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(year, month - 1, day);
+  };
+  const formatISODate = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+  const closeCalendars = () => document.querySelectorAll(".finance-date-field.is-open").forEach(field => {
+    field.classList.remove("is-open");
+    field.querySelector(".finance-calendar")?.setAttribute("hidden", "");
+    field.querySelector(".finance-date-trigger")?.setAttribute("aria-expanded", "false");
+  });
+  const renderCalendar = (field, input, monthDate) => {
+    const popup = field.querySelector(".finance-calendar");
+    const trigger = field.querySelector(".finance-date-trigger");
+    const year = monthDate.getFullYear();
+    const month = monthDate.getMonth();
+    const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const selected = input.value;
+    const today = formatISODate(new Date());
+    const cells = [];
+    for (let index = 0; index < 42; index++) {
+      const dayNumber = index - firstWeekday + 1;
+      const date = new Date(year, month, dayNumber);
+      const iso = formatISODate(date);
+      const outside = date.getMonth() !== month;
+      cells.push('<button type="button" class="finance-calendar-day' +
+        (iso === selected ? ' is-selected' : '') + (iso === today ? ' is-today' : '') +
+        (outside ? ' is-outside' : '') + '" data-date="' + iso + '">' + date.getDate() + '</button>');
+    }
+    popup.innerHTML = '<div class="finance-calendar-head"><button type="button" class="finance-calendar-nav" data-calendar-move="-1" aria-label="Mes anterior">‹</button><strong class="finance-calendar-month">' +
+      new Intl.DateTimeFormat("es-AR", { month: "long", year: "numeric" }).format(monthDate) +
+      '</strong><button type="button" class="finance-calendar-nav" data-calendar-move="1" aria-label="Mes siguiente">›</button></div>' +
+      '<div class="finance-calendar-weekdays"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>' +
+      '<div class="finance-calendar-days">' + cells.join("") + '</div>' +
+      '<div class="finance-calendar-foot"><button type="button" class="finance-calendar-today">Ir a hoy</button></div>';
+    popup.querySelectorAll("[data-calendar-move]").forEach(button => button.addEventListener("click", () => {
+      monthDate.setMonth(monthDate.getMonth() + Number(button.dataset.calendarMove));
+      renderCalendar(field, input, monthDate);
+    }));
+    popup.querySelectorAll("[data-date]").forEach(button => button.addEventListener("click", () => {
+      input.value = button.dataset.date;
+      const value = field.querySelector(".finance-date-trigger-value");
+      if (value) value.textContent = dateFormatter.format(parseISODate(input.value));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      closeCalendars();
+    }));
+    popup.querySelector(".finance-calendar-today")?.addEventListener("click", () => {
+      const now = new Date();
+      input.value = formatISODate(now);
+      const value = field.querySelector(".finance-date-trigger-value");
+      if (value) value.textContent = dateFormatter.format(now);
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      closeCalendars();
+    });
+    trigger?.setAttribute("aria-label", "Elegir fecha " + (input.id.endsWith("from") ? "desde" : "hasta"));
+  };
+  dateTriggers.forEach(trigger => trigger.addEventListener("click", () => {
+    const field = trigger.closest(".finance-date-field");
+    const input = document.getElementById(trigger.dataset.dateTarget);
+    const popup = field?.querySelector(".finance-calendar");
+    if (!field || !input || !popup) return;
+    const wasOpen = !popup.hidden;
+    closeCalendars();
+    if (wasOpen) return;
+    field.classList.add("is-open");
+    popup.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    const selectedDate = parseISODate(input.value) || new Date();
+    renderCalendar(field, input, new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1));
+  }));
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".finance-date-field")) closeCalendars();
+  }, { once: true });
   const periodForm = document.getElementById("finance-period-form");
   const presetButtons = Array.from(document.querySelectorAll(".finance-period-option"));
   const setActivePreset = period => {
