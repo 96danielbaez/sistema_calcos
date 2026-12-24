@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa"><title>Ajustes | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-80">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-81">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -71,6 +71,12 @@
       </div>
     </div>
   </main>
+  <footer class="dashboard-footer">
+    <div class="dashboard-footer-inner">
+      <span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span>
+      <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
+    </div>
+  </footer>
     <div class="delete-confirm-modal ajustes-group-modal" id="ajustes-group-modal" hidden>
       <button type="button" class="delete-confirm-backdrop" data-group-modal-close aria-label="Cerrar ventana"></button>
       <section class="delete-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="ajustes-group-modal-title">
