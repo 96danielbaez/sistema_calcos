@@ -46,16 +46,6 @@
         </div>
       </div>
 
-      <section class="orders-mini-summary" aria-label="Resumen de pedidos">
-        <div class="orders-mini-summary-heading">Estado de pedidos</div>
-        <div class="orders-mini-summary-grid">
-          <div class="mini-summary-pending"><span>Pendientes</span><strong><%= resumen.pendientes %></strong></div>
-          <div class="mini-summary-production"><span>En curso</span><strong><%= resumen.enCurso %></strong></div>
-          <div class="mini-summary-success"><span>Por entregar</span><strong><%= resumen.porEntregar %></strong></div>
-          <div class="mini-summary-danger"><span>Atrasados</span><strong><%= resumen.atrasados %></strong></div>
-          <div class="mini-summary-finished"><span>Finalizados</span><strong><%= resumen.finalizados %></strong></div>
-        </div>
-      </section>
       <div class="order-filters" role="group" aria-label="Filtrar pedidos">
         <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
         <button type="button" class="order-filter" data-filter="Pendiente">Pendientes <span><%= resumen.pendientes %></span></button>
