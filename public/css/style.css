@@ -8623,3 +8623,10 @@ input,select,textarea{
 .insumos-group-table tbody tr.insumos-drag-placeholder>td{height:48px!important;padding:0!important;border-top:1px dashed #cdb9e7!important;border-bottom:1px dashed #cdb9e7!important;background:transparent!important;}
 .insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder{display:none!important;}
 .insumos-group-table tbody tr.is-dragging{opacity:.28!important;}
+
+
+/* Durante el drag, los grupos vacíos mantienen siempre su marcador y su altura. */
+.insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder{display:table-row!important;background:#f2ebfb!important;}
+.insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder>td:nth-child(2){border-color:#b99bdc!important;color:#7045a8!important;background:#f2ebfb!important;}
+.insumos-group-table tbody tr.insumos-drag-placeholder{height:48px!important;background:#f6f1fc!important;}
+.insumos-group-table tbody tr.insumos-drag-placeholder>td{height:48px!important;padding:0!important;border-top:1px dashed #cdb9e7!important;border-bottom:1px dashed #cdb9e7!important;background:transparent!important;}
