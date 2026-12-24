@@ -5366,3 +5366,52 @@ body{font-size:16px;zoom:1.06}
   background:#faf8fd;
   color:#603b96;
 }
+
+
+/* Unificar la tarjeta completa: el estado y el hover se aplican al wrapper,
+   incluyendo el botón de detalles que permanece en una fila independiente. */
+.orders-card-list .order-card-wrapper{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  min-width:0;overflow:hidden;background:#fff!important;border:1px solid #e5e1eb!important;
+  border-radius:11px!important;box-shadow:0 1px 3px rgba(40,28,58,.045)!important;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+.orders-card-list .order-card-wrapper:hover{
+  background:#f2f3f5!important;border-color:#d2d5da!important;
+  box-shadow:0 3px 9px rgba(40,45,55,.07)!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){
+  background:#f6f0ff!important;border-color:#cbb5eb!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover{
+  background:#eee3ff!important;border-color:#ad8bdc!important;
+  box-shadow:0 3px 10px rgba(109,60,199,.12)!important;
+}
+.orders-card-list .order-card-wrapper>.order-card,
+.orders-card-list .order-card-wrapper>.order-show-details-button{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  display:block!important;width:100%!important;min-width:0;border-radius:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-high-priority{border-left:0!important}
+.orders-card-list .order-card-wrapper>.order-show-details-button{
+  display:flex!important;align-items:center;justify-content:flex-start;align-self:stretch;
+  width:100%;min-height:40px;margin:0!important;padding:8px 22px;
+  border-top:1px solid rgba(120,98,150,.13)!important;border-radius:0!important;
+  background:transparent!important;color:#7047ad!important;
+  font:700 11px Manrope,sans-serif;text-align:left;cursor:pointer;
+  transition:color .16s ease;
+}
+.orders-card-list .order-card-wrapper:hover>.order-show-details-button{
+  background:transparent!important;color:#603b96!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-show-details-button{
+  color:#7048a8!important;border-top-color:rgba(112,72,168,.18)!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority):hover>.order-show-details-button{
+  color:#58358f!important;
+}
+@media(max-width:600px){
+  .orders-card-list .order-card-wrapper>.order-show-details-button{padding-inline:14px}
+}
