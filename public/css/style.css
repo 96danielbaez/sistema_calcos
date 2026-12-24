@@ -7675,3 +7675,5 @@ input,select,textarea{
     transition-duration:.01ms!important;
   }
 }
+
+.ui-pressed{transform:translateY(1px) scale(.985)!important;transition:transform 100ms ease!important}
