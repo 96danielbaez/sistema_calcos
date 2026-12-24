@@ -280,12 +280,21 @@ async function construirAgendaSemanal(req, registros, hoy) {
 
 router.get("/", async (req, res, next) => {
   try {
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    res.set("Pragma", "no-cache");
     await archivarFinalizadosVencidos();
     const vistaArchivados = req.query.vista === "archivados";
-    const [registros, cantidadActivos, cantidadArchivados] = await Promise.all([
+    const cantidadArchivados = await Pedido.countDocuments({ archivadoEn: { $ne: null } });
+
+    // Si se está viendo Archivados y ya no queda ninguno, volver a Pizarra.
+    // Esto también cubre restaurar el último pedido desde esa pestaña.
+    if (vistaArchivados && cantidadArchivados === 0) {
+      return res.redirect(302, "/pedidos");
+    }
+
+    const [registros, cantidadActivos] = await Promise.all([
       Pedido.find(vistaArchivados ? { archivadoEn: { $ne: null } } : { archivadoEn: null }).lean(),
-      Pedido.countDocuments({ archivadoEn: null }),
-      Pedido.countDocuments({ archivadoEn: { $ne: null } })
+      Pedido.countDocuments({ archivadoEn: null })
     ]);
     const hoy = hoyArgentina();
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
