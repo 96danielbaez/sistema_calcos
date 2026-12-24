@@ -7,6 +7,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const empty = document.getElementById("empty-filter-state");
   const filters = Array.from(document.querySelectorAll(".order-filter"));
   let activeFilter = "Todos";
+  const viewButtons = Array.from(document.querySelectorAll("[data-orders-view]"));
+
+  function setOrdersView(view) {
+    const isList = view === "list";
+    list.classList.toggle("is-list", isList);
+    list.classList.toggle("is-compact", !isList);
+    viewButtons.forEach((button) => {
+      const active = button.dataset.ordersView === view;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    try { localStorage.setItem("sistema-calcos-orders-view", view); } catch {}
+  }
+
+  let savedView = "cards";
+  try { savedView = localStorage.getItem("sistema-calcos-orders-view") || "cards"; } catch {}
+  setOrdersView(savedView === "list" ? "list" : "cards");
+  viewButtons.forEach((button) => {
+    button.addEventListener("click", () => setOrdersView(button.dataset.ordersView));
+  });
 
   function updateList() {
     const query = (search?.value || "").trim().toLocaleLowerCase("es");
