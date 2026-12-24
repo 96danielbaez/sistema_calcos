@@ -56,20 +56,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const next = parsed.querySelector(".orders-workspace");
     if (current && next) current.replaceWith(next);
 
-    // Actualizar explícitamente ambos contadores, incluso si algún módulo
-    // conserva referencias a la navegación anterior.
+    // Sincronizar los contadores desde el HTML recién recibido. Se busca
+    // nuevamente después del reemplazo para cubrir ambas ubicaciones del menú.
     const currentTabs = document.querySelector(".orders-board-tabs");
     const nextTabs = parsed.querySelector(".orders-board-tabs");
     if (currentTabs && nextTabs) {
-      currentTabs.querySelectorAll("a").forEach(tab => {
-        const target = [...nextTabs.querySelectorAll("a")].find(item =>
-          new URL(item.href, location.origin).pathname === new URL(tab.href, location.origin).pathname &&
-          new URL(item.href, location.origin).searchParams.get("vista") === new URL(tab.href, location.origin).searchParams.get("vista")
-        );
+      for (const tab of currentTabs.querySelectorAll("a")) {
+        const tabUrl = new URL(tab.href, location.origin);
+        const target = [...nextTabs.querySelectorAll("a")].find(item => {
+          const nextUrl = new URL(item.href, location.origin);
+          return nextUrl.pathname === tabUrl.pathname &&
+            nextUrl.searchParams.get("vista") === tabUrl.searchParams.get("vista");
+        });
         const currentCount = tab.querySelector("span");
         const nextCount = target?.querySelector("span");
         if (currentCount && nextCount) currentCount.textContent = nextCount.textContent;
-      });
+      }
     }
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
   }
@@ -86,7 +88,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       if (!response.ok) throw new Error("No se pudo cambiar de pestaña.");
       replaceOrdersWorkspace(await response.text());
-      if (pushHistory) history.pushState({ ordersBoard: true }, "", link.href);
+      const resolvedUrl = new URL(response.url || link.href, location.origin);
+      if (resolvedUrl.pathname !== location.pathname || resolvedUrl.search !== location.search) {
+        if (pushHistory) history.pushState({ ordersBoard: true }, "", resolvedUrl.href);
+        else history.replaceState({ ordersBoard: true }, "", resolvedUrl.href);
+      } else if (pushHistory) {
+        history.pushState({ ordersBoard: true }, "", link.href);
+      }
     } catch (error) {
       window.showToast?.(error.message || "No se pudo cambiar de pestaña.", "error");
     } finally {
@@ -129,6 +137,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         if (!refreshResponse.ok) throw new Error("El pedido se archivó, pero no se pudo actualizar la pestaña.");
         html = await refreshResponse.text();
+        const resolvedUrl = new URL(refreshResponse.url || refreshUrl.href, location.origin);
+        if (resolvedUrl.pathname !== location.pathname || resolvedUrl.search !== location.search) {
+          history.replaceState({ ordersBoard: true }, "", resolvedUrl.href);
+        }
       }
       requestSucceeded = true;
       const created = isNewOrderForm;
