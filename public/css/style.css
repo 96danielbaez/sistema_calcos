@@ -6171,3 +6171,10 @@ body,button,input,select,textarea{
   font-weight:600!important;
   font-style:normal!important;
 }
+
+/* Hover neutro para las tarjetas blancas: gris muy suave, sin tinte violeta. */
+.orders-card-list .order-card-wrapper:not(:has(>.order-card.order-card-delivered)):not(:has(>.order-card.order-card-finished[data-status="Cancelado"])):not(:has(>.order-card.order-card-high-priority)):hover{
+  background:#f5f6f7!important;
+  border-color:#d9dce1!important;
+  box-shadow:0 3px 10px rgba(40,45,55,.06)!important;
+}
