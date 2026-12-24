@@ -6793,3 +6793,15 @@ body,button,input,select,textarea{
 
 /* Estado vacío centrado dentro del panel al filtrar pedidos. */
 .orders-group-empty{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;min-height:150px;padding:24px 16px;text-align:center;color:#858c99;font-size:12px;font-weight:500;}
+
+
+/* Pizarra de pedidos: navegación entre activos y archivados. */
+.orders-board-tabs{display:flex;align-items:center;gap:7px;margin:0 0 17px;padding:0 0 12px;border-bottom:1px solid #eee9f3}
+.orders-board-tabs a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9px;color:#777184;text-decoration:none;font-size:12px;font-weight:650;transition:background .15s,color .15s}
+.orders-board-tabs a:hover{background:#f5f1fa;color:#7046a7}
+.orders-board-tabs a.is-active{background:#f0eafa;color:#6840a0}
+.orders-board-tabs a span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:#fff;color:inherit;font-size:10px;font-weight:700}
+.order-archive-form{display:flex;justify-content:flex-end;margin:0 12px 12px}
+.order-archive-button{border:0;background:transparent;color:#8065a1;padding:6px 9px;border-radius:7px;font:600 11px 'Inter',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.order-archive-button:hover{background:#f2edf8;color:#5f398e}
+@media(max-width:560px){.orders-board-tabs{margin-bottom:12px}.orders-board-tabs a{padding:7px 9px}.order-archive-form{margin-bottom:9px}}
