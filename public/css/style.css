@@ -7052,3 +7052,15 @@ body,button,input,select,textarea{
 @media(min-width:900px){
   .orders-card-list.is-list>.order-list-header{display:grid!important}
 }
+
+
+/* El encabezado de columnas pertenece exclusivamente a la vista Lista. */
+.orders-card-list:not(.is-list)>.order-list-header{
+  display:none!important;
+}
+.orders-card-list:not(.is-list)>.order-card-wrapper>.order-plain-row{
+  display:none!important;
+}
+.orders-card-list:not(.is-list)>.order-card-wrapper>.order-card{
+  display:block!important;
+}
