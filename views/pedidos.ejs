@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-69">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-70">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -152,7 +152,7 @@
                     <% if (pedido.otroContacto) { %><span><strong>Otro</strong> <%= pedido.otroContacto %></span><% } %>
                   </div>
                 </div>
-                <p class="order-card-description"><%= pedido.descripcion %></p>
+                <p class="order-card-description"><% if (pedido.descripcion && String(pedido.descripcion).trim()) { %><%= pedido.descripcion %><% } else { %>&nbsp;<br>&nbsp;<% } %></p>
                 <div class="order-card-footer">
                   <div class="order-card-footer-row order-card-footer-delivery">
                     <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %></span>
