@@ -14,19 +14,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function animateCardReflow(previousPositions) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    document.querySelectorAll("#orders-list .order-card-wrapper > .order-card").forEach(card => {
+    let cardIndex = 0;
+    document.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper > .order-card").forEach(card => {
       const key = card.dataset.orderId || card.dataset.orderNumber;
       const before = key && previousPositions.get(key);
       const wrapper = card.closest(".order-card-wrapper");
-      if (!before || !wrapper) return;
+      if (!wrapper) return;
       const after = wrapper.getBoundingClientRect();
+      const delay = Math.min(cardIndex * 55, 275);
+      cardIndex++;
+      // Pedido recién creado o restaurado: no existe una posición anterior.
+      if (!before) {
+        wrapper.animate([
+          { opacity: 0, transform: "translateY(13px) scale(.985)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" }
+        ], { duration: 340, delay, easing: "cubic-bezier(.2,.75,.25,1)", fill: "both" });
+        return;
+      }
       const dx = before.left - after.left;
       const dy = before.top - after.top;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
       wrapper.animate([
         { transform: "translate(" + dx + "px, " + dy + "px)", opacity: .86 },
         { transform: "translate(0, 0)", opacity: 1 }
-      ], { duration: 360, easing: "cubic-bezier(.2,.75,.25,1)" });
+      ], { duration: 420, delay: Math.min(delay, 180), easing: "cubic-bezier(.2,.75,.25,1)" });
     });
   }
 
