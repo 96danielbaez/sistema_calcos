@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Carga de pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-38">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-39">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -41,7 +41,7 @@
           <p><span id="visible-count"><%= pedidos.length %></span> de <%= resumen.total %> pedidos · Ordenados por urgencia</p>
         </div>
         <div class="orders-toolbar-actions">
-          <label class="orders-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Buscar por ID, cliente o contacto..." autocomplete="off"></label>
+          <div class="orders-view-switch" role="group" aria-label="Tipo de vista"><button type="button" class="orders-view-button is-active" data-orders-view="cards" aria-pressed="true"><span aria-hidden="true">▦</span> Tarjetas</button><button type="button" class="orders-view-button" data-orders-view="list" aria-pressed="false"><span aria-hidden="true">☷</span> Lista</button></div><label class="orders-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Buscar por ID, cliente o contacto..." autocomplete="off"></label>
           <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
         </div>
       </div>
