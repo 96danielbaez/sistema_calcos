@@ -5765,3 +5765,13 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list .order-card-wrapper>.order-card .order-card-meta>span:first-child{
   font-weight:750!important;
 }
+
+
+/* Nombre del cliente en violeta; los pedidos finalizados o cancelados conservan el gris. */
+.orders-card-list .order-card-wrapper>.order-card:not(.order-card-finished) .order-card-identity .order-client h3{
+  color:#6d3cc7!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished .order-card-identity .order-client h3,
+.orders-card-list .order-card-wrapper>.order-card.order-card-delivered .order-card-identity .order-client h3{
+  color:#858c99!important;
+}
