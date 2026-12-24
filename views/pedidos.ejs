@@ -29,7 +29,7 @@
       <div>
         <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
         <h1>Pedidos</h1>
-        <p class="muted">Tu lista de trabajo, ordenada por urgencia y fecha de entrega.</p>
+        <p class="muted"><%= vistaArchivados ? "Pedidos guardados fuera de la pizarra. Podés restaurarlos cuando los necesites." : "Tu pizarra de trabajo: pedidos activos y finalizados recientemente." %></p>
       </div>
     </div>
 
@@ -37,14 +37,18 @@
     <section class="orders-panel">
       <div class="orders-panel-heading orders-toolbar">
         <div>
-          <h2>Listado de pedidos</h2>
-          <p><span id="visible-count"><%= pedidos.length %></span> de <%= resumen.total %> pedidos · Ordenados por urgencia</p>
+          <h2><%= vistaArchivados ? "Pedidos archivados" : "Pizarra de pedidos" %></h2>
+          <p><span id="visible-count"><%= pedidos.length %></span> pedidos <%= vistaArchivados ? "archivados" : "en la pizarra" %></p>
         </div>
         <div class="orders-toolbar-actions">
-          <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
+          <% if (!vistaArchivados) { %><button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button><% } %>
         </div>
       </div>
 
+      <nav class="orders-board-tabs" aria-label="Vistas de pedidos">
+        <a href="/pedidos" class="<%= !vistaArchivados ? 'is-active' : '' %>">Pizarra <span><%= cantidadActivos %></span></a>
+        <a href="/pedidos?vista=archivados" class="<%= vistaArchivados ? 'is-active' : '' %>">Archivados <span><%= cantidadArchivados %></span></a>
+      </nav>
       <div class="finance-order-filters orders-list-filters" role="search" aria-label="Filtros de pedidos">
         <label class="finance-filter-search"><span>Pedido ID</span><input id="order-search" type="search" placeholder="Buscar número o ID…" autocomplete="off"></label>
         <label><span>Estado</span><select id="order-status-filter">
@@ -52,6 +56,7 @@
           <option value="Prioridad">Prioridad</option>
           <option value="Pendiente">Pendiente</option>
           <option value="En curso">En curso</option>
+          <option value="Por entregar">Por entregar</option>
           <option value="Entregado">Entregado</option>
           <option value="Cancelado">Cancelado</option>
         </select></label>
@@ -72,9 +77,9 @@
       <% if (pedidos.length === 0) { %>
         <div class="empty-state">
           <div class="empty-state-icon">▤</div>
-          <h3>Todavía no hay pedidos</h3>
-          <p>Cuando cargues un pedido, va a aparecer en esta lista.</p>
-          <button type="button" class="secondary-button" data-open-new-order>Agregar el primer pedido</button>
+          <h3><%= vistaArchivados ? "Todavía no hay pedidos archivados" : "Tu pizarra está vacía" %></h3>
+          <p><%= vistaArchivados ? "Los pedidos que archives aparecerán acá y podrás restaurarlos." : "Cuando cargues un pedido, va a aparecer en esta lista." %></p>
+          <% if (!vistaArchivados) { %><button type="button" class="secondary-button" data-open-new-order>Agregar el primer pedido</button><% } %>
         </div>
       <% } else { %>
         <div class="orders-card-list is-compact" id="orders-list">
@@ -163,6 +168,10 @@
 
             </a>
               <button type="button" class="order-show-details-button" data-show-order-details>Ver más detalles <span aria-hidden="true">↗</span></button>
+              <form class="order-archive-form" action="/pedidos/<%= pedido._id %>/<%= vistaArchivados ? 'restaurar' : 'archivar' %>" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="order-archive-button"><%= vistaArchivados ? "↶ Restaurar a la pizarra" : "↓ Archivar" %></button>
+              </form>
             </div>
           <% }) %>
         </div>
