@@ -59,34 +59,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function replaceOrdersWorkspace(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
-    const current = document.querySelector(".orders-panel");
-    const next = parsed.querySelector(".orders-panel");
-    // Al restaurar el último archivado cambia el alto del panel. Guardar el
-    // scroll y quitar el foco del botón que será eliminado evita saltos del navegador.
-    const scrollX = window.scrollX;
-    const scrollY = window.scrollY;
-    const activeElement = document.activeElement;
-    if (current && activeElement && current.contains(activeElement)) activeElement.blur();
-    // Reemplazar únicamente el panel de pedidos. El calendario es independiente
-    // de la pestaña y debe conservar su DOM, estado y controles entre cambios.
-    // Mantener los filtros y el tamaño de página al actualizar el listado.
-    const filterState = {
-      search: document.getElementById("order-search")?.value || "",
-      status: document.getElementById("order-status-filter")?.value || "",
-      pageSize: document.getElementById("order-page-size")?.value || "30"
-    };
-    if (current && next) current.replaceWith(next);
-    const nextSearch = document.getElementById("order-search");
-    const nextStatus = document.getElementById("order-status-filter");
-    const nextPageSize = document.getElementById("order-page-size");
-    if (nextSearch) nextSearch.value = filterState.search;
-    if (nextStatus) nextStatus.value = filterState.status;
-    if (nextPageSize) nextPageSize.value = filterState.pageSize;
+    const currentContent = document.getElementById("orders-board-content");
+    const nextContent = parsed.getElementById("orders-board-content");
+    const currentTabs = document.querySelector(".orders-board-tabs");
+    const nextTabs = parsed.querySelector(".orders-board-tabs");
+    const currentTitle = document.querySelector(".orders-panel-heading.orders-toolbar h2");
+    const nextTitle = parsed.querySelector(".orders-panel-heading.orders-toolbar h2");
+    const currentSummary = document.querySelector(".orders-panel-heading.orders-toolbar p");
+    const nextSummary = parsed.querySelector(".orders-panel-heading.orders-toolbar p");
+
+    // Actualizar solo la zona variable. El panel, filtros, toolbar, calendario
+    // y sus nodos permanecen intactos para evitar saltos y reinicializaciones.
+    if (currentContent && nextContent) currentContent.replaceWith(nextContent);
+    if (currentTabs && nextTabs) currentTabs.replaceWith(nextTabs);
+    if (currentTitle && nextTitle) currentTitle.textContent = nextTitle.textContent;
+    if (currentSummary && nextSummary) currentSummary.innerHTML = nextSummary.innerHTML;
 
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
-    // Restaurar la posición tras el render de filtros/paginación.
-    window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
-    requestAnimationFrame(() => window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" }));
   }
 
   async function switchBoardTab(link, pushHistory = true) {
@@ -102,7 +91,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (busy) return;
     busy = true;
-    document.querySelector(".orders-workspace")?.classList.add("is-refreshing");
+    const boardContent = document.getElementById("orders-board-content");
+    boardContent?.classList.add("is-updating");
     try {
       const response = await fetch(link.href, {
         credentials: "same-origin",
@@ -121,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       window.showToast?.(error.message || "No se pudo cambiar de pestaña.", "error");
     } finally {
-      document.querySelector(".orders-workspace")?.classList.remove("is-refreshing");
+      document.getElementById("orders-board-content")?.classList.remove("is-updating");
       busy = false;
     }
   }
