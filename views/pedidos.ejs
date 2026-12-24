@@ -49,9 +49,11 @@
         <label class="finance-filter-search"><span>Pedido ID</span><input id="order-search" type="search" placeholder="Buscar número o ID…" autocomplete="off"></label>
         <label><span>Estado</span><select id="order-status-filter">
           <option value="">Todos los estados</option>
-          <% [...new Set(pedidos.map(p => p.estado).filter(Boolean))].sort().forEach(estado => { %>
-            <option value="<%= estado %>"><%= estado %></option>
-          <% }) %>
+          <option value="Prioridad">Prioridad</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="En curso">En curso</option>
+          <option value="Entregado">Entregado</option>
+          <option value="Cancelado">Cancelado</option>
         </select></label>
       </div>
       <div class="finance-order-results orders-list-results">
@@ -299,7 +301,7 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
-  <script src="/js/pedidos.js?v=20261224-8" defer></script>
+  <script src="/js/pedidos.js?v=20261224-9" defer></script>
   <script src="/js/pedidos-ajax.js?v=20261222-4" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js" defer></script>
