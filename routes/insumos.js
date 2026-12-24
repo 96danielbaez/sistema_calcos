@@ -257,7 +257,7 @@ async function render(req, res, insumo = null, error = null, status = 200) {
   const clavesColores = new Set((preferenciasColores?.colores || []).map(color => (color.categoria || "") + "|||" + color.nombre));
   insumos.forEach(i => {
     let host = "";
-    try { host = new URL(i.urlProveedor).hostname.toLowerCase().replace(/^www\\./, ""); } catch {}
+    try { host = new URL(i.urlProveedor).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
     const requiereVariantes = i.categoria === "VINILO" && ["insumospolgraf.com.ar", "capta.com.ar"].includes(host);
     const tieneTitulo = Boolean(String(i.nombre || "").trim());
     const tienePrecio = Number.isFinite(Number(i.precioTotal ?? i.precio)) && Number(i.precioTotal ?? i.precio) > 0;
