@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Carga de pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-41">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-42">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -148,6 +148,14 @@
               </div>
 
             </a>
+              <a class="order-plain-row" href="/pedidos/<%= pedido._id %>/editar">
+                <span class="plain-order-id">#<%= String(pedido.numero).padStart(5, "0") %> · <%= pedido.estado %><%= pedido.prioridadCalculada === "Alta" && !["Entregado", "Cancelado"].includes(pedido.estado) ? " · Alta" : "" %></span>
+                <span class="plain-order-client"><%= pedido.nombre %></span>
+                <span class="plain-order-description"><%= pedido.descripcion %></span>
+                <span class="plain-order-contact"><%= [pedido.whatsapp || pedido.contacto, pedido.instagram, pedido.correo].filter(Boolean).join(" · ") %></span>
+                <span class="plain-order-payment"><%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %> · <%= pedido.estadoPago %></span>
+                <span class="plain-order-delivery"><%= pedido.etiquetaEntrega %><%= pedido.entregaEstimada ? " · " + new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) : "" %></span>
+              </a>
               <button type="button" class="order-show-details-button" data-show-order-details>Mostrar detalles <span aria-hidden="true">↗</span></button>
             </div>
           <% }) %>
