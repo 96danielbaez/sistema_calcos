@@ -159,37 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("calendar-modal-open");
     modal.querySelector("[data-modal-close]")?.focus();
   }
-  document.querySelectorAll("[data-show-order-details]").forEach(button => {
-    button.addEventListener("click", event => {
-      event.preventDefault();
-      event.stopPropagation();
-      const card = button.closest(".order-card");
-      if (!card) return;
-      let vinyls = [];
-      try { vinyls = JSON.parse(card.dataset.orderVinyls || "[]"); } catch {}
-      openOrderDetails({
-        number: card.dataset.orderNumber || "",
-        client: card.dataset.orderClient || "",
-        status: card.dataset.status || "",
-        payment: card.dataset.orderPayment || "",
-        priority: card.dataset.orderPriority || "",
-        description: card.dataset.orderDescription || "",
-        whatsapp: card.dataset.orderWhatsapp || "",
-        instagram: card.dataset.orderInstagram || "",
-        email: card.dataset.orderEmail || "",
-        otherContact: card.dataset.orderOtherContact || "",
-        notes: card.dataset.orderNotes || "",
-        created: card.dataset.orderCreated || "",
-        estimatedDelivery: card.dataset.orderEstimatedDelivery || "",
-        realDelivery: card.dataset.orderRealDelivery || "",
-        method: card.dataset.orderMethod || "",
-        price: card.dataset.orderPrice || "",
-        paid: card.dataset.orderPaid || "",
-        balance: card.dataset.orderBalance || "",
-        vinyls
-      });
-    });
-  });
+
 
   function closeOrderDetails() {
     modal.hidden = true;
@@ -342,5 +312,80 @@ document.addEventListener("submit", (event) => {
   if (!form) return;
   if (!window.confirm("¿Registrar que realizaste una compra a proveedores? El contador de pedidos volverá a empezar.")) {
     event.preventDefault();
+  }
+});
+
+
+/* Apertura independiente del ticket de detalles desde las tarjetas. */
+document.addEventListener("click", event => {
+  const trigger = event.target.closest("[data-show-order-details]");
+  if (!trigger) return;
+  event.preventDefault();
+  event.stopPropagation();
+
+  const card = trigger.closest(".order-card");
+  const modal = document.getElementById("calendar-order-modal");
+  const title = document.getElementById("calendar-order-modal-title");
+  const content = document.getElementById("calendar-order-modal-content");
+  if (!card || !modal || !title || !content) return;
+
+  let vinyls = [];
+  try { vinyls = JSON.parse(card.dataset.orderVinyls || "[]"); } catch {}
+  title.textContent = "#" + (card.dataset.orderNumber || "") + " · " + (card.dataset.orderClient || "");
+  content.replaceChildren();
+
+  const add = (label, value) => {
+    if (value === undefined || value === null || String(value).trim() === "") return;
+    const item = document.createElement("div");
+    item.className = "calendar-order-detail";
+    const name = document.createElement("span");
+    name.className = "calendar-order-detail-label";
+    name.textContent = label;
+    const detail = document.createElement("strong");
+    detail.textContent = String(value);
+    item.append(name, detail);
+    content.appendChild(item);
+  };
+
+  add("Estado del pedido", card.dataset.status);
+  add("Prioridad", card.dataset.orderPriority);
+  add("Descripción", card.dataset.orderDescription);
+  add("Vinilos y colores", vinyls.length
+    ? vinyls.map(item => [item.colorNombre, item.cantidad ? item.cantidad + " m" : ""].filter(Boolean).join(" · ")).join(" / ")
+    : "Sin colores asignados");
+  add("Información adicional", card.dataset.orderNotes);
+  add("WhatsApp", card.dataset.orderWhatsapp);
+  add("Instagram", card.dataset.orderInstagram);
+  add("Correo", card.dataset.orderEmail);
+  add("Otro contacto", card.dataset.orderOtherContact);
+  add("Fecha del pedido", card.dataset.orderCreated);
+  add("Entrega estimada", card.dataset.orderEstimatedDelivery);
+  add("Medio de pago", card.dataset.orderMethod);
+  add("Estado de pago", card.dataset.orderPayment);
+  add("Precio total", card.dataset.orderPrice);
+  add("Monto abonado", card.dataset.orderPaid);
+  add("Saldo pendiente", card.dataset.orderBalance);
+
+  modal.hidden = false;
+  modal.style.display = "flex";
+  document.body.classList.add("calendar-modal-open");
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest("#calendar-order-modal [data-modal-close]")) return;
+  const modal = document.getElementById("calendar-order-modal");
+  if (modal) {
+    modal.hidden = true;
+    modal.style.display = "";
+  }
+  document.body.classList.remove("calendar-modal-open");
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const modal = document.getElementById("calendar-order-modal");
+  if (modal && !modal.hidden) {
+    modal.hidden = true;
+    modal.style.display = "";
+    document.body.classList.remove("calendar-modal-open");
   }
 });
