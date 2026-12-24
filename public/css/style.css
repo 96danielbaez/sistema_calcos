@@ -7371,3 +7371,25 @@ html body #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>
   text-overflow:ellipsis!important;
   white-space:normal!important;
 }
+
+
+/* FIX: reservar el renglón del detalle incluso cuando el pedido no tiene descripción.
+   El pseudo-elemento evita que reglas para párrafos vacíos colapsen ese espacio. */
+#orders-list.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card .order-card-description{
+  display:block!important;
+  width:100%!important;
+  height:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  box-sizing:border-box!important;
+  margin:4px 0 7px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  line-height:16px!important;
+  white-space:normal!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card .order-card-description:empty::before{
+  content:"\\00a0";
+  display:block;
+  height:16px;
+}
