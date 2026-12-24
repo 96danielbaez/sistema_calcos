@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Panel | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-79">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-80">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -52,7 +52,7 @@
       <div class="module-grid dashboard-menu-list" data-menu-list>
         <% (menuItems || []).forEach((item) => { %>
           <a class="module-card module-card-link dashboard-module-card" href="<%= item.href %>" data-menu-id="<%= item.id %>">
-            <span class="module-icon"><%= item.icon %></span>
+            <span class="module-icon"><%- item.icon %></span>
             <h3><%= item.label %></h3>
             <% if (item.id === "pedidos") { %>
               <p>Registro y seguimiento de trabajos.</p><span class="module-state module-state-active">Administrar pedidos →</span>
