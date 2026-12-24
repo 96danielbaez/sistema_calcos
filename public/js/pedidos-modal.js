@@ -37,13 +37,16 @@ document.addEventListener("DOMContentLoaded",()=>{
     });
     if(editGrid && originalFooter){
       editForm.noValidate=true;
-      const progress=document.createElement("div");progress.className="new-order-step-progress edit-order-step-progress";progress.setAttribute("aria-label","Pasos para editar el pedido");
-      ["Cliente","Pedido","Precio y entrega"].forEach((label,index)=>{
-        if(index) progress.appendChild(document.createElement("b"));
-        const item=document.createElement("button");item.type="button";item.className="new-order-step-indicator";item.dataset.editStepIndicator=String(index+1);item.setAttribute("aria-label","Ir al paso "+(index+1));
-        const number=document.createElement("i");number.textContent=String(index+1);const caption=document.createElement("span");caption.textContent=label;item.append(number,caption);progress.appendChild(item);
-      });
+      const navigation=document.createElement("div");navigation.className="edit-order-step-navigation";
+      const back=document.createElement("button");back.type="button";back.className="edit-order-step-arrow";back.setAttribute("aria-label","Etapa anterior");back.title="Etapa anterior";back.innerHTML="&lt;";
+      const next=document.createElement("button");next.type="button";next.className="edit-order-step-arrow";next.setAttribute("aria-label","Etapa siguiente");next.title="Etapa siguiente";next.innerHTML="&gt;";
+      navigation.append(back,next);
+      const dialogHeading=editModal.querySelector(".new-order-dialog-heading");
+      const closeButton=dialogHeading?.querySelector(".new-order-modal-close");
+      if(closeButton) closeButton.before(navigation);
+      else dialogHeading?.appendChild(navigation);
       const formTop=document.createElement("div");formTop.className="edit-order-steps";
+
       const navigation=document.createElement("div");navigation.className="edit-order-step-navigation";
       const back=document.createElement("button");back.type="button";back.className="edit-order-step-arrow";back.setAttribute("aria-label","Paso anterior");back.title="Paso anterior";back.innerHTML="&#8592;";
       const next=document.createElement("button");next.type="button";next.className="edit-order-step-arrow";next.setAttribute("aria-label","Paso siguiente");next.title="Paso siguiente";next.innerHTML="&#8594;";
