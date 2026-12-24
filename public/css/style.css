@@ -5290,3 +5290,20 @@ body{font-size:16px;zoom:1.06}
 
 /* Finanzas: ocultar materiales fuera del período seleccionado. */
 .finance-material-row[hidden]{display:none!important;}
+
+
+/* Tarjetas de pedidos: información resumida y detalles en ticket */
+.orders-card-list .order-card-wrapper>.order-card{grid-template-columns:minmax(0,1fr)!important}
+.orders-card-list .order-card-side-modules{display:none!important}
+.orders-card-list .order-card-compact-materials .order-card-color-swatches{display:none!important}
+.orders-card-list .order-show-details-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  margin:0 0 13px 20px;padding:8px 12px;border:1px solid #ded3ef;
+  border-radius:8px;background:#f8f5fc;color:#7047ad;
+  font:700 11px Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.orders-card-list .order-show-details-button:hover{background:#eee6fa;border-color:#cbb8e5}
+.calendar-order-dialog{max-width:620px}
+.calendar-order-modal-content .calendar-order-detail{padding:10px 0;border-bottom:1px solid #f0edf4}
+.calendar-order-modal-content .calendar-order-detail:last-child{border-bottom:0}
+@media(max-width:600px){.orders-card-list .order-show-details-button{margin-left:14px}}
