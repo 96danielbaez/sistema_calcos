@@ -5286,3 +5286,7 @@ body{font-size:16px;zoom:1.06}
 .finance-orders-panel .finance-orders-table #finance-orders-no-results[hidden]{
   display:none!important;
 }
+
+
+/* Finanzas: ocultar materiales fuera del período seleccionado. */
+.finance-material-row[hidden]{display:none!important;}
