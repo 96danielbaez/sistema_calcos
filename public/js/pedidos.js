@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const pageSizeSelect = document.getElementById("order-page-size");
   const list = document.getElementById("orders-list");
   let currentPage = 1;
+  const groupPages = new Map();
   const getCards = () => Array.from(list?.querySelectorAll(".order-card-wrapper > .order-card") || []);
   const getGroup = card => {
     const status = card.dataset.status || "Otros";
@@ -37,16 +38,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return matchesSearch && matchesStatus;
     });
     const pageSize = Math.max(1, Number(pageSizeSelect?.value || 30));
-    const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
-    currentPage = Math.min(currentPage, pageCount);
-    const start = (currentPage - 1) * pageSize;
-    const pageCards = visible.slice(start, start + pageSize);
-    const pageSet = new Set(pageCards);
     const fragment = document.createDocumentFragment();
+    let pageCount = 1;
 
     if (!selectedStatus) {
       const grouped = new Map();
-      pageCards.forEach(card => {
+      visible.forEach(card => {
         const name = getGroup(card);
         if (!grouped.has(name)) grouped.set(name, []);
         grouped.get(name).push(card);
@@ -55,31 +52,73 @@ document.addEventListener("DOMContentLoaded", () => {
         const ai = groupOrder.indexOf(a), bi = groupOrder.indexOf(b);
         return (ai < 0 ? groupOrder.length : ai) - (bi < 0 ? groupOrder.length : bi) || a.localeCompare(b,"es");
       }).forEach(name => {
+        const groupCards = grouped.get(name);
+        const pages = Math.max(1, Math.ceil(groupCards.length / pageSize));
+        const page = Math.min(groupPages.get(name) || 1, pages);
+        groupPages.set(name, page);
+        const from = (page - 1) * pageSize;
+        const cardsForPage = groupCards.slice(from, from + pageSize);
+
         const section = document.createElement("section");
         section.className = "orders-card-group";
+        const header = document.createElement("div");
+        header.className = "orders-card-group-header";
         const heading = document.createElement("h3");
         heading.className = "orders-group-heading";
         heading.textContent = name;
+        const total = document.createElement("span");
+        total.className = "orders-group-count";
+        total.textContent = groupCards.length + (groupCards.length === 1 ? " pedido" : " pedidos");
+        header.append(heading, total);
+
         const grid = document.createElement("div");
         grid.className = "orders-card-group-grid";
-        grouped.get(name).forEach(card => {
+        cardsForPage.forEach(card => {
           const wrapper = card.closest(".order-card-wrapper");
           if (wrapper) { wrapper.hidden = false; grid.appendChild(wrapper); }
         });
-        section.append(heading, grid);
+        section.append(header, grid);
+
+        if (pages > 1) {
+          const controls = document.createElement("div");
+          controls.className = "orders-group-pagination";
+          const prev = document.createElement("button");
+          prev.type = "button";
+          prev.className = "finance-page-button";
+          prev.dataset.groupPage = name;
+          prev.dataset.groupDirection = "-1";
+          prev.textContent = "Anterior";
+          prev.disabled = page <= 1;
+          const label = document.createElement("span");
+          label.textContent = "Página " + page + " de " + pages;
+          const next = document.createElement("button");
+          next.type = "button";
+          next.className = "finance-page-button";
+          next.dataset.groupPage = name;
+          next.dataset.groupDirection = "1";
+          next.textContent = "Siguiente";
+          next.disabled = page >= pages;
+          controls.append(prev, label, next);
+          section.appendChild(controls);
+        }
         fragment.appendChild(section);
       });
     } else {
-      pageCards.forEach(card => {
+      const pages = Math.max(1, Math.ceil(visible.length / pageSize));
+      currentPage = Math.min(currentPage, pages);
+      pageCount = pages;
+      const from = (currentPage - 1) * pageSize;
+      visible.slice(from, from + pageSize).forEach(card => {
         const wrapper = card.closest(".order-card-wrapper");
         if (wrapper) { wrapper.hidden = false; fragment.appendChild(wrapper); }
       });
     }
 
+    const displayed = new Set(Array.from(fragment.querySelectorAll(".order-card-wrapper > .order-card")));
     const hiddenWrappers = document.createElement("div");
     hiddenWrappers.className = "orders-card-hidden";
     hiddenWrappers.hidden = true;
-    cards.filter(card => !pageSet.has(card)).forEach(card => {
+    cards.filter(card => !displayed.has(card)).forEach(card => {
       const wrapper = card.closest(".order-card-wrapper");
       if (wrapper) { wrapper.hidden = false; hiddenWrappers.appendChild(wrapper); }
     });
@@ -87,26 +126,33 @@ document.addEventListener("DOMContentLoaded", () => {
     list.replaceChildren(fragment);
 
     if (count) count.textContent = String(visible.length);
-    if (resultCount) resultCount.textContent = visible.length
-      ? (start + 1) + "–" + Math.min(start + pageSize, visible.length) + " de " + visible.length + " resultados"
-      : "0 resultados";
+    if (resultCount) resultCount.textContent = !selectedStatus
+      ? visible.length + " pedidos distribuidos en sus grupos"
+      : visible.length ? ((currentPage - 1) * pageSize + 1) + "–" + Math.min(currentPage * pageSize, visible.length) + " de " + visible.length + " resultados" : "0 resultados";
     if (empty) empty.hidden = visible.length !== 0;
-    if (pagination) pagination.hidden = visible.length <= pageSize;
+    if (pagination) pagination.hidden = !selectedStatus || visible.length <= pageSize;
     if (pageIndicator) pageIndicator.textContent = "Página " + currentPage + " de " + pageCount;
     if (pagePrev) pagePrev.disabled = currentPage <= 1;
     if (pageNext) pageNext.disabled = currentPage >= pageCount;
   };
   document.addEventListener("input", event => {
-    if (event.target.matches("#order-search")) { currentPage = 1; render(); }
+    if (event.target.matches("#order-search")) { currentPage = 1; groupPages.clear(); render(); }
   });
   document.addEventListener("change", event => {
-    if (event.target.matches("#order-status-filter, #order-page-size")) { currentPage = 1; render(); }
+    if (event.target.matches("#order-status-filter, #order-page-size")) { currentPage = 1; groupPages.clear(); render(); }
   });
   document.addEventListener("click", event => {
+    const groupButton = event.target.closest("[data-group-page]");
+    if (groupButton) {
+      const name = groupButton.dataset.groupPage;
+      groupPages.set(name, Math.max(1, (groupPages.get(name) || 1) + Number(groupButton.dataset.groupDirection)));
+      render();
+      return;
+    }
     if (event.target.closest("#orders-page-prev")) { currentPage = Math.max(1, currentPage - 1); render(); }
     else if (event.target.closest("#orders-page-next")) { currentPage++; render(); }
   });
-  document.addEventListener("orders:refreshed", () => { currentPage = 1; render(); });
+  document.addEventListener("orders:refreshed", () => { currentPage = 1; groupPages.clear(); render(); });
   render();
 });
 
