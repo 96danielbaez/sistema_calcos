@@ -8175,8 +8175,8 @@ input,select,textarea{
 #orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper>.order-card-top-actions{
   grid-column:1!important;
   grid-row:1!important;
-  height:30px!important;
-  min-height:30px!important;
+  height:40px!important;
+  min-height:40px!important;
   margin:0!important;
   padding:0 10px!important;
   border:0!important;
