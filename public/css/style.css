@@ -8309,7 +8309,26 @@ input,select,textarea{
 @media(max-width:760px){.insumos-columns-panel{right:auto;left:0}}
 
 
-/* Compactar la columna del nombre del material en Insumos */
-.insumos-group-table td:nth-child(2){min-width:115px;max-width:165px;width:165px;padding-left:11px;padding-right:11px;white-space:normal;overflow-wrap:anywhere}
+/* Tabla de Insumos compacta: todas las columnas dentro del panel, sin scroll horizontal. */
+.insumos-group .table-scroll{width:100%;max-width:100%;overflow-x:hidden!important}
+.insumos-group-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
+.insumos-group-table th,.insumos-group-table td{min-width:0!important;padding-left:6px!important;padding-right:6px!important;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.insumos-group-table th:nth-child(1),.insumos-group-table td:nth-child(1){width:3.5%!important}
+.insumos-group-table th:nth-child(2),.insumos-group-table td:nth-child(2){width:15%!important}
+.insumos-group-table th:nth-child(3),.insumos-group-table td:nth-child(3){width:8%!important}
+.insumos-group-table th:nth-child(4),.insumos-group-table td:nth-child(4){width:6%!important}
+.insumos-group-table th:nth-child(5),.insumos-group-table td:nth-child(5){width:7%!important}
+.insumos-group-table th:nth-child(6),.insumos-group-table td:nth-child(6){width:6%!important}
+.insumos-group-table th:nth-child(7),.insumos-group-table td:nth-child(7){width:10%!important}
+.insumos-group-table th:nth-child(8),.insumos-group-table td:nth-child(8){width:11%!important}
+.insumos-group-table th:nth-child(9),.insumos-group-table td:nth-child(9){width:10%!important}
+.insumos-group-table th:nth-child(10),.insumos-group-table td:nth-child(10){width:23.5%!important}
 .insumos-group-table td:nth-child(2)>strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:11px;line-height:1.35}
 .insumos-group-table td:nth-child(2) .table-subtext{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font-size:10px;line-height:1.3}
+.insumos-group-table .order-actions{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex-wrap:wrap;min-width:0}
+.insumos-group-table .order-actions .table-action{padding:4px 5px;font-size:10px;white-space:normal}
+@media(max-width:900px){
+  .insumos-group-table th,.insumos-group-table td{padding-left:4px!important;padding-right:4px!important;font-size:10px}
+  .insumos-group-table th:nth-child(10),.insumos-group-table td:nth-child(10){width:19%!important}
+  .insumos-group-table th:nth-child(2),.insumos-group-table td:nth-child(2){width:13%!important}
+}
