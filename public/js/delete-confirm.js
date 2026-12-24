@@ -52,14 +52,26 @@
     const form = pendingForm;
     form.dataset.confirmed = "true";
     closeModal();
-    if (form.hasAttribute("data-ajax-delete")) {
-      // La confirmación es de un solo uso: permitir volver a confirmar
-      // si el mismo formulario se reutiliza para eliminar otro pedido.
-      form.removeAttribute("data-confirmed");
-      form.dispatchEvent(new CustomEvent("delete-confirmed", { bubbles: true, detail: { form } }));
-      return;
+
+    const executeDelete = () => {
+      if (form.hasAttribute("data-ajax-delete")) {
+        // La confirmación es de un solo uso: permitir volver a confirmar
+        // si el mismo formulario se reutiliza para eliminar otro pedido.
+        form.removeAttribute("data-confirmed");
+        form.dispatchEvent(new CustomEvent("delete-confirmed", { bubbles: true, detail: { form } }));
+        return;
+      }
+      HTMLFormElement.prototype.submit.call(form);
+    };
+
+    const item = form.closest(".order-card-wrapper, [data-removable-item], .insumo-card, .paquete-card, .provider-card, tr");
+    if (item) {
+      item.style.setProperty("--ui-exit-height", item.getBoundingClientRect().height + "px");
+      item.classList.add("ui-exit");
+      window.setTimeout(executeDelete, 170);
+    } else {
+      executeDelete();
     }
-    HTMLFormElement.prototype.submit.call(form);
   });
   document.addEventListener("keydown", (event) => {
     if (modal.hidden) return;
