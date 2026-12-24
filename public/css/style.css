@@ -7480,3 +7480,26 @@ html body #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>
   font-size:10px;
 }
 @media(max-width:560px){.orders-board-tabs>.is-disabled{flex:1;padding:6px 9px}}
+
+
+/* Pedidos sin registros: mantener el panel a la altura del calendario lateral. */
+.orders-workspace{align-items:stretch!important}
+.orders-workspace>.orders-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:100%!important;
+}
+.orders-workspace>.orders-panel>.empty-state{
+  flex:1 0 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:260px;
+  box-sizing:border-box;
+}
+@media(max-width:900px){
+  .orders-workspace{align-items:start!important}
+  .orders-workspace>.orders-panel{min-height:0!important}
+  .orders-workspace>.orders-panel>.empty-state{min-height:260px}
+}
