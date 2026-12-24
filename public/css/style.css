@@ -5866,3 +5866,63 @@ body,button,input,select,textarea{
 .orders-card-list .order-card-wrapper:hover>.order-card-quick-actions{
   background:transparent!important;
 }
+
+
+/* Un único contorno fino para cada conjunto: pedido + mostrar detalles.
+   Neutraliza los bordes laterales heredados de todos los estados y prioridades. */
+.orders-card-list .order-card-wrapper{
+  box-sizing:border-box!important;
+  border:1px solid #e4e0e9!important;
+  border-left:1px solid #e4e0e9!important;
+  border-right:1px solid #e4e0e9!important;
+  border-bottom:1px solid #e4e0e9!important;
+  border-radius:10px!important;
+  overflow:hidden!important;
+  box-shadow:none!important;
+  background:#fff!important;
+}
+.orders-card-list .order-card-wrapper>.order-card,
+.orders-card-list .order-card-wrapper>.order-card.order-card-pending,
+.orders-card-list .order-card-wrapper>.order-card.order-card-production,
+.orders-card-list .order-card-wrapper>.order-card.order-card-ready,
+.orders-card-list .order-card-wrapper>.order-card.order-card-high-priority,
+.orders-card-list .order-card-wrapper>.order-card.order-card-delivered,
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished,
+.orders-card-list .order-card-wrapper>.order-card.order-card-overdue{
+  border:0!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-bottom:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.orders-card-list .order-card-wrapper>.order-show-details-button{
+  box-sizing:border-box!important;
+  width:100%!important;
+  margin:0!important;
+  border:0!important;
+  border-top:1px solid #e9e5ee!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-pending){background:#fff9e8!important;border-color:#f0e4c8!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-production){background:#f6f0ff!important;border-color:#e5dcf3!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-ready){background:#eef8f1!important;border-color:#dcecdf!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){background:#fff6f6!important;border-color:#f0dddd!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered){background:#f0f1f3!important;border-color:#e0e2e5!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished[data-status="Cancelado"]){background:#fff0f0!important;border-color:#f0dada!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-overdue){background:#fff1f1!important;border-color:#f0dada!important}
+.orders-card-list .order-card-wrapper:hover{
+  border-color:#d4c8e5!important;
+  background:#f3eefe!important;
+  box-shadow:0 3px 10px rgba(109,60,199,.08)!important;
+  transform:none!important;
+}
+.orders-card-list .order-card-wrapper:hover>.order-card,
+.orders-card-list .order-card-wrapper:hover>.order-show-details-button{
+  background:transparent!important;
+}
+.orders-card-list .order-card-wrapper:hover>.order-show-details-button{
+  border-top-color:rgba(112,72,168,.18)!important;
+}
