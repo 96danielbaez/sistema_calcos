@@ -5312,3 +5312,20 @@ body{font-size:16px;zoom:1.06}
 /* Asegurar que el ticket se muestre al abrirse y respete el atributo hidden. */
 .calendar-order-modal[hidden]{display:none!important}
 .calendar-order-modal:not([hidden]){display:flex!important}
+
+
+/* Popup independiente para los detalles completos de cada pedido. */
+.order-details-modal[hidden]{display:none!important}
+.order-details-modal:not([hidden]){position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:22px}
+.order-details-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(28,20,39,.52);backdrop-filter:blur(3px);cursor:pointer}
+.order-details-dialog{position:relative;z-index:1;width:min(100%,680px);max-height:min(86vh,820px);overflow:auto;border:1px solid #e9e2f1;border-radius:16px;background:#fff;box-shadow:0 22px 70px rgba(28,20,39,.24)}
+.order-details-heading{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:#fff;border-bottom:1px solid #eee9f3}
+.order-details-heading .eyebrow{margin:0 0 5px;color:#8b72aa;font-size:9px;font-weight:800;letter-spacing:.1em}
+.order-details-heading h2{margin:0;color:#352b42;font-size:19px}
+.order-details-close{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border:1px solid #e8e1ef;border-radius:9px;background:#faf8fc;color:#766487;font-size:23px;cursor:pointer}
+.order-details-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding:10px 24px 22px}
+.order-details-item{display:flex;flex-direction:column;gap:5px;min-width:0;padding:13px 0;border-bottom:1px solid #f0edf4}
+.order-details-label{color:#8b8295;font-size:10px;font-weight:700}
+.order-details-item strong{color:#393044;font-size:12px;font-weight:700;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.order-details-modal-open{overflow:hidden}
+@media(max-width:560px){.order-details-modal:not([hidden]){padding:10px}.order-details-dialog{max-height:92vh;border-radius:13px}.order-details-heading{padding:16px}.order-details-content{grid-template-columns:1fr;padding:8px 16px 18px}}
