@@ -12,6 +12,40 @@ document.addEventListener("DOMContentLoaded", () => {
     return positions;
   }
 
+  function captureRemovedCardGhosts(nextList) {
+    const nextIds = new Set(Array.from(nextList?.querySelectorAll(".order-card-wrapper > .order-card") || [], card => card.dataset.orderId || card.dataset.orderNumber).filter(Boolean));
+    return Array.from(document.querySelectorAll("#orders-list .order-card-wrapper > .order-card"))
+      .filter(card => {
+        const key = card.dataset.orderId || card.dataset.orderNumber;
+        return key && !nextIds.has(key);
+      })
+      .map(card => {
+        const wrapper = card.closest(".order-card-wrapper");
+        if (!wrapper) return null;
+        const rect = wrapper.getBoundingClientRect();
+        return { clone: wrapper.cloneNode(true), rect };
+      }).filter(Boolean);
+  }
+
+  function animateRemovedCards(ghosts) {
+    if (!ghosts?.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    ghosts.forEach(({ clone, rect }, index) => {
+      Object.assign(clone.style, {
+        position: "fixed", left: rect.left + "px", top: rect.top + "px",
+        width: rect.width + "px", height: rect.height + "px",
+        margin: "0", zIndex: "1000", pointerEvents: "none",
+        transformOrigin: "center center"
+      });
+      clone.classList.remove("order-card-fading-out");
+      document.body.appendChild(clone);
+      const animation = clone.animate([
+        { opacity: 1, transform: "translateX(0) scale(1)", filter: "blur(0)" },
+        { opacity: 0, transform: "translateX(-16px) scale(.97)", filter: "blur(2px)" }
+      ], { duration: 380, delay: index * 45, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+      animation.onfinish = () => clone.remove();
+    });
+  }
+
   function captureGroupNames() {
     return new Set(Array.from(document.querySelectorAll("#orders-list > .orders-card-group .orders-group-heading"), heading => heading.textContent.trim()));
   }
@@ -60,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const previousGroupNames = captureGroupNames();
     const currentList = document.getElementById("orders-list");
     const nextList = parsed.getElementById("orders-list");
+    const removedCardGhosts = currentList && nextList ? captureRemovedCardGhosts(nextList) : [];
     const preservedListScroll = currentList?.scrollTop || 0;
     const preservedWindowScroll = window.scrollY;
     if (currentList && nextList) {
@@ -112,6 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextConfig = parsed.getElementById("calendar-config");
     if (currentConfig && nextConfig) currentConfig.textContent = nextConfig.textContent;
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
+    animateRemovedCards(removedCardGhosts);
     animateCardReflow(previousCardPositions, previousGroupNames);
     requestAnimationFrame(() => {
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
