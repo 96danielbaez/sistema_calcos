@@ -7993,3 +7993,37 @@ input,select,textarea{
   height:auto!important;
   min-height:0!important;
 }
+
+/* Centrado de las acciones de archivo y prioridad dentro de cada tarjeta agrupada. */
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid .order-card-top-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid .order-card-top-actions>.order-archive-form,
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid .order-card-top-actions>.order-priority-toggle-form{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:center!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  line-height:1!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid .order-card-top-actions .order-archive-button,
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid .order-card-top-actions .order-priority-toggle{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:center!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  line-height:1!important;
+}
