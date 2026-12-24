@@ -70,7 +70,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Actualizar solo la zona variable. El panel, filtros, toolbar, calendario
     // y sus nodos permanecen intactos para evitar saltos y reinicializaciones.
-    if (currentContent && nextContent) currentContent.replaceWith(nextContent);
+    if (currentContent && nextContent) {
+      currentContent.replaceWith(nextContent);
+      nextContent.classList.add("is-updating");
+      requestAnimationFrame(() => requestAnimationFrame(() => nextContent.classList.remove("is-updating")));
+    }
     if (currentTabs && nextTabs) currentTabs.replaceWith(nextTabs);
     if (currentTitle && nextTitle) currentTitle.textContent = nextTitle.textContent;
     if (currentSummary && nextSummary) currentSummary.innerHTML = nextSummary.innerHTML;
