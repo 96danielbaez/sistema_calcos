@@ -139,7 +139,7 @@ function valoresVista(pedido = {}) {
     otroContacto: pedido.otroContacto || "",
     informacionAdicional: pedido.informacionAdicional || "",
     medioPago: pedido.medioPago || "Efectivo",
-    estado: pedido.estado === "Abonado" ? "Pendiente" : (pedido.estado || "Pendiente"),
+    estado: pedido.estado === "Abonado" ? "Pendiente" : pedido.estado === "Terminado" ? "Por entregar" : (pedido.estado || "Pendiente"),
     estadoPago: pedido.estadoPago || (pedido.estado === "Abonado" || (Number(pedido.precio || 0) > 0 && Number(pedido.montoAbonado || 0) >= Number(pedido.precio || 0)) ? "Abonado" : Number(pedido.montoAbonado || 0) > 0 ? "Seña" : "No abonado"),
     prioridad: pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Alta" : "Normal",
     precio: pedido.precio ?? "",
