@@ -18,6 +18,14 @@
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   const materialOptions = () => '<option value="">Seleccionar insumo</option>' + materials.map(item => '<option value="' + escapeHtml(item.id) + '">' + escapeHtml(item.nombre) + ' · ' + escapeHtml(item.unidad) + ' · ' + money(Number(item.precio)) + '</option>').join("");
 
+  function animateInsertedRow(row) {
+    if (!row || typeof row.animate !== "function") return;
+    row.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 360,
+      easing: "ease-out"
+    });
+  }
+
   function createRow(type, data = {}) {
     const row = document.createElement("div");
     row.className = "cut-material-row";
@@ -342,7 +350,9 @@
     const add = event.target.closest("[data-add-row]");
     if (add) {
       const type = add.dataset.addRow;
-      document.getElementById(type === "vinyl" ? "vinyl-rows" : "transfer-rows").appendChild(createRow(type));
+      const newRow = createRow(type);
+      document.getElementById(type === "vinyl" ? "vinyl-rows" : "transfer-rows").appendChild(newRow);
+      animateInsertedRow(newRow);
       calculate();
       return;
     }
@@ -351,6 +361,7 @@
       const source = duplicate.closest(".cut-material-row");
       const copy = createRow(source.dataset.type, { materialId: source.querySelector(".cut-row-material").value, width: source.querySelector(".cut-row-width").value, height: source.querySelector(".cut-row-height").value });
       source.after(copy);
+      animateInsertedRow(copy);
       calculate();
       return;
     }
