@@ -164,13 +164,16 @@ app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
     }
     const categoriasNormalizadas = [...new Set(categorias.map(value => String(value || "").trim().replace(/\s+/g, " ").slice(0, 40)).filter(Boolean))];
     const categoriasClaves = new Set(categoriasNormalizadas.map(value => value.toLocaleLowerCase("es")));
+    const idsInsumosVinilo = new Set((await Insumo.find({ categoria: "VINILO" }).select("_id").lean()).map(item => String(item._id)));
     const normalizados = [];
     const nombres = new Set();
     for (const item of colores) {
       const nombre = String(item?.nombre || "").trim().replace(/\s+/g, " ").slice(0, 40);
       const categoria = String(item?.categoria || "").trim().replace(/\s+/g, " ").slice(0, 40);
       const hex = String(item?.hex || "").trim().toUpperCase();
-      if (!nombre || !/^#[0-9A-F]{6}$/.test(hex) || (categoria && !categoriasClaves.has(categoria.toLocaleLowerCase("es")))) {
+      const grupoInsumo = categoria.match(/^__insumo_([a-f\d]{24})$/i);
+      const categoriaValida = !categoria || categoriasClaves.has(categoria.toLocaleLowerCase("es")) || (grupoInsumo && idsInsumosVinilo.has(grupoInsumo[1]));
+      if (!nombre || !/^#[0-9A-F]{6}$/.test(hex) || !categoriaValida) {
         return fail("Revisá los nombres y códigos de los colores.");
       }
       const clave = categoria.toLocaleLowerCase("es") + "::" + nombre.toLocaleLowerCase("es");
