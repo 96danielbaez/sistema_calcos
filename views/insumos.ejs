@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f6fa"><title>Insumos y materiales | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261224-80"></head>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f6fa"><title>Insumos y materiales | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261224-81"></head>
 <body class="dashboard-page"><%- include("partials/toast") %>
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "insumos" }) %><div class="app-content">
@@ -81,7 +81,14 @@
 </aside>
 </div>
 
-</div></div></main>
+</div></div>
+<footer class="dashboard-footer">
+  <div class="dashboard-footer-inner">
+    <span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span>
+    <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
+  </div>
+</footer>
+</main>
 <script src="/js/insumos-form.js" defer></script>
 <script src="/js/insumos-modal.js" defer></script>
 <script src="/js/insumos-filters.js" defer></script>
