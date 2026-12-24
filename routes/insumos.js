@@ -24,7 +24,7 @@ function decodeHtml(value) {
     .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)));
 }
 
-function scrapeVinylVariants(html) {
+function scrapeVinylVariants(html, expectedType) {
   const found = new Map();
   const colorHex = (name) => {
     const value = String(name || "").toLocaleLowerCase("es");
@@ -70,7 +70,7 @@ function scrapeVinylVariants(html) {
     const type = getType(match[1], html.slice(Math.max(0, match.index - 700), match.index));
     if (type) selects.push({ type, body: match[2] });
   }
-  const selected = selects.find(item => item.type === "Modelo") || selects.find(item => item.type === "Color");
+  const selected = selects.find(item => item.type === expectedType);
   if (selected) {
     const options = selected.body.match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
     options.forEach(option => {
@@ -80,7 +80,7 @@ function scrapeVinylVariants(html) {
       const hex = (option.match(/(?:data-color|data-hex|style)=["'][^"']*(#[0-9a-f]{3,6})/i) || [])[1] || "";
       add(name, hex);
     });
-  } else {
+  } else if (expectedType === "Color") {
     const swatches = /<(?:button|a|label|li|span)\b([^>]*(?:data-option-name|data-attribute-name|data-option)=["']color["'][^>]*)>/gi;
     while ((match = swatches.exec(html))) {
       const attrs = match[1];
@@ -89,7 +89,7 @@ function scrapeVinylVariants(html) {
       if (name) add(name, hex);
     }
   }
-  return { tipo: selected?.type || "Color", variantes: [...found.values()].slice(0, 100) };
+  return { tipo: expectedType, variantes: [...found.values()].slice(0, 100) };
 }
 
 function parseVariantesSeleccionadas(raw) {
@@ -443,7 +443,9 @@ async function consultarProducto(rawUrl, anchoCm = null) {
   const nombre = findProductName(html);
   const precio = precioVariante ?? findProductPrice(html);
   if (!nombre || precio == null) throw new Error("No se pudo identificar el nombre o el precio normal publicado.");
-  const variantes = ["polgraf", "capta"].includes(extractor) ? scrapeVinylVariants(html) : { tipo: "Color", variantes: [] };
+  // Polgraf publica opciones de Color; Capta publica opciones de Modelo.
+  const tipoVarianteProveedor = extractor === "polgraf" ? "Color" : extractor === "capta" ? "Modelo" : null;
+  const variantes = tipoVarianteProveedor ? scrapeVinylVariants(html, tipoVarianteProveedor) : { tipo: null, variantes: [] };
   return { nombre, precio, anchoCm: extractor === "elea" ? Number(anchoCm) : null, tipoVariantes: variantes.tipo, variantes: variantes.variantes };
 }
 
