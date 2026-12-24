@@ -8410,3 +8410,9 @@ input,select,textarea{
   .ajustes-color-group-items{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}
   .ajustes-color-group-heading{padding:9px 10px}
 }
+
+
+/* Indicador compacto de integridad del scrap en la lista de insumos. */
+.insumo-scrape-check{display:inline-flex;align-items:center;justify-content:center;flex:0 0 21px;width:21px;height:21px;margin-left:3px;border-radius:50%;font-size:13px;font-weight:800;line-height:1;cursor:help}
+.insumo-scrape-check.is-complete{background:#e7f6ed;color:#238451;border:1px solid #c8ead5}
+.insumo-scrape-check.is-pending{background:#fff5e6;color:#a96a16;border:1px solid #f2dfbd}
