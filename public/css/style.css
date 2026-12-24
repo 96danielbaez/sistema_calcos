@@ -6577,3 +6577,13 @@ body,button,input,select,textarea{
   text-transform:uppercase;
 }
 .orders-group-heading:first-child{border-top:0}
+
+
+/* Agrupación real: cada sección contiene su propia cuadrícula de tarjetas. */
+.orders-card-group{grid-column:1 / -1;display:block!important;min-width:0;width:100%;}
+.orders-card-group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:12px;min-width:0;padding:0 14px 14px;}
+.orders-card-group .orders-group-heading{display:block;width:100%;margin:0;padding:15px 22px 9px;}
+.orders-card-hidden[hidden]{display:none!important;}
+@media(max-width:1050px){.orders-card-group-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:800px){.orders-card-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){.orders-card-group-grid{grid-template-columns:minmax(0,1fr);}}
