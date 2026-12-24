@@ -568,9 +568,10 @@ router.post("/:id/restaurar", async (req, res, next) => {
 
     req.session.toast = { type: "success", message: `Pedido #${String(pedido.numero).padStart(5, "0")} restaurado a la pizarra.` };
     res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
-    // Volver directamente a Pizarra evita consultar una vista Archivados
-    // que ya no tiene registros cuando se restaura el último pedido.
-    res.redirect(302, "/pedidos");
+    // Mantener al usuario en Archivados mientras queden pedidos allí.
+    // Al restaurar el último, volver automáticamente a Pizarra.
+    const quedanArchivados = await Pedido.countDocuments({ archivadoEn: { $ne: null } });
+    res.redirect(302, quedanArchivados > 0 ? "/pedidos?vista=archivados" : "/pedidos");
   } catch (error) { next(error); }
 });
 
