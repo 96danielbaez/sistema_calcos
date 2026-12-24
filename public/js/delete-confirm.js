@@ -54,6 +54,15 @@
     closeModal();
 
     const executeDelete = () => {
+      // En Archivados, eliminar mediante navegación nativa. Evita que un
+      // POST procesado por el servidor quede sin reflejarse por un fallo de
+      // fetch/actualización AJAX, especialmente al borrar el último registro.
+      const archivedView = form.matches(".order-delete-form") &&
+        new URL(window.location.href).searchParams.get("vista") === "archivados";
+      if (archivedView) {
+        HTMLFormElement.prototype.submit.call(form);
+        return;
+      }
       if (form.hasAttribute("data-ajax-delete")) {
         // La confirmación es de un solo uso: permitir volver a confirmar
         // si el mismo formulario se reutiliza para eliminar otro pedido.
