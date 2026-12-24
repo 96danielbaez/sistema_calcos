@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-80">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-81">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -318,7 +318,14 @@
     </div>
       </div>
     </div>
-  </main>
+  
+<footer class="dashboard-footer">
+  <div class="dashboard-footer-inner">
+    <span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span>
+    <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
+  </div>
+</footer>
+</main>
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
