@@ -6925,3 +6925,31 @@ body,button,input,select,textarea{
 .orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card .order-card-footer{
   margin-top:auto!important;
 }
+
+
+/* Altura uniforme sin recortar la descripción del trabajo. La grilla toma como referencia la tarjeta más alta. */
+.orders-card-list.is-compact:not(.is-list){
+  grid-auto-rows:1fr!important;
+  align-items:stretch!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper{
+  height:auto!important;
+  min-height:176px!important;
+  align-self:stretch!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card{
+  height:100%!important;
+  min-height:176px!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card .order-card-description{
+  display:block!important;
+  overflow:visible!important;
+  -webkit-line-clamp:unset!important;
+  -webkit-box-orient:initial!important;
+  text-overflow:clip!important;
+  white-space:normal!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card>.order-card-main{
+  min-height:100%!important;
+  height:auto!important;
+}
