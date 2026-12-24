@@ -6266,3 +6266,16 @@ body,button,input,select,textarea{
 .orders-card-list .order-card-wrapper>.order-card .order-card-header-divider{
   margin:7px 0 10px!important;
 }
+
+
+/* Mantener el separador en un único píxel, sin grosor visual adicional. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-header-divider{
+  height:1px!important;
+  min-height:1px!important;
+  max-height:1px!important;
+  flex:0 0 1px!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:#e9e9ed!important;
+}
