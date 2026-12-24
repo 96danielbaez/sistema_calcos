@@ -7812,3 +7812,100 @@ input,select,textarea{
 @media(max-width:560px){
   .order-card-top-actions{margin:0 10px 10px;gap:5px}
 }
+
+
+/* Acciones de tarjeta: archivar y prioridad alineados como un único grupo. */
+#orders-list.orders-card-list>.order-card-wrapper{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto 40px 42px!important;
+  align-items:stretch!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card{
+  grid-column:1!important;
+  grid-row:1!important;
+  height:auto!important;
+  min-height:0!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card-top-actions{
+  grid-column:1!important;
+  grid-row:2!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  height:40px!important;
+  min-height:40px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0 14px!important;
+  border-top:1px solid #f0edf3;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card-top-actions .order-archive-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:28px!important;
+  min-height:28px!important;
+  padding:0 11px!important;
+  border:1px solid #e5e1eb!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  color:#756b82!important;
+  font:700 10px/1 Manrope,sans-serif!important;
+  white-space:nowrap!important;
+  transition:background .15s ease,border-color .15s ease,color .15s ease!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card-top-actions .order-archive-button:hover{
+  background:#f5f1fa!important;
+  border-color:#d8cbe8!important;
+  color:#68449c!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card-top-actions .order-priority-toggle{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:28px!important;
+  min-width:28px!important;
+  height:28px!important;
+  min-height:28px!important;
+  padding:0!important;
+  border-radius:7px!important;
+  box-sizing:border-box!important;
+  font-size:16px!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-show-details-button{
+  grid-column:1!important;
+  grid-row:3!important;
+  width:100%!important;
+  min-height:42px!important;
+  height:42px!important;
+  box-sizing:border-box!important;
+}
+/* La prioridad no debe alterar el alto ni recortar el contenido de la tarjeta. */
+#orders-list.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper:has(>.order-card.order-card-high-priority){
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  align-self:stretch!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper:has(>.order-card.order-card-high-priority)>.order-card .order-card-main{
+  min-width:0!important;
+  min-height:0!important;
+}
+@media(max-width:560px){
+  #orders-list.orders-card-list>.order-card-wrapper>.order-card-top-actions{padding:0 10px!important;gap:6px!important}
+  #orders-list.orders-card-list>.order-card-wrapper>.order-card-top-actions .order-archive-button{padding:0 9px!important}
+}
