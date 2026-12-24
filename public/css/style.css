@@ -6147,3 +6147,21 @@ body,button,input,select,textarea{
 .orders-card-list .order-card-wrapper:has(> .order-card.order-card-finished[data-status="Cancelado"]){background:#fff0f0!important}
 .orders-card-list .order-card-wrapper:has(> .order-card.order-card-delivered) > .order-card{background:transparent!important}
 .orders-card-list .order-card-wrapper:has(> .order-card.order-card-finished[data-status="Cancelado"]) > .order-card{background:transparent!important}
+
+/* Ajustes finales de contorno: prioridad alta sin borde violeta al pasar el cursor,
+   y cancelados sin franja lateral gruesa. */
+.orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority):hover{
+  border-color:#e4e0e9!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.045)!important;
+}
+.orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority):hover > .order-card,
+.orders-card-list .order-card-wrapper:has(> .order-card.order-card-high-priority):hover > .order-card-quick-actions{
+  border-color:transparent!important;
+}
+.orders-card-list .order-card-wrapper:has(> .order-card.order-card-finished[data-status="Cancelado"]){
+  border-left:1px solid #e4e0e9!important;
+}
+.orders-card-list .order-card-wrapper > .order-card.order-card-finished[data-status="Cancelado"],
+.orders-card-list .order-card-wrapper > .order-card.order-card-finished[data-status="Cancelado"]:hover{
+  border-left:0!important;
+}
