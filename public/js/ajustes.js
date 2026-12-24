@@ -60,6 +60,8 @@
   try { data = JSON.parse(hidden.dataset.initial || "{}"); } catch {}
   let colors = Array.isArray(data) ? data : (data.colores || []);
   let categories = Array.isArray(data.categorias) ? data.categorias : [];
+  const vinylSupplies = Array.isArray(data.insumos) ? data.insumos : [];
+  const supplyGroupKey = id => "__insumo_" + String(id);
   const clean = value => value.trim().replace(/\s+/g, " ");
   const isUnnamed = value => value.startsWith("__grupo_vacio_");
   const displayGroup = value => isUnnamed(value) ? "Sin nombre" : value;
@@ -117,10 +119,12 @@
   };
   const render = () => {
     list.replaceChildren();
-    const groups = [...categories, ""];
+    const groups = [...vinylSupplies.map(item => supplyGroupKey(item._id)), ...categories, ""];
     groups.forEach(groupName => {
       const groupColors = colors.map((color, index) => ({ color, index }))
         .filter(item => (item.color.categoria || "") === groupName);
+      const isSupplyGroup = groupName.startsWith("__insumo_");
+      const supply = isSupplyGroup ? vinylSupplies.find(item => supplyGroupKey(item._id) === groupName) : null;
       if (!groupColors.length && groupName === "") return;
       const section = document.createElement("section");
       section.className = "ajustes-color-group";
@@ -128,7 +132,7 @@
       const heading = document.createElement("div");
       heading.className = "ajustes-color-group-heading";
       const title = document.createElement("strong");
-      title.textContent = groupName ? displayGroup(groupName) : "Sin grupo";
+      title.textContent = isSupplyGroup ? (supply ? supply.nombre : "Insumo no disponible") : groupName ? displayGroup(groupName) : "Sin grupo";
       if (groupName && isUnnamed(groupName)) title.classList.add("is-unnamed-group");
       const count = document.createElement("small");
       count.textContent = groupColors.length + (groupColors.length === 1 ? " color" : " colores");
