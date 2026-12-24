@@ -257,7 +257,10 @@ function scrapeVinylColors(html) {
       add(label, hex);
     }
   }
-  const swatchRe = /<(?:button|a|label|li|span|div)\b([^>]*(?:data-option-name|data-variant|data-value|aria-label|title)=["'][^"']*color[^"']*["'][^>]*)>/gi;
+  // No interpretar atributos genéricos (por ejemplo data-variant o title)
+  // como opciones: suelen contener metadatos repetidos de toda la ficha.
+  // Solo aceptar swatches cuyo atributo identifica explícitamente el grupo "Color".
+  const swatchRe = /<(?:button|a|label|li|span)\b([^>]*(?:data-option-name|data-attribute-name|data-option)=["']color["'][^>]*)>/gi;
   while ((match = swatchRe.exec(html))) {
     const attrs = match[1];
     const name = (attrs.match(/(?:data-option-value|data-value|aria-label|title)=["']([^"']+)["']/i) || [])[1];
@@ -276,7 +279,7 @@ function scrapeVinylColors(html) {
   for (const script of scripts) {
     try { visit(JSON.parse(script.replace(/^<script[^>]*>/i, "").replace(/<\/script>$/i, ""))); } catch {}
   }
-  return [...found.values()].slice(0, 100);
+  return [...found.values()].slice(0, 30);
 }
 
 app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
