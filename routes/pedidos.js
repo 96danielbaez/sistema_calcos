@@ -14,6 +14,19 @@ const ESTADOS = ["Pendiente", "En curso", "Por entregar", "Entregado", "Cancelad
 const ESTADOS_PAGO = ["No abonado", "Seña", "Abonado"];
 const MEDIOS_PAGO = ["Efectivo", "Transferencia"];
 const PRIORIDADES = ["Normal", "Alta"];
+const DIAS_HASTA_ARCHIVAR = 7;
+
+async function archivarFinalizadosVencidos() {
+  const limite = new Date(Date.now() - DIAS_HASTA_ARCHIVAR * 86400000);
+  await Pedido.updateMany({
+    archivadoEn: null,
+    estado: { $in: ["Entregado", "Cancelado"] },
+    $or: [
+      { estadoFinalizadoEn: { $lte: limite } },
+      { estadoFinalizadoEn: null, updatedAt: { $lte: limite } }
+    ]
+  }, { $set: { archivadoEn: new Date() } });
+}
 
 router.use(requireAuth);
 
@@ -267,7 +280,13 @@ async function construirAgendaSemanal(req, registros, hoy) {
 
 router.get("/", async (req, res, next) => {
   try {
-    const registros = await Pedido.find().lean();
+    await archivarFinalizadosVencidos();
+    const vistaArchivados = req.query.vista === "archivados";
+    const [registros, cantidadActivos, cantidadArchivados] = await Promise.all([
+      Pedido.find(vistaArchivados ? { archivadoEn: { $ne: null } } : { archivadoEn: null }).lean(),
+      Pedido.countDocuments({ archivadoEn: null }),
+      Pedido.countDocuments({ archivadoEn: { $ne: null } })
+    ]);
     const hoy = hoyArgentina();
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
     const paquetes = await Paquete.find().sort({ orden: 1, createdAt: 1, _id: 1 }).lean();
@@ -330,7 +349,7 @@ router.get("/", async (req, res, next) => {
 
     res.render("pedidos", {
       pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
-      configuracionFechaEntrega, calendarioConfig
+      configuracionFechaEntrega, calendarioConfig, vistaArchivados, cantidadActivos, cantidadArchivados
     });
   } catch (error) {
     next(error);
@@ -458,6 +477,7 @@ router.post("/:id/editar", async (req, res, next) => {
       });
     }
 
+    const estadoAnterior = pedido.estado;
     const cambios = [];
     if (pedido.prioridad !== datos.prioridad) cambios.push(`Prioridad: ${datos.prioridad}`);
     if ((pedido.estado === "Abonado" ? "Pendiente" : pedido.estado === "Terminado" ? "Por entregar" : pedido.estado) !== datos.estado) cambios.push(`Estado: ${datos.estado}`);
@@ -466,6 +486,12 @@ router.post("/:id/editar", async (req, res, next) => {
     if (String(fechaInput(pedido.entregaEstimada)) !== String(fechaInput(datos.entregaEstimada))) cambios.push("Entrega estimada actualizada");
 
     Object.assign(pedido, datos);
+    const estadosFinales = ["Entregado", "Cancelado"];
+    if (estadosFinales.includes(datos.estado)) {
+      if (!estadosFinales.includes(estadoAnterior) || !pedido.estadoFinalizadoEn) pedido.estadoFinalizadoEn = new Date();
+    } else {
+      pedido.estadoFinalizadoEn = null;
+    }
     await pedido.save();
     req.session.toast = {
       type: "success",
@@ -495,6 +521,32 @@ router.post("/:id/prioridad", async (req, res, next) => {
   } catch (error) {
     next(error);
   }
+});
+
+
+router.post("/:id/archivar", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
+    const pedido = await Pedido.findById(req.params.id);
+    if (!pedido) return res.status(404).send("Pedido no encontrado.");
+    if (!pedido.archivadoEn) pedido.archivadoEn = new Date();
+    await pedido.save();
+    req.session.toast = { type: "success", message: `Pedido #${String(pedido.numero).padStart(5, "0")} archivado. Podés restaurarlo cuando quieras.` };
+    res.redirect("/pedidos");
+  } catch (error) { next(error); }
+});
+
+router.post("/:id/restaurar", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
+    const pedido = await Pedido.findById(req.params.id);
+    if (!pedido) return res.status(404).send("Pedido no encontrado.");
+    pedido.archivadoEn = null;
+    if (["Entregado", "Cancelado"].includes(pedido.estado)) pedido.estadoFinalizadoEn = new Date();
+    await pedido.save();
+    req.session.toast = { type: "success", message: `Pedido #${String(pedido.numero).padStart(5, "0")} restaurado a la pizarra.` };
+    res.redirect("/pedidos?vista=archivados");
+  } catch (error) { next(error); }
 });
 
 router.post("/:id/eliminar", async (req, res, next) => {
