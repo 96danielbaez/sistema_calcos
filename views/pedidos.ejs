@@ -201,9 +201,18 @@
           <div class="new-order-step-progress" aria-label="Progreso del formulario"><div class="new-order-step-indicator is-active" data-step-indicator="1"><i>1</i><span>Cliente</span></div><b></b><div class="new-order-step-indicator" data-step-indicator="2"><i>2</i><span>Pedido</span></div><b></b><div class="new-order-step-indicator" data-step-indicator="3"><i>3</i><span>Precio y entrega</span></div></div>
           <section class="new-order-step" data-step="1"><div class="new-order-step-heading"><h3>Datos del cliente</h3><p>¿Quién realiza el pedido y cómo podemos contactarlo?</p></div><div class="new-order-form-grid">
             <label class="new-order-field new-order-field-wide"><span>Nombre del cliente <b>*</b></span><input name="nombre" type="text" maxlength="120" placeholder="Nombre y apellido" autocomplete="name" required></label>
-            <label class="new-order-field"><span>Tipo de contacto <b>*</b></span><select id="quick-order-contact-type" required><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="otro">Otro</option></select></label>
-            <label class="new-order-field"><span id="quick-order-contact-label">Número de WhatsApp <b>*</b></span><input id="quick-order-contact-value" type="text" maxlength="254" placeholder="11 1234-5678" required></label>
-            <input type="hidden" name="whatsapp" id="quick-order-whatsapp"><input type="hidden" name="instagram" id="quick-order-instagram"><input type="hidden" name="otroContacto" id="quick-order-other-contact">
+            <div class="quick-order-contacts-field new-order-field new-order-field-wide">
+              <span>Datos de contacto</span>
+              <div id="quick-order-contact-list" class="quick-order-contact-list">
+                <div class="quick-order-contact-row" data-contact-row>
+                  <select aria-label="Tipo de contacto" data-contact-type><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="correo">Correo electrónico</option><option value="otro">Otro</option></select>
+                  <input type="text" maxlength="254" data-contact-value placeholder="11 1234-5678" aria-label="Dato de contacto">
+                  <button type="button" class="quick-order-contact-remove" data-remove-contact aria-label="Eliminar contacto" title="Eliminar contacto">×</button>
+                </div>
+              </div>
+              <button type="button" class="quick-order-contact-add" id="quick-order-contact-add">+ Agregar contacto</button>
+              <input type="hidden" name="whatsapp" id="quick-order-whatsapp"><input type="hidden" name="instagram" id="quick-order-instagram"><input type="hidden" name="correo" id="quick-order-email"><input type="hidden" name="otroContacto" id="quick-order-other-contact">
+            </div>
           </div></section>
           <section class="new-order-step" data-step="2" hidden><div class="new-order-step-heading"><h3>Contenido del pedido</h3><p>Elegí un paquete existente o describí un trabajo personalizado.</p></div><div class="new-order-form-grid">
             <label class="new-order-field new-order-field-wide"><span>Paquete o servicio</span><div class="quick-order-package-row"><select name="paqueteId" id="quick-order-package"><option value="">Pedido personalizado (sin paquete)</option><% paquetes.forEach((paquete) => { %><option value="<%= paquete._id %>" data-price="<%= paquete.precio %>" data-description="<%= paquete.descripcion || paquete.caracteristicas || '' %>"><%= paquete.nombre %> · <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(paquete.precio) %></option><% }) %></select><button type="button" class="secondary-button quick-order-package-clear" id="quick-order-package-clear" hidden>Quitar</button></div></label>
