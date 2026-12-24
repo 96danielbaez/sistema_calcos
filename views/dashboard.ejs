@@ -56,6 +56,8 @@
             <h3><%= item.label %></h3>
             <% if (item.id === "pedidos") { %>
               <p>Registro y seguimiento de trabajos.</p><span class="module-state module-state-active">Administrar pedidos →</span>
+            <% } else if (item.id === "finanzas") { %>
+              <p>Consultá ventas, costos, materiales y rentabilidad de tus pedidos.</p><span class="module-state module-state-active">Ver detalle financiero →</span>
             <% } else if (item.id === "insumos") { %>
               <p>Costos, unidades y materiales de tu negocio.</p><span class="module-state module-state-active">Administrar insumos →</span>
             <% } else if (item.id === "proveedores") { %>
@@ -64,8 +66,6 @@
               <p>Catálogo de servicios y precios.</p><span class="module-state module-state-active">Administrar paquetes →</span>
             <% } else if (item.id === "cotizar") { %>
               <p>Calculá costos, mano de obra y ganancia.</p><span class="module-state module-state-active">Crear cotización →</span>
-            <% } else if (item.id === "planificador") { %>
-              <p>Organizá pedidos, entregas y compras a proveedores.</p><span class="module-state module-state-active">Planificar semana →</span>
             <% } %>
             <span class="module-card-drag" aria-hidden="true">⠿</span>
           </a>
