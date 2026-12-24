@@ -51,6 +51,14 @@
           </div>
         </form>
         <style>
+
+          .finance-order-pagination-tools{display:flex;align-items:center;gap:7px;color:#777184;font-size:12px;font-weight:650}
+          .finance-order-pagination-tools select{min-height:30px;padding:3px 25px 3px 9px;border:1px solid #e5deed;border-radius:8px;background:#fff;color:#51445f;font:inherit;font-size:12px}
+          .finance-pagination{display:flex;align-items:center;justify-content:center;gap:14px;padding:15px 8px 2px;color:#655b70;font-size:12px;font-weight:650}
+          .finance-page-button{min-height:32px;padding:0 13px;border:1px solid #e5deed;border-radius:8px;background:#fff;color:#6940a5;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s}
+          .finance-page-button:hover:not(:disabled){background:#f4effa;border-color:#cdb9e4}
+          .finance-page-button:disabled{opacity:.4;cursor:default}
+          @media(max-width:600px){.finance-order-results{align-items:flex-start;gap:9px;flex-wrap:wrap}.finance-order-pagination{gap:9px}}
           .orders-finance-period-control{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 16px;margin:0 0 22px;background:var(--surface,#fff);border:1px solid var(--border-color,#e8e5ef);border-radius:14px;box-shadow:0 3px 12px rgba(35,20,65,.035)}
           .finance-period-presets{display:flex;align-items:center;gap:5px;padding:4px;background:#f4f1fa;border:1px solid #ece6f5;border-radius:10px}
           .finance-period-label{padding:0 9px;color:#777184;font-size:12px;font-weight:700}
@@ -114,7 +122,7 @@
             <label><span>Ordenar por</span><select id="finance-order-sort"><option value="default">Orden original</option><option value="venta">Venta</option><option value="materiales">Materiales</option><option value="ganancia">Ganancia</option></select></label>
             <button type="button" class="finance-sort-direction" id="finance-order-direction" aria-label="Cambiar orden" title="Cambiar entre mayor y menor"><span aria-hidden="true">↓</span><span>Mayor a menor</span></button>
           </div>
-          <div class="finance-order-results"><span id="finance-order-result-count"><%= pedidosDetalleFinanzas.length %> resultados</span><span>Seleccioná una columna para ordenar los importes.</span></div>
+          <div class="finance-order-results"><span id="finance-order-result-count"><%= pedidosDetalleFinanzas.length %> resultados</span><div class="finance-order-pagination-tools"><span>Mostrar</span><select id="finance-order-page-size" aria-label="Pedidos por página"><option value="10">10</option><option value="20">20</option><option value="30" selected>30</option><option value="50">50</option><option value="100">100</option></select><span>por página</span></div><span>Seleccioná una columna para ordenar los importes.</span></div>
           <div class="table-scroll"><table class="orders-table finance-table finance-orders-table"><colgroup><col style="width:10%"><col style="width:16%"><col style="width:14%"><col style="width:12%"><col style="width:16%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia</th></tr></thead><tbody id="finance-orders-body">
             <% pedidosDetalleFinanzas.forEach((p, index) => { %><tr class="finance-order-row" data-order-number="<%= p.numero %>" data-order-id="<%= p._id %>" data-order-status="<%= p.estado || '' %>" data-order-sale="<%= Number(p.precio || 0) %>" data-order-materials="<%= Number(p.costoMateriales || 0) %>" data-order-profit="<%= Number(p.ganancia || 0) %>" data-order-index="<%= index %>" data-period-day="<%= p.periodoDia ? '1' : '0' %>" data-period-week="<%= p.periodoSemana ? '1' : '0' %>" data-period-month="<%= p.periodoMes ? '1' : '0' %>" data-period-custom="<%= p.periodoPersonalizado ? '1' : '0' %>">
               <td><a class="finance-order-id" href="/pedidos/<%= p._id %>/editar">#<%= String(p.numero).padStart(5,"0") %><span>Ver pedido ↗</span></a></td>
@@ -126,7 +134,7 @@
             </tr><% }) %>
             <% if (!pedidosDetalleFinanzas.length) { %><tr class="finance-orders-empty"><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
             <tr class="finance-orders-no-results" id="finance-orders-no-results" hidden><td colspan="7">No hay pedidos que coincidan con esos filtros.</td></tr>
-          </tbody></table></div>
+          </tbody></table></div><div class="finance-pagination" id="finance-order-pagination" aria-label="Paginación de pedidos"><button type="button" class="finance-page-button" id="finance-page-prev" disabled>Anterior</button><span id="finance-page-indicator">Página 1 de 1</span><button type="button" class="finance-page-button" id="finance-page-next" disabled>Siguiente</button></div>
         </section>
 
         <section class="orders-panel finance-panel">
