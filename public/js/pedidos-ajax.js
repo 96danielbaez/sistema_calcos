@@ -221,8 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function replaceOrdersWorkspace(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
-    const previousCardPositions = captureCardPositions();
-    const previousGroupNames = captureGroupNames();
     const currentContent = document.getElementById("orders-board-content");
     const nextContent = parsed.getElementById("orders-board-content");
     const preservedListScroll = document.getElementById("orders-list")?.scrollTop || 0;
