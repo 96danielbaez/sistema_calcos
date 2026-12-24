@@ -44,11 +44,6 @@
           <% if (!vistaArchivados) { %><button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button><% } %>
         </div>
       </div>
-
-      <nav class="orders-board-tabs" aria-label="Vistas de pedidos">
-        <a href="/pedidos" class="<%= !vistaArchivados ? 'is-active' : '' %>">Pizarra <span><%= cantidadActivos %></span></a>
-        <a href="/pedidos?vista=archivados" class="<%= vistaArchivados ? 'is-active' : '' %>">Archivados <span><%= cantidadArchivados %></span></a>
-      </nav>
       <div class="finance-order-filters orders-list-filters" role="search" aria-label="Filtros de pedidos">
         <label class="finance-filter-search"><span>Pedido ID</span><input id="order-search" type="search" placeholder="Buscar número o ID…" autocomplete="off"></label>
         <label><span>Estado</span><select id="order-status-filter">
@@ -73,6 +68,11 @@
           <span>por página</span>
         </div>
       </div>
+
+      <nav class="orders-board-tabs" aria-label="Vistas de pedidos">
+        <a href="/pedidos" class="<%= !vistaArchivados ? 'is-active' : '' %>">Pizarra <span><%= cantidadActivos %></span></a>
+        <a href="/pedidos?vista=archivados" class="<%= vistaArchivados ? 'is-active' : '' %>">Archivados <span><%= cantidadArchivados %></span></a>
+      </nav>
 
       <% if (pedidos.length === 0) { %>
         <div class="empty-state">
