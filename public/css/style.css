@@ -5393,6 +5393,27 @@ body{font-size:16px;zoom:1.06}
 }
 .orders-card-list .order-card-wrapper>.order-card{
   display:block!important;width:100%!important;min-width:0;border-radius:0!important;
+  position:relative;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-number{
+  position:absolute;
+  top:17px;
+  right:19px;
+  z-index:1;
+  margin:0;
+  padding:4px 7px;
+  border:1px solid #e8e0f1;
+  border-radius:6px;
+  background:rgba(255,255,255,.78);
+  color:#80699d;
+  font-size:10px;
+  font-weight:800;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-high-priority .order-number{
+  border-color:#dfd0f2;
+  background:rgba(255,255,255,.72);
 }
 .orders-card-list .order-card-wrapper>.order-card.order-card-high-priority{border-left:0!important}
 .orders-card-list .order-card-wrapper>.order-show-details-button{
