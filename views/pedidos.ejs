@@ -124,12 +124,6 @@
                     </div>
                   </div>
                 </div>
-                <div class="order-card-compact-materials">
-                  <strong class="order-card-compact-client"><%= pedido.nombre %></strong>
-                  <% if (pedido.whatsapp || pedido.contacto) { %>
-                    <span class="order-card-compact-whatsapp">WhatsApp: <%= pedido.whatsapp || pedido.contacto %></span>
-                  <% } %>
-                </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
                 <div class="order-card-meta">
                   <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %></span>
@@ -283,7 +277,7 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
-  <script src="/js/pedidos.js?v=20261224-2" defer></script>
+  <script src="/js/pedidos.js?v=20261224-3" defer></script>
   <script src="/js/pedidos-ajax.js?v=20261222-4" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js" defer></script>
