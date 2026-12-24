@@ -770,7 +770,7 @@ router.post("/:id/editar", async (req, res, next) => {
       estadoEnlace: "sin_comprobar",
       detalleEnlace: "",
       enlaceVerificadoEn: null
-    }, { runValidators: true });
+    }, { runValidators: true, new: true });
     if (!insumo) return res.status(404).send("Insumo no encontrado.");
     await guardarVariantesSeleccionadas(req.session.user.id, insumo, variantes);
     req.session.toast = { type: "success", message: "Insumo actualizado correctamente." };
