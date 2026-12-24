@@ -568,7 +568,7 @@ router.post("/:id/restaurar", async (req, res, next) => {
 
     req.session.toast = { type: "success", message: `Pedido #${String(pedido.numero).padStart(5, "0")} restaurado a la pizarra.` };
     res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
-    res.redirect(302, "/pedidos");
+    res.redirect(302, "/pedidos?vista=archivados");
   } catch (error) { next(error); }
 });
 
