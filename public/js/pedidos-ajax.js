@@ -54,7 +54,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const current = document.querySelector(".orders-workspace");
     const next = parsed.querySelector(".orders-workspace");
+    // Mantener los filtros y el tamaño de página al reemplazar las tarjetas.
+    const filterState = {
+      search: document.getElementById("order-search")?.value || "",
+      status: document.getElementById("order-status-filter")?.value || "",
+      pageSize: document.getElementById("order-page-size")?.value || "30"
+    };
     if (current && next) current.replaceWith(next);
+    const nextSearch = document.getElementById("order-search");
+    const nextStatus = document.getElementById("order-status-filter");
+    const nextPageSize = document.getElementById("order-page-size");
+    if (nextSearch) nextSearch.value = filterState.search;
+    if (nextStatus) nextStatus.value = filterState.status;
+    if (nextPageSize) nextPageSize.value = filterState.pageSize;
 
     // Sincronizar los contadores desde el HTML recién recibido. Se busca
     // nuevamente después del reemplazo para cubrir ambas ubicaciones del menú.
