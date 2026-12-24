@@ -203,10 +203,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!before) {
           const delay = Math.min(entranceIndex * 38, 150);
           entranceIndex++;
+          // Entrada con opacidad únicamente: no desplaza ni altera la geometría de la tarjeta.
           wrapper.animate([
-            {opacity:0, translate:"0px 8px"},
-            {opacity:1, translate:"0px 0px"}
-          ], {duration:560, delay, easing:"cubic-bezier(.22,.61,.36,1)"});
+            {opacity:0},
+            {opacity:1}
+          ], {duration:360, delay, easing:"ease-out"});
           return;
         }
 
