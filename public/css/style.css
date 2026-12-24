@@ -6184,3 +6184,10 @@ body,button,input,select,textarea{
   justify-content:center!important;
   text-align:center!important;
 }
+
+/* Separador entre la fila superior (ID, estado y prioridad) y el contenido. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline{
+  padding-bottom:7px!important;
+  margin-bottom:7px!important;
+  border-bottom:1px solid #e9e9ed!important;
+}
