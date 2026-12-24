@@ -143,9 +143,6 @@
                   <div class="order-card-identity">
                     <div class="order-card-topline">
                       <div class="order-card-badges">
-                        <% if (pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado)) { %>
-                          <span class="priority-badge priority-alta">Alta</span>
-                        <% } %>
                         <span class="order-status status-<%= pedido.estado.toLowerCase().replace(/ /g, "-") %>"><%= pedido.estado %></span>
                       </div>
                       <span class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
