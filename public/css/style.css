@@ -8638,3 +8638,7 @@ input,select,textarea{
 .insumos-group-table tbody tr.insumos-drop-placeholder::after{content:"Arrastrá materiales hasta acá";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px dashed #e6dcef;border-radius:4px;color:#8b70b3;font-size:10px;text-align:center;pointer-events:none;}
 .insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder{display:table-row!important;background:#f2ebfb!important;}
 .insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder::after{border-color:#b99bdc;color:#7045a8;background:#f2ebfb;}
+
+
+/* El texto del placeholder se dibuja sobre la fila; ninguna celda debe salir del flujo de la tabla. */
+.insumos-group-table tbody tr.insumos-drop-placeholder>td:nth-child(2){position:static!important;inset:auto!important;display:table-cell!important;width:auto!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;color:transparent!important;font-size:0!important;pointer-events:none!important;}
