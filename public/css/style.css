@@ -8610,3 +8610,9 @@ input,select,textarea{
   width:max-content;
   max-width:100%;
 }
+
+
+/* Placeholder de grupos vacíos: conservar las diez celdas para respetar el ancho de columnas y extender el mensaje visualmente. */
+.insumos-group-table tbody tr.insumos-drop-placeholder{position:relative;height:44px;background:#faf7ff!important;}
+.insumos-group-table tbody tr.insumos-drop-placeholder>td{height:44px!important;padding:0!important;background:transparent!important;border:0!important;}
+.insumos-group-table tbody tr.insumos-drop-placeholder>td:nth-child(2){position:absolute;inset:0;width:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px dashed #e6dcef!important;border-radius:4px;color:#8b70b3!important;font-size:10px!important;text-align:center!important;pointer-events:none;}
