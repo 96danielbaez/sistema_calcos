@@ -5521,3 +5521,66 @@ body{font-size:16px;zoom:1.06}
     padding:10px!important;
   }
 }
+
+
+/* Pedidos: alinear prioridad, estado e ID en una única línea.
+   La prioridad alta conserva su color, pero no modifica la geometría de la cabecera. */
+.orders-card-list .order-card-topline{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:8px!important;
+  min-height:28px!important;
+}
+.orders-card-list .order-card-topline .order-card-badges{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  align-self:center!important;
+  gap:5px!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.orders-card-list .order-card-topline .priority-badge,
+.orders-card-list .order-card-topline .order-status,
+.orders-card-list .order-card-topline .order-number{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:center!important;
+  position:static!important;
+  flex:0 0 auto!important;
+  min-height:25px!important;
+  height:25px!important;
+  margin:0!important;
+  padding:0 7px!important;
+  box-sizing:border-box!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  transform:none!important;
+}
+.orders-card-list .order-card-topline .priority-badge{
+  border:1px solid #efc4c7!important;
+  border-radius:7px!important;
+  background:#fde8e9!important;
+  color:#a34850!important;
+  font-size:9px!important;
+  font-weight:800!important;
+}
+.orders-card-list .order-card-topline .order-status{
+  gap:5px!important;
+  font-size:9px!important;
+}
+.orders-card-list .order-card-topline .order-number{
+  min-width:58px!important;
+  font-size:9px!important;
+}
+@media(max-width:360px){
+  .orders-card-list .order-card-topline{column-gap:5px!important}
+  .orders-card-list .order-card-topline .order-card-badges{gap:3px!important}
+  .orders-card-list .order-card-topline .priority-badge,
+  .orders-card-list .order-card-topline .order-status,
+  .orders-card-list .order-card-topline .order-number{padding-inline:5px!important;font-size:8px!important}
+}
