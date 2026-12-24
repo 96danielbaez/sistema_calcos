@@ -8367,3 +8367,15 @@ input,select,textarea{
   .ajustes-color-scrape-controls{grid-template-columns:minmax(0,1fr)}
   .ajustes-color-scrape-controls>button{width:100%}
 }
+
+
+/* Variantes detectadas al aplicar scrap en Insumos */
+.insumos-scrape-variants{margin-top:10px;padding:12px;border:1px solid #e5e0f5;border-radius:12px;background:#faf9fe}
+.insumos-scrape-variants[hidden]{display:none!important}
+.insumos-scrape-variants-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;color:#39304d;font-size:12px}
+.insumos-scrape-variants-heading small{color:#777184;font-size:11px}
+.insumos-scrape-variants-list{display:flex;flex-wrap:wrap;gap:7px}
+.insumos-scrape-variant{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 9px;border:1px solid #e8e4f0;border-radius:8px;background:#fff;color:#494255;font-size:12px;cursor:pointer}
+.insumos-scrape-variant input{accent-color:#7952b3}
+.insumos-scrape-variant .insumo-color-swatch{width:13px;height:13px;flex:0 0 13px;border-radius:50%;background:var(--swatch-color);border:1px solid #00000018}
+.insumos-scrape-variant .insumo-color-swatch[hidden]{display:none}
