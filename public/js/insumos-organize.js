@@ -65,8 +65,8 @@
     }
   };
 
-  // El material permanece en su grupo original durante el arrastre.
-  // Solo se mueve un marcador liviano; el cambio real ocurre al soltar.
+  // Durante el arrastre no se modifica la altura de los grupos vacíos.
+  // En grupos vacíos se reutiliza el marcador existente; en los demás se muestra una guía.
   let dropMarker = null;
   let sourceTbody = null;
   let targetTbody = null;
@@ -117,32 +117,46 @@
       event.preventDefault();
       event.dataTransfer.dropEffect = "move";
       targetTbody = tbody;
+
+      // No insertar filas adicionales en grupos vacíos: su placeholder conserva
+      // exactamente la altura y sirve como zona de destino.
       const rows = Array.from(tbody.querySelectorAll("tr[data-id]:not(.is-dragging)"));
-      const after = rows.find(row => {
-        const rect = row.getBoundingClientRect();
-        return event.clientY < rect.top + rect.height / 2;
-      });
       const emptyPlaceholder = tbody.querySelector(".insumos-drop-placeholder");
-      const insertionPoint = after || emptyPlaceholder || null;
-      if (dropMarker.parentElement !== tbody || dropMarker.nextElementSibling !== insertionPoint) {
-        tbody.insertBefore(dropMarker, insertionPoint);
+      if (!rows.length && emptyPlaceholder) {
+        if (dropMarker.parentElement) dropMarker.remove();
+      } else {
+        const after = rows.find(row => {
+          const rect = row.getBoundingClientRect();
+          return event.clientY < rect.top + rect.height / 2;
+        });
+        const insertionPoint = after || null;
+        if (dropMarker.parentElement !== tbody || dropMarker.nextElementSibling !== insertionPoint) {
+          tbody.insertBefore(dropMarker, insertionPoint);
+        }
       }
+
       root.querySelectorAll("tbody.is-drag-over").forEach(el => {
         if (el !== tbody) el.classList.remove("is-drag-over");
       });
       tbody.classList.add("is-drag-over");
     });
 
-    tbody.addEventListener("dragleave", event => {
-      if (!tbody.contains(event.relatedTarget)) tbody.classList.remove("is-drag-over");
-    });
+    // No retirar el estado visual en dragleave: los navegadores lo disparan
+    // al pasar entre celdas y eso hacía parpadear/colapsar los grupos vacíos.
 
     tbody.addEventListener("drop", event => {
-      if (!dragged || !dropMarker || dropMarker.parentElement !== tbody) return;
+      if (!dragged || targetTbody !== tbody) return;
       event.preventDefault();
-      tbody.insertBefore(dragged, dropMarker);
+      const emptyPlaceholder = tbody.querySelector(".insumos-drop-placeholder");
+      if (dropMarker && dropMarker.parentElement === tbody) {
+        tbody.insertBefore(dragged, dropMarker);
+      } else if (emptyPlaceholder) {
+        tbody.insertBefore(dragged, emptyPlaceholder);
+      } else {
+        tbody.appendChild(dragged);
+      }
       dragged.dataset.group = tbody.dataset.dropGroup;
-      dropMarker.remove();
+      if (dropMarker) dropMarker.remove();
       dropMarker = null;
       syncPlaceholder(sourceTbody);
       syncPlaceholder(tbody);
