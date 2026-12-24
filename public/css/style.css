@@ -6759,3 +6759,21 @@ body,button,input,select,textarea{
 .order-details-financial-summary .order-details-financial-item:nth-child(3) strong{
   color:#287447!important;
 }
+
+
+/* Navegación entre etapas del editor, ubicada junto al botón de cierre. */
+.edit-order-dialog .new-order-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;}
+.edit-order-dialog .edit-order-step-navigation{
+  order:2;display:flex;align-items:center;gap:2px;flex:0 0 auto;
+  margin:2px 0 0 auto;padding:0;
+}
+.edit-order-dialog .edit-order-step-arrow{
+  display:grid!important;place-items:center!important;width:30px!important;height:30px!important;
+  flex:0 0 30px!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;color:#8a70ad!important;
+  font:500 25px/1 'Inter',sans-serif!important;cursor:pointer;
+}
+.edit-order-dialog .edit-order-step-arrow:hover:not(:disabled){background:#f2edf9!important;color:#6236a0!important;}
+.edit-order-dialog .edit-order-step-arrow:disabled{background:transparent!important;color:#c9c2d1!important;opacity:1!important;cursor:default!important;}
+.edit-order-dialog .new-order-modal-close{order:3;flex:0 0 auto;}
+@media(max-width:560px){.edit-order-dialog .new-order-dialog-heading{gap:7px}.edit-order-dialog .edit-order-step-navigation{gap:0}.edit-order-dialog .edit-order-step-arrow{width:26px!important;height:28px!important;flex-basis:26px!important;font-size:23px!important}}
