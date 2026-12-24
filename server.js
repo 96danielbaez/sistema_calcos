@@ -329,7 +329,7 @@ app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
     if (html.length > 5000000) return res.status(413).json({ ok: false, message: "La página del proveedor es demasiado grande para analizarla." });
     const resultadoVariantes = scrapeVinylColors(html);
     const colores = resultadoVariantes.variantes;
-    if (!colores.length) return res.status(422).json({ ok: false, message: "No pude detectar una lista de variantes de color en este producto. El proveedor puede estar cargándolas dinámicamente." });
+    if (!colores.length) return res.status(422).json({ ok: false, message: "No pude detectar las opciones de color o modelo de este producto. El proveedor puede estar cargándolas dinámicamente." });
     return res.json({ ok: true, insumo: insumo.nombre, proveedor: insumo.proveedor || url.hostname, tipo: resultadoVariantes.tipo, colores });
   } catch (error) {
     console.error("[Catálogo de colores] Error al extraer colores:", error);
