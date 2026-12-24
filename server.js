@@ -187,29 +187,32 @@ app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
     const preferenciasAnteriores = await PreferenciasColores.findOne({ userId }).lean();
     const coloresAnteriores = preferenciasAnteriores?.colores || [];
     const clavesActualizadas = new Map();
-    const categoriasNuevas = new Set(categoriasNormalizadas.map(value => value.toLocaleLowerCase("es")));
+    const clavesValidas = new Set(normalizados.map(color => (color.categoria || "") + "|||" + color.nombre));
     for (const anterior of coloresAnteriores) {
-      const categoriaAnterior = String(anterior.categoria || "");
-      if (categoriasNuevas.has(categoriaAnterior.toLocaleLowerCase("es"))) continue;
+      const claveAnterior = String(anterior.categoria || "") + "|||" + String(anterior.nombre || "");
+      if (clavesValidas.has(claveAnterior)) continue;
       const candidatos = normalizados.filter(color =>
         color.nombre.toLocaleLowerCase("es") === String(anterior.nombre || "").toLocaleLowerCase("es") &&
         color.hex === String(anterior.hex || "").toUpperCase()
       );
-      const destino = candidatos.find(color => !color.categoria) || (candidatos.length === 1 ? candidatos[0] : null);
+      const destino = candidatos.length === 1 ? candidatos[0] : candidatos.find(color => !color.categoria);
       if (!destino) continue;
-      const claveAnterior = categoriaAnterior + "|||" + anterior.nombre;
       const claveNueva = (destino.categoria || "") + "|||" + destino.nombre;
       if (claveAnterior !== claveNueva) clavesActualizadas.set(claveAnterior, claveNueva);
     }
-    if (clavesActualizadas.size) {
-      const insumosUsuario = await Insumo.find({ userId });
-      for (const insumo of insumosUsuario) {
-        const actuales = new Set(insumo.coloresPermitidos || []);
-        let cambio = false;
-        for (const [anterior, nueva] of clavesActualizadas) {
-          if (actuales.has(anterior)) { actuales.delete(anterior); actuales.add(nueva); cambio = true; }
-        }
-        if (cambio) { insumo.coloresPermitidos = [...actuales]; await insumo.save(); }
+    const insumosConColores = await Insumo.find({ categoria: "VINILO" });
+    for (const insumo of insumosConColores) {
+      const actuales = new Set(insumo.coloresPermitidos || []);
+      const antes = [...actuales];
+      for (const [anterior, nueva] of clavesActualizadas) {
+        if (actuales.has(anterior)) { actuales.delete(anterior); actuales.add(nueva); }
+      }
+      for (const clave of [...actuales]) {
+        if (!clavesValidas.has(clave)) actuales.delete(clave);
+      }
+      if (antes.length !== actuales.size || antes.some(clave => !actuales.has(clave))) {
+        insumo.coloresPermitidos = [...actuales];
+        await insumo.save();
       }
     }
     await PreferenciasColores.findOneAndUpdate(
