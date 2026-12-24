@@ -6165,3 +6165,9 @@ body,button,input,select,textarea{
 .orders-card-list .order-card-wrapper > .order-card.order-card-finished[data-status="Cancelado"]:hover{
   border-left:0!important;
 }
+
+/* Detalles del trabajo: seminegrita para destacar sin recargar la tarjeta. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-description{
+  font-weight:600!important;
+  font-style:normal!important;
+}
