@@ -46,7 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const cards = getCards();
     // Guardar las posiciones ANTES de mover las tarjetas al fragmento.
     // Si se mide después de construirlo, ya perdieron su posición original.
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // La pizarra mantiene su animación FLIP aunque el sistema solicite movimiento reducido.
+    const reduceMotion = false;
     const previousCards = options.previousPositions instanceof Map ? options.previousPositions : new Map();
     const previousGroups = new Map();
     if (!reduceMotion) {
