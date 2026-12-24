@@ -311,7 +311,13 @@ document.addEventListener("finance:refresh", () => {
   const money = value => Number(value || 0).toLocaleString("es-AR", {
     style: "currency", currency: "ARS", maximumFractionDigits: 2
   });
+  const pageSizeSelect = document.getElementById("finance-order-page-size");
+  const pagination = document.getElementById("finance-order-pagination");
+  const pagePrev = document.getElementById("finance-page-prev");
+  const pageNext = document.getElementById("finance-page-next");
+  const pageIndicator = document.getElementById("finance-page-indicator");
   let descending = true;
+  let currentPage = 1;
 
   const render = () => {
     const term = (search?.value || "").trim().toLocaleLowerCase("es");
@@ -336,13 +342,23 @@ document.addEventListener("finance:refresh", () => {
       return descending ? -difference : difference;
     });
 
+    const pageSize = Math.max(1, Number(pageSizeSelect?.value || 30));
+    const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
+    currentPage = Math.min(currentPage, pageCount);
+    const start = (currentPage - 1) * pageSize;
+    const pageRows = visible.slice(start, start + pageSize);
+
     rows.forEach(row => { row.hidden = true; });
-    visible.forEach(row => {
+    pageRows.forEach(row => {
       row.hidden = false;
       body.insertBefore(row, noResults);
     });
 
     if (noResults) noResults.hidden = visible.length > 0;
+    if (pagination) pagination.hidden = visible.length <= pageSize;
+    if (pageIndicator) pageIndicator.textContent = "Página " + currentPage + " de " + pageCount;
+    if (pagePrev) pagePrev.disabled = currentPage <= 1;
+    if (pageNext) pageNext.disabled = currentPage >= pageCount;
     materialRows.forEach(row => {
       const visibleInPeriod = row.dataset["period" + periodKey[0].toUpperCase() + periodKey.slice(1)] === "1";
       row.hidden = !visibleInPeriod;
@@ -354,7 +370,7 @@ document.addEventListener("finance:refresh", () => {
     const materialCost = materialRows.reduce((sum, row) => sum + Number(row.dataset["cost" + periodKey[0].toUpperCase() + periodKey.slice(1)] || 0), 0);
     if (materialsTotal) materialsTotal.textContent = money(materialCost);
     if (materialsCaption) materialsCaption.textContent = "Materiales utilizados en los pedidos " + (period === "dia" ? "de hoy" : period === "semana" ? "de esta semana" : period === "personalizado" ? "del período seleccionado" : "de este mes") + ". Se cuenta 1 metro por pedido y combinación de vinilo/color.";
-    if (count) count.textContent = visible.length + (visible.length === 1 ? " resultado" : " resultados");
+    if (count) count.textContent = visible.length ? (start + 1) + "–" + Math.min(start + pageSize, visible.length) + " de " + visible.length + " resultados" : "0 resultados";
     if (total) total.textContent = visible.length + (visible.length === 1 ? " pedido" : " pedidos");
     if (direction) {
       direction.querySelector("span[aria-hidden]")?.replaceChildren(document.createTextNode(descending ? "↓" : "↑"));
@@ -364,10 +380,13 @@ document.addEventListener("finance:refresh", () => {
     }
   };
 
-  periodSelector?.addEventListener("change", render);
-  search?.addEventListener("input", render);
-  status?.addEventListener("change", render);
-  sort?.addEventListener("change", render);
+  periodSelector?.addEventListener("change", () => { currentPage = 1; render(); });
+  pageSizeSelect?.addEventListener("change", () => { currentPage = 1; render(); });
+  pagePrev?.addEventListener("click", () => { currentPage = Math.max(1, currentPage - 1); render(); });
+  pageNext?.addEventListener("click", () => { currentPage += 1; render(); });
+  search?.addEventListener("input", () => { currentPage = 1; render(); });
+  status?.addEventListener("change", () => { currentPage = 1; render(); });
+  sort?.addEventListener("change", () => { currentPage = 1; render(); });
   direction?.addEventListener("click", () => {
     descending = !descending;
     render();
