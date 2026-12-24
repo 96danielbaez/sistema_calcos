@@ -18,6 +18,99 @@ document.addEventListener("DOMContentLoaded",()=>{
   const editForm = document.getElementById("edit-order-quick-form");
   const editDeleteForm = document.getElementById("edit-order-delete-form");
   if (editModal && editForm) {
+    const editGrid = editForm.querySelector(".new-order-form-grid");
+    const originalFooter = editForm.querySelector(".new-order-form-footer");
+    const dateField = editForm.querySelector("#edit-order-date")?.closest(".new-order-field");
+    const allFields = editGrid ? Array.from(editGrid.children) : [];
+    const stepDefinitions = [
+      { title: "Cliente", description: "Datos de contacto del cliente.", ids: ["edit-order-name","edit-order-whatsapp","edit-order-instagram","edit-order-email","edit-order-other-contact"] },
+      { title: "Pedido", description: "Detalle del trabajo y materiales utilizados.", ids: ["edit-order-description","edit-order-notes"] },
+      { title: "Precio y entrega", description: "Estado, fechas y datos de cobro.", ids: ["edit-order-status","edit-order-delivery","edit-order-priority","edit-order-price","edit-order-payment","edit-order-method","edit-order-deposit"] }
+    ];
+    const steps = stepDefinitions.map((definition,index) => {
+      const section = document.createElement("section");
+      section.className = "new-order-step edit-order-step";
+      section.dataset.editStep = String(index+1);
+      const heading = document.createElement("div");
+      heading.className = "new-order-step-heading";
+      const h = document.createElement("h3"); h.textContent = definition.title;
+      const p = document.createElement("p"); p.textContent = definition.description;
+      heading.append(h,p);
+      const grid = document.createElement("div"); grid.className = "new-order-form-grid";
+      section.append(heading,grid);
+      return {section,grid,definition};
+    });
+    if (editGrid && originalFooter) {
+      const progress = document.createElement("div");
+      progress.className = "new-order-step-progress";
+      progress.setAttribute("aria-label","Progreso de edición");
+      ["Cliente","Pedido","Precio y entrega"].forEach((label,index) => {
+        if(index) progress.appendChild(document.createElement("b"));
+        const item=document.createElement("div");item.className="new-order-step-indicator";item.dataset.editStepIndicator=String(index+1);
+        const number=document.createElement("i");number.textContent=String(index+1);
+        const caption=document.createElement("span");caption.textContent=label;item.append(number,caption);progress.appendChild(item);
+      });
+      const formTop = document.createElement("div");formTop.className="edit-order-steps";
+      editGrid.before(progress,formTop);
+      if(dateField) steps[0].grid.appendChild(dateField);
+      allFields.forEach(field => {
+        const control=field.querySelector("input,select,textarea");
+        const id=control?.id || "";
+        const target=steps.find(step=>step.definition.ids.includes(id));
+        const vinyl=field.querySelector("[data-vinyl-selector]");
+        (vinyl ? steps[1] : target || steps[1]).grid.appendChild(field);
+      });
+      steps.forEach(step=>formTop.appendChild(step.section));
+      editGrid.remove();
+      const footer=document.createElement("div");footer.className="new-order-form-footer edit-order-form-footer";
+      const caption=document.createElement("span");caption.id="edit-order-step-caption";
+      const actions=document.createElement("div");
+      const deleteButton=originalFooter.querySelector(".delete-order-button");
+      const cancelButton=originalFooter.querySelector("[data-close-edit-order]");
+      const back=document.createElement("button");back.type="button";back.className="secondary-button";back.id="edit-order-step-back";back.textContent="Anterior";back.hidden=true;
+      const next=document.createElement("button");next.type="button";next.className="primary-button";next.id="edit-order-step-next";next.textContent="Continuar";
+      const save=document.createElement("button");save.type="submit";save.className="primary-button";save.id="edit-order-submit";save.textContent="Guardar cambios";save.hidden=true;
+      actions.append(back,next,save);
+      footer.append(caption,actions);
+      originalFooter.replaceChildren();
+      originalFooter.append(deleteButton,cancelButton,back,next,save);
+      originalFooter.remove();
+      editForm.appendChild(footer);
+      editForm.insertBefore(footer,editForm.querySelector(".order-delete-form"));
+      let activeStep=1;
+      const showEditStep=(number)=>{
+        activeStep=number;
+        steps.forEach((step,index)=>step.section.hidden=index+1!==number);
+        progress.querySelectorAll("[data-edit-step-indicator]").forEach(item=>{
+          const value=Number(item.dataset.editStepIndicator);
+          item.classList.toggle("is-active",value===number);
+          item.classList.toggle("is-complete",value<number);
+        });
+        back.hidden=number===1;next.hidden=number===3;save.hidden=number!==3;
+        caption.textContent="Paso "+number+" de 3 · "+stepDefinitions[number-1].title;
+        editModal.querySelector(".edit-order-dialog").scrollTop=0;
+      };
+      const validateEditStep=()=>{
+        const section=steps[activeStep-1].section;
+        for(const field of section.querySelectorAll("input,select,textarea")){
+          if(field.disabled || field.type==="hidden" || field.offsetParent===null) continue;
+          if(!field.checkValidity()){field.reportValidity();return false;}
+        }
+        const invalidVinyl=section.querySelector("[data-vinyl-row] select:invalid");
+        if(invalidVinyl){invalidVinyl.reportValidity();return false;}
+        return true;
+      };
+      next.addEventListener("click",()=>{if(validateEditStep())showEditStep(Math.min(3,activeStep+1));});
+      back.addEventListener("click",()=>showEditStep(Math.max(1,activeStep-1)));
+      editForm.addEventListener("submit",event=>{
+        if(activeStep!==3){event.preventDefault();return;}
+        for(const field of editForm.querySelectorAll("input,select,textarea")){
+          if(field.disabled || field.type==="hidden") continue;
+          if(!field.checkValidity()){event.preventDefault();showEditStep(Number(field.closest("[data-edit-step]")?.dataset.editStep||3));field.reportValidity();return;}
+        }
+      });
+      showEditStep(1);
+    }
     const edit = (id) => document.getElementById(id);
     const fields = {
       date: edit("edit-order-date"), name: edit("edit-order-name"), whatsapp: edit("edit-order-whatsapp"),
