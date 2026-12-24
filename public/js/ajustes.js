@@ -135,7 +135,7 @@
       title.textContent = isSupplyGroup ? (supply ? "Insumo · " + supply.nombre : "Insumo no disponible") : groupName ? displayGroup(groupName) : "Sin grupo";
       if (groupName && isUnnamed(groupName)) title.classList.add("is-unnamed-group");
       const count = document.createElement("small");
-      count.textContent = groupColors.length + (groupColors.length === 1 ? " color" : " colores");
+      count.textContent = groupColors.length + (isSupplyGroup ? (groupColors.length === 1 ? " variante" : " variantes") : (groupColors.length === 1 ? " color" : " colores"));
       heading.append(title, count);
       section.addEventListener("dragover", event => { event.preventDefault(); section.classList.add("is-drop-target"); });
       section.addEventListener("dragleave", event => { if (!section.contains(event.relatedTarget)) section.classList.remove("is-drop-target"); });
