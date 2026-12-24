@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const preservedWindowScroll = window.scrollY;
     const previousPositions = captureCardPositions();
     const previousGroupNames = captureGroupNames();
-    const previousGroupRects = captureGroupRects();
+
     const removedGhosts = captureRemovedCardGhosts(nextList);
 
     runOrdersViewTransition(() => {
