@@ -91,9 +91,10 @@
             <div class="order-card-wrapper">
             <% const fechaCalendario = pedido.entregaEstimada; %>
             <div class="order-card-top-actions">
+              <span class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
               <form class="order-archive-form" action="/pedidos/<%= pedido._id %>/<%= vistaArchivados ? 'restaurar' : 'archivar' %>" method="POST">
                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <button type="submit" class="order-archive-button"><%= vistaArchivados ? "↶ Restaurar a la pizarra" : "↓ Archivar pedido" %></button>
+                <button type="submit" class="order-archive-button" aria-label="<%= vistaArchivados ? 'Restaurar pedido' : 'Archivar pedido' %>" title="<%= vistaArchivados ? 'Restaurar pedido' : 'Archivar pedido' %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M3 4h18v3H3zM9 11h6"/></svg></button>
               </form>
               <% if (!vistaArchivados) { %>
                 <form class="order-priority-toggle-form" action="/pedidos/<%= pedido._id %>/prioridad" method="POST">
@@ -142,7 +143,6 @@
                 <div class="order-card-heading">
                   <div class="order-card-identity">
                     <div class="order-card-topline">
-                      <span class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
                     </div>
                   </div>
                 </div>
