@@ -70,9 +70,9 @@ document.addEventListener("DOMContentLoaded", () => {
       clone.classList.remove("order-card-fading-out");
       document.body.appendChild(clone);
       const animation = clone.animate([
-        { opacity: 1, transform: "translate3d(0,0,0) scale(1)", filter: "blur(0)" },
-        { opacity: 0, transform: "translate3d(-22px,-5px,0) scale(.94)", filter: "blur(1.5px)" }
-      ], { duration: 460, delay: index * 35, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+        { opacity: 1, translate: "0px 0px" },
+        { opacity: 0, translate: "-18px -3px" }
+      ], { duration: 420, delay: index * 35, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
       animation.onfinish = () => clone.remove();
     });
   }
@@ -110,9 +110,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       document.body.appendChild(clone);
       const animation = clone.animate([
-        { opacity: 1, transform: "translate3d(0,0,0) scaleY(1)", filter: "blur(0)" },
-        { opacity: 0, transform: "translate3d(0,-10px,0) scaleY(.96)", filter: "blur(1px)" }
-      ], { duration: 380, delay: index * 45, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+        { opacity: 1, translate: "0px 0px" },
+        { opacity: 0, translate: "0px -8px" }
+      ], { duration: 360, delay: index * 45, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
       animation.onfinish = () => clone.remove();
     });
   }
@@ -129,8 +129,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const delay = Math.min(index * 42, 168);
       if (!before) {
         group.animate([
-          { opacity: 0, transform: "translate3d(0,12px,0) scale(.99)", clipPath: "inset(0 0 5% 0)" },
-          { opacity: 1, transform: "translate3d(0,0,0) scale(1)", clipPath: "inset(0 0 0 0)" }
+          { opacity: 0, translate: "0px 10px" },
+          { opacity: 1, translate: "0px 0px" }
         ], { duration: 560, delay, easing: "cubic-bezier(.22,.61,.36,1)" });
         return;
       }
