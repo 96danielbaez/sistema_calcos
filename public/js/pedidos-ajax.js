@@ -85,6 +85,30 @@ document.addEventListener("DOMContentLoaded", () => {
     return new Set(Array.from(document.querySelectorAll("#orders-list > .orders-card-group .orders-group-heading"), heading => heading.textContent.trim()));
   }
 
+  function animateGroupReflow(previousRects) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll("#orders-list > .orders-card-group").forEach((group, index) => {
+      const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
+      const before = previousRects.get(heading);
+      const after = group.getBoundingClientRect();
+      const delay = Math.min(index * 45, 180);
+      if (!before) {
+        group.animate([
+          { opacity: 0, transform: "translateY(18px) scale(.985)", clipPath: "inset(0 0 8% 0)" },
+          { opacity: 1, transform: "translateY(0) scale(1)", clipPath: "inset(0 0 0 0)" }
+        ], { duration: 520, delay, easing: "cubic-bezier(.2,1.35,.35,1)" });
+        return;
+      }
+      const dx = before.left - after.left;
+      const dy = before.top - after.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      group.animate([
+        { transform: "translate(" + dx + "px," + dy + "px)", opacity: .9 },
+        { transform: "translate(0,0)", opacity: 1 }
+      ], { duration: 650, delay, easing: "cubic-bezier(.22,1.45,.36,1)" });
+    });
+  }
+
   function animateCardReflow(previousPositions, previousGroupNames = new Set()) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.querySelectorAll("#orders-list > .orders-card-group").forEach(group => {
@@ -110,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
         wrapper.animate([
           { opacity: 0, transform: "translateY(13px) scale(.985)" },
           { opacity: 1, transform: "translateY(0) scale(1)" }
-        ], { duration: 480, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
+        ], { duration: 560, delay, easing: "cubic-bezier(.2,1.45,.35,1)", fill: "both" });
         return;
       }
       const dx = before.left - after.left;
@@ -119,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
       wrapper.animate([
         { transform: "translate(" + dx + "px, " + dy + "px)", opacity: .86 },
         { transform: "translate(0, 0)", opacity: 1 }
-      ], { duration: 620, delay: Math.min(delay, 220), easing: "cubic-bezier(.16,1,.3,1)" });
+      ], { duration: 720, delay: Math.min(delay, 220), easing: "cubic-bezier(.22,1.45,.36,1)" });
     });
   }
 
@@ -129,6 +153,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextList = parsed.getElementById("orders-list");
     const preservedListScroll = currentList?.scrollTop || 0;
     const preservedWindowScroll = window.scrollY;
+    const previousPositions = captureCardPositions();
+    const previousGroupNames = captureGroupNames();
+    const removedGhosts = captureRemovedCardGhosts(nextList);
     runOrdersViewTransition(() => {
       if (currentList && nextList) {
         currentList.replaceWith(nextList);
@@ -182,7 +209,11 @@ document.addEventListener("DOMContentLoaded", () => {
       document.dispatchEvent(new CustomEvent("orders:refreshed"));
   
     });
+    // WAAPI FLIP: anima la geometría real de las tarjetas después del cambio
+    // del DOM. No depende de que el navegador soporte View Transitions.
     requestAnimationFrame(() => {
+      animateRemovedCards(removedGhosts);
+      animateCardReflow(previousPositions, previousGroupNames);
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
     });
@@ -196,6 +227,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextContent = parsed.getElementById("orders-board-content");
     const preservedListScroll = document.getElementById("orders-list")?.scrollTop || 0;
     const preservedWindowScroll = window.scrollY;
+    const removedGhosts = captureRemovedCardGhosts(nextContent?.querySelector("#orders-list"));
+    const previousGroupRects = new Map(Array.from(document.querySelectorAll("#orders-list > .orders-card-group"), group => {
+      const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
+      return [heading, group.getBoundingClientRect()];
+    }));
+    const previousPositions = captureCardPositions();
+    const previousGroupNames = captureGroupNames();
     const currentTabs = document.querySelector(".orders-board-tabs");
     const nextTabs = parsed.querySelector(".orders-board-tabs");
     const currentTitle = document.querySelector(".orders-panel-heading.orders-toolbar h2");
@@ -219,6 +257,9 @@ document.addEventListener("DOMContentLoaded", () => {
   
     });
     requestAnimationFrame(() => {
+      animateRemovedCards(removedGhosts);
+      animateCardReflow(previousPositions, previousGroupNames);
+      animateGroupReflow(previousGroupRects);
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
     });
@@ -272,9 +313,6 @@ document.addEventListener("DOMContentLoaded", () => {
     buttons.forEach(button => { button.disabled = true; });
     try {
       const archiveAction = form.matches(".order-archive-form");
-      // El movimiento/salida se anima en una única transición compartida
-      // después de recibir el HTML actualizado; no ocultar antes la tarjeta,
-      // porque eso rompe la continuidad entre su posición anterior y la nueva.
       const response = await fetch(form.action || location.href, {
         method: (form.method || "POST").toUpperCase(),
         body: new URLSearchParams(new FormData(form)),
