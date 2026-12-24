@@ -63,10 +63,10 @@
                 </div>
               </section>
               <section class="ajustes-color-tool-card ajustes-color-scrape-card">
-                <div class="ajustes-color-tool-heading"><strong>Importar desde un insumo</strong><span>Buscá las variantes de color publicadas por el proveedor.</span></div>
+                <div class="ajustes-color-tool-heading"><strong>Importar desde un insumo</strong><span>Buscá los colores o modelos publicados por el proveedor.</span></div>
                 <div class="ajustes-color-scrape-controls">
                   <label class="field-group"><span>Insumo VINILO</span><select id="vinyl-color-source" <%= (insumosVinilo || []).length ? "" : "disabled" %>><option value="">Seleccionar insumo cargado…</option><% (insumosVinilo || []).forEach(item => { %><option value="<%= item._id %>" data-url="<%= item.urlProveedor || "" %>"><%= item.nombre %><%= item.proveedor ? " · " + item.proveedor : "" %></option><% }) %></select></label>
-                  <button type="button" class="secondary-button" id="vinyl-color-scrape" <%= (insumosVinilo || []).length ? "" : "disabled" %>>↻ Buscar colores</button>
+                  <button type="button" class="secondary-button" id="vinyl-color-scrape" <%= (insumosVinilo || []).length ? "" : "disabled" %>>↻ Buscar variantes</button>
                 </div>
                 <p class="field-help ajustes-color-scrape-help" id="vinyl-color-scrape-status" role="status" aria-live="polite"><%= (insumosVinilo || []).length ? "Seleccioná un insumo que tenga una URL de producto." : "Primero cargá un insumo de categoría VINILO en Insumos." %></p>
                 <div class="ajustes-color-scrape-results" id="vinyl-color-scrape-results" hidden></div>
@@ -104,6 +104,6 @@
         </div>
       </section>
     </div>
-  <script src="/js/planificador.js" defer></script><script src="/js/ajustes.js?v=20261224-3" defer></script><script src="/js/toast.js" defer></script>
+  <script src="/js/planificador.js" defer></script><script src="/js/ajustes.js?v=20261224-4" defer></script><script src="/js/toast.js" defer></script>
 </body>
 </html>
