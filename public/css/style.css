@@ -6854,3 +6854,30 @@ body,button,input,select,textarea{
   background:#eee6fa!important;
   color:#5f398e!important;
 }
+
+
+
+/* Ajuste final: archivar ocupa solo la altura de la tarjeta, sin alterar su tamaño. */
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper{
+  grid-template-columns:minmax(0,1fr) 42px!important;
+  grid-template-rows:auto auto!important;
+  align-items:stretch!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card{
+  grid-column:1!important;
+  grid-row:1!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-show-details-button{
+  grid-column:1!important;
+  grid-row:2!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-archive-form{
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:stretch!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-archive-form>.order-archive-button{
+  height:auto!important;
+  min-height:0!important;
+  align-self:stretch!important;
+}
