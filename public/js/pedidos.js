@@ -11,11 +11,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const pageSizeSelect = document.getElementById("order-page-size");
   let currentPage = 1;
 
+  const list = document.getElementById("orders-list");
+  const originalOrder = new WeakMap();
   const getCards = () => Array.from(document.querySelectorAll("#orders-list .order-card"));
+  const getGroup = card => {
+    const status = card.dataset.status || "Otros";
+    const isActiveHigh = card.dataset.priority === "Alta" && !["Entregado", "Cancelado"].includes(status);
+    if (isActiveHigh) return "PRIORIDAD ALTA";
+    if (status === "Pendiente") return "PENDIENTE";
+    if (status === "En curso") return "EN CURSO";
+    if (status === "Por entregar") return "POR ENTREGAR";
+    if (status === "Entregado") return "ENTREGADO";
+    if (status === "Cancelado") return "CANCELADO";
+    return status.toLocaleUpperCase("es") || "OTROS";
+  };
+  const groupOrder = ["PRIORIDAD ALTA", "PENDIENTE", "EN CURSO", "POR ENTREGAR", "ENTREGADO", "CANCELADO"];
   const render = () => {
     const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
     const selectedStatus = statusFilter?.value || "";
     const cards = getCards();
+    cards.forEach((card, index) => {
+      if (!originalOrder.has(card)) originalOrder.set(card, index);
+    });
     const visible = cards.filter(card => {
       const number = String(card.dataset.orderNumber || "").toLocaleLowerCase("es");
       const id = String(card.dataset.orderId || "").toLocaleLowerCase("es");
@@ -35,11 +52,54 @@ document.addEventListener("DOMContentLoaded", () => {
     const pageCards = visible.slice(start, start + pageSize);
     const visibleSet = new Set(pageCards);
 
-    cards.forEach(card => {
-      const wrapper = card.closest(".order-card-wrapper");
-      if (wrapper) wrapper.hidden = !visibleSet.has(card);
-      else card.hidden = !visibleSet.has(card);
-    });
+    if (list) {
+      const fragment = document.createDocumentFragment();
+      const showGroups = !selectedStatus;
+      if (showGroups) {
+        const grouped = new Map();
+        pageCards.forEach(card => {
+          const group = getGroup(card);
+          if (!grouped.has(group)) grouped.set(group, []);
+          grouped.get(group).push(card);
+        });
+        const orderedGroups = [...grouped.keys()].sort((a, b) => {
+          const ai = groupOrder.indexOf(a);
+          const bi = groupOrder.indexOf(b);
+          return (ai < 0 ? groupOrder.length : ai) - (bi < 0 ? groupOrder.length : bi)
+            || a.localeCompare(b, "es");
+        });
+        orderedGroups.forEach(group => {
+          const heading = document.createElement("div");
+          heading.className = "orders-group-heading";
+          heading.textContent = group;
+          fragment.appendChild(heading);
+          grouped.get(group).forEach(card => {
+            const wrapper = card.closest(".order-card-wrapper");
+            if (wrapper) {
+              wrapper.hidden = false;
+              fragment.appendChild(wrapper);
+            }
+          });
+        });
+        const hiddenCards = cards.filter(card => !visibleSet.has(card));
+        hiddenCards.forEach(card => {
+          const wrapper = card.closest(".order-card-wrapper");
+          if (wrapper) {
+            wrapper.hidden = true;
+            fragment.appendChild(wrapper);
+          }
+        });
+      } else {
+        cards.slice().sort((a, b) => originalOrder.get(a) - originalOrder.get(b)).forEach(card => {
+          const wrapper = card.closest(".order-card-wrapper");
+          if (wrapper) {
+            wrapper.hidden = !visibleSet.has(card);
+            fragment.appendChild(wrapper);
+          }
+        });
+      }
+      list.replaceChildren(fragment);
+    }
 
     if (count) count.textContent = String(visible.length);
     if (resultCount) resultCount.textContent = visible.length
