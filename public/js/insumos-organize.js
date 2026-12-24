@@ -51,78 +51,20 @@
       if (!response.ok || !result.ok) {
         throw new Error(result.error || `El servidor respondió con estado ${response.status}.`);
       }
-      root.querySelectorAll("tbody[data-drop-group]").forEach(tbody => {
-        tbody.querySelectorAll("tr[data-id]").forEach((row, index) => {
-          row.dataset.order = String(index);
-        });
-      });
-      notify("Orden y grupos guardados");
-    } catch (error) {
-      notify(error.message || "No se pudo guardar. Recargá e intentá nuevamente.", true);
-    } finally {
-      saving = false;
-      if (pendingSave) save();
-    }
-  };
+      // Escuchar desde el contenedor, no desde tbody: un tbody vacío no tiene
+  // altura y por eso no recibe dragover/drop.
+  root.querySelectorAll(".insumos-group .table-scroll").forEach(wrapper => {
+    const tbody = wrapper.querySelector("tbody[data-drop-group]");
+    if (!tbody) return;
 
-  // Durante el arrastre no se modifica la altura de los grupos vacíos.
-  // En grupos vacíos se reutiliza el marcador existente; en los demás se muestra una guía.
-  let dropMarker = null;
-  let sourceTbody = null;
-  let targetTbody = null;
-
-  const makeDropMarker = () => {
-    const row = document.createElement("tr");
-    row.className = "insumos-drag-placeholder";
-    for (let i = 0; i < 10; i++) row.appendChild(document.createElement("td"));
-    return row;
-  };
-
-  const cleanupDrag = () => {
-    if (dropMarker) dropMarker.remove();
-    dropMarker = null;
-    root.querySelectorAll(".is-drag-over").forEach(el => el.classList.remove("is-drag-over"));
-    if (dragged) dragged.classList.remove("is-dragging");
-    dragged = null;
-    sourceTbody = null;
-    targetTbody = null;
-  };
-
-  root.addEventListener("dragstart", event => {
-    const row = event.target.closest("tr[draggable='true'][data-id]");
-    if (!row || !root.contains(row) || root.classList.contains("is-sorted")) {
-      event.preventDefault();
-      return;
-    }
-    dragged = row;
-    sourceTbody = row.parentElement;
-    changed = false;
-    row.classList.add("is-dragging");
-    dropMarker = makeDropMarker();
-    event.dataTransfer.effectAllowed = "move";
-    event.dataTransfer.setData("text/plain", row.dataset.id);
-  });
-
-  root.addEventListener("dragend", () => {
-    cleanupDrag();
-    if (changed) {
-      changed = false;
-      save();
-    }
-  });
-
-  root.querySelectorAll("tbody[data-drop-group]").forEach(tbody => {
-    tbody.addEventListener("dragover", event => {
+    wrapper.addEventListener("dragover", event => {
       if (!dragged || root.classList.contains("is-sorted")) return;
       event.preventDefault();
       event.dataTransfer.dropEffect = "move";
       targetTbody = tbody;
 
-      // No insertar filas adicionales en grupos vacíos: su placeholder conserva
-      // exactamente la altura y sirve como zona de destino.
       const rows = Array.from(tbody.querySelectorAll("tr[data-id]:not(.is-dragging)"));
-      const emptyPlaceholder = tbody.querySelector(".insumos-drop-placeholder");
-      if (!rows.length && emptyPlaceholder) {
+      if (!rows.length) {
         if (dropMarker.parentElement) dropMarker.remove();
       } else {
         const after = rows.find(row => {
@@ -141,18 +83,13 @@
       tbody.classList.add("is-drag-over");
     });
 
-    // No retirar el estado visual en dragleave: los navegadores lo disparan
-    // al pasar entre celdas y eso hacía parpadear/colapsar los grupos vacíos.
-
-    tbody.addEventListener("drop", event => {
+    wrapper.addEventListener("drop", event => {
       if (!dragged || targetTbody !== tbody) return;
       event.preventDefault();
-      const emptyPlaceholder = tbody.querySelector(".insumos-drop-placeholder");
       if (dropMarker && dropMarker.parentElement === tbody) {
         tbody.insertBefore(dragged, dropMarker);
-      } else if (emptyPlaceholder) {
-        tbody.insertBefore(dragged, emptyPlaceholder);
       } else {
+        // En grupos vacíos se inserta directamente; el wrapper recibe el drop.
         tbody.appendChild(dragged);
       }
       dragged.dataset.group = tbody.dataset.dropGroup;
