@@ -268,19 +268,20 @@ document.addEventListener("finance:refresh", () => {
     selector.value = "personalizado";
     setActivePreset("");
   }));
-  if (periodForm) periodForm.addEventListener("submit", event => {
-    event.preventDefault();
+  const applySelectedDateRange = () => {
     selector.value = "personalizado";
-    if (!dateFrom?.value || !dateTo?.value || dateFrom.value > dateTo.value) {
-      window.alert("Seleccioná ambas fechas y verificá que «Hasta» sea igual o posterior a «Desde».");
-      document.querySelector('[data-date-target="finance-date-to"]')?.focus();
-      return;
-    }
+    setActivePreset("");
+    if (!dateFrom?.value || !dateTo?.value || dateFrom.value > dateTo.value) return;
     const url = new URL(window.location.href);
     url.searchParams.set("periodo", "personalizado");
     url.searchParams.set("desde", dateFrom.value);
     url.searchParams.set("hasta", dateTo.value);
-    applyFinanceFilter(url, periodForm.querySelector(".finance-apply-dates"));
+    applyFinanceFilter(url);
+  };
+  [dateFrom, dateTo].forEach(input => input?.addEventListener("change", applySelectedDateRange));
+  if (periodForm) periodForm.addEventListener("submit", event => {
+    event.preventDefault();
+    applySelectedDateRange();
   });
   setActivePreset(selector.value);
   ["pointerdown", "mousedown", "click", "dragstart"].forEach(type =>
