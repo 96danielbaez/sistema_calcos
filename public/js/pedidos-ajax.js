@@ -14,6 +14,21 @@ document.addEventListener("DOMContentLoaded", () => {
       if (panel && nextPanel) panel.replaceWith(nextPanel);
     }
 
+    // Sincronizar los contadores de estado sin reemplazar los botones:
+    // así se conserva el filtro activo y sus listeners.
+    const currentFilters = document.querySelector(".order-filters");
+    const nextFilters = parsed.querySelector(".order-filters");
+    if (currentFilters && nextFilters) {
+      currentFilters.querySelectorAll(".order-filter[data-filter]").forEach(button => {
+        const nextButton = nextFilters.querySelector(`.order-filter[data-filter="${CSS.escape(button.dataset.filter)}"]`);
+        const currentValue = button.querySelector("span");
+        const nextValue = nextButton?.querySelector("span");
+        if (currentValue && nextValue) currentValue.textContent = nextValue.textContent;
+        else if (currentValue && !nextValue) currentValue.remove();
+        else if (!currentValue && nextValue) button.appendChild(nextValue.cloneNode(true));
+      });
+    }
+
     const currentStats = document.querySelector(".orders-finance-stats");
     const nextStats = parsed.querySelector(".orders-finance-stats");
     if (currentStats && nextStats) currentStats.replaceWith(nextStats);
