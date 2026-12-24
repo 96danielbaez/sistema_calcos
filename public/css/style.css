@@ -6884,9 +6884,8 @@ body,button,input,select,textarea{
   width:100%!important;
   min-width:0!important;
   margin:4px 0 7px!important;
-  padding:0 0 0 9px!important;
+  padding:0!important;
   border:0!important;
-  border-left:2px solid #e5dcf2!important;
   border-radius:0!important;
   background:transparent!important;
   color:#716b79!important;
