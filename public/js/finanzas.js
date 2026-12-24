@@ -322,7 +322,7 @@ document.addEventListener("finance:refresh", () => {
   const render = () => {
     const term = (search?.value || "").trim().toLocaleLowerCase("es");
     const selectedStatus = status?.value || "";
-    const sortBy = sort?.value || "default";
+    const sortBy = sort?.value || "venta";
     const period = periodSelector?.value || "mes";
     const periodKey = period === "dia" ? "day" : period === "semana" ? "week" : period === "personalizado" ? "custom" : "month";
     const visible = rows.filter(row => {
