@@ -8615,7 +8615,9 @@ input,select,textarea{
 /* Placeholder vacío: las celdas conservan el grid de la tabla y el texto se superpone a toda la fila. */
 .insumos-group-table tbody tr.insumos-drop-placeholder{position:relative;height:44px!important;background:#faf7ff!important;}
 .insumos-group-table tbody tr.insumos-drop-placeholder>td{height:44px!important;padding:0!important;background:transparent!important;border:0!important;position:static!important;display:table-cell!important;width:auto!important;min-width:0!important;max-width:none!important;}
-.insumos-group-table tbody tr.insumos-drop-placeholder::after{content:"Arrastrá materiales hasta acá";position:absolute;z-index:2;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0 1px;border:1px dashed #e6dcef;border-radius:4px;color:#8b70b3;font-size:10px;font-weight:500;text-align:center;pointer-events:none;}
+.insumos-group .table-scroll:has(.insumos-drop-placeholder:only-child){position:relative;}
+.insumos-group .table-scroll:has(.insumos-drop-placeholder:only-child)::after{content:"Arrastrá materiales hasta acá";position:absolute;z-index:2;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0 1px;border:1px dashed #e6dcef;border-radius:4px;color:#8b70b3;font-size:10px;font-weight:500;text-align:center;pointer-events:none;}
+.insumos-group .table-scroll:has(tbody.is-drag-over .insumos-drop-placeholder)::after{border-color:#b99bdc;color:#7045a8;background:#f2ebfb;}
 
 
 /* Marcador estable durante el arrastre: evita que las filas y los grupos cambien de altura. */
