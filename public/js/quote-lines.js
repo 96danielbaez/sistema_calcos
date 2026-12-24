@@ -324,7 +324,9 @@
       return;
     }
     if (event.target.closest("#add-cut-price-row")) {
-      document.getElementById("cut-price-rows").appendChild(createPriceRow());
+      const newPriceRow = createPriceRow();
+      document.getElementById("cut-price-rows").appendChild(newPriceRow);
+      animateInsertedRow(newPriceRow);
       calculate();
       return;
     }
@@ -336,6 +338,7 @@
         quantity: source.querySelector(".cut-price-quantity").value
       });
       source.after(copy);
+      animateInsertedRow(copy);
       calculate();
       return;
     }
