@@ -6760,3 +6760,47 @@ body,button,input,select,textarea{
 @media(max-width:700px){
   .orders-card-list.is-list>.order-card-wrapper{min-width:800px!important}
 }
+
+
+/* Vista Lista: cada pedido ocupa un único renglón horizontal y compacto. */
+.orders-card-list.is-list>.order-card-wrapper{
+  grid-template-columns:90px minmax(125px,1.05fr) minmax(150px,1.5fr) minmax(130px,1.15fr) 82px 82px minmax(105px,.9fr)!important;
+  gap:8px!important;min-width:900px!important;min-height:34px!important;
+  padding:5px 10px!important;
+}
+.orders-card-list.is-list .order-card-heading{grid-column:1!important}
+.orders-card-list.is-list .order-card-topline{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  gap:5px!important;white-space:nowrap!important;
+}
+.orders-card-list.is-list .order-card-badges{display:inline-flex!important;gap:3px!important;white-space:nowrap!important}
+.orders-card-list.is-list .order-card-badges .order-status,
+.orders-card-list.is-list .order-card-badges .priority-badge{font-size:9px!important}
+.orders-card-list.is-list .order-number{display:inline!important;font-size:10px!important}
+.orders-card-list.is-list .order-card-client-identity{grid-column:2!important;display:flex!important;flex-direction:column!important;gap:0!important}
+.orders-card-list.is-list .order-card-client-identity .order-client h3{font-size:10px!important;line-height:1.25!important}
+.orders-card-list.is-list .order-contact-details{font-size:8px!important;line-height:1.2!important}
+.orders-card-list.is-list .order-card-description{grid-column:3!important;font-size:9px!important;line-height:1.25!important}
+.orders-card-list.is-list .order-card-footer-payment{
+  grid-column:5!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;gap:4px!important;white-space:nowrap!important;font-size:9px!important;
+}
+.orders-card-list.is-list .order-card-footer-payment .order-payment-status{font-size:9px!important}
+.orders-card-list.is-list .order-card-footer-delivery{grid-column:7!important;font-size:9px!important}
+.orders-card-list.is-list .order-card-client-identity:before,
+.orders-card-list.is-list .order-card-description:before,
+.orders-card-list.is-list .order-card-footer-payment:before,
+.orders-card-list.is-list .order-card-footer-delivery:before{
+  content:"|";display:inline!important;color:#c9c3ce!important;margin-right:7px!important;
+}
+.orders-card-list.is-list .order-card-client-identity,
+.orders-card-list.is-list .order-card-description,
+.orders-card-list.is-list .order-card-footer-payment,
+.orders-card-list.is-list .order-card-footer-delivery{min-width:0!important}
+.orders-card-list.is-list .order-card-footer-payment>span,
+.orders-card-list.is-list .order-card-footer-delivery>span{white-space:nowrap!important}
+.orders-card-list.is-list .order-contact-actions,
+.orders-card-list.is-list>.order-card-wrapper>.order-show-details-button{display:none!important}
+@media(max-width:700px){
+  .orders-card-list.is-list>.order-card-wrapper{min-width:900px!important}
+}
