@@ -176,12 +176,12 @@
           <% }) %>
         </div>
         <div class="empty-filter-state" id="empty-filter-state" hidden>No hay pedidos que coincidan con esos filtros.</div>
-        <div class="finance-pagination orders-list-pagination" id="orders-pagination" aria-label="Paginación de pedidos">
-          <button type="button" class="finance-page-button" id="orders-page-prev" disabled>Anterior</button>
-          <span id="orders-page-indicator">Página 1 de 1</span>
-          <button type="button" class="finance-page-button" id="orders-page-next" disabled>Siguiente</button>
-        </div>
       <% } %>
+      <div class="finance-pagination orders-list-pagination" id="orders-pagination" aria-label="Paginación de pedidos">
+        <button type="button" class="finance-page-button" id="orders-page-prev" disabled>Anterior</button>
+        <span id="orders-page-indicator">Página 1 de 1</span>
+        <button type="button" class="finance-page-button" id="orders-page-next" disabled>Siguiente</button>
+      </div>
     </section>
     <aside class="delivery-calendar-panel" aria-label="Calendario de entregas">
 
@@ -320,8 +320,8 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
-  <script src="/js/pedidos.js?v=20261224-18" defer></script>
-  <script src="/js/pedidos-ajax.js?v=20261224-11" defer></script>
+  <script src="/js/pedidos.js?v=20261224-19" defer></script>
+  <script src="/js/pedidos-ajax.js?v=20261224-12" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js?v=20261224-6" defer></script>
   <script src="/js/toast.js" defer></script>
