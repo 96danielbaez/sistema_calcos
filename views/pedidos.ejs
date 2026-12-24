@@ -50,7 +50,7 @@
         <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
         <button type="button" class="order-filter" data-filter="Pendiente">Pendiente <span><%= resumen.pendientes %></span></button>
         <button type="button" class="order-filter" data-filter="En curso">En curso <span><%= resumen.enCurso %></span></button>
-        <button type="button" class="order-filter" data-filter="Alta">Prioridad alta</button>
+        <button type="button" class="order-filter" data-filter="Alta">Prioridad alta <span><%= pedidos.filter(p => p.prioridadCalculada === "Alta" && !["Entregado", "Cancelado"].includes(p.estado)).length %></span></button>
         <button type="button" class="order-filter" data-filter="Por entregar">Por entregar <span><%= resumen.porEntregar %></span></button>
         <button type="button" class="order-filter" data-filter="Entregado">Entregado <span><%= pedidos.filter(p => p.estado === "Entregado").length %></span></button>
         <button type="button" class="order-filter" data-filter="Cancelado">Cancelado <span><%= pedidos.filter(p => p.estado === "Cancelado").length %></span></button>
