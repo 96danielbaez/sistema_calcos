@@ -48,10 +48,10 @@
           </form>
         </section>
         <section class="planner-settings-panel ajustes-panel ajustes-colors-panel">
-          <div class="planner-panel-heading"><div><p class="eyebrow">CATÁLOGO DE VINILOS</p><h2>Colores disponibles</h2><p>Las variantes detectadas al agregar o editar insumos quedan sin grupo. Revisalas y organizalas manualmente creando grupos cuando quieras.</p></div></div>
+          <div class="planner-panel-heading"><div><p class="eyebrow">CATÁLOGO DE VINILOS</p><h2>Colores disponibles</h2><p>Al guardar un insumo con variantes seleccionadas, se crea su grupo con el nombre del insumo. También podés crear grupos manuales y reorganizar las variantes.</p></div></div>
           <form method="POST" action="/ajustes/colores" id="vinyl-colors-form" class="ajustes-colors-form">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <input type="hidden" name="coloresJson" id="vinyl-colors-json" data-initial="<%- JSON.stringify({ colores: colores || [], categorias: categoriasColores || [] }).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" value="">
+            <input type="hidden" name="coloresJson" id="vinyl-colors-json" data-initial="<%- JSON.stringify({ colores: colores || [], categorias: categoriasColores || [], insumos: insumosVinilo || [] }).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" value="">
             
             <div class="ajustes-colors-tools">
               <section class="ajustes-color-tool-card">
