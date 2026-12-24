@@ -583,11 +583,18 @@ router.post("/:id/eliminar", async (req, res, next) => {
     // no se devuelve un 404 que deje la interfaz en un estado inconsistente.
     if (pedido) {
       req.session.toast = {
-        type: "error",
+        type: "success",
         message: `Pedido #${String(pedido.numero).padStart(5, "0")} eliminado correctamente.`
       };
     }
-    res.redirect("/pedidos");
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    // Si se elimina desde Archivados, conservar esa vista mientras queden
+    // registros; al borrar el último, volver a Pizarra como al restaurarlo.
+    const vistaArchivados = req.get("Referer") && new URL(req.get("Referer")).searchParams.get("vista") === "archivados";
+    const quedanArchivados = vistaArchivados
+      ? await Pedido.countDocuments({ archivadoEn: { $ne: null } })
+      : null;
+    res.redirect(302, vistaArchivados && quedanArchivados > 0 ? "/pedidos?vista=archivados" : "/pedidos");
   } catch (error) {
     next(error);
   }
