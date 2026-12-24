@@ -6927,3 +6927,66 @@ body,button,input,select,textarea{
   min-height:0!important;
   align-self:stretch!important;
 }
+
+
+
+/* Recuperación de tarjeta: mantener visible el contenido y separar acciones. */
+#orders-list.orders-card-list>.order-card-wrapper{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 42px!important;
+  grid-template-rows:auto!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card-left-column{
+  display:block!important;
+  grid-column:1!important;
+  grid-row:1!important;
+  width:100%!important;
+  min-width:0!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card-left-column>a.order-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 165px 185px!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:176px!important;
+  padding:20px 22px!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card-left-column>.order-show-details-button{
+  display:inline-flex!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form{
+  display:flex!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:stretch!important;
+  width:42px!important;
+  min-width:42px!important;
+  margin:0!important;
+  padding:0!important;
+  border-left:1px solid #eee8f4!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>.order-archive-button{
+  display:flex!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+@media(max-width:760px){
+  #orders-list.orders-card-list>.order-card-wrapper>.order-card-left-column>a.order-card{
+    grid-template-columns:minmax(0,1fr)!important;
+    padding:17px 15px!important;
+  }
+}
