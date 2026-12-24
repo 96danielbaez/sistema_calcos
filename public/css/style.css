@@ -8322,15 +8322,15 @@ input,select,textarea{
 .insumos-group-table th:nth-child(7),.insumos-group-table td:nth-child(7){width:10%!important}
 .insumos-group-table th:nth-child(8),.insumos-group-table td:nth-child(8){width:11%!important}
 .insumos-group-table th:nth-child(9),.insumos-group-table td:nth-child(9){width:9%!important}
-.insumos-group-table th:nth-child(10),.insumos-group-table td:nth-child(10){width:4%!important;text-align:center!important}
-.insumos-group-table th:nth-child(11),.insumos-group-table td:nth-child(11){width:20.5%!important}
+.insumos-group-table th:nth-child(10),.insumos-group-table td:nth-child(10){width:6%!important;text-align:center!important}
+.insumos-group-table th:nth-child(11),.insumos-group-table td:nth-child(11){width:18.5%!important}
 .insumos-group-table td:nth-child(2)>strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:11px;line-height:1.35}
 .insumos-group-table td:nth-child(2) .table-subtext{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font-size:10px;line-height:1.3}
 .insumos-group-table .order-actions{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex-wrap:wrap;min-width:0}
 .insumos-group-table .order-actions .table-action{padding:4px 5px;font-size:10px;white-space:normal}
 @media(max-width:900px){
   .insumos-group-table th,.insumos-group-table td{padding-left:4px!important;padding-right:4px!important;font-size:10px}
-  .insumos-group-table th:nth-child(11),.insumos-group-table td:nth-child(11){width:19%!important}
+  .insumos-group-table th:nth-child(11),.insumos-group-table td:nth-child(11){width:17%!important}
   .insumos-group-table th:nth-child(2),.insumos-group-table td:nth-child(2){width:13%!important}
 }
 
