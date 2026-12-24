@@ -6714,3 +6714,37 @@ body,button,input,select,textarea{
   .edit-order-dialog .edit-order-footer-left,.edit-order-dialog .edit-order-footer-right{gap:6px!important}
   .edit-order-dialog .edit-order-form-footer button{padding:10px 11px;font-size:11px}
 }
+
+
+/* Refinamiento visual de la navegación por pasos: controles livianos y sin bordes. */
+.edit-order-dialog .edit-order-step-navigation{gap:10px}
+.edit-order-dialog .edit-order-step-arrow{
+  border:0!important;background:transparent!important;border-radius:50%!important;
+  color:#8a70ad!important;width:32px!important;height:32px!important;flex:0 0 32px!important;
+  font-size:25px!important;font-weight:400!important;
+}
+.edit-order-dialog .edit-order-step-arrow:hover:not(:disabled){
+  background:#f2edf9!important;color:#6236a0!important;
+}
+.edit-order-dialog .edit-order-step-arrow:disabled{
+  background:transparent!important;color:#c9c2d1!important;opacity:1!important;
+}
+.edit-order-dialog .edit-order-step-indicator{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  padding:5px 3px!important;color:#96909f!important;transition:color .15s ease;
+}
+.edit-order-dialog .edit-order-step-indicator i{
+  border:0!important;background:#f0edf4!important;color:#8e8798!important;
+  width:26px!important;height:26px!important;font-weight:700!important;
+  transition:background .15s ease,color .15s ease;
+}
+.edit-order-dialog .edit-order-step-indicator.is-active,
+.edit-order-dialog .edit-order-step-indicator.is-complete{color:#6840a0!important}
+.edit-order-dialog .edit-order-step-indicator.is-active i,
+.edit-order-dialog .edit-order-step-indicator.is-complete i{
+  background:#7046a7!important;color:#fff!important;
+}
+.edit-order-dialog .edit-order-step-indicator:hover:not(.is-active) i{
+  background:#e8e0f2!important;color:#7046a7!important;
+}
+.edit-order-dialog .edit-order-step-progress>b{background:#e9e3f0!important}
