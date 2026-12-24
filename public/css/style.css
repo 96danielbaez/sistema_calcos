@@ -7503,3 +7503,17 @@ html body #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>
   .orders-workspace>.orders-panel{min-height:0!important}
   .orders-workspace>.orders-panel>.empty-state{min-height:260px}
 }
+
+
+/* Entrada de notificaciones: rebote visible y consistente */
+@keyframes toastBounceIn{
+  0%{opacity:0;transform:translate3d(0,-46px,0) scale(.92)}
+  48%{opacity:1;transform:translate3d(0,13px,0) scale(1.025)}
+  66%{transform:translate3d(0,-8px,0) scale(.99)}
+  82%{transform:translate3d(0,4px,0) scale(1.008)}
+  93%{transform:translate3d(0,-2px,0) scale(.998)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.toast-stack .toast-notification:not(.toast-hiding){
+  animation:toastBounceIn .78s cubic-bezier(.2,.75,.25,1) both!important;
+}
