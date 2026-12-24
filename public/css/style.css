@@ -7676,3 +7676,41 @@ input,select,textarea{
 }
 
 .ui-pressed{transform:translateY(1px) scale(.985)!important;transition:transform 100ms ease!important}
+
+/* Pedidos: mantener una zona de contenido de altura fija con o sin registros.
+   La lista desplaza internamente cuando hay muchas tarjetas, evitando que
+   el panel y la página cambien de tamaño al eliminar el último pedido. */
+.orders-workspace>.orders-panel>.orders-card-list.is-compact:not(.is-list),
+.orders-workspace>.orders-panel>.empty-state{
+  height:560px!important;
+  min-height:560px!important;
+  max-height:560px!important;
+  flex:0 0 560px!important;
+  box-sizing:border-box!important;
+}
+.orders-workspace>.orders-panel>.orders-card-list.is-compact:not(.is-list){
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+}
+.orders-workspace>.orders-panel>.empty-state{
+  overflow:hidden!important;
+}
+@media(max-width:900px){
+  .orders-workspace>.orders-panel>.orders-card-list.is-compact:not(.is-list),
+  .orders-workspace>.orders-panel>.empty-state{
+    height:420px!important;
+    min-height:420px!important;
+    max-height:420px!important;
+    flex-basis:420px!important;
+  }
+}
+@media(max-width:480px){
+  .orders-workspace>.orders-panel>.orders-card-list.is-compact:not(.is-list),
+  .orders-workspace>.orders-panel>.empty-state{
+    height:380px!important;
+    min-height:380px!important;
+    max-height:380px!important;
+    flex-basis:380px!important;
+  }
+}
