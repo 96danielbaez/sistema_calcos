@@ -6856,3 +6856,23 @@ body,button,input,select,textarea{
   justify-content:center!important;
 }
 .orders-card-list:not(.is-list)>.order-card-wrapper>.order-plain-row{display:none!important}
+
+
+/* Vista Tarjetas: recuperar el detalle del trabajo debajo del nombre del cliente.
+   La vista Lista conserva su fila horizontal independiente. */
+.orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-description{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:5px 0 8px!important;
+  padding:0!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+  color:#625b6b!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+.orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-main{
+  align-items:stretch!important;
+}
