@@ -5415,3 +5415,40 @@ body{font-size:16px;zoom:1.06}
 @media(max-width:600px){
   .orders-card-list .order-card-wrapper>.order-show-details-button{padding-inline:14px}
 }
+
+
+/* Listado de pedidos en grilla adaptable: las tarjetas ocupan el ancho
+   disponible y se reorganizan según el espacio real del panel. */
+.orders-card-list{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important;
+  align-items:stretch;
+  gap:12px!important;
+  padding:14px!important;
+}
+.orders-card-list>.order-card-wrapper{
+  width:100%;
+  min-width:0;
+  height:100%;
+}
+.orders-card-list>.order-card-wrapper:has(>.order-card[hidden]){
+  display:none!important;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  height:100%;
+  min-width:0;
+}
+.orders-card-list .order-card-main,
+.orders-card-list .order-card-identity,
+.orders-card-list .order-card-heading,
+.orders-card-list .order-card-description,
+.orders-card-list .order-card-meta{
+  min-width:0;
+}
+@media(max-width:600px){
+  .orders-card-list{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+    padding:10px!important;
+  }
+}
