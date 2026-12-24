@@ -5775,3 +5775,26 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list .order-card-wrapper>.order-card.order-card-delivered .order-card-identity .order-client h3{
   color:#858c99!important;
 }
+
+
+/* Diferenciar visualmente los pedidos entregados de los cancelados. */
+.orders-card-list .order-card-wrapper>.order-card.order-card-delivered{
+  background:#f0f1f3!important;
+  border-left:4px solid #aeb5bf!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-delivered:hover{
+  background:#e9eaed!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished[data-status="Cancelado"]{
+  background:#fff0f0!important;
+  border-left:4px solid #d96a72!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished[data-status="Cancelado"] .order-card-identity .order-client h3,
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished[data-status="Cancelado"] .order-card-description,
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished[data-status="Cancelado"] .order-card-meta,
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished[data-status="Cancelado"] .order-status{
+  color:#b94b53!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished[data-status="Cancelado"]:hover{
+  background:#ffe5e5!important;
+}
