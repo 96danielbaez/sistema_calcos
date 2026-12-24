@@ -5395,25 +5395,68 @@ body{font-size:16px;zoom:1.06}
   display:block!important;width:100%!important;min-width:0;border-radius:0!important;
   position:relative;
 }
-.orders-card-list .order-card-wrapper>.order-card .order-number{
-  position:absolute;
-  top:17px;
-  right:19px;
-  z-index:1;
+.orders-card-list .order-card-topline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  min-height:29px;
+  margin-bottom:9px;
+}
+.orders-card-list .order-card-badges{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  min-width:0;
+}
+.orders-card-list .order-card-badges .order-status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:26px;
+  padding:5px 10px;
+  border:1px solid transparent;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.1px;
+  line-height:1;
+  white-space:nowrap;
+}
+.orders-card-list .order-card-badges .order-status:before{
+  content:"";
+  width:6px;
+  height:6px;
+  flex:0 0 6px;
+  border-radius:50%;
+  background:currentColor;
+  opacity:.8;
+}
+.orders-card-list .order-card-badges .status-pendiente{background:#fff7e8;border-color:#f4e6c9;color:#9a6a16}
+.orders-card-list .order-card-badges .status-en-curso{background:#edf4ff;border-color:#dce8fb;color:#426da9}
+.orders-card-list .order-card-badges .status-por-entregar{background:#f3efff;border-color:#e5dcfa;color:#7554b0}
+.orders-card-list .order-card-badges .status-entregado{background:#eaf7f3;border-color:#d8eee6;color:#347b68}
+.orders-card-list .order-card-badges .status-cancelado{background:#fff0f1;border-color:#f5dfe1;color:#ad5962}
+.orders-card-list .order-card-topline .order-number{
+  position:static;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-height:26px;
   margin:0;
-  padding:4px 7px;
-  border:1px solid #e8e0f1;
-  border-radius:6px;
-  background:rgba(255,255,255,.78);
+  padding:5px 9px;
+  border:1px solid #e8e1f0;
+  border-radius:8px;
+  background:#f8f6fb;
   color:#80699d;
   font-size:10px;
   font-weight:800;
   line-height:1;
   font-variant-numeric:tabular-nums;
-}
-.orders-card-list .order-card-wrapper>.order-card.order-card-high-priority .order-number{
-  border-color:#dfd0f2;
-  background:rgba(255,255,255,.72);
+  white-space:nowrap;
 }
 .orders-card-list .order-card-wrapper>.order-card.order-card-high-priority{border-left:0!important}
 .orders-card-list .order-card-wrapper>.order-show-details-button{
