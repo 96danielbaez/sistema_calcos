@@ -67,6 +67,60 @@
   const nameInput = document.getElementById("nombre");
   const csrfInput = document.querySelector('input[name="_csrf"]');
   const providerSelect = document.getElementById("proveedor");
+  const scrapeVariants = document.getElementById("scrapeVariants");
+  const scrapedJson = document.getElementById("coloresDetectadosJson");
+  let detectedVariants = [];
+  let detectedVariantType = "Color";
+  const syncDetectedVariants = () => {
+    if (!scrapedJson) return;
+    scrapedJson.value = JSON.stringify(detectedVariants.filter(item => item.selected).map(item => ({ nombre: item.nombre, hex: item.hex })));
+    const count = detectedVariants.filter(item => item.selected).length;
+    const summary = scrapeVariants?.querySelector(".insumos-scrape-variants-summary");
+    if (summary) summary.textContent = count + " seleccionados de " + detectedVariants.length + " " + (detectedVariantType === "Modelo" ? "modelos" : "colores");
+  };
+  const renderDetectedVariants = (variants, type) => {
+    if (!scrapeVariants) return;
+    detectedVariantType = type === "Modelo" ? "Modelo" : "Color";
+    detectedVariants = (Array.isArray(variants) ? variants : []).map(item => ({ nombre: String(item.nombre || ""), hex: String(item.hex || "#B8B8B8"), selected: true }));
+    scrapeVariants.replaceChildren();
+    if (!detectedVariants.length) {
+      scrapeVariants.hidden = true;
+      if (scrapedJson) scrapedJson.value = "[]";
+      return;
+    }
+    const heading = document.createElement("div");
+    heading.className = "insumos-scrape-variants-heading";
+    const title = document.createElement("strong");
+    title.textContent = detectedVariants.length + " " + (detectedVariantType === "Modelo" ? "modelos" : "colores") + " detectados";
+    const summary = document.createElement("small");
+    summary.className = "insumos-scrape-variants-summary";
+    heading.append(title, summary);
+    const list = document.createElement("div");
+    list.className = "insumos-scrape-variants-list";
+    detectedVariants.forEach((variant, index) => {
+      const label = document.createElement("label");
+      label.className = "insumos-scrape-variant";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = true;
+      checkbox.addEventListener("change", () => {
+        detectedVariants[index].selected = checkbox.checked;
+        syncDetectedVariants();
+      });
+      const swatch = document.createElement("span");
+      swatch.className = "insumo-color-swatch";
+      swatch.style.setProperty("--swatch-color", variant.hex);
+      if (detectedVariantType === "Modelo") swatch.hidden = true;
+      const name = document.createElement("span");
+      name.textContent = variant.nombre;
+      label.append(checkbox, swatch, name);
+      list.append(label);
+    });
+    scrapeVariants.append(heading, list);
+    scrapeVariants.hidden = false;
+    syncDetectedVariants();
+  };
+
 
   if (scrapeButton && scrapeUrl && scrapeStatus && nameInput && csrfInput) {
 
@@ -133,7 +187,7 @@
 
       scrapeButton.disabled = true;
       scrapeButton.textContent = "Consultando...";
-      scrapeStatus.textContent = "Consultando el precio normal publicado por el proveedor...";
+      scrapeStatus.textContent = "Consultando nombre, precio y variantes del proveedor...";
       scrapeStatus.dataset.state = "loading";
 
       try {
@@ -157,7 +211,10 @@
         if (result.anchoCm && widthInput) { category.value = "VINILO"; updateCategory(); widthInput.value = String(result.anchoCm); }
         total.value = result.precio.toFixed(2);
         updatePrice();
-        scrapeStatus.textContent = `Datos aplicados: ${result.nombre}${result.anchoCm ? " · " + result.anchoCm + " cm" : ""} · ${money.format(result.precio)} (precio normal).`;
+        renderDetectedVariants(result.variantes || [], result.tipoVariantes);
+        const variantCount = (result.variantes || []).length;
+        const variantText = variantCount ? " · " + variantCount + " " + (result.tipoVariantes === "Modelo" ? "modelos" : "colores") + " detectados para seleccionar" : " · este producto no publica variantes de color detectables";
+        scrapeStatus.textContent = "Datos aplicados: " + result.nombre + (result.anchoCm ? " · " + result.anchoCm + " cm" : "") + " · " + money.format(result.precio) + variantText + ".";
         scrapeStatus.dataset.state = "success";
       } catch (error) {
         scrapeStatus.textContent = error.message || "No se pudo consultar el proveedor.";
