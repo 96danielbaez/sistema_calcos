@@ -69,10 +69,11 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       clone.classList.remove("order-card-fading-out");
       document.body.appendChild(clone);
+      // Desvanecer la tarjeta retirada sin desplazar ni deformar su clon.
       const animation = clone.animate([
-        { opacity: 1, translate: "0px 0px" },
-        { opacity: 0, translate: "-18px -3px" }
-      ], { duration: 420, delay: index * 35, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+        { opacity: 1 },
+        { opacity: 0 }
+      ], { duration: 320, delay: index * 25, easing: "ease-out", fill: "forwards" });
       animation.onfinish = () => clone.remove();
     });
   }
@@ -173,8 +174,6 @@ document.addEventListener("DOMContentLoaded", () => {
       // y sus nodos permanecen intactos para evitar saltos y reinicializaciones.
       if (currentContent && nextContent) {
         currentContent.replaceWith(nextContent);
-        nextContent.classList.add("is-updating");
-        requestAnimationFrame(() => requestAnimationFrame(() => nextContent.classList.remove("is-updating")));
       }
       if (currentTabs && nextTabs) currentTabs.replaceWith(nextTabs);
       if (currentTitle && nextTitle) currentTitle.textContent = nextTitle.textContent;
