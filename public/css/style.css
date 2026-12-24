@@ -8027,3 +8027,9 @@ input,select,textarea{
   margin:0!important;
   line-height:1!important;
 }
+
+
+/* Separación visual entre la tarjeta y las acciones inferiores. */
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper{
+  row-gap:8px!important;
+}
