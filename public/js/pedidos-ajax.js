@@ -12,8 +12,21 @@ document.addEventListener("DOMContentLoaded", () => {
     return positions;
   }
 
-  function animateCardReflow(previousPositions) {
+  function captureGroupNames() {
+    return new Set(Array.from(document.querySelectorAll("#orders-list > .orders-card-group .orders-group-heading"), heading => heading.textContent.trim()));
+  }
+
+  function animateCardReflow(previousPositions, previousGroupNames = new Set()) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll("#orders-list > .orders-card-group").forEach(group => {
+      const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
+      if (!previousGroupNames.has(heading)) {
+        group.animate([
+          { opacity: 0, transform: "translateY(14px) scale(.99)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" }
+        ], { duration: 460, easing: "cubic-bezier(.16,1,.3,1)" });
+      }
+    });
     let cardIndex = 0;
     document.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper > .order-card").forEach(card => {
       const key = card.dataset.orderId || card.dataset.orderNumber;
@@ -28,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
         wrapper.animate([
           { opacity: 0, transform: "translateY(13px) scale(.985)" },
           { opacity: 1, transform: "translateY(0) scale(1)" }
-        ], { duration: 340, delay, easing: "cubic-bezier(.2,.75,.25,1)", fill: "both" });
+        ], { duration: 480, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
         return;
       }
       const dx = before.left - after.left;
@@ -37,13 +50,14 @@ document.addEventListener("DOMContentLoaded", () => {
       wrapper.animate([
         { transform: "translate(" + dx + "px, " + dy + "px)", opacity: .86 },
         { transform: "translate(0, 0)", opacity: 1 }
-      ], { duration: 420, delay: Math.min(delay, 180), easing: "cubic-bezier(.2,.75,.25,1)" });
+      ], { duration: 620, delay: Math.min(delay, 220), easing: "cubic-bezier(.16,1,.3,1)" });
     });
   }
 
   function refreshPageParts(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const previousCardPositions = captureCardPositions();
+    const previousGroupNames = captureGroupNames();
     const currentList = document.getElementById("orders-list");
     const nextList = parsed.getElementById("orders-list");
     const preservedListScroll = currentList?.scrollTop || 0;
@@ -98,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextConfig = parsed.getElementById("calendar-config");
     if (currentConfig && nextConfig) currentConfig.textContent = nextConfig.textContent;
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
-    animateCardReflow(previousCardPositions);
+    animateCardReflow(previousCardPositions, previousGroupNames);
     requestAnimationFrame(() => {
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
@@ -108,6 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function replaceOrdersWorkspace(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const previousCardPositions = captureCardPositions();
+    const previousGroupNames = captureGroupNames();
     const currentContent = document.getElementById("orders-board-content");
     const nextContent = parsed.getElementById("orders-board-content");
     const preservedListScroll = document.getElementById("orders-list")?.scrollTop || 0;
@@ -131,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (currentSummary && nextSummary) currentSummary.innerHTML = nextSummary.innerHTML;
 
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
-    animateCardReflow(previousCardPositions);
+    animateCardReflow(previousCardPositions, previousGroupNames);
     requestAnimationFrame(() => {
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
