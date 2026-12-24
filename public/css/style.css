@@ -6072,3 +6072,22 @@ body,button,input,select,textarea{
     min-height:20px!important;
   }
 }
+
+
+/* Recuperar la jerarquía visual de la primera línea: plazo y fecha de entrega. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-delivery{
+  color:#687184!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  line-height:1.4!important;
+  letter-spacing:-.1px!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-delivery .delivery-overdue{
+  color:#c12c3a!important;
+  font-weight:800!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-delivery span{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:4px!important;
+}
