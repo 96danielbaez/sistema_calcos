@@ -141,13 +141,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const total = document.getElementById("finance-orders-total");
   const noResults = document.getElementById("finance-orders-no-results");
   const rows = Array.from(body.querySelectorAll(".finance-order-row"));
+  const periodSelector = document.getElementById("finance-period");
+  const materialRows = Array.from(document.querySelectorAll(".finance-material-row"));
+  const materialsTotal = document.getElementById("finance-materials-total");
+  const materialsCaption = document.getElementById("finance-materials-caption");
+  const money = value => Number(value || 0).toLocaleString("es-AR", {
+    style: "currency", currency: "ARS", maximumFractionDigits: 2
+  });
   let descending = true;
 
   const render = () => {
     const term = (search?.value || "").trim().toLocaleLowerCase("es");
     const selectedStatus = status?.value || "";
     const sortBy = sort?.value || "default";
+    const period = periodSelector?.value || "mes";
+    const periodKey = period === "dia" ? "day" : period === "semana" ? "week" : "month";
     const visible = rows.filter(row => {
+      if (row.dataset["period" + periodKey[0].toUpperCase() + periodKey.slice(1)] !== "1") return false;
       const number = String(row.dataset.orderNumber || "").toLocaleLowerCase("es");
       const id = String(row.dataset.orderId || "").toLocaleLowerCase("es");
       const padded = number.padStart(5, "0");
@@ -170,6 +180,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (noResults) noResults.hidden = visible.length > 0;
+    materialRows.forEach(row => {
+      const visibleInPeriod = row.dataset["period" + periodKey[0].toUpperCase() + periodKey.slice(1)] === "1";
+      row.hidden = !visibleInPeriod;
+      const meters = row.querySelector(".finance-material-meters");
+      const cost = row.querySelector(".finance-material-cost");
+      if (meters) meters.textContent = Number(row.dataset["meters" + periodKey[0].toUpperCase() + periodKey.slice(1)] || 0) + " m";
+      if (cost) cost.textContent = money(row.dataset["cost" + periodKey[0].toUpperCase() + periodKey.slice(1)]);
+    });
+    const materialCost = materialRows.reduce((sum, row) => sum + Number(row.dataset["cost" + periodKey[0].toUpperCase() + periodKey.slice(1)] || 0), 0);
+    if (materialsTotal) materialsTotal.textContent = money(materialCost);
+    if (materialsCaption) materialsCaption.textContent = "Materiales utilizados en los pedidos " + (period === "dia" ? "de hoy" : period === "semana" ? "de esta semana" : "de este mes") + ". Se cuenta 1 metro por pedido y combinación de vinilo/color.";
     if (count) count.textContent = visible.length + (visible.length === 1 ? " resultado" : " resultados");
     if (total) total.textContent = visible.length + (visible.length === 1 ? " pedido" : " pedidos");
     if (direction) {
@@ -180,6 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  periodSelector?.addEventListener("change", render);
   search?.addEventListener("input", render);
   status?.addEventListener("change", render);
   sort?.addEventListener("change", render);
