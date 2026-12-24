@@ -6616,3 +6616,13 @@ body,button,input,select,textarea{
 .order-details-financial-item span{font-size:10px;font-weight:750;letter-spacing:.35px;text-transform:uppercase;color:#777080}
 .order-details-financial-item strong{font-size:clamp(14px,1.5vw,17px);font-weight:800;color:#30263c;font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
 @media(max-width:640px){.order-details-financial-summary{grid-template-columns:1fr;gap:8px}.order-details-financial-item{padding:11px 13px;flex-direction:row;align-items:center;justify-content:space-between}}
+
+
+/* Ajustes de separación y fechas en el ticket de pedido. */
+.order-details-item-no-border{border-bottom:0!important}
+.order-details-date-row{
+  grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 24px;min-width:0;
+}
+.order-details-date-row .order-details-item{min-width:0}
+@media(max-width:560px){.order-details-date-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}}
