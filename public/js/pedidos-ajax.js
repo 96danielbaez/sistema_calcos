@@ -111,19 +111,19 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("#orders-list > .orders-card-group").forEach((group, index) => {
       const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
       if (!previousGroupNames.has(heading)) {
-        group.animate([
-          { opacity: 0, translate: "0 16px", scale: ".985" },
-          { opacity: 1, translate: "0 0", scale: "1" }
-        ], { duration: 520, delay: Math.min(index * 45, 180), easing: "cubic-bezier(.2,.9,.25,1)" });
+        group.animate?.([
+          { opacity: 0, transform: "translateY(14px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ], { duration: 420, delay: Math.min(index * 40, 160), easing: "ease-out" });
       }
     });
 
-    // Animar el desplazamiento físico de cada tarjeta que permanece en pantalla.
-    // Se usa la propiedad individual "translate" (en vez de transform) para que
-    // ningún transform definido por el CSS de la tarjeta pueda anular el FLIP.
+    // FLIP por transición CSS forzada: primero colocamos cada tarjeta superviviente
+    // exactamente en su posición anterior y, en el siguiente frame, la llevamos
+    // a su posición nueva. Los estilos inline !important evitan interferencias
+    // de hover, transform y transiciones heredadas del diseño de las tarjetas.
     let chainIndex = 0;
-    const wrappers = document.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper");
-    wrappers.forEach(wrapper => {
+    document.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper").forEach(wrapper => {
       const card = wrapper.querySelector(":scope > .order-card");
       const key = card?.dataset.orderId || card?.dataset.orderNumber;
       if (!key) return;
@@ -131,11 +131,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const before = previousPositions.get(key);
       const after = wrapper.getBoundingClientRect();
       if (!before) {
-        wrapper.animate([
-          { opacity: 0, translate: "0 22px", scale: ".96" },
-          { opacity: 1, translate: "0 -4px", scale: "1.015", offset: .78 },
-          { opacity: 1, translate: "0 0", scale: "1" }
-        ], { duration: 620, delay: Math.min(chainIndex * 55, 220), easing: "cubic-bezier(.2,.85,.25,1)" });
+        wrapper.animate?.([
+          { opacity: 0, transform: "translateY(18px) scale(.98)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" }
+        ], { duration: 480, delay: Math.min(chainIndex * 50, 200), easing: "cubic-bezier(.2,.8,.25,1)" });
         chainIndex++;
         return;
       }
@@ -144,24 +143,32 @@ document.addEventListener("DOMContentLoaded", () => {
       const dy = before.top - after.top;
       if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
 
-      wrapper.getAnimations().forEach(animation => animation.cancel());
-      wrapper.style.willChange = "translate";
-      const delay = Math.min(chainIndex * 85, 340);
+      const delay = Math.min(chainIndex * 90, 360);
       chainIndex++;
-      const animation = wrapper.animate([
-        { translate: dx + "px " + dy + "px", opacity: .94, offset: 0 },
-        { translate: (-dx * .07) + "px " + (-dy * .07) + "px", opacity: 1, offset: .78 },
-        { translate: "0 0", opacity: 1, offset: 1 }
-      ], {
-        duration: 1050,
-        delay,
-        easing: "cubic-bezier(.2,.9,.25,1)",
-        fill: "both"
-      });
-      animation.onfinish = () => {
-        wrapper.style.willChange = "";
-        animation.cancel();
-      };
+
+      // Cancelar cualquier animación anterior y establecer el punto de partida.
+      wrapper.getAnimations().forEach(animation => animation.cancel());
+      wrapper.style.setProperty("transition", "none", "important");
+      wrapper.style.setProperty("transform", "translate3d(" + dx + "px," + dy + "px,0)", "important");
+      wrapper.style.setProperty("will-change", "transform", "important");
+
+      // Forzar el cálculo de estilo para que el navegador registre la posición inicial.
+      void wrapper.getBoundingClientRect();
+
+      window.setTimeout(() => {
+        if (!wrapper.isConnected) return;
+        wrapper.style.setProperty("transition", "transform 920ms cubic-bezier(.2,.82,.25,1) " + delay + "ms, opacity 920ms ease " + delay + "ms", "important");
+        wrapper.style.setProperty("transform", "translate3d(0,0,0)", "important");
+        wrapper.style.setProperty("opacity", "1", "important");
+
+        window.setTimeout(() => {
+          if (!wrapper.isConnected) return;
+          wrapper.style.removeProperty("transition");
+          wrapper.style.removeProperty("transform");
+          wrapper.style.removeProperty("will-change");
+          wrapper.style.removeProperty("opacity");
+        }, 1100 + delay);
+      }, 40);
     });
   }
 
