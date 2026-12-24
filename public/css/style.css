@@ -6626,3 +6626,22 @@ body,button,input,select,textarea{
 }
 .order-details-date-row .order-details-item{min-width:0}
 @media(max-width:560px){.order-details-date-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}}
+
+
+/* Edición de pedidos en tres pasos: diálogo más compacto y contenido por etapa. */
+.edit-order-dialog{width:min(100%,700px)!important;max-width:700px!important;max-height:min(88vh,680px)!important;overflow-y:auto!important}
+.edit-order-dialog .new-order-quick-form{gap:14px;padding-top:14px}
+.edit-order-dialog .new-order-dialog-heading{padding-bottom:13px}
+.edit-order-dialog .edit-order-steps{min-height:220px}
+.edit-order-dialog .edit-order-step[hidden]{display:none!important}
+.edit-order-dialog .edit-order-step .new-order-step-heading{margin-bottom:13px}
+.edit-order-dialog .edit-order-step .new-order-form-grid{gap:12px}
+.edit-order-dialog .edit-order-form-footer{margin-top:2px}
+.edit-order-dialog .edit-order-form-footer .delete-order-button{margin-right:auto}
+.edit-order-dialog .edit-order-form-footer>div{margin-left:auto}
+@media(max-width:560px){
+ .edit-order-dialog{max-height:94vh!important}
+ .edit-order-dialog .edit-order-steps{min-height:260px}
+ .edit-order-dialog .new-order-step-progress{gap:4px}
+ .edit-order-dialog .new-order-step-indicator span{font-size:8px}
+}
