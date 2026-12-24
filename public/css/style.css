@@ -6777,3 +6777,15 @@ body,button,input,select,textarea{
 .edit-order-dialog .edit-order-step-arrow:disabled{background:transparent!important;color:#c9c2d1!important;opacity:1!important;cursor:default!important;}
 .edit-order-dialog .new-order-modal-close{order:3;flex:0 0 auto;}
 @media(max-width:560px){.edit-order-dialog .new-order-dialog-heading{gap:7px}.edit-order-dialog .edit-order-step-navigation{gap:0}.edit-order-dialog .edit-order-step-arrow{width:26px!important;height:28px!important;flex-basis:26px!important;font-size:23px!important}}
+
+/* Contactos dinámicos del formulario de alta de pedidos */
+.quick-order-contact-list{display:grid;gap:8px}
+.quick-order-contact-row{display:grid;grid-template-columns:minmax(135px,.8fr) minmax(0,1.5fr) 34px;gap:8px;align-items:center}
+.quick-order-contact-row select,.quick-order-contact-row input{width:100%;min-width:0;height:40px;padding:0 11px;border:1px solid #e5e1eb;border-radius:9px;background:#fdfcfe;color:#343044;font:500 12px 'Inter',sans-serif;outline:none}
+.quick-order-contact-row select:focus,.quick-order-contact-row input:focus{border-color:#9871c7;background:#fff;box-shadow:0 0 0 3px #9871c71a}
+.quick-order-contact-remove{width:34px;height:34px;border:1px solid #eee8f3;border-radius:9px;background:#fff;color:#8a718f;font-size:20px;line-height:1;cursor:pointer}
+.quick-order-contact-remove:hover{background:#fbf2f5;color:#b34c65;border-color:#efd6df}
+.quick-order-contact-add{justify-self:start;margin-top:9px;padding:6px 0;border:0;background:transparent;color:#7650a6;font:700 11px 'Inter',sans-serif;cursor:pointer}
+.quick-order-contact-add:hover{text-decoration:underline}
+.quick-order-contact-add:disabled{opacity:.45;cursor:default}
+@media(max-width:560px){.quick-order-contact-row{grid-template-columns:minmax(105px,.85fr) minmax(0,1.3fr) 32px;gap:6px}}
