@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-73">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-74">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -29,7 +29,7 @@
       <div>
         <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
         <h1>Pedidos</h1>
-        <p class="muted"><%= vistaArchivados ? "Pedidos guardados fuera de la pizarra. Podés restaurarlos cuando los necesites." : "Tu pizarra de trabajo: pedidos activos y finalizados recientemente." %></p>
+        <p class="muted">Tu pizarra de trabajo: pedidos activos y finalizados recientemente.</p>
       </div>
     </div>
 
@@ -37,11 +37,11 @@
     <section class="orders-panel">
       <div class="orders-panel-heading orders-toolbar">
         <div>
-          <h2><%= vistaArchivados ? "Pedidos archivados" : "Pizarra de pedidos" %></h2>
-          <p><span id="visible-count"><%= pedidos.length %></span> pedidos <%= vistaArchivados ? "archivados" : "en la pizarra" %></p>
+          <h2>Pizarra de pedidos</h2>
+          <p><span id="visible-count"><%= pedidos.length %></span> pedidos en la pizarra</p>
         </div>
         <div class="orders-toolbar-actions">
-          <% if (!vistaArchivados) { %><button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button><% } %>
+          <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
         </div>
       </div>
       <div class="finance-order-filters orders-list-filters" role="search" aria-label="Filtros de pedidos">
