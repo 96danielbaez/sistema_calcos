@@ -48,12 +48,12 @@
 
       <div class="order-filters" role="group" aria-label="Filtrar pedidos">
         <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
-        <button type="button" class="order-filter" data-filter="Pendiente">Pendientes <span><%= resumen.pendientes %></span></button>
+        <button type="button" class="order-filter" data-filter="Pendiente">Pendiente <span><%= resumen.pendientes %></span></button>
         <button type="button" class="order-filter" data-filter="En curso">En curso <span><%= resumen.enCurso %></span></button>
         <button type="button" class="order-filter" data-filter="Alta">Prioridad alta</button>
-        <button type="button" class="order-filter" data-filter="Terminado">Por entregar <span><%= resumen.porEntregar %></span></button>
-        <button type="button" class="order-filter" data-filter="Atrasados">Atrasados <span><%= resumen.atrasados %></span></button>
-        <button type="button" class="order-filter" data-filter="Finalizados">Finalizados</button>
+        <button type="button" class="order-filter" data-filter="Por entregar">Por entregar <span><%= resumen.porEntregar %></span></button>
+        <button type="button" class="order-filter" data-filter="Entregado">Entregado <span><%= pedidos.filter(p => p.estado === "Entregado").length %></span></button>
+        <button type="button" class="order-filter" data-filter="Cancelado">Cancelado <span><%= pedidos.filter(p => p.estado === "Cancelado").length %></span></button>
       </div>
 
       <% if (pedidos.length === 0) { %>
@@ -68,7 +68,7 @@
           <% pedidos.forEach((pedido) => { %>
             <div class="order-card-wrapper">
             <% const fechaCalendario = pedido.entregaEstimada; %>
-            <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %> <%= pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-high-priority' : '' %> <%= ['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-finished' : pedido.estado === 'Terminado' ? 'order-card-ready' : pedido.estado === 'En curso' ? 'order-card-production' : 'order-card-pending' %> <%= pedido.estado === 'Entregado' ? 'order-card-delivered' : '' %>"
+            <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %> <%= pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-high-priority' : '' %> <%= ['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-finished' : pedido.estado === 'Por entregar' ? 'order-card-ready' : pedido.estado === 'En curso' ? 'order-card-production' : 'order-card-pending' %> <%= pedido.estado === 'Entregado' ? 'order-card-delivered' : '' %>"
               data-status="<%= pedido.estado %>"
               data-payment="<%= pedido.estadoPago %>"
               data-priority="<%= pedido.prioridadCalculada %>"
