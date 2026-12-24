@@ -7393,3 +7393,58 @@ html body #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>
   display:block;
   height:16px;
 }
+
+
+/* Selector Pizarra / Archivados: integrado debajo de los filtros y resultados. */
+.orders-board-tabs{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  width:fit-content;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:18px 14px 15px!important;
+  padding:4px!important;
+  border:1px solid #eee8f5!important;
+  border-radius:11px!important;
+  background:#faf9fc!important;
+}
+.orders-board-tabs a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:34px;
+  padding:6px 13px!important;
+  border:1px solid transparent;
+  border-radius:8px!important;
+  color:#777184;
+  font-size:11px!important;
+  font-weight:700!important;
+  line-height:1.2;
+}
+.orders-board-tabs a:hover{
+  background:#f2edf9!important;
+  color:#6840a0!important;
+}
+.orders-board-tabs a.is-active{
+  border-color:#e5daf2!important;
+  background:#fff!important;
+  color:#6840a0!important;
+  box-shadow:0 1px 3px rgba(66,42,94,.07);
+}
+.orders-board-tabs a span{
+  min-width:19px!important;
+  height:19px!important;
+  background:#f1edf6!important;
+  color:#77658f!important;
+  font-size:10px!important;
+}
+.orders-board-tabs a.is-active span{
+  background:#eee6f8!important;
+  color:#6840a0!important;
+}
+@media(max-width:560px){
+  .orders-board-tabs{width:calc(100% - 20px);margin:16px 10px 13px!important}
+  .orders-board-tabs a{flex:1;padding:6px 9px!important}
+}
