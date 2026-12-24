@@ -718,7 +718,7 @@ router.post("/", async (req, res, next) => {
   try {
     const d = datos(req.body), error = validar(d);
     if (error) return render(req, res, d, error, 400);
-    const variantes = parseVariantesSeleccionadas(req.body.coloresDetectadosJson);
+    const variantes = d.categoria === "VINILO" ? parseVariantesSeleccionadas(req.body.coloresDetectadosJson) : [];
     const catalogo = await PreferenciasColores.findOne({ userId: req.session.user.id }).lean();
     const claves = new Set((catalogo?.colores || []).map(color => (color.categoria || "") + "|||" + color.nombre));
     if (d.coloresPermitidos.some(key => !claves.has(key))) return render(req, res, d, "Hay colores asignados que ya no existen. Actualizá la página.", 400);
