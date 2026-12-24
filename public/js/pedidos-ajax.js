@@ -55,6 +55,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const current = document.querySelector(".orders-workspace");
     const next = parsed.querySelector(".orders-workspace");
     if (current && next) current.replaceWith(next);
+
+    // Actualizar explícitamente ambos contadores, incluso si algún módulo
+    // conserva referencias a la navegación anterior.
+    const currentTabs = document.querySelector(".orders-board-tabs");
+    const nextTabs = parsed.querySelector(".orders-board-tabs");
+    if (currentTabs && nextTabs) {
+      currentTabs.querySelectorAll("a").forEach(tab => {
+        const target = [...nextTabs.querySelectorAll("a")].find(item =>
+          new URL(item.href, location.origin).pathname === new URL(tab.href, location.origin).pathname &&
+          new URL(item.href, location.origin).searchParams.get("vista") === new URL(tab.href, location.origin).searchParams.get("vista")
+        );
+        const currentCount = tab.querySelector("span");
+        const nextCount = target?.querySelector("span");
+        if (currentCount && nextCount) currentCount.textContent = nextCount.textContent;
+      });
+    }
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
   }
 
@@ -103,10 +119,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const archiveAction = form.matches(".order-archive-form");
       if (archiveAction) {
         // Conservar la pestaña visible y consultar su estado actualizado.
-        const refreshResponse = await fetch(window.location.href, {
+        const refreshUrl = new URL(window.location.href);
+        refreshUrl.searchParams.set("_orders_refresh", String(Date.now()));
+        const refreshResponse = await fetch(refreshUrl.href, {
           method: "GET",
           credentials: "same-origin",
-          headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" },
+          headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html", "Cache-Control": "no-cache" },
           cache: "no-store"
         });
         if (!refreshResponse.ok) throw new Error("El pedido se archivó, pero no se pudo actualizar la pestaña.");
