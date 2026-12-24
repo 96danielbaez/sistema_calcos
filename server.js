@@ -112,11 +112,11 @@ app.use((req, res, next) => {
 // Orden personalizado del menú lateral, guardado por usuario.
 const MENU_ITEMS = [
   { id: "pedidos", label: "Carga de pedidos", icon: "▤", href: "/pedidos" },
-  { id: "finanzas", label: "Detalle de pedidos", icon: "$", href: "/finanzas" },
+  { id: "finanzas", label: "Detalle de pedidos", icon: "$", href: "/detalles" },
   { id: "insumos", label: "Insumos y materiales", icon: "▦", href: "/insumos" },
   { id: "proveedores", label: "Proveedores", icon: "♧", href: "/proveedores" },
   { id: "paquetes", label: "Paquetes y servicios", icon: "◇", href: "/paquetes" },
-  { id: "cotizar", label: "Calculadora de corte", icon: "$", href: "/cotizar" }
+  { id: "cotizar", label: "Calculadora de corte", icon: "$", href: "/calculadora" }
 ];
 
 app.use(async (req, res, next) => {
@@ -241,11 +241,16 @@ app.get("/panel", requireAuth, (req, res) => {
 });
 
 app.use("/pedidos", pedidosRoutes);
-app.use("/finanzas", finanzasRoutes);
+app.use("/detalles", finanzasRoutes);
 app.use("/insumos", insumosRoutes);
 app.use("/proveedores", proveedoresRoutes);
 app.use("/paquetes", paquetesRoutes);
-app.use("/cotizar", cotizarRoutes);
+app.use("/calculadora", cotizarRoutes);
+// Redirecciones de compatibilidad para las URLs anteriores.
+app.use("/pedido", (req, res) => res.redirect(301, "/pedidos" + req.url));
+app.use("/finanzas", (req, res) => res.redirect(301, "/detalles" + req.url));
+app.use("/cotizar", (req, res) => res.redirect(301, "/calculadora" + req.url));
+
 app.use("/menu", menuRoutes);
 app.use("/planificador", planificadorRoutes);
 
