@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa"><title>Ajustes | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-82">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-84">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -53,13 +53,27 @@
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <input type="hidden" name="coloresJson" id="vinyl-colors-json" data-initial="<%- JSON.stringify({ colores: colores || [], categorias: categoriasColores || [] }).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" value="">
             
-            <div class="ajustes-color-add-row">
-              <label class="field-group"><span>Nombre del color</span><input type="text" id="vinyl-color-name" maxlength="40" placeholder="Ej. Negro mate"></label>
-              
-              <label class="field-group ajustes-color-picker"><span>Color</span><input type="color" id="vinyl-color-hex" value="#252525" aria-label="Elegir color"></label>
-              <button type="button" class="secondary-button" id="vinyl-color-add">＋ Agregar color</button>
-              </div>
-            
+            <div class="ajustes-colors-tools">
+              <section class="ajustes-color-tool-card">
+                <div class="ajustes-color-tool-heading"><strong>Agregar color manualmente</strong><span>Definí el nombre y elegí su muestra.</span></div>
+                <div class="ajustes-color-add-row">
+                  <label class="field-group"><span>Nombre del color</span><input type="text" id="vinyl-color-name" maxlength="40" placeholder="Ej. Negro mate"></label>
+                  <label class="field-group ajustes-color-picker"><span>Muestra</span><input type="color" id="vinyl-color-hex" value="#252525" aria-label="Elegir color"></label>
+                  <button type="button" class="secondary-button" id="vinyl-color-add">＋ Agregar</button>
+                </div>
+              </section>
+              <section class="ajustes-color-tool-card ajustes-color-scrape-card">
+                <div class="ajustes-color-tool-heading"><strong>Importar desde un insumo</strong><span>Buscá las variantes de color publicadas por el proveedor.</span></div>
+                <div class="ajustes-color-scrape-controls">
+                  <label class="field-group"><span>Insumo VINILO</span><select id="vinyl-color-source" <%= (insumosVinilo || []).length ? "" : "disabled" %>><option value="">Seleccionar insumo cargado…</option><% (insumosVinilo || []).forEach(item => { %><option value="<%= item._id %>" data-url="<%= item.urlProveedor || "" %>"><%= item.nombre %><%= item.proveedor ? " · " + item.proveedor : "" %></option><% }) %></select></label>
+                  <button type="button" class="secondary-button" id="vinyl-color-scrape" <%= (insumosVinilo || []).length ? "" : "disabled" %>>↻ Buscar colores</button>
+                </div>
+                <p class="field-help ajustes-color-scrape-help" id="vinyl-color-scrape-status" role="status" aria-live="polite"><%= (insumosVinilo || []).length ? "Seleccioná un insumo que tenga una URL de producto." : "Primero cargá un insumo de categoría VINILO en Insumos." %></p>
+                <div class="ajustes-color-scrape-results" id="vinyl-color-scrape-results" hidden></div>
+                <button type="button" class="primary-button ajustes-color-import-button" id="vinyl-color-import" hidden>Importar seleccionados</button>
+              </section>
+            </div>
+
             <div class="ajustes-colors-layout">
               <div class="ajustes-colors-list" id="vinyl-colors-list"></div>
               <button type="button" class="secondary-button ajustes-create-group-button" id="vinyl-group-create">＋ Crear grupo</button>
@@ -90,6 +104,6 @@
         </div>
       </section>
     </div>
-  <script src="/js/planificador.js" defer></script><script src="/js/ajustes.js?v=20261222-2" defer></script><script src="/js/toast.js" defer></script>
+  <script src="/js/planificador.js" defer></script><script src="/js/ajustes.js?v=20261224-3" defer></script><script src="/js/toast.js" defer></script>
 </body>
 </html>
