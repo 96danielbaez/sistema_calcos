@@ -23,6 +23,7 @@ const PreferenciasMenu = require("./models/PreferenciasMenu");
 const PreferenciasPlanificador = require("./models/PreferenciasPlanificador");
 const PreferenciasColores = require("./models/PreferenciasColores");
 const Insumo = require("./models/Insumo");
+const Pedido = require("./models/Pedido");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -281,6 +282,21 @@ mongoose.connect(process.env.MONGODB_URI)
       }
     }, { timezone: "America/Argentina/Buenos_Aires" });
 
+    cron.schedule("0 0 * * *", async () => {
+      const limite = new Date(Date.now() - 7 * 86400000);
+      try {
+        const resultado = await Pedido.updateMany({
+          archivadoEn: null,
+          estado: { $in: ["Entregado", "Cancelado"] },
+          $or: [
+            { estadoFinalizadoEn: { $lte: limite } },
+            { estadoFinalizadoEn: null, updatedAt: { $lte: limite } }
+          ]
+        }, { $set: { archivadoEn: new Date() } });
+        if (resultado.modifiedCount) console.log("[Pedidos] " + resultado.modifiedCount + " pedidos archivados automáticamente.");
+      } catch (error) { console.error("[Pedidos] Falló el archivado automático:", error); }
+    }, { timezone: "America/Argentina/Buenos_Aires" });
+    console.log("Archivado automático de pedidos entregados/cancelados programado a los 7 días.");
     console.log("Actualización automática de precios programada todos los días a las 00:00 (Argentina).");
     app.listen(PORT, () => console.log(`Sistema Calcos disponible en http://localhost:${PORT}`));
   })
