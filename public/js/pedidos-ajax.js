@@ -2,8 +2,37 @@ document.addEventListener("DOMContentLoaded", () => {
   let busy = false;
   const csrf = document.querySelector('input[name="_csrf"]')?.value || "";
 
+  function captureCardPositions() {
+    const positions = new Map();
+    document.querySelectorAll("#orders-list .order-card-wrapper > .order-card").forEach(card => {
+      const key = card.dataset.orderId || card.dataset.orderNumber;
+      const wrapper = card.closest(".order-card-wrapper");
+      if (key && wrapper) positions.set(key, wrapper.getBoundingClientRect());
+    });
+    return positions;
+  }
+
+  function animateCardReflow(previousPositions) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll("#orders-list .order-card-wrapper > .order-card").forEach(card => {
+      const key = card.dataset.orderId || card.dataset.orderNumber;
+      const before = key && previousPositions.get(key);
+      const wrapper = card.closest(".order-card-wrapper");
+      if (!before || !wrapper) return;
+      const after = wrapper.getBoundingClientRect();
+      const dx = before.left - after.left;
+      const dy = before.top - after.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      wrapper.animate([
+        { transform: "translate(" + dx + "px, " + dy + "px)", opacity: .86 },
+        { transform: "translate(0, 0)", opacity: 1 }
+      ], { duration: 360, easing: "cubic-bezier(.2,.75,.25,1)" });
+    });
+  }
+
   function refreshPageParts(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
+    const previousCardPositions = captureCardPositions();
     const currentList = document.getElementById("orders-list");
     const nextList = parsed.getElementById("orders-list");
     const preservedListScroll = currentList?.scrollTop || 0;
@@ -58,6 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextConfig = parsed.getElementById("calendar-config");
     if (currentConfig && nextConfig) currentConfig.textContent = nextConfig.textContent;
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
+    animateCardReflow(previousCardPositions);
     requestAnimationFrame(() => {
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
@@ -66,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function replaceOrdersWorkspace(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
+    const previousCardPositions = captureCardPositions();
     const currentContent = document.getElementById("orders-board-content");
     const nextContent = parsed.getElementById("orders-board-content");
     const preservedListScroll = document.getElementById("orders-list")?.scrollTop || 0;
@@ -89,6 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (currentSummary && nextSummary) currentSummary.innerHTML = nextSummary.innerHTML;
 
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
+    animateCardReflow(previousCardPositions);
     requestAnimationFrame(() => {
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
@@ -189,16 +221,12 @@ document.addEventListener("DOMContentLoaded", () => {
       // Si el navegador pierde la conexión durante archivar/restaurar, no
       // asumir que el POST falló ni mostrar una confirmación falsa. Recargar
       // la página permite consultar el estado persistido en MongoDB.
-      if (error instanceof TypeError && form.matches(".order-archive-form")) {
-        window.showToast?.("No se pudo confirmar la operación. Actualizá la vista para comprobar el estado.", "error");
-        return;
-      }
       // Nunca reenviar el POST de prioridad/eliminación de forma nativa:
       // podría duplicar la operación y recargar la página. Si la respuesta
       // del POST se perdió, sincronizamos el listado con un GET seguro.
       if (error instanceof TypeError) {
         try {
-          const syncResponse = await fetch("/pedidos", {
+          const syncResponse = await fetch(location.href, {
             method: "GET",
             credentials: "same-origin",
             headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" },
@@ -232,7 +260,8 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
           }
 
-          refreshPageParts(syncedHtml);
+          if (form.matches(".order-archive-form")) replaceOrdersWorkspace(syncedHtml);
+          else refreshPageParts(syncedHtml);
           const deleted = form.matches(".order-delete-form");
           const priority = form.matches(".order-priority-toggle-form");
           window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", "success");
