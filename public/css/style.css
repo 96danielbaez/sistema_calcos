@@ -8260,3 +8260,30 @@ input,select,textarea{
 @media(prefers-reduced-motion:reduce){
   .order-card-wrapper.order-card-fading-out{animation:none!important; opacity:0!important}
 }
+
+
+/* Transición compartida real: las tarjetas conservan su identidad visual
+   entre estados y el navegador interpola su posición/tamaño sin saltos. */
+@supports (view-transition-name: none){
+  ::view-transition-group(*) {
+    animation-duration: 720ms;
+    animation-timing-function: cubic-bezier(.22,.75,.2,1);
+  }
+  ::view-transition-old(*){
+    animation: orders-shared-old 260ms ease both;
+  }
+  ::view-transition-new(*){
+    animation: orders-shared-new 420ms cubic-bezier(.22,.75,.2,1) both;
+  }
+  @keyframes orders-shared-old{
+    from{opacity:1}
+    to{opacity:0}
+  }
+  @keyframes orders-shared-new{
+    from{opacity:.72}
+    to{opacity:1}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*){animation-duration:1ms!important}
+}
