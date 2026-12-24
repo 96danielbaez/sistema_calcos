@@ -8630,3 +8630,11 @@ input,select,textarea{
 .insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder>td:nth-child(2){border-color:#b99bdc!important;color:#7045a8!important;background:#f2ebfb!important;}
 .insumos-group-table tbody tr.insumos-drag-placeholder{height:48px!important;background:#f6f1fc!important;}
 .insumos-group-table tbody tr.insumos-drag-placeholder>td{height:48px!important;padding:0!important;border-top:1px dashed #cdb9e7!important;border-bottom:1px dashed #cdb9e7!important;background:transparent!important;}
+
+
+/* El marcador ocupa visualmente toda la fila: celdas vacías y texto centrado. */
+.insumos-group-table tbody tr.insumos-drop-placeholder{position:relative;height:44px!important;background:#faf7ff!important;}
+.insumos-group-table tbody tr.insumos-drop-placeholder>td{height:44px!important;padding:0!important;background:transparent!important;border:0!important;}
+.insumos-group-table tbody tr.insumos-drop-placeholder::after{content:"Arrastrá materiales hasta acá";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px dashed #e6dcef;border-radius:4px;color:#8b70b3;font-size:10px;text-align:center;pointer-events:none;}
+.insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder{display:table-row!important;background:#f2ebfb!important;}
+.insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder::after{border-color:#b99bdc;color:#7045a8;background:#f2ebfb;}
