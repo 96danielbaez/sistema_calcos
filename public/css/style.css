@@ -8672,3 +8672,12 @@ input,select,textarea{
 }
 /* Anula los overlays antiguos asociados a la fila placeholder. */
 .insumos-group .table-scroll:has(.insumos-drop-placeholder)::after{content:none!important;}
+
+
+/* Durante el arrastre, retirar la fila original del flujo para que no deje
+   una fila fantasma ocupando espacio en las columnas de origen. */
+.insumos-group-table tbody tr.is-dragging{display:none!important;}
+
+/* El grupo vacío recibe el arrastre desde su contenedor aunque tbody no tenga altura. */
+.insumos-group .table-scroll:has(>table>tbody:empty){min-height:82px;}
+.insumos-group .table-scroll:has(>table>tbody:empty)::after{position:relative;z-index:1;}
