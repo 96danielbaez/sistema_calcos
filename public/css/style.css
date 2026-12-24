@@ -5307,3 +5307,8 @@ body{font-size:16px;zoom:1.06}
 .calendar-order-modal-content .calendar-order-detail{padding:10px 0;border-bottom:1px solid #f0edf4}
 .calendar-order-modal-content .calendar-order-detail:last-child{border-bottom:0}
 @media(max-width:600px){.orders-card-list .order-show-details-button{margin-left:14px}}
+
+
+/* Asegurar que el ticket se muestre al abrirse y respete el atributo hidden. */
+.calendar-order-modal[hidden]{display:none!important}
+.calendar-order-modal:not([hidden]){display:flex!important}
