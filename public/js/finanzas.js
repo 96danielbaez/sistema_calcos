@@ -1,5 +1,43 @@
+// Actualiza únicamente el contenido de Finanzas mediante fetch; conserva scroll y controles globales.
+async function applyFinanceFilter(url, button) {
+  const content = document.querySelector(".app-content");
+  if (!content) { window.location.assign(url.href); return; }
+  const scrollY = window.scrollY;
+  const originalText = button?.textContent;
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Aplicando…";
+    button.setAttribute("aria-busy", "true");
+  }
+  try {
+    const response = await fetch(url.pathname + url.search, {
+      method: "GET",
+      headers: { "X-Requested-With": "XMLHttpRequest" },
+      credentials: "same-origin"
+    });
+    if (!response.ok) throw new Error("No se pudo actualizar Finanzas.");
+    const markup = await response.text();
+    const parsed = new DOMParser().parseFromString(markup, "text/html");
+    const nextContent = parsed.querySelector(".app-content");
+    if (!nextContent) throw new Error("La respuesta no contiene el panel de Finanzas.");
+    content.replaceWith(nextContent);
+    window.history.pushState({ finance: true }, "", url.pathname + url.search);
+    document.dispatchEvent(new Event("finance:refresh"));
+    window.scrollTo({ top: scrollY, behavior: "instant" });
+  } catch (error) {
+    console.error("Error al aplicar el filtro de Finanzas:", error);
+    window.location.assign(url.href);
+  } finally {
+    if (button?.isConnected) {
+      button.disabled = false;
+      button.textContent = originalText || "Aplicar";
+      button.removeAttribute("aria-busy");
+    }
+  }
+}
+
 // Reordenar las tarjetas del resumen financiero mediante arrastrar y soltar.
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("finance:refresh", () => {
   const panel = document.querySelector(".orders-finance-stats");
   if (!panel) return;
 
@@ -139,21 +177,26 @@ document.addEventListener("DOMContentLoaded", () => {
     url.searchParams.set("periodo", period);
     url.searchParams.delete("desde");
     url.searchParams.delete("hasta");
-    window.location.href = url.pathname + url.search;
+    applyFinanceFilter(url);
   }));
   [dateFrom, dateTo].forEach(input => input?.addEventListener("change", () => {
     selector.value = "personalizado";
     setActivePreset("");
   }));
   if (periodForm) periodForm.addEventListener("submit", event => {
+    event.preventDefault();
     selector.value = "personalizado";
     if (!dateFrom?.value || !dateTo?.value || dateFrom.value > dateTo.value) {
-      event.preventDefault();
       dateTo?.setCustomValidity("La fecha final debe ser igual o posterior a la fecha inicial.");
       dateTo?.reportValidity();
-    } else {
-      dateTo?.setCustomValidity("");
+      return;
     }
+    dateTo?.setCustomValidity("");
+    const url = new URL(window.location.href);
+    url.searchParams.set("periodo", "personalizado");
+    url.searchParams.set("desde", dateFrom.value);
+    url.searchParams.set("hasta", dateTo.value);
+    applyFinanceFilter(url, periodForm.querySelector(".finance-apply-dates"));
   });
   setActivePreset(selector.value);
   ["pointerdown", "mousedown", "click", "dragstart"].forEach(type =>
@@ -246,3 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   render();
 });
+
+
+// Inicialización inicial y recarga parcial del módulo sin perder la posición de scroll.
+document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new Event("finance:refresh")), { once: true });
