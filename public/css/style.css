@@ -7718,18 +7718,24 @@ input,select,textarea{
 
 /* Cambio de Pizarra/Archivados sin mover el panel ni el calendario. */
 .orders-workspace.is-refreshing{opacity:1!important;transform:none!important}
-.orders-board-content{display:flex;flex-direction:column;min-height:0;transition:opacity 120ms ease}
-.orders-board-content>.orders-card-list.is-compact:not(.is-list),
+.orders-board-content{display:flex;flex-direction:column;min-height:560px;transition:opacity 120ms ease}
+.orders-board-content>.orders-card-list.is-compact:not(.is-list){
+  height:auto!important;min-height:0!important;max-height:560px!important;
+  flex:0 1 auto!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain;align-content:start;
+}
 .orders-board-content>.empty-state{
   height:560px!important;min-height:560px!important;max-height:560px!important;
-  flex:0 0 560px!important;box-sizing:border-box!important;
+  flex:0 0 560px!important;box-sizing:border-box!important;overflow:hidden!important;
 }
-.orders-board-content>.orders-card-list.is-compact:not(.is-list){overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain}
-.orders-board-content>.empty-state{overflow:hidden!important}
 .orders-board-content.is-updating{opacity:.72;transition:opacity 100ms ease}
 @media(max-width:900px){
-  .orders-board-content>.orders-card-list.is-compact:not(.is-list),.orders-board-content>.empty-state{height:420px!important;min-height:420px!important;max-height:420px!important;flex-basis:420px!important}
+  .orders-board-content{min-height:420px}
+  .orders-board-content>.orders-card-list.is-compact:not(.is-list){max-height:420px!important}
+  .orders-board-content>.empty-state{height:420px!important;min-height:420px!important;max-height:420px!important;flex-basis:420px!important}
 }
 @media(max-width:480px){
-  .orders-board-content>.orders-card-list.is-compact:not(.is-list),.orders-board-content>.empty-state{height:380px!important;min-height:380px!important;max-height:380px!important;flex-basis:380px!important}
+  .orders-board-content{min-height:380px}
+  .orders-board-content>.orders-card-list.is-compact:not(.is-list){max-height:380px!important}
+  .orders-board-content>.empty-state{height:380px!important;min-height:380px!important;max-height:380px!important;flex-basis:380px!important}
 }
