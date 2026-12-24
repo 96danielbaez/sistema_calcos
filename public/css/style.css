@@ -6298,3 +6298,29 @@ body,button,input,select,textarea{
 @media(max-width:480px){
   .orders-card-list.is-compact{grid-template-columns:minmax(0,1fr)!important;}
 }
+
+
+/* En la cuadrícula de cuatro columnas, volver a mostrar el nombre del cliente.
+   La regla antigua de la vista compacta lo ocultaba por completo. */
+.orders-card-list.is-compact .order-card-wrapper>.order-card .order-card-client-identity .order-client{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card .order-card-client-identity .order-client h3{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  font-size:14px!important;
+  line-height:1.3!important;
+  font-weight:800!important;
+}
+.orders-card-list.is-compact .order-card-wrapper>.order-card .order-card-client-identity{
+  flex:0 0 auto!important;
+  min-height:18px!important;
+}
