@@ -6326,6 +6326,116 @@ body,button,input,select,textarea{
 }
 
 
+/* Vista Tarjetas: recuperar el detalle del trabajo debajo del nombre del cliente.
+   La vista Lista conserva su fila horizontal independiente. */
+.orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-description{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:5px 0 8px!important;
+  padding:0!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+  color:#625b6b!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+.orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-main{
+  align-items:stretch!important;
+}
+
+
+/* Pulido visual del detalle del trabajo en las tarjetas: texto secundario, limpio y alineado. */
+.orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-description{
+  display:-webkit-box!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:4px 0 7px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#716b79!important;
+  font-size:11px!important;
+  font-weight:500!important;
+  line-height:1.45!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+}
+.orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-main{
+  align-items:flex-start!important;
+}
+
+
+/* Vista Tarjetas: todas las tarjetas mantienen una altura uniforme. */
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper{
+  height:176px!important;
+  min-height:176px!important;
+  align-items:stretch!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card{
+  height:176px!important;
+  min-height:176px!important;
+  box-sizing:border-box!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card>.order-card-main{
+  height:100%!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card .order-card-footer{
+  margin-top:auto!important;
+}
+
+
+/* Altura uniforme sin recortar la descripción del trabajo. La grilla toma como referencia la tarjeta más alta. */
+.orders-card-list.is-compact:not(.is-list){
+  grid-auto-rows:1fr!important;
+  align-items:stretch!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper{
+  height:auto!important;
+  min-height:176px!important;
+  align-self:stretch!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card{
+  height:100%!important;
+  min-height:176px!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card .order-card-description{
+  display:block!important;
+  overflow:visible!important;
+  -webkit-line-clamp:unset!important;
+  -webkit-box-orient:initial!important;
+  text-overflow:clip!important;
+  white-space:normal!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card>.order-card-main{
+  min-height:100%!important;
+  height:auto!important;
+}
+
+
+/* Reducir el espacio sobrante: la altura uniforme se calcula por el contenido real, sin mínimo artificial de 176px. */
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper{
+  min-height:0!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card{
+  min-height:0!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card>.order-card-main{
+  padding-top:12px!important;
+  padding-bottom:12px!important;
+}
+
+
 /* Pedidos: controles en una segunda línea, debajo del título y el resumen. */
 .orders-panel>.orders-panel-heading.orders-toolbar{
   display:flex!important;
@@ -6341,9 +6451,6 @@ body,button,input,select,textarea{
   justify-content:flex-start!important;
   flex-wrap:nowrap!important;
   gap:10px!important;
-}
-.orders-panel>.orders-panel-heading.orders-toolbar .orders-view-switch{
-  flex:0 0 auto!important;
 }
 .orders-panel>.orders-panel-heading.orders-toolbar .orders-search{
   width:auto!important;
@@ -6369,7 +6476,6 @@ body,button,input,select,textarea{
 
 
 /* Igualar la altura visual de los tres controles del encabezado de Pedidos. */
-.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-view-switch,
 .orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-search,
 .orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .new-order-button{
   height:40px!important;
@@ -6378,11 +6484,6 @@ body,button,input,select,textarea{
 }
 .orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-view-switch{
   padding:3px!important;
-}
-.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-view-button{
-  height:32px!important;
-  min-height:32px!important;
-  box-sizing:border-box!important;
 }
 .orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-search{
   padding-top:0!important;
