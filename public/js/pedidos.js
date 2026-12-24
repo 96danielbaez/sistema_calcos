@@ -60,13 +60,14 @@ document.addEventListener("DOMContentLoaded", () => {
       render();
     }
   });
-  pagePrev?.addEventListener("click", () => {
-    currentPage = Math.max(1, currentPage - 1);
-    render();
-  });
-  pageNext?.addEventListener("click", () => {
-    currentPage += 1;
-    render();
+  document.addEventListener("click", event => {
+    if (event.target.closest("#orders-page-prev")) {
+      currentPage = Math.max(1, currentPage - 1);
+      render();
+    } else if (event.target.closest("#orders-page-next")) {
+      currentPage += 1;
+      render();
+    }
   });
   document.addEventListener("orders:refreshed", () => {
     currentPage = 1;
