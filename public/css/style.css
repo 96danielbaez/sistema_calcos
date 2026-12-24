@@ -6235,3 +6235,28 @@ body,button,input,select,textarea{
     right:-11px!important;
   }
 }
+
+
+/* Separador estructural de ancho completo entre la cabecera y el contenido. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-header-divider{
+  display:block!important;
+  width:100%!important;
+  height:1px!important;
+  min-height:1px!important;
+  flex:0 0 1px!important;
+  align-self:stretch!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  background:#e9e9ed!important;
+  border:0!important;
+  box-sizing:border-box!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline{
+  border-bottom:0!important;
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline::after{
+  content:none!important;
+  display:none!important;
+}
