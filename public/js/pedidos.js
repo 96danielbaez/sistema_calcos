@@ -105,7 +105,10 @@ document.addEventListener("DOMContentLoaded", () => {
       paid: card.dataset.orderPaid || "",
       balance: card.dataset.orderBalance || "",
       priority: card.dataset.orderPriority || "",
-      overdue: card.dataset.overdue === "true"
+      overdue: card.dataset.overdue === "true",
+      vinyls: (() => { try { return JSON.parse(card.dataset.orderVinyls || "[]"); } catch { return []; } })(),
+      notes: card.dataset.orderNotes || "",
+      otherContact: card.dataset.orderOtherContact || ""
     }));
 
   orders.forEach(order => {
@@ -135,6 +138,12 @@ document.addEventListener("DOMContentLoaded", () => {
     addDetail("Estado del pago", order.payment);
     addDetail("Prioridad", order.priority);
     addDetail("Descripción", order.description);
+    if (order.vinyls?.length) {
+      const colors = order.vinyls.map(item => [item.colorNombre, item.cantidad ? item.cantidad + " m" : ""].filter(Boolean).join(" · ")).join(" / ");
+      addDetail("Vinilos y colores", colors);
+    } else addDetail("Vinilos y colores", "Sin colores asignados");
+    addDetail("Información adicional", order.notes);
+    addDetail("Otro contacto", order.otherContact);
     addDetail("WhatsApp", order.whatsapp);
     addDetail("Instagram", order.instagram);
     addDetail("Correo", order.email);
@@ -150,6 +159,38 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("calendar-modal-open");
     modal.querySelector("[data-modal-close]")?.focus();
   }
+  document.querySelectorAll("[data-show-order-details]").forEach(button => {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const card = button.closest(".order-card");
+      if (!card) return;
+      let vinyls = [];
+      try { vinyls = JSON.parse(card.dataset.orderVinyls || "[]"); } catch {}
+      openOrderDetails({
+        number: card.dataset.orderNumber || "",
+        client: card.dataset.orderClient || "",
+        status: card.dataset.status || "",
+        payment: card.dataset.orderPayment || "",
+        priority: card.dataset.orderPriority || "",
+        description: card.dataset.orderDescription || "",
+        whatsapp: card.dataset.orderWhatsapp || "",
+        instagram: card.dataset.orderInstagram || "",
+        email: card.dataset.orderEmail || "",
+        otherContact: card.dataset.orderOtherContact || "",
+        notes: card.dataset.orderNotes || "",
+        created: card.dataset.orderCreated || "",
+        estimatedDelivery: card.dataset.orderEstimatedDelivery || "",
+        realDelivery: card.dataset.orderRealDelivery || "",
+        method: card.dataset.orderMethod || "",
+        price: card.dataset.orderPrice || "",
+        paid: card.dataset.orderPaid || "",
+        balance: card.dataset.orderBalance || "",
+        vinyls
+      });
+    });
+  });
+
   function closeOrderDetails() {
     modal.hidden = true;
     document.body.classList.remove("calendar-modal-open");
