@@ -5739,3 +5739,10 @@ body{font-size:16px;zoom:1.06}
   font-weight:800!important;
   letter-spacing:-.35px;
 }
+
+
+/* La tarjeta queda limpia: los datos y accesos de contacto se consultan en el ticket. */
+.orders-card-list .order-card-wrapper>.order-card .order-contact-details,
+.orders-card-list .order-card-wrapper>.order-card .order-contact-actions{
+  display:none!important;
+}
