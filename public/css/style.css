@@ -8233,3 +8233,16 @@ input,select,textarea{
   ::view-transition-new(*),
   .orders-group-enter{animation:none!important}
 }
+
+
+/* Entrada visible y suave de los grupos que se incorporan a la pizarra. */
+.orders-group-enter{
+  animation:orders-group-enter 320ms cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes orders-group-enter{
+  from{opacity:0; transform:translateY(12px) scale(.99)}
+  to{opacity:1; transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .orders-group-enter{animation:none!important}
+}
