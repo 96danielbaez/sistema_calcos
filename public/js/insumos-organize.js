@@ -65,7 +65,29 @@
     }
   };
 
-  // Delegación: el mismo material conserva el arrastre aunque cambie de tbody/grupo.
+  // El material permanece en su grupo original durante el arrastre.
+  // Solo se mueve un marcador liviano; el cambio real ocurre al soltar.
+  let dropMarker = null;
+  let sourceTbody = null;
+  let targetTbody = null;
+
+  const makeDropMarker = () => {
+    const row = document.createElement("tr");
+    row.className = "insumos-drag-placeholder";
+    for (let i = 0; i < 10; i++) row.appendChild(document.createElement("td"));
+    return row;
+  };
+
+  const cleanupDrag = () => {
+    if (dropMarker) dropMarker.remove();
+    dropMarker = null;
+    root.querySelectorAll(".is-drag-over").forEach(el => el.classList.remove("is-drag-over"));
+    if (dragged) dragged.classList.remove("is-dragging");
+    dragged = null;
+    sourceTbody = null;
+    targetTbody = null;
+  };
+
   root.addEventListener("dragstart", event => {
     const row = event.target.closest("tr[draggable='true'][data-id]");
     if (!row || !root.contains(row) || root.classList.contains("is-sorted")) {
@@ -73,21 +95,65 @@
       return;
     }
     dragged = row;
+    sourceTbody = row.parentElement;
     changed = false;
     row.classList.add("is-dragging");
+    dropMarker = makeDropMarker();
     event.dataTransfer.effectAllowed = "move";
     event.dataTransfer.setData("text/plain", row.dataset.id);
   });
 
-  root.addEventListener("dragend", event => {
-    const row = event.target.closest("tr[draggable='true'][data-id]");
-    if (row) row.classList.remove("is-dragging");
-    root.querySelectorAll(".is-drag-over").forEach(el => el.classList.remove("is-drag-over"));
-    dragged = null;
+  root.addEventListener("dragend", () => {
+    cleanupDrag();
     if (changed) {
       changed = false;
       save();
     }
+  });
+
+  root.querySelectorAll("tbody[data-drop-group]").forEach(tbody => {
+    tbody.addEventListener("dragover", event => {
+      if (!dragged || root.classList.contains("is-sorted")) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      targetTbody = tbody;
+      const rows = Array.from(tbody.querySelectorAll("tr[data-id]:not(.is-dragging)"));
+      const after = rows.find(row => {
+        const rect = row.getBoundingClientRect();
+        return event.clientY < rect.top + rect.height / 2;
+      });
+      const emptyPlaceholder = tbody.querySelector(".insumos-drop-placeholder");
+      const insertionPoint = after || emptyPlaceholder || null;
+      if (dropMarker.parentElement !== tbody || dropMarker.nextElementSibling !== insertionPoint) {
+        tbody.insertBefore(dropMarker, insertionPoint);
+      }
+      root.querySelectorAll("tbody.is-drag-over").forEach(el => {
+        if (el !== tbody) el.classList.remove("is-drag-over");
+      });
+      tbody.classList.add("is-drag-over");
+    });
+
+    tbody.addEventListener("dragleave", event => {
+      if (!tbody.contains(event.relatedTarget)) tbody.classList.remove("is-drag-over");
+    });
+
+    tbody.addEventListener("drop", event => {
+      if (!dragged || !dropMarker || dropMarker.parentElement !== tbody) return;
+      event.preventDefault();
+      const previousGroup = dragged.dataset.group || sourceTbody.dataset.dropGroup;
+      tbody.insertBefore(dragged, dropMarker);
+      dragged.dataset.group = tbody.dataset.dropGroup;
+      dropMarker.remove();
+      dropMarker = null;
+      syncPlaceholder(sourceTbody);
+      syncPlaceholder(tbody);
+      changed = changed || previousGroup !== tbody.dataset.dropGroup || sourceTbody !== tbody;
+      cleanupDrag();
+      if (changed) {
+        changed = false;
+        save();
+      }
+    });
   });
 
   const syncPlaceholder = tbody => {
@@ -108,38 +174,6 @@
       tbody.appendChild(row);
     }
   };
-
-  root.querySelectorAll("tbody[data-drop-group]").forEach(tbody => {
-    tbody.addEventListener("dragover", event => {
-      if (!dragged || root.classList.contains("is-sorted")) return;
-      event.preventDefault();
-      const after = Array.from(tbody.querySelectorAll("tr[data-id]:not(.is-dragging)")).find(row => {
-        const rect = row.getBoundingClientRect();
-        return event.clientY < rect.top + rect.height / 2;
-      });
-      const oldParent = dragged.parentElement;
-      const oldNext = dragged.nextElementSibling;
-      if (oldParent !== tbody || oldNext !== after) changed = true;
-      tbody.insertBefore(dragged, after || null);
-      syncPlaceholder(oldParent);
-      syncPlaceholder(tbody);
-      tbody.classList.add("is-drag-over");
-    });
-
-    tbody.addEventListener("dragleave", event => {
-      if (!tbody.contains(event.relatedTarget)) tbody.classList.remove("is-drag-over");
-    });
-
-    tbody.addEventListener("drop", event => {
-      if (!dragged) return;
-      event.preventDefault();
-      tbody.classList.remove("is-drag-over");
-      dragged.dataset.group = tbody.dataset.dropGroup;
-      syncPlaceholder(tbody);
-      syncPlaceholder(dragged.parentElement);
-      changed = true;
-    });
-  });
 
   root.querySelectorAll(".insumos-rename-group").forEach(button => {
     button.addEventListener("click", () => {
