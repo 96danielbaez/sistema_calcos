@@ -7106,3 +7106,37 @@ body,button,input,select,textarea{
     margin-left:auto!important;
   }
 }
+
+
+/* Igualar la altura visual de los tres controles del encabezado de Pedidos. */
+.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-view-switch,
+.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-search,
+.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .new-order-button{
+  height:40px!important;
+  min-height:40px!important;
+  box-sizing:border-box!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-view-switch{
+  padding:3px!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-view-button{
+  height:32px!important;
+  min-height:32px!important;
+  box-sizing:border-box!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-search{
+  padding-top:0!important;
+  padding-bottom:0!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-search input{
+  height:100%!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .new-order-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+}
