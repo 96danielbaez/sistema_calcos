@@ -5329,3 +5329,40 @@ body{font-size:16px;zoom:1.06}
 .order-details-item strong{color:#393044;font-size:12px;font-weight:700;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
 .order-details-modal-open{overflow:hidden}
 @media(max-width:560px){.order-details-modal:not([hidden]){padding:10px}.order-details-dialog{max-height:92vh;border-radius:13px}.order-details-heading{padding:16px}.order-details-content{grid-template-columns:1fr;padding:8px 16px 18px}}
+
+
+/* Tarjetas de pedidos: botón de detalles en una fila propia debajo del contenido. */
+.orders-card-list .order-card-wrapper{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  min-width:0;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  display:block!important;
+  width:100%;
+  min-width:0;
+  border-bottom:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-show-details-button{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  align-self:stretch;
+  width:100%;
+  min-height:38px;
+  margin:0!important;
+  padding:8px 22px 10px;
+  border:0;
+  border-bottom:1px solid #f0edf4;
+  border-radius:0;
+  background:transparent;
+  color:#7650a8;
+  font:700 11px Manrope,sans-serif;
+  text-align:left;
+  cursor:pointer;
+}
+.orders-card-list .order-card-wrapper>.order-show-details-button:hover{
+  background:#faf8fd;
+  color:#603b96;
+}
