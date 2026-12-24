@@ -5237,3 +5237,52 @@ body{font-size:16px;zoom:1.06}
   white-space:nowrap!important;
   overflow:visible;
 }
+
+
+/* Finanzas: el detalle de pedidos debe conservar el layout nativo de tabla.
+   Aísla sus filas y celdas de cualquier regla global basada en grid/flex. */
+.finance-orders-panel .finance-orders-table{
+  display:table!important;
+  width:100%;
+  min-width:1120px;
+  table-layout:fixed!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+}
+.finance-orders-panel .finance-orders-table thead{
+  display:table-header-group!important;
+}
+.finance-orders-panel .finance-orders-table tbody{
+  display:table-row-group!important;
+}
+.finance-orders-panel .finance-orders-table tr,
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row{
+  display:table-row!important;
+  width:auto!important;
+  grid-template-columns:none!important;
+}
+.finance-orders-panel .finance-orders-table th,
+.finance-orders-panel .finance-orders-table td,
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td{
+  display:table-cell!important;
+  float:none!important;
+  position:static;
+  vertical-align:middle!important;
+  white-space:nowrap!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+}
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(n+5){
+  text-align:right!important;
+  padding-left:12px!important;
+  padding-right:16px!important;
+}
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(4){
+  text-align:center!important;
+}
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row[hidden]{
+  display:none!important;
+}
+.finance-orders-panel .finance-orders-table #finance-orders-no-results[hidden]{
+  display:none!important;
+}
