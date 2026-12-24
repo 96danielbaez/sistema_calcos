@@ -77,6 +77,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function switchBoardTab(link, pushHistory = true) {
+    // Si Archivados indica cero, no consultar esa vista: ir directamente a
+    // Pizarra evita depender de una redirección HTTP para resolver el estado vacío.
+    const requestedUrl = new URL(link.href, location.origin);
+    if (requestedUrl.searchParams.get("vista") === "archivados") {
+      const count = link.querySelector("span")?.textContent?.trim();
+      if (count === "0") {
+        const boardLink = document.querySelector('.orders-board-tabs a[href="/pedidos"]');
+        if (boardLink) return switchBoardTab(boardLink, pushHistory);
+      }
+    }
     if (busy) return;
     busy = true;
     document.querySelector(".orders-workspace")?.classList.add("is-refreshing");
@@ -155,8 +165,9 @@ document.addEventListener("DOMContentLoaded", () => {
       // asumir que el POST falló ni mostrar una confirmación falsa. Recargar
       // la página permite consultar el estado persistido en MongoDB.
       if (error instanceof TypeError && form.matches(".order-archive-form")) {
-        window.showToast?.("No se pudo confirmar la operación. Actualizando el estado del pedido…", "error");
-        window.setTimeout(() => window.location.reload(), 150);
+        // El POST puede haberse guardado aunque el navegador pierda la respuesta.
+        // Recargar silenciosamente muestra el estado definitivo y el aviso de sesión.
+        window.location.reload();
         return;
       }
       // Nunca reenviar el POST de prioridad/eliminación de forma nativa:
