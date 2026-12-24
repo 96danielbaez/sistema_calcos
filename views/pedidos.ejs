@@ -115,16 +115,18 @@
                       </div>
                       <span class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
                     </div>
-                    <div class="order-card-header-divider" aria-hidden="true"></div>
-                    <div class="order-client">
-                      <h3><%= pedido.nombre %></h3>
-                    </div>
-                    <div class="order-contact-details">
-                      <% if (pedido.whatsapp || pedido.contacto) { %><span><strong>WhatsApp</strong> <%= pedido.whatsapp || pedido.contacto %></span><% } %>
-                      <% if (pedido.instagram) { %><span><strong>Instagram</strong> <%= pedido.instagram %></span><% } %>
-                      <% if (pedido.correo) { %><span><strong>Correo</strong> <%= pedido.correo %></span><% } %>
-                      <% if (pedido.otroContacto) { %><span><strong>Otro</strong> <%= pedido.otroContacto %></span><% } %>
-                    </div>
+                  </div>
+                </div>
+                <div class="order-card-header-divider" aria-hidden="true"></div>
+                <div class="order-card-identity order-card-client-identity">
+                  <div class="order-client">
+                    <h3><%= pedido.nombre %></h3>
+                  </div>
+                  <div class="order-contact-details">
+                    <% if (pedido.whatsapp || pedido.contacto) { %><span><strong>WhatsApp</strong> <%= pedido.whatsapp || pedido.contacto %></span><% } %>
+                    <% if (pedido.instagram) { %><span><strong>Instagram</strong> <%= pedido.instagram %></span><% } %>
+                    <% if (pedido.correo) { %><span><strong>Correo</strong> <%= pedido.correo %></span><% } %>
+                    <% if (pedido.otroContacto) { %><span><strong>Otro</strong> <%= pedido.otroContacto %></span><% } %>
                   </div>
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
