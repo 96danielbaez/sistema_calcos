@@ -248,13 +248,21 @@ function scrapeVinylColors(html) {
   let match;
   while ((match = selectRe.exec(html))) {
     const attrs = match[1];
-    const before = html.slice(Math.max(0, match.index - 450), match.index);
-    if (!/color|colour/i.test(attrs) && !/(?:>\s*Color\s*<|aria-label=["']Color|data-option-name=["']Color)/i.test(before)) continue;
+    const before = html.slice(Math.max(0, match.index - 900), match.index);
+    const after = html.slice(match.index, Math.min(html.length, match.index + 180));
+    // En tiendas como Capta las variantes pueden llamarse MODELO y no Color.
+    const isVariantSelect =
+      /(?:name|id|class|aria-label|data-option-name|data-attribute-name)=["'][^"']*(?:color|colour|modelo|model|variante|variant)[^"']*["']/i.test(attrs) ||
+      /(?:>\s*(?:Color|Modelo|Variante)\s*<|aria-label=["'](?:Color|Modelo|Variante)["']|data-option-name=["'](?:Color|Modelo|Variante)["'])/i.test(before) ||
+      /(?:name|id)=["'][^"']*(?:color|colour|modelo|model|variante|variant)[^"']*["']/i.test(after);
+    if (!isVariantSelect) continue;
     const options = match[2].match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
     for (const option of options) {
       const label = (option.match(/>([\s\S]*?)<\/option>/i) || [])[1] || "";
+      const value = (option.match(/\bvalue=["']([^"']+)["']/i) || [])[1] || "";
+      const optionName = label.replace(/<[^>]*>/g, " ").trim() || value;
       const hex = (option.match(/(?:data-color|data-hex|style)=["'][^"']*(#[0-9a-f]{3,6})/i) || [])[1] || "";
-      add(label, hex);
+      add(optionName, hex);
     }
   }
   // No interpretar atributos genéricos (por ejemplo data-variant o title)
