@@ -3,7 +3,7 @@
   <nav class="module-sidebar-nav" data-sidebar-nav data-menu-list>
     <% (menuItems || []).forEach((item) => { %>
       <a class="module-nav-link <%= activeSection === item.id ? 'is-active' : '' %>" href="<%= item.href %>" data-menu-id="<%= item.id %>" <%= activeSection === item.id ? 'aria-current="page"' : '' %>>
-        <span class="module-nav-icon"><%= item.icon %></span><span><%= item.label %></span>
+        <span class="module-nav-icon"><%- item.icon %></span><span><%= item.label %></span>
         <span class="module-nav-drag" aria-hidden="true">⠿</span>
       </a>
     <% }); %>
