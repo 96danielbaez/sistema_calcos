@@ -17,13 +17,13 @@
       // El colgroup fija la misma distribución incluso cuando el grupo está vacío.
       Array.from(table.querySelectorAll("colgroup col")).forEach((col, index) => {
         const column = index + 1;
-        if (column === 1 || column === 10) return;
+        if (column === 1 || column === 11) return;
         col.hidden = !visibleColumns.has(column);
       });
       Array.from(table.rows).forEach(row => {
         Array.from(row.cells).forEach((cell, index) => {
           const column = index + 1;
-          if (column === 1 || column === 10) return;
+          if (column === 1 || column === 11) return;
           cell.hidden = !visibleColumns.has(column);
         });
       });
