@@ -5996,3 +5996,79 @@ body,button,input,select,textarea{
 .orders-card-list .order-card-wrapper>.order-card.order-card-finished[data-status="Cancelado"] .order-card-description{
   color:#b94b53!important;
 }
+
+
+/* Pie de las tarjetas: tres filas independientes, siempre ancladas abajo.
+   Cada fila ocupa su propio renglón y nunca comparte espacio con las demás. */
+.orders-card-list .order-card-wrapper>.order-card{
+  display:block!important;
+  height:100%!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-main{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  height:100%!important;
+  min-height:100%!important;
+  min-width:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-end!important;
+  gap:5px!important;
+  width:100%!important;
+  margin-top:auto!important;
+  padding-top:9px!important;
+  min-width:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-row{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:18px!important;
+  margin:0!important;
+  padding:0!important;
+  position:static!important;
+  box-sizing:border-box!important;
+  line-height:1.35!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-delivery{
+  order:1!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-payment{
+  order:2!important;
+  color:#9299a5!important;
+  font-size:10px!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-payment .order-payment-status{
+  font-weight:750!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-contact-actions{
+  order:3!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:7px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-contact-actions button{
+  flex:0 0 auto!important;
+}
+@media(max-width:600px){
+  .orders-card-list .order-card-wrapper>.order-card .order-card-footer{
+    gap:5px!important;
+    padding-top:8px!important;
+  }
+  .orders-card-list .order-card-wrapper>.order-card .order-card-footer-row{
+    min-height:20px!important;
+  }
+}
