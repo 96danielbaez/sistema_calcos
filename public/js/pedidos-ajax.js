@@ -41,6 +41,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    // Actualizar también los contadores de Pizarra y Archivados con los
+    // valores recién renderizados por el servidor tras eliminar o modificar.
+    // La navegación usa listeners delegados, por lo que puede reemplazarse completa.
+    const currentBoardTabs = document.querySelector(".orders-board-tabs");
+    const nextBoardTabs = parsed.querySelector(".orders-board-tabs");
+    if (currentBoardTabs && nextBoardTabs) currentBoardTabs.replaceWith(nextBoardTabs);
+
     const currentStats = document.querySelector(".orders-finance-stats");
     const nextStats = parsed.querySelector(".orders-finance-stats");
     if (currentStats && nextStats) currentStats.replaceWith(nextStats);
