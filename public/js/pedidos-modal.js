@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       const cancelButton=originalFooter.querySelector("[data-close-edit-order]");
       const back=document.createElement("button");back.type="button";back.className="secondary-button";back.id="edit-order-step-back";back.textContent="Anterior";back.hidden=true;
       const next=document.createElement("button");next.type="button";next.className="primary-button";next.id="edit-order-step-next";next.textContent="Continuar";
-      const save=document.createElement("button");save.type="submit";save.className="primary-button";save.id="edit-order-submit";save.textContent="Guardar cambios";save.hidden=true;
+      const save=document.createElement("button");save.type="submit";save.className="primary-button";save.id="edit-order-submit";save.textContent="Guardar Pedido";save.hidden=true;
       if(deleteButton) leftActions.appendChild(deleteButton);
       if(cancelButton) leftActions.appendChild(cancelButton);
       actions.append(back,next,save);
@@ -102,6 +102,20 @@ document.addEventListener("DOMContentLoaded",()=>{
       };
       next.addEventListener("click",()=>{if(validateEditStep())showEditStep(Math.min(3,activeStep+1));});
       back.addEventListener("click",()=>showEditStep(Math.max(1,activeStep-1)));
+      progress.querySelectorAll("[data-edit-step-indicator]").forEach(item=>{
+        item.setAttribute("role","button");
+        item.setAttribute("tabindex","0");
+        item.setAttribute("aria-label","Ir al paso "+item.dataset.editStepIndicator);
+        const goToStep=()=>{
+          const target=Number(item.dataset.editStepIndicator);
+          if(target>activeStep && !validateEditStep()) return;
+          showEditStep(target);
+        };
+        item.addEventListener("click",goToStep);
+        item.addEventListener("keydown",event=>{
+          if(event.key==="Enter" || event.key===" "){event.preventDefault();goToStep();}
+        });
+      });
       editForm.addEventListener("submit",event=>{
         if(activeStep!==3){event.preventDefault();return;}
         for(const field of editForm.querySelectorAll("input,select,textarea")){
