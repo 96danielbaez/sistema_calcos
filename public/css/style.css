@@ -6842,3 +6842,8 @@ body,button,input,select,textarea{
   .orders-card-list.is-list{overflow-x:auto!important}
   .orders-card-list.is-list>.order-card-wrapper>.order-plain-row{min-width:850px!important}
 }
+
+
+/* La fila plana existe exclusivamente en la vista Lista; la vista Tarjetas conserva su diseño original. */
+.orders-card-list .order-plain-row{display:none!important}
+.orders-card-list:not(.is-list)>.order-card-wrapper>.order-card{display:block}
