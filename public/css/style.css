@@ -7063,3 +7063,28 @@ body,button,input,select,textarea{
     margin-left:15px!important;
   }
 }
+
+
+/* ARCHIVAR / RESTAURAR: botón horizontal con el mismo lenguaje visual
+   que la acción inferior "Ver más detalles". */
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form{
+  display:flex!important;width:100%!important;min-height:38px!important;
+  margin:0!important;padding:0!important;justify-content:stretch!important;
+  align-items:stretch!important;border:0!important;background:transparent!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>.order-archive-button{
+  display:flex!important;width:100%!important;min-height:38px!important;height:auto!important;
+  padding:8px 22px 10px!important;align-items:center!important;justify-content:flex-start!important;
+  border:0!important;border-bottom:1px solid #f0edf4!important;border-radius:0!important;
+  background:transparent!important;color:#7650a8!important;font:700 11px Manrope,sans-serif!important;
+  letter-spacing:0!important;text-align:left!important;writing-mode:horizontal-tb!important;
+  transform:none!important;cursor:pointer!important;transition:background .15s,color .15s!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>.order-archive-button:hover{
+  background:#faf8fd!important;color:#603b96!important;
+}
+@media(max-width:760px){
+  #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>.order-archive-button{
+    padding-left:15px!important;padding-right:15px!important;
+  }
+}
