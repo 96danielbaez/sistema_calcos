@@ -52,10 +52,14 @@
           .finance-date-heading{display:flex;align-items:center;gap:7px;margin-right:3px;color:#625b70;font-size:12px;font-weight:700;white-space:nowrap}
           .finance-date-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#f1ebfa;color:#7444bd;font-size:17px}
           .finance-date-field{display:flex;align-items:center;gap:8px;color:#777184;font-size:12px;font-weight:600}
-          .finance-date-field input{min-height:37px;min-width:145px;padding:0 9px;border:1px solid #e4dfeb;border-radius:8px;background:#fff;color:#373142;font:inherit;font-size:12px}
-          .finance-date-field input:focus{outline:2px solid rgba(119,69,192,.18);border-color:#8756c8}
-          .finance-date-separator{color:#a39aaa;font-weight:600}
-          .finance-apply-dates{min-height:37px;padding:0 15px;white-space:nowrap}
+          .finance-date-field input{min-height:42px;min-width:158px;padding:0 12px;border:1px solid #ded7e9;border-radius:10px;background:linear-gradient(180deg,#fff 0%,#fbfaff 100%);color:#30283b;font:inherit;font-size:13px;font-weight:600;box-shadow:0 1px 2px rgba(37,22,58,.04);transition:border-color .18s,box-shadow .18s,background .18s;cursor:pointer;color-scheme:light}
+          .finance-date-field input:hover{border-color:#b9a5d7;background:#fff}
+          .finance-date-field input:focus{outline:none;border-color:#8050c2;box-shadow:0 0 0 3px rgba(119,69,192,.13)}
+          .finance-date-separator{display:grid;place-items:center;width:20px;height:30px;color:#9b91a8;font-size:18px;font-weight:500}
+          .finance-apply-dates{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 19px;border:1px solid #6840a9;border-radius:10px;background:linear-gradient(135deg,#8050c2 0%,#6738a9 100%);color:#fff;font-size:13px;font-weight:700;letter-spacing:.01em;white-space:nowrap;box-shadow:0 3px 8px rgba(103,56,169,.2);transition:transform .16s,box-shadow .16s,filter .16s}
+          .finance-apply-dates:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 12px rgba(103,56,169,.25)}
+          .finance-apply-dates:active{transform:translateY(0);box-shadow:0 2px 5px rgba(103,56,169,.18)}
+          .finance-apply-dates:disabled{opacity:.65;cursor:wait;transform:none}
           @media(max-width:760px){.orders-finance-period-control{align-items:stretch}.finance-period-presets{align-self:flex-start}.finance-date-range{width:100%;gap:8px}.finance-date-heading{width:100%;margin-bottom:2px}.finance-date-field{flex:1;min-width:0;align-items:flex-start;flex-direction:column;gap:5px}.finance-date-field input{width:100%;min-width:0;box-sizing:border-box}.finance-apply-dates{align-self:flex-end}}
           @media(max-width:420px){.finance-period-presets{width:100%;box-sizing:border-box}.finance-period-option{flex:1;padding:0 8px}.finance-date-range{display:grid;grid-template-columns:1fr 1fr}.finance-date-heading{grid-column:1/-1}.finance-date-separator{display:none}.finance-apply-dates{grid-column:1/-1;width:100%}}
         </style>
@@ -116,7 +120,7 @@
       </div>
     </div>
   </main>
-  <script src="/js/finanzas.js?v=20261224-2" defer></script>
+  <script src="/js/finanzas.js?v=20261224-3" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
 </html>
