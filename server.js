@@ -111,12 +111,12 @@ app.use((req, res, next) => {
 
 // Orden personalizado del menú lateral, guardado por usuario.
 const MENU_ITEMS = [
-  { id: "pedidos", label: "Pedidos", icon: "▤", href: "/pedidos" },
-  { id: "finanzas", label: "Finanzas", icon: "$", href: "/finanzas" },
+  { id: "pedidos", label: "Carga de pedidos", icon: "▤", href: "/pedidos" },
+  { id: "finanzas", label: "Detalle de pedidos", icon: "$", href: "/finanzas" },
   { id: "insumos", label: "Insumos y materiales", icon: "▦", href: "/insumos" },
   { id: "proveedores", label: "Proveedores", icon: "♧", href: "/proveedores" },
   { id: "paquetes", label: "Paquetes y servicios", icon: "◇", href: "/paquetes" },
-  { id: "cotizar", label: "Cotizar", icon: "$", href: "/cotizar" }
+  { id: "cotizar", label: "Calculadora de corte", icon: "$", href: "/cotizar" }
 ];
 
 app.use(async (req, res, next) => {
