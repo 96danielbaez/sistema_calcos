@@ -5721,3 +5721,12 @@ body{font-size:16px;zoom:1.06}
 .orders-card-list .order-card-wrapper>.order-card .order-card-topline{
   justify-content:flex-start!important;
 }
+
+
+/* Nombre del cliente: mayor jerarquía visual en las tarjetas de pedidos. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-identity .order-client h3{
+  font-size:16px!important;
+  line-height:1.3!important;
+  font-weight:800!important;
+  letter-spacing:-.2px;
+}
