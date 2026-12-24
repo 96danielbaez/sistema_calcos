@@ -226,7 +226,15 @@ document.addEventListener("DOMContentLoaded", () => {
       // del POST se perdió, sincronizamos el listado con un GET seguro.
       if (error instanceof TypeError) {
         try {
-          const syncResponse = await fetch(location.href, {
+          // Si se estaba restaurando el último archivado, la URL actual
+          // todavía apunta a la vista Archivados, que redirige a Pizarra.
+          // Consultar directamente Pizarra evita una cadena de redirecciones
+          // y permite recuperar la vista correcta aunque el POST pierda respuesta.
+          const isArchiveAction = form.matches(".order-archive-form");
+          const syncUrl = isArchiveAction && form.action.endsWith("/restaurar")
+            ? "/pedidos"
+            : location.href;
+          const syncResponse = await fetch(syncUrl, {
             method: "GET",
             credentials: "same-origin",
             headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" },
