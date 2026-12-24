@@ -6,8 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const currentList = document.getElementById("orders-list");
     const nextList = parsed.getElementById("orders-list");
+    const preservedListScroll = currentList?.scrollTop || 0;
+    const preservedWindowScroll = window.scrollY;
     if (currentList && nextList) {
       currentList.replaceWith(nextList);
+      nextList.scrollTop = preservedListScroll;
     } else if (currentList && !nextList) {
       // Al eliminar el último pedido, mostrar el mismo estado vacío del
       // render inicial del servidor en lugar de dejar el panel sin contenido.
@@ -55,12 +58,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextConfig = parsed.getElementById("calendar-config");
     if (currentConfig && nextConfig) currentConfig.textContent = nextConfig.textContent;
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
+    requestAnimationFrame(() => {
+      document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
+      if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
+    });
   }
 
   function replaceOrdersWorkspace(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const currentContent = document.getElementById("orders-board-content");
     const nextContent = parsed.getElementById("orders-board-content");
+    const preservedListScroll = document.getElementById("orders-list")?.scrollTop || 0;
+    const preservedWindowScroll = window.scrollY;
     const currentTabs = document.querySelector(".orders-board-tabs");
     const nextTabs = parsed.querySelector(".orders-board-tabs");
     const currentTitle = document.querySelector(".orders-panel-heading.orders-toolbar h2");
@@ -80,6 +89,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (currentSummary && nextSummary) currentSummary.innerHTML = nextSummary.innerHTML;
 
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
+    requestAnimationFrame(() => {
+      document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
+      if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
+    });
   }
 
   async function switchBoardTab(link, pushHistory = true) {
@@ -129,6 +142,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let requestSucceeded = false;
     buttons.forEach(button => { button.disabled = true; });
     try {
+      const archiveAction = form.matches(".order-archive-form");
+      if (archiveAction) {
+        const wrapper = form.closest(".order-card-wrapper");
+        wrapper?.classList.add("order-card-fading-out");
+        await new Promise(resolve => window.setTimeout(resolve, 260));
+      }
       const response = await fetch(form.action || location.href, {
         method: (form.method || "POST").toUpperCase(),
         body: new URLSearchParams(new FormData(form)),
@@ -144,7 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
       // pestaña correcta. fetch sigue esa redirección y devuelve directamente
       // el HTML actualizado; no hace falta disparar un segundo GET.
       const html = await response.text();
-      const archiveAction = form.matches(".order-archive-form");
       if (archiveAction) {
         const resolvedUrl = new URL(response.url || location.href, location.origin);
         if (resolvedUrl.pathname !== location.pathname || resolvedUrl.search !== location.search) {
@@ -172,9 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // asumir que el POST falló ni mostrar una confirmación falsa. Recargar
       // la página permite consultar el estado persistido en MongoDB.
       if (error instanceof TypeError && form.matches(".order-archive-form")) {
-        // El POST puede haberse guardado aunque el navegador pierda la respuesta.
-        // Recargar silenciosamente muestra el estado definitivo y el aviso de sesión.
-        window.location.reload();
+        window.showToast?.("No se pudo confirmar la operación. Actualizá la vista para comprobar el estado.", "error");
         return;
       }
       // Nunca reenviar el POST de prioridad/eliminación de forma nativa:
