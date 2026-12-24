@@ -8591,7 +8591,9 @@ input,select,textarea{
   .insumos-group-table thead th{text-align:center!important}
 .insumos-group-table thead th{font-size:8px!important;letter-spacing:0}
   .insumos-group-table tbody td{font-size:9px!important}
-  .insumos-group-table .order-actions{gap:2px;flex-wrap:wrap}
+  .insumos-group-table thead th:last-child{text-align:center!important}
+.insumos-group-table tbody td:last-child .order-actions{justify-content:center!important}
+.insumos-group-table .order-actions{gap:2px;flex-wrap:wrap}
   .insumos-group-table .order-actions .table-action{padding:4px 5px;font-size:8px}
 }
 @media(max-width:600px){
