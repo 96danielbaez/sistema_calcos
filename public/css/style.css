@@ -5996,3 +5996,53 @@ body,button,input,select,textarea{
 .orders-card-list .order-card-wrapper>.order-card.order-card-finished[data-status="Cancelado"] .order-card-description{
   color:#b94b53!important;
 }
+
+
+/* Pie de tarjeta: entrega, fecha de carga y accesos de redes alineados abajo. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-main{
+  display:flex!important;
+  flex-direction:column!important;
+  align-self:stretch!important;
+  min-height:100%!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-description{
+  flex:0 0 auto!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer{
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  margin-top:auto!important;
+  padding-top:8px!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer .order-card-meta{
+  display:flex!important;
+  align-items:center!important;
+  align-self:flex-end!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer .order-contact-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  align-self:flex-end!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+@media(max-width:600px){
+  .orders-card-list .order-card-wrapper>.order-card .order-card-footer{
+    align-items:flex-start!important;
+    flex-wrap:wrap!important;
+    row-gap:8px!important;
+  }
+  .orders-card-list .order-card-wrapper>.order-card .order-card-footer .order-card-meta{
+    flex-wrap:wrap!important;
+  }
+  .orders-card-list .order-card-wrapper>.order-card .order-card-footer .order-contact-actions{
+    justify-content:flex-start!important;
+  }
+}
