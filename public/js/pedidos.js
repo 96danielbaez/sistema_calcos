@@ -46,15 +46,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const cards = getCards();
     // Guardar las posiciones ANTES de mover las tarjetas al fragmento.
     // Si se mide después de construirlo, ya perdieron su posición original.
-    const reduceMotion = options.skipAnimations || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const previousCards = new Map();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const previousCards = options.previousPositions instanceof Map ? options.previousPositions : new Map();
     const previousGroups = new Map();
     if (!reduceMotion) {
-      list.querySelectorAll(".order-card-wrapper > .order-card").forEach(card => {
-        const key = card.dataset.orderId || card.dataset.orderNumber;
-        const wrapper = card.closest(".order-card-wrapper");
-        if (key && wrapper) previousCards.set(key, wrapper.getBoundingClientRect());
-      });
+      if (!(options.previousPositions instanceof Map)) {
+        list.querySelectorAll(".order-card-wrapper > .order-card").forEach(card => {
+          const key = card.dataset.orderId || card.dataset.orderNumber;
+          const wrapper = card.closest(".order-card-wrapper");
+          if (key && wrapper) previousCards.set(key, wrapper.getBoundingClientRect());
+        });
+      }
       list.querySelectorAll(":scope > .orders-card-group").forEach(section => {
         const name = section.querySelector(".orders-group-heading")?.textContent || "";
         if (name) previousGroups.set(name, section);
@@ -266,9 +268,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.target.closest("#orders-page-prev")) { currentPage = Math.max(1, currentPage - 1); render(); }
     else if (event.target.closest("#orders-page-next")) { currentPage++; render(); }
   });
-  document.addEventListener("orders:refreshed", () => {
+  document.addEventListener("orders:refreshed", event => {
     syncElements();
-    render({ skipAnimations: true });
+    // AJAX entrega las posiciones medidas antes de sustituir el DOM.
+    // El propio render agrupa las tarjetas y anima desde esas posiciones reales.
+    render({ previousPositions: event.detail?.previousPositions });
   });
   render();
 });
