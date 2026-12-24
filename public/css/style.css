@@ -8077,3 +8077,35 @@ input,select,textarea{
 .orders-board-content>.orders-card-list.is-compact:not(.is-list)::-webkit-scrollbar-thumb:hover{
   background:#a98acb;
 }
+
+
+/* ID del pedido: alineado arriba a la derecha, sin reservar espacio para etiquetas eliminadas. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  min-height:24px!important;
+  width:100%!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  position:relative!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-topline .order-number{
+  position:static!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  height:23px!important;
+  min-height:23px!important;
+  margin:0!important;
+  padding:0 9px!important;
+  border:1px solid #e9e1f3!important;
+  border-radius:7px!important;
+  background:#f7f3fc!important;
+  color:#7650ad!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  transform:none!important;
+}
