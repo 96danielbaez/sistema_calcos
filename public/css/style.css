@@ -7754,3 +7754,11 @@ input,select,textarea{
   .orders-board-content>.orders-card-list.is-compact:not(.is-list){max-height:380px!important}
   .orders-board-content>.empty-state{height:380px!important;min-height:380px!important;max-height:380px!important;flex-basis:380px!important}
 }
+
+
+/* El botón Agregar pedido permanece fijo al pasar el cursor. */
+@media(hover:hover){
+  .orders-board-toolbar-row>.new-order-button:hover{
+    transform:none!important;
+  }
+}
