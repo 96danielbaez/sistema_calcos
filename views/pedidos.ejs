@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Carga de pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-22">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-23">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -128,8 +128,10 @@
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
                 <div class="order-card-footer">
-                  <div class="order-card-meta">
+                  <div class="order-card-footer-delivery">
                     <span class="<%= pedido.atrasado ? 'delivery-overdue' : '' %>">◷ <%= pedido.etiquetaEntrega %><% if (pedido.entregaEstimada) { %> · <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) %><% } %></span>
+                  </div>
+                  <div class="order-card-footer-secondary">
                     <span>Pedido: <%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %></span>
                     <span><%= pedido.medioPago %></span>
                   </div>
