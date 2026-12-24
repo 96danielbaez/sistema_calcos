@@ -8644,3 +8644,31 @@ input,select,textarea{
 
 /* El texto del placeholder se dibuja sobre la fila; ninguna celda debe salir del flujo de la tabla. */
 .insumos-group-table tbody tr.insumos-drop-placeholder>td:nth-child(2){position:static!important;inset:auto!important;display:table-cell!important;width:auto!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;color:transparent!important;font-size:0!important;pointer-events:none!important;}
+
+
+/* Estado vacío fuera de la tabla: no participa del algoritmo de anchos de columnas. */
+.insumos-group .table-scroll:has(>table>tbody:empty)::after{
+  content:"Arrastrá materiales hasta acá";
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  height:44px;
+  margin:0;
+  border:1px dashed #e6dcef;
+  border-radius:4px;
+  color:#8b70b3;
+  background:#faf7ff;
+  font-size:10px;
+  font-weight:500;
+  text-align:center;
+  pointer-events:none;
+}
+.insumos-group .table-scroll:has(>table>tbody.is-drag-over:empty)::after{
+  border-color:#b99bdc;
+  color:#7045a8;
+  background:#f2ebfb;
+}
+/* Anula los overlays antiguos asociados a la fila placeholder. */
+.insumos-group .table-scroll:has(.insumos-drop-placeholder)::after{content:none!important;}
