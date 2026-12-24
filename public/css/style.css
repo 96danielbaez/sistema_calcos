@@ -6091,3 +6091,31 @@ body,button,input,select,textarea{
   align-items:center!important;
   gap:4px!important;
 }
+
+
+/* Colores base de pedidos: blanco para todos salvo Entregado y Cancelado. */
+.orders-card-list .order-card-wrapper{
+  background:#fff!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card){
+  background:#fff!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered){
+  background:#f0f1f3!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished[data-status="Cancelado"]){
+  background:#fff0f0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card,
+.orders-card-list .order-card-wrapper>.order-card-quick-actions{
+  background:transparent!important;
+}
+.orders-card-list .order-card-wrapper:hover{
+  background:#f3eefe!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered):hover{
+  background:#e8eaed!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished[data-status="Cancelado"]):hover{
+  background:#ffe5e5!important;
+}
