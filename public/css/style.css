@@ -6645,3 +6645,29 @@ body,button,input,select,textarea{
  .edit-order-dialog .new-order-step-progress{gap:4px}
  .edit-order-dialog .new-order-step-indicator span{font-size:8px}
 }
+
+
+/* Navegación del editor: acciones siempre visibles y ordenadas. */
+.edit-order-dialog .edit-order-form-footer{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;gap:12px!important;flex-wrap:wrap;
+}
+.edit-order-dialog .edit-order-form-footer>span{order:3;flex:1 1 100%;text-align:center}
+.edit-order-dialog .edit-order-footer-secondary,
+.edit-order-dialog .edit-order-footer-primary{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  gap:8px!important;width:auto!important;flex:0 0 auto!important;margin:0!important;
+}
+.edit-order-dialog .edit-order-footer-secondary{order:1;margin-right:auto!important}
+.edit-order-dialog .edit-order-footer-primary{order:2}
+.edit-order-dialog .edit-order-footer-primary button{flex:0 0 auto!important;min-width:104px}
+.edit-order-dialog .edit-order-footer-primary button[hidden],
+.edit-order-dialog .edit-order-form-footer button[hidden]{display:none!important}
+.edit-order-dialog [data-edit-step-indicator]{cursor:pointer;user-select:none}
+.edit-order-dialog [data-edit-step-indicator]:focus-visible{outline:2px solid #8b65bd;outline-offset:4px;border-radius:8px}
+@media(max-width:560px){
+ .edit-order-dialog .edit-order-form-footer{flex-direction:row!important;align-items:center!important}
+ .edit-order-dialog .edit-order-footer-secondary,.edit-order-dialog .edit-order-footer-primary{width:auto!important;flex:1 1 auto!important}
+ .edit-order-dialog .edit-order-footer-primary button{min-width:0;flex:1 1 auto!important}
+ .edit-order-dialog .edit-order-form-footer>span{order:3}
+}
