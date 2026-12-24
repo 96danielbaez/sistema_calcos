@@ -190,13 +190,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!reduceMotion) {
       const currentGroups = new Set();
+      let groupEntranceIndex = 0;
       list.querySelectorAll(":scope > .orders-card-group").forEach(section => {
         const name = section.querySelector(".orders-group-heading")?.textContent || "";
         currentGroups.add(name);
-        if (!previousGroups.has(name)) section.classList.add("orders-group-enter");
+        if (!previousGroups.has(name)) {
+          const delay = Math.min(groupEntranceIndex * 35, 140);
+          groupEntranceIndex++;
+          // Usar la propiedad translate evita sobrescribir transforms y estilos del grupo.
+          section.animate([
+            {opacity:0, translate:"0px 10px"},
+            {opacity:1, translate:"0px 0px"}
+          ], {duration:520, delay, easing:"cubic-bezier(.22,.61,.36,1)"});
+        }
       });
 
-      // Desvanece una copia del grupo que desaparece, sin bloquear la interfaz.
+      // Salida visual de grupos eliminados mediante una copia flotante.
       previousGroups.forEach((section, name) => {
         if (currentGroups.has(name)) return;
         const rect = section.getBoundingClientRect();
@@ -208,14 +217,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         document.body.appendChild(ghost);
         const animation = ghost.animate([
-          {opacity:1, transform:"translateY(0) scale(1)"},
-          {opacity:0, transform:"translateY(-8px) scale(.99)"}
-        ], {duration:220, easing:"ease-in", fill:"forwards"});
+          {opacity:1, translate:"0px 0px"},
+          {opacity:0, translate:"0px -8px"}
+        ], {duration:340, easing:"cubic-bezier(.4,0,.2,1)", fill:"forwards"});
         animation.onfinish = () => ghost.remove();
       });
 
-      // Las tarjetas nuevas entran suavemente y las que cambian de posición
-      // se desplazan con una curva más progresiva, sin saltos de opacidad.
+      // Las tarjetas entran y se reubican sin modificar la propiedad transform del diseño.
       let entranceIndex = 0;
       let movedIndex = 0;
       list.querySelectorAll(".orders-card-group-grid > .order-card-wrapper > .order-card").forEach(card => {
@@ -229,9 +237,9 @@ document.addEventListener("DOMContentLoaded", () => {
           const delay = Math.min(entranceIndex * 38, 150);
           entranceIndex++;
           wrapper.animate([
-            {opacity:0, transform:"translateY(9px) scale(.992)"},
-            {opacity:1, transform:"translateY(0) scale(1)"}
-          ], {duration:620, delay, easing:"cubic-bezier(.22,.61,.36,1)", fill:"both"});
+            {opacity:0, translate:"0px 8px"},
+            {opacity:1, translate:"0px 0px"}
+          ], {duration:560, delay, easing:"cubic-bezier(.22,.61,.36,1)"});
           return;
         }
 
@@ -242,13 +250,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const delay = Math.min(movedIndex * 38, 190);
         movedIndex++;
         wrapper.animate([
-          {transform:"translate3d("+dx+"px, "+dy+"px, 0)"},
-          {transform:"translate3d(0, 0, 0)"}
-        ], {
-          duration:780,
-          delay,
-          easing:"cubic-bezier(.22,.61,.36,1)"
-        });
+          {translate:dx+"px "+dy+"px"},
+          {translate:"0px 0px"}
+        ], {duration:780, delay, easing:"cubic-bezier(.22,.61,.36,1)"});
       });
     }
 
