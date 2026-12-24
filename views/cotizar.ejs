@@ -79,13 +79,13 @@
 </section>
 <% } %>
 </div></div>
-<footer class="dashboard-footer">
+</main>
+  <footer class="dashboard-footer">
   <div class="dashboard-footer-inner">
     <span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span>
     <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
   </div>
 </footer>
-</main>
 <input type="hidden" id="cut-csrf-token" value="<%= csrfToken %>">
 <% if (insumos.length) { %><script id="cut-material-options" type="application/json"><%- JSON.stringify(insumos.map(i => ({ id: String(i._id), nombre: i.nombre, precio: i.precio, precioTotal: i.precioTotal ?? i.precio, cantidad: i.cantidad ?? 1, ancho: i.anchoCm ?? null, unidad: i.unidad }))).replace(/</g, "\\u003c") %></script><% } %>
 <script src="/js/delete-confirm.js" defer></script><script src="/js/quote-lines.js" defer></script><script src="/js/toast.js" defer></script></body></html>
