@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    q("#quick-order-whatsapp").value=values.whatsapp;q("#quick-order-instagram").value=values.instagram;q("#quick-order-email").value=values.correo;q("#quick-order-other-contact").value=values.otroContacto;
    const used=[...contactList.querySelectorAll("[data-contact-type]")].map(el=>el.value);
    contactList.querySelectorAll("[data-contact-type]").forEach(select=>[...select.options].forEach(option=>{option.disabled=option.value!==select.value&&used.includes(option.value);}));
+   addContact.disabled=used.length>=4;
  }
  function configureContactRow(row){
    const select=row.querySelector("[data-contact-type]"),input=row.querySelector("[data-contact-value]");
