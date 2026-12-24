@@ -1,15 +1,20 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const count = document.getElementById("visible-count");
-  const empty = document.getElementById("empty-filter-state");
-  const resultCount = document.getElementById("orders-result-count");
-  const pagination = document.getElementById("orders-pagination");
-  const pageIndicator = document.getElementById("orders-page-indicator");
-  const pagePrev = document.getElementById("orders-page-prev");
-  const pageNext = document.getElementById("orders-page-next");
-  const search = document.getElementById("order-search");
-  const statusFilter = document.getElementById("order-status-filter");
-  const pageSizeSelect = document.getElementById("order-page-size");
-  let list = document.getElementById("orders-list");
+  let count, empty, resultCount, pagination, pageIndicator, pagePrev, pageNext;
+  let search, statusFilter, pageSizeSelect, list;
+  const syncElements = () => {
+    count = document.getElementById("visible-count");
+    empty = document.getElementById("empty-filter-state");
+    resultCount = document.getElementById("orders-result-count");
+    pagination = document.getElementById("orders-pagination");
+    pageIndicator = document.getElementById("orders-page-indicator");
+    pagePrev = document.getElementById("orders-page-prev");
+    pageNext = document.getElementById("orders-page-next");
+    search = document.getElementById("order-search");
+    statusFilter = document.getElementById("order-status-filter");
+    pageSizeSelect = document.getElementById("order-page-size");
+    list = document.getElementById("orders-list");
+  };
+  syncElements();
   let currentPage = 1;
   const groupPages = new Map();
   const getCards = () => Array.from(list?.querySelectorAll(".order-card-wrapper > .order-card") || []);
@@ -25,8 +30,17 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const groupOrder = ["PRIORIDAD ALTA", "PENDIENTE", "EN CURSO", "POR ENTREGAR", "ENTREGADO", "CANCELADO"];
   const render = () => {
-    list = document.getElementById("orders-list");
-    if (!list) return;
+    syncElements();
+    if (!list) {
+      if (count) count.textContent = "0";
+      if (resultCount) resultCount.textContent = "0 resultados";
+      if (empty) empty.hidden = false;
+      if (pagination) pagination.hidden = false;
+      if (pageIndicator) pageIndicator.textContent = "Página 1 de 1";
+      if (pagePrev) pagePrev.disabled = true;
+      if (pageNext) pageNext.disabled = true;
+      return;
+    }
     const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
     const selectedStatus = statusFilter?.value || "";
     const cards = getCards();
@@ -153,10 +167,10 @@ document.addEventListener("DOMContentLoaded", () => {
       ? visible.length + " pedidos distribuidos en sus grupos"
       : visible.length ? ((currentPage - 1) * pageSize + 1) + "–" + Math.min(currentPage * pageSize, visible.length) + " de " + visible.length + " resultados" : "0 resultados";
     if (empty) empty.hidden = selectedStatus || visible.length !== 0;
-    if (pagination) pagination.hidden = !selectedStatus || visible.length <= pageSize;
+    if (pagination) pagination.hidden = false;
     if (pageIndicator) pageIndicator.textContent = "Página " + currentPage + " de " + pageCount;
-    if (pagePrev) pagePrev.disabled = currentPage <= 1;
-    if (pageNext) pageNext.disabled = currentPage >= pageCount;
+    if (pagePrev) pagePrev.disabled = !selectedStatus || currentPage <= 1;
+    if (pageNext) pageNext.disabled = !selectedStatus || currentPage >= pageCount;
   };
   document.addEventListener("input", event => {
     if (event.target.matches("#order-search")) { currentPage = 1; groupPages.clear(); render(); }
@@ -175,7 +189,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.target.closest("#orders-page-prev")) { currentPage = Math.max(1, currentPage - 1); render(); }
     else if (event.target.closest("#orders-page-next")) { currentPage++; render(); }
   });
-  document.addEventListener("orders:refreshed", () => { currentPage = 1; groupPages.clear(); render(); });
+  document.addEventListener("orders:refreshed", () => {
+    syncElements();
+    render();
+  });
   render();
 });
 
