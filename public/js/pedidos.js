@@ -500,9 +500,23 @@ document.addEventListener("click", event => {
   add("Entrega estimada", card.dataset.orderEstimatedDelivery);
   add("Medio de pago", card.dataset.orderMethod);
   add("Estado de pago", card.dataset.orderPayment);
-  add("Precio total", card.dataset.orderPrice);
-  add("Monto abonado", card.dataset.orderPaid);
-  add("Saldo pendiente", card.dataset.orderBalance);
+  const financialSummary = document.createElement("div");
+  financialSummary.className = "order-details-financial-summary";
+  [
+    ["Precio total", card.dataset.orderPrice],
+    ["Saldo pendiente", card.dataset.orderBalance],
+    ["Saldo abonado", card.dataset.orderPaid]
+  ].forEach(([label, value]) => {
+    const item = document.createElement("div");
+    item.className = "order-details-financial-item";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const amount = document.createElement("strong");
+    amount.textContent = value || "$ 0,00";
+    item.append(name, amount);
+    financialSummary.appendChild(item);
+  });
+  content.appendChild(financialSummary);
 
   modal.hidden = false;
   document.body.classList.add("order-details-modal-open");
