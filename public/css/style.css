@@ -8588,7 +8588,8 @@ input,select,textarea{
 @media(max-width:900px){
   .insumos-group{margin-left:8px;margin-right:8px}
   .insumos-group-heading{padding-left:14px!important;padding-right:14px!important}
-  .insumos-group-table thead th{font-size:8px!important;letter-spacing:0}
+  .insumos-group-table thead th{text-align:center!important}
+.insumos-group-table thead th{font-size:8px!important;letter-spacing:0}
   .insumos-group-table tbody td{font-size:9px!important}
   .insumos-group-table .order-actions{gap:2px;flex-wrap:wrap}
   .insumos-group-table .order-actions .table-action{padding:4px 5px;font-size:8px}
