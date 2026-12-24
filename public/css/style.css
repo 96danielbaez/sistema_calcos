@@ -8049,3 +8049,9 @@ input,select,textarea{
     padding:8px 10px 0!important;
   }
 }
+
+
+/* Permitir que el scroll de la pizarra se encadene con el scroll de la página. */
+.orders-board-content>.orders-card-list.is-compact:not(.is-list){
+  overscroll-behavior-y:auto!important;
+}
