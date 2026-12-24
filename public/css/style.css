@@ -6990,3 +6990,76 @@ body,button,input,select,textarea{
     padding:17px 15px!important;
   }
 }
+
+
+
+/* Restauración del diseño original de tarjetas: archivar en una franja superior. */
+#orders-list.orders-card-list>.order-card-wrapper{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  border-bottom:1px solid #f0f1f4!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form{
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:8px 22px 0!important;
+  border:0!important;
+  background:transparent!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>.order-archive-button{
+  display:inline-flex!important;
+  width:auto!important;
+  height:28px!important;
+  min-height:28px!important;
+  padding:0 11px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:1px solid #e7def1!important;
+  border-radius:7px!important;
+  background:#faf8fd!important;
+  color:#8065a1!important;
+  font:700 10px Manrope,sans-serif!important;
+  letter-spacing:.35px!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 165px 185px!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:176px!important;
+  padding:14px 22px 20px!important;
+  border-bottom:0!important;
+}
+#orders-list.orders-card-list>.order-card-wrapper>.order-show-details-button{
+  display:inline-flex!important;
+  margin:0 0 12px 22px!important;
+}
+@media(max-width:900px){
+  #orders-list.orders-card-list>.order-card-wrapper>.order-card{
+    grid-template-columns:minmax(0,1fr) 145px!important;
+  }
+}
+@media(max-width:760px){
+  #orders-list.orders-card-list>.order-card-wrapper>.order-card{
+    grid-template-columns:minmax(0,1fr)!important;
+    padding:12px 15px 17px!important;
+    gap:12px!important;
+  }
+  #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form{
+    padding:8px 15px 0!important;
+  }
+  #orders-list.orders-card-list>.order-card-wrapper>.order-show-details-button{
+    margin-left:15px!important;
+  }
+}
