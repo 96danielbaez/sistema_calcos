@@ -1,9 +1,12 @@
 (() => {
   const root = document.getElementById("insumos-groups");
   if (!root) return;
+
   const token = root.dataset.csrf;
   let dragged = null;
-  let changed = false;
+  let sourceTbody = null;
+  let sourceIndex = -1;
+  let targetTbody = null;
   let saving = false;
   let pendingSave = false;
 
@@ -27,6 +30,7 @@
     saving = true;
     pendingSave = false;
     notify("Guardando orden…");
+
     const orden = Array.from(root.querySelectorAll("tbody[data-drop-group]")).flatMap(tbody =>
       Array.from(tbody.querySelectorAll("tr[data-id]")).map((row, index) => ({
         id: row.dataset.id,
@@ -36,7 +40,6 @@
     );
 
     try {
-      const body = new URLSearchParams({ _csrf: token, orden: JSON.stringify(orden) });
       const response = await fetch("/insumos/organizacion", {
         method: "POST",
         credentials: "same-origin",
@@ -45,73 +48,94 @@
           "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
           "Accept": "application/json"
         },
-        body
+        body: new URLSearchParams({ _csrf: token, orden: JSON.stringify(orden) })
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) {
         throw new Error(result.error || `El servidor respondió con estado ${response.status}.`);
       }
-      // Escuchar desde el contenedor, no desde tbody: un tbody vacío no tiene
-  // altura y por eso no recibe dragover/drop.
-  root.querySelectorAll(".insumos-group .table-scroll").forEach(wrapper => {
-    const tbody = wrapper.querySelector("tbody[data-drop-group]");
-    if (!tbody) return;
+      notify("Orden y grupos guardados");
+    } catch (error) {
+      notify(error.message || "No se pudo guardar. Recargá e intentá nuevamente.", true);
+    } finally {
+      saving = false;
+      if (pendingSave) save();
+    }
+  };
 
-    wrapper.addEventListener("dragover", event => {
-      if (!dragged || root.classList.contains("is-sorted")) return;
+  const clearDragState = () => {
+    root.querySelectorAll(".is-drag-over").forEach(element => element.classList.remove("is-drag-over"));
+    if (dragged) dragged.classList.remove("is-dragging");
+    dragged = null;
+    sourceTbody = null;
+    sourceIndex = -1;
+    targetTbody = null;
+  };
+
+  root.addEventListener("dragstart", event => {
+    const row = event.target.closest("tr[draggable='true'][data-id]");
+    if (!row || !root.contains(row) || root.classList.contains("is-sorted")) {
       event.preventDefault();
-      event.dataTransfer.dropEffect = "move";
-      targetTbody = tbody;
+      return;
+    }
 
-      const rows = Array.from(tbody.querySelectorAll("tr[data-id]:not(.is-dragging)"));
-      if (!rows.length) {
-        if (dropMarker.parentElement) dropMarker.remove();
-      } else {
-        const after = rows.find(row => {
-          const rect = row.getBoundingClientRect();
-          return event.clientY < rect.top + rect.height / 2;
-        });
-        const insertionPoint = after || null;
-        if (dropMarker.parentElement !== tbody || dropMarker.nextElementSibling !== insertionPoint) {
-          tbody.insertBefore(dropMarker, insertionPoint);
-        }
-      }
-
-      root.querySelectorAll("tbody.is-drag-over").forEach(el => {
-        if (el !== tbody) el.classList.remove("is-drag-over");
-      });
-      tbody.classList.add("is-drag-over");
-    });
-
-    wrapper.addEventListener("drop", event => {
-      if (!dragged || targetTbody !== tbody) return;
-      event.preventDefault();
-      if (dropMarker && dropMarker.parentElement === tbody) {
-        tbody.insertBefore(dragged, dropMarker);
-      } else {
-        // En grupos vacíos se inserta directamente; el wrapper recibe el drop.
-        tbody.appendChild(dragged);
-      }
-      dragged.dataset.group = tbody.dataset.dropGroup;
-      if (dropMarker) dropMarker.remove();
-      dropMarker = null;
-      syncPlaceholder(sourceTbody);
-      syncPlaceholder(tbody);
-      changed = true;
-      cleanupDrag();
-      if (changed) {
-        changed = false;
-        save();
-      }
-    });
+    dragged = row;
+    sourceTbody = row.closest("tbody[data-drop-group]");
+    sourceIndex = Array.from(sourceTbody.querySelectorAll("tr[data-id]")).indexOf(row);
+    targetTbody = sourceTbody;
+    row.classList.add("is-dragging");
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", row.dataset.id);
   });
 
-  const syncPlaceholder = tbody => {
+  // El listener está en el contenedor: también recibe eventos sobre grupos vacíos.
+  root.addEventListener("dragover", event => {
+    if (!dragged || root.classList.contains("is-sorted")) return;
+    const wrapper = event.target.closest(".insumos-group .table-scroll");
+    const tbody = wrapper && wrapper.querySelector("tbody[data-drop-group]");
     if (!tbody) return;
-    // El estado vacío se representa fuera de la tabla mediante .table-scroll::after.
-    // Así no agregamos filas/celdas que alteren el cálculo de anchos del thead.
-    tbody.querySelectorAll(".insumos-drop-placeholder").forEach(row => row.remove());
-  };
+
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    targetTbody = tbody;
+
+    root.querySelectorAll("tbody.is-drag-over").forEach(element => {
+      if (element !== tbody) element.classList.remove("is-drag-over");
+    });
+    tbody.classList.add("is-drag-over");
+  });
+
+  root.addEventListener("drop", event => {
+    if (!dragged) return;
+    const wrapper = event.target.closest(".insumos-group .table-scroll");
+    const tbody = wrapper && wrapper.querySelector("tbody[data-drop-group]");
+    if (!tbody || tbody !== targetTbody) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    // Se calcula el destino con las filas reales, sin insertar filas auxiliares
+    // que alteren el ancho o el alto de las columnas durante el arrastre.
+    const rows = Array.from(tbody.querySelectorAll("tr[data-id]")).filter(row => row !== dragged);
+    const after = rows.find(row => {
+      const rect = row.getBoundingClientRect();
+      return event.clientY < rect.top + rect.height / 2;
+    });
+
+    if (after) tbody.insertBefore(dragged, after);
+    else tbody.appendChild(dragged);
+
+    const finalIndex = Array.from(tbody.querySelectorAll("tr[data-id]")).indexOf(dragged);
+    const didChange = sourceTbody !== tbody || sourceIndex !== finalIndex;
+    dragged.dataset.group = tbody.dataset.dropGroup;
+
+    clearDragState();
+    if (didChange) save();
+  });
+
+  root.addEventListener("dragend", () => {
+    clearDragState();
+  });
 
   root.querySelectorAll(".insumos-rename-group").forEach(button => {
     button.addEventListener("click", () => {
@@ -121,24 +145,33 @@
       form.method = "POST";
       form.action = "/insumos/grupos/" + encodeURIComponent(button.dataset.id) + "/renombrar";
       const csrf = document.createElement("input");
-      csrf.type = "hidden"; csrf.name = "_csrf"; csrf.value = token;
+      csrf.type = "hidden";
+      csrf.name = "_csrf";
+      csrf.value = token;
       const field = document.createElement("input");
-      field.name = "nombre"; field.value = nombre.trim();
+      field.name = "nombre";
+      field.value = nombre.trim();
       form.append(csrf, field);
       root.appendChild(form);
       form.submit();
     });
   });
 })();
+
 (() => {
   const form = document.getElementById("insumos-new-group");
   if (!form) return;
   const input = form.querySelector('input[name="nombre"]');
   const button = form.querySelector('button[type="submit"]');
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const nombre = input.value.trim().replace(/\\s+/g, " ");
-    if (!nombre) { input.focus(); return; }
+    if (!nombre) {
+      input.focus();
+      return;
+    }
+
     const original = button.textContent;
     button.disabled = true;
     button.textContent = "Creando…";
@@ -146,11 +179,19 @@
       const response = await fetch(form.action, {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "Accept": "application/json" },
-        body: new URLSearchParams({ _csrf: form.querySelector('[name="_csrf"]').value, nombre })
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          "Accept": "application/json"
+        },
+        body: new URLSearchParams({
+          _csrf: form.querySelector('[name="_csrf"]').value,
+          nombre
+        })
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.ok) throw new Error(result.error || "No se pudo crear el grupo.");
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "No se pudo crear el grupo.");
+      }
       window.location.reload();
     } catch (error) {
       let status = document.getElementById("insumos-group-create-status");
