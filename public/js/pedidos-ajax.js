@@ -99,7 +99,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const message = body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
         throw new Error(message || "No se pudo completar la operación.");
       }
-      const html = await response.text();
+      let html = await response.text();
+      const archiveAction = form.matches(".order-archive-form");
+      if (archiveAction) {
+        // Conservar la pestaña visible y consultar su estado actualizado.
+        const refreshResponse = await fetch(window.location.href, {
+          method: "GET",
+          credentials: "same-origin",
+          headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" },
+          cache: "no-store"
+        });
+        if (!refreshResponse.ok) throw new Error("El pedido se archivó, pero no se pudo actualizar la pestaña.");
+        html = await refreshResponse.text();
+      }
       requestSucceeded = true;
       const created = isNewOrderForm;
       // Cerrar el modal antes de refrescar el listado: así un error de algún
@@ -110,7 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("edit-order-modal")?.setAttribute("hidden", "");
       }
       document.body.classList.remove("new-order-modal-open");
-      const archiveAction = form.matches(".order-archive-form");
       if (archiveAction) replaceOrdersWorkspace(html);
       else refreshPageParts(html);
       const deleted = form.matches(".order-delete-form");
