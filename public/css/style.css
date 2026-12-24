@@ -6748,3 +6748,14 @@ body,button,input,select,textarea{
   background:#e8e0f2!important;color:#7046a7!important;
 }
 .edit-order-dialog .edit-order-step-progress>b{background:#e9e3f0!important}
+
+
+/* Ticket: diferenciar visualmente los saldos por estado. */
+.order-details-financial-summary .order-details-financial-item:nth-child(2) span,
+.order-details-financial-summary .order-details-financial-item:nth-child(2) strong{
+  color:#a45b08!important;
+}
+.order-details-financial-summary .order-details-financial-item:nth-child(3) span,
+.order-details-financial-summary .order-details-financial-item:nth-child(3) strong{
+  color:#287447!important;
+}
