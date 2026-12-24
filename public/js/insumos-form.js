@@ -78,6 +78,11 @@
     const summary = scrapeVariants?.querySelector(".insumos-scrape-variants-summary");
     if (summary) summary.textContent = count + " seleccionados de " + detectedVariants.length + " " + (detectedVariantType === "Modelo" ? "modelos" : "colores");
   };
+  const clearDetectedVariants = () => {
+    detectedVariants = [];
+    if (scrapedJson) scrapedJson.value = "[]";
+    if (scrapeVariants) { scrapeVariants.replaceChildren(); scrapeVariants.hidden = true; }
+  };
   const renderDetectedVariants = (variants, type) => {
     if (!scrapeVariants) return;
     detectedVariantType = type === "Modelo" ? "Modelo" : "Color";
@@ -165,10 +170,12 @@
     };
 
     scrapeUrl.addEventListener("input", () => {
+      clearDetectedVariants();
       updateScrapeVariant();
       selectDetectedProvider(scrapeUrl.value);
     });
     scrapeUrl.addEventListener("change", () => {
+      clearDetectedVariants();
       updateScrapeVariant();
       selectDetectedProvider(scrapeUrl.value);
     });
@@ -226,7 +233,7 @@
     });
   }
 
-  category.addEventListener("change", () => updateCategory(true));
+  category.addEventListener("change", () => { updateCategory(true); if (category.value !== "VINILO") clearDetectedVariants(); });
   quantity.addEventListener("input", updatePrice);
   total.addEventListener("input", updatePrice);
 
