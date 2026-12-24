@@ -5833,3 +5833,36 @@ body,button,input,select,textarea{
 .orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished[data-status="Cancelado"]){
   border-left-color:#d96a72!important;
 }
+
+
+/* Las tarjetas y sus acciones rápidas forman una sola superficie continua. */
+.orders-card-list .order-card-wrapper{
+  border-left:0!important;
+  border-bottom:1px solid #e9e7ee!important;
+  border-radius:0!important;
+  overflow:hidden;
+  background:#fff!important;
+}
+.orders-card-list .order-card-wrapper>.order-card{
+  border-left:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.orders-card-list .order-card-wrapper>.order-card-quick-actions{
+  background:transparent!important;
+}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-pending){background:#fff9e8!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-production){background:#f6f0ff!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-ready){background:#eef8f1!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-high-priority){background:#fff6f6!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-delivered){background:#f0f1f3!important}
+.orders-card-list .order-card-wrapper:has(>.order-card.order-card-finished[data-status="Cancelado"]){background:#fff0f0!important}
+.orders-card-list .order-card-wrapper:hover{
+  background:#f3eefe!important;
+  box-shadow:0 5px 16px #6d3cc714!important;
+  transform:none!important;
+}
+.orders-card-list .order-card-wrapper:hover>.order-card,
+.orders-card-list .order-card-wrapper:hover>.order-card-quick-actions{
+  background:transparent!important;
+}
