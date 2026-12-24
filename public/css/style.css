@@ -5730,3 +5730,12 @@ body{font-size:16px;zoom:1.06}
   font-weight:800!important;
   letter-spacing:-.2px;
 }
+
+
+/* Nombre del cliente bien destacado en las tarjetas de pedidos. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-identity .order-client h3{
+  font-size:21px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  letter-spacing:-.35px;
+}
