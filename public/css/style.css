@@ -8160,3 +8160,44 @@ input,select,textarea{
   stroke-linecap:round!important;
   stroke-linejoin:round!important;
 }
+
+
+/* Tarjeta compacta: controles arriba, separador fino y contenido inmediatamente debajo. */
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:30px auto 34px!important;
+  align-items:start!important;
+  row-gap:0!important;
+  height:auto!important;
+  min-height:0!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper>.order-card-top-actions{
+  grid-column:1!important;
+  grid-row:1!important;
+  height:30px!important;
+  min-height:30px!important;
+  margin:0!important;
+  padding:0 10px!important;
+  border:0!important;
+  border-bottom:1px solid #ece6f2!important;
+  justify-content:flex-end!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper>.order-card{
+  grid-column:1!important;
+  grid-row:2!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper>.order-card>.order-card-main{
+  height:auto!important;
+  min-height:0!important;
+  padding:7px 10px 9px!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper>.order-show-details-button{
+  grid-column:1!important;
+  grid-row:3!important;
+  min-height:34px!important;
+  height:34px!important;
+}
