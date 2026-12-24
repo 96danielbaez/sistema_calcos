@@ -7555,3 +7555,13 @@ html body #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>
     min-height:32px;
   }
 }
+
+
+/* Iconografía SVG unificada para accesos del panel y menú lateral */
+.module-icon svg{width:22px;height:22px;display:block}
+.module-nav-icon{width:29px;height:29px;border-radius:9px;background:#f2edf9;color:#7650ad}
+.module-nav-icon svg{width:17px;height:17px;display:block}
+.module-nav-link.is-active .module-nav-icon{background:#e5d8fa;color:#6335a6}
+.module-nav-link:hover .module-nav-icon{background:#eae1f7;color:#6335a6}
+.dashboard-module-card .module-icon{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#f4effc,#ece4f8);color:#6941a2}
+.dashboard-module-card:hover .module-icon{background:#e9def8;color:#5d2f9b}
