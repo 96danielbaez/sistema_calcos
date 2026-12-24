@@ -6953,3 +6953,16 @@ body,button,input,select,textarea{
   min-height:100%!important;
   height:auto!important;
 }
+
+
+/* Reducir el espacio sobrante: la altura uniforme se calcula por el contenido real, sin mínimo artificial de 176px. */
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper{
+  min-height:0!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card{
+  min-height:0!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card>.order-card-main{
+  padding-top:12px!important;
+  padding-bottom:12px!important;
+}
