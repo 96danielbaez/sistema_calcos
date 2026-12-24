@@ -65,28 +65,29 @@
     }
   };
 
-  root.querySelectorAll("tr[draggable='true']").forEach(row => {
-    row.addEventListener("dragstart", event => {
-      if (root.classList.contains("is-sorted") || saving) {
-        event.preventDefault();
-        return;
-      }
-      dragged = row;
-      changed = false;
-      row.classList.add("is-dragging");
-      event.dataTransfer.effectAllowed = "move";
-      event.dataTransfer.setData("text/plain", row.dataset.id);
-    });
+  // Delegación: el mismo material conserva el arrastre aunque cambie de tbody/grupo.
+  root.addEventListener("dragstart", event => {
+    const row = event.target.closest("tr[draggable='true'][data-id]");
+    if (!row || !root.contains(row) || root.classList.contains("is-sorted")) {
+      event.preventDefault();
+      return;
+    }
+    dragged = row;
+    changed = false;
+    row.classList.add("is-dragging");
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", row.dataset.id);
+  });
 
-    row.addEventListener("dragend", () => {
-      row.classList.remove("is-dragging");
-      root.querySelectorAll(".is-drag-over").forEach(el => el.classList.remove("is-drag-over"));
-      dragged = null;
-      if (changed) {
-        changed = false;
-        save();
-      }
-    });
+  root.addEventListener("dragend", event => {
+    const row = event.target.closest("tr[draggable='true'][data-id]");
+    if (row) row.classList.remove("is-dragging");
+    root.querySelectorAll(".is-drag-over").forEach(el => el.classList.remove("is-drag-over"));
+    dragged = null;
+    if (changed) {
+      changed = false;
+      save();
+    }
   });
 
   root.querySelectorAll("tbody[data-drop-group]").forEach(tbody => {
