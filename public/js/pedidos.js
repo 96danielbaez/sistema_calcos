@@ -189,39 +189,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (!reduceMotion) {
-      const currentGroups = new Set();
-      let groupEntranceIndex = 0;
-      list.querySelectorAll(":scope > .orders-card-group").forEach(section => {
-        const name = section.querySelector(".orders-group-heading")?.textContent || "";
-        currentGroups.add(name);
-        if (!previousGroups.has(name)) {
-          const delay = Math.min(groupEntranceIndex * 35, 140);
-          groupEntranceIndex++;
-          // Usar la propiedad translate evita sobrescribir transforms y estilos del grupo.
-          section.animate([
-            {opacity:0, translate:"0px 10px"},
-            {opacity:1, translate:"0px 0px"}
-          ], {duration:520, delay, easing:"cubic-bezier(.22,.61,.36,1)"});
-        }
-      });
-
-      // Salida visual de grupos eliminados mediante una copia flotante.
-      previousGroups.forEach((section, name) => {
-        if (currentGroups.has(name)) return;
-        const rect = section.getBoundingClientRect();
-        const ghost = section.cloneNode(true);
-        Object.assign(ghost.style, {
-          position:"fixed", left:rect.left+"px", top:rect.top+"px",
-          width:rect.width+"px", height:rect.height+"px", margin:"0",
-          zIndex:"999", pointerEvents:"none"
-        });
-        document.body.appendChild(ghost);
-        const animation = ghost.animate([
-          {opacity:1, translate:"0px 0px"},
-          {opacity:0, translate:"0px -8px"}
-        ], {duration:340, easing:"cubic-bezier(.4,0,.2,1)", fill:"forwards"});
-        animation.onfinish = () => ghost.remove();
-      });
 
       // Las tarjetas entran y se reubican sin modificar la propiedad transform del diseño.
       let entranceIndex = 0;
