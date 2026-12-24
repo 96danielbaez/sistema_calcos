@@ -237,6 +237,7 @@
   const scrapeResults = document.getElementById("vinyl-color-scrape-results");
   const importButton = document.getElementById("vinyl-color-import");
   let scrapedColors = [];
+  let scrapedVariantType = "Color";
   const setScrapeStatus = (message, state = "") => {
     if (!scrapeStatus) return;
     scrapeStatus.textContent = message;
@@ -247,7 +248,7 @@
     const title = document.createElement("div");
     title.className = "ajustes-color-scrape-summary";
     const available = scrapedColors.filter(color => !colors.some(existing => existing.nombre.toLocaleLowerCase("es") === color.nombre.toLocaleLowerCase("es")));
-    title.textContent = scrapedColors.length + " variantes detectadas · " + available.length + " nuevas";
+    title.textContent = scrapedColors.length + " " + (scrapedVariantType === "Modelo" ? "modelos" : "colores") + " detectados · " + available.length + " nuevos";
     scrapeResults.append(title);
     scrapedColors.forEach((color, index) => {
       const row = document.createElement("label");
@@ -295,10 +296,11 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.ok !== true) throw new Error(result.message || "No se pudieron detectar los colores.");
       scrapedColors = Array.isArray(result.colores) ? result.colores : [];
+      scrapedVariantType = result.tipo === "Modelo" ? "Modelo" : "Color";
       if (!scrapedColors.length) throw new Error("El proveedor no devolvió variantes de color.");
       renderScrapeResults();
       const newCount = scrapedColors.filter(color => !colors.some(existing => existing.nombre.toLocaleLowerCase("es") === color.nombre.toLocaleLowerCase("es"))).length;
-      setScrapeStatus("Se encontraron " + scrapedColors.length + " colores en " + (result.insumo || "el producto") + ". Revisá las muestras y elegí cuáles importar.", "success");
+      setScrapeStatus("Se encontraron " + scrapedColors.length + " " + (scrapedVariantType === "Modelo" ? "modelos" : "colores") + " en " + (result.insumo || "el producto") + ". Revisá las opciones y elegí cuáles importar.", "success");
       if (!newCount) setScrapeStatus("Se detectaron variantes, pero todas ya están en tu catálogo.", "success");
     } catch (error) {
       setScrapeStatus(error.message || "No se pudo consultar el proveedor.", "error");
