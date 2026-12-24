@@ -38,8 +38,8 @@
     <section class="orders-panel">
       <div class="orders-panel-heading orders-toolbar">
         <div>
-          <h2>Pizarra de pedidos</h2>
-          <p><span id="visible-count"><%= pedidos.length %></span> pedidos en la pizarra</p>
+          <h2><%= vistaArchivados ? "Pedidos archivados" : "Pizarra de pedidos" %></h2>
+          <p><span id="visible-count"><%= pedidos.length %></span> <%= vistaArchivados ? "pedidos archivados" : "pedidos en la pizarra" %></p>
         </div>
 
       </div>
@@ -76,6 +76,7 @@
         </nav>
       </div>
 
+      <div class="orders-board-content" id="orders-board-content">
       <% if (pedidos.length === 0) { %>
         <div class="empty-state">
           <div class="empty-state-icon">▤</div>
@@ -183,6 +184,7 @@
         <button type="button" class="finance-page-button" id="orders-page-prev" disabled>Anterior</button>
         <span id="orders-page-indicator">Página 1 de 1</span>
         <button type="button" class="finance-page-button" id="orders-page-next" disabled>Siguiente</button>
+      </div>
       </div>
     </section>
     <aside class="delivery-calendar-panel" aria-label="Calendario de entregas">
@@ -330,7 +332,7 @@
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
   <script src="/js/pedidos.js?v=20261224-19" defer></script>
-  <script src="/js/pedidos-ajax.js?v=20261224-16" defer></script>
+  <script src="/js/pedidos-ajax.js?v=20261224-17" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js?v=20261224-6" defer></script>
   <script src="/js/delete-confirm.js?v=20261224-2" defer></script>
