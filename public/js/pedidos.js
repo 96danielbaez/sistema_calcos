@@ -211,20 +211,31 @@ document.addEventListener("DOMContentLoaded", () => {
         animation.onfinish = () => ghost.remove();
       });
 
-      // FLIP: la tarjeta se desliza desde su posición anterior al nuevo grupo.
-      list.querySelectorAll(".order-card-wrapper > .order-card").forEach(card => {
+      // Las tarjetas nuevas aparecen con una entrada escalonada; las que
+      // cambian de grupo se deslizan hasta su nueva posición con un pequeño delay.
+      let cardIndex = 0;
+      list.querySelectorAll(".orders-card-group-grid > .order-card-wrapper > .order-card").forEach(card => {
         const key = card.dataset.orderId || card.dataset.orderNumber;
         const wrapper = card.closest(".order-card-wrapper");
+        if (!wrapper) return;
         const before = key && previousCards.get(key);
-        if (!wrapper || !before) return;
         const after = wrapper.getBoundingClientRect();
+        const delay = Math.min(cardIndex * 55, 275);
+        cardIndex++;
+        if (!before) {
+          wrapper.animate([
+            {opacity:0, transform:"translateY(13px) scale(.985)"},
+            {opacity:1, transform:"translateY(0) scale(1)"}
+          ], {duration:340, delay, easing:"cubic-bezier(.2,.75,.25,1)", fill:"both"});
+          return;
+        }
         const dx = before.left - after.left;
         const dy = before.top - after.top;
         if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
         wrapper.animate([
           {transform:"translate("+dx+"px, "+dy+"px)", opacity:.82},
           {transform:"translate(0, 0)", opacity:1}
-        ], {duration:380, easing:"cubic-bezier(.2,.75,.25,1)"});
+        ], {duration:420, delay:Math.min(delay, 180), easing:"cubic-bezier(.2,.75,.25,1)"});
       });
     }
 
