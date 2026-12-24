@@ -267,14 +267,14 @@
       </section>
     </div>
 
-    <div class="calendar-order-modal" id="calendar-order-modal" hidden>
-      <div class="calendar-order-modal-backdrop" data-modal-close></div>
-      <section class="calendar-order-dialog" role="dialog" aria-modal="true" aria-labelledby="calendar-order-modal-title">
-        <div class="calendar-order-dialog-heading">
-          <div><p class="eyebrow">DETALLE DEL PEDIDO</p><h2 id="calendar-order-modal-title">Pedido</h2></div>
-          <button type="button" class="calendar-order-modal-close" data-modal-close aria-label="Cerrar">×</button>
+    <div class="order-details-modal" id="order-details-modal" hidden>
+      <button type="button" class="order-details-backdrop" data-order-details-close aria-label="Cerrar detalles"></button>
+      <section class="order-details-dialog" role="dialog" aria-modal="true" aria-labelledby="order-details-modal-title">
+        <div class="order-details-heading">
+          <div><p class="eyebrow">INFORMACIÓN COMPLETA</p><h2 id="order-details-modal-title">Detalle del pedido</h2></div>
+          <button type="button" class="order-details-close" data-order-details-close aria-label="Cerrar">×</button>
         </div>
-        <div class="calendar-order-modal-content" id="calendar-order-modal-content"></div>
+        <div class="order-details-content" id="order-details-modal-content"></div>
       </section>
     </div>
       </div>
@@ -283,7 +283,7 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
-  <script src="/js/pedidos.js?v=20261224-1" defer></script>
+  <script src="/js/pedidos.js?v=20261224-2" defer></script>
   <script src="/js/pedidos-ajax.js?v=20261222-4" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js" defer></script>
