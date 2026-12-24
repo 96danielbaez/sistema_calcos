@@ -10,7 +10,7 @@ const feriadosArgentina = require("../utils/feriadosArgentina");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
-const ESTADOS = ["Pendiente", "En curso", "Terminado", "Entregado", "Cancelado"];
+const ESTADOS = ["Pendiente", "En curso", "Por entregar", "Entregado", "Cancelado"];
 const ESTADOS_PAGO = ["No abonado", "Seña", "Abonado"];
 const MEDIOS_PAGO = ["Efectivo", "Transferencia"];
 const PRIORIDADES = ["Normal", "Alta"];
@@ -149,7 +149,7 @@ function valoresVista(pedido = {}) {
 }
 
 function prepararPedido(pedido, hoy) {
-  const estadoPedido = pedido.estado === "Abonado" ? "Pendiente" : pedido.estado;
+  const estadoPedido = pedido.estado === "Abonado" ? "Pendiente" : pedido.estado === "Terminado" ? "Por entregar" : pedido.estado;
   const precio = Number(pedido.precio || 0);
   const abonado = pedido.estadoPago === "Abonado" || pedido.estado === "Abonado" ? precio : Number(pedido.montoAbonado || 0);
   const dias = diferenciaDias(pedido.entregaEstimada, hoy);
@@ -291,7 +291,7 @@ router.get("/", async (req, res, next) => {
       total: pedidosDeHoy.length,
       pendientes: pedidosDeHoy.filter((pedido) => pedido.estado === "Pendiente").length,
       enCurso: pedidosDeHoy.filter((pedido) => pedido.estado === "En curso").length,
-      terminados: pedidosDeHoy.filter((pedido) => pedido.estado === "Terminado").length,
+      porEntregar: pedidosDeHoy.filter((pedido) => pedido.estado === "Por entregar" || pedido.estado === "Terminado").length,
       entregados: pedidosDeHoy.filter((pedido) => pedido.estado === "Entregado").length,
       noAbonados: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "No abonado").length,
       senas: pedidosDeHoy.filter((pedido) => pedido.estadoPago === "Seña").length,
@@ -322,7 +322,7 @@ router.get("/", async (req, res, next) => {
       total: pedidos.length,
       pendientes: pedidos.filter((pedido) => pedido.estado === "Pendiente").length,
       enCurso: pedidos.filter((pedido) => pedido.estado === "En curso").length,
-      porEntregar: pedidos.filter((pedido) => pedido.estado === "Terminado").length,
+      porEntregar: pedidos.filter((pedido) => pedido.estado === "Por entregar").length,
       atrasados: activos.filter((pedido) => pedido.atrasado).length,
       finalizados: pedidos.filter((pedido) => ["Entregado", "Cancelado"].includes(pedido.estado)).length,
       saldoTotal: pedidos.reduce((total, pedido) => total + pedido.saldoPendiente, 0)
@@ -460,7 +460,7 @@ router.post("/:id/editar", async (req, res, next) => {
 
     const cambios = [];
     if (pedido.prioridad !== datos.prioridad) cambios.push(`Prioridad: ${datos.prioridad}`);
-    if ((pedido.estado === "Abonado" ? "Pendiente" : pedido.estado) !== datos.estado) cambios.push(`Estado: ${datos.estado}`);
+    if ((pedido.estado === "Abonado" ? "Pendiente" : pedido.estado === "Terminado" ? "Por entregar" : pedido.estado) !== datos.estado) cambios.push(`Estado: ${datos.estado}`);
     if ((pedido.estadoPago || "No abonado") !== datos.estadoPago) cambios.push(`Pago: ${datos.estadoPago}`);
     if (Number(pedido.precio || 0) !== datos.precio || Number(pedido.montoAbonado || 0) !== datos.montoAbonado) cambios.push("Importes actualizados");
     if (String(fechaInput(pedido.entregaEstimada)) !== String(fechaInput(datos.entregaEstimada))) cambios.push("Entrega estimada actualizada");
