@@ -6902,3 +6902,26 @@ body,button,input,select,textarea{
 .orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-main{
   align-items:flex-start!important;
 }
+
+
+/* Vista Tarjetas: todas las tarjetas mantienen una altura uniforme. */
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper{
+  height:176px!important;
+  min-height:176px!important;
+  align-items:stretch!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card{
+  height:176px!important;
+  min-height:176px!important;
+  box-sizing:border-box!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card>.order-card-main{
+  height:100%!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card .order-card-footer{
+  margin-top:auto!important;
+}
