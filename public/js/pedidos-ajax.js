@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function animateRemovedCards(ghosts) {
-    if (!ghosts?.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!ghosts?.length) return;
     ghosts.forEach(({ clone, rect }, index) => {
       Object.assign(clone.style, {
         position: "fixed", left: rect.left + "px", top: rect.top + "px",
@@ -70,8 +70,48 @@ document.addEventListener("DOMContentLoaded", () => {
       clone.classList.remove("order-card-fading-out");
       document.body.appendChild(clone);
       const animation = clone.animate([
-        { opacity: 1, transform: "translateX(0) scale(1)", filter: "blur(0)" },
-        { opacity: 0, transform: "translateX(-16px) scale(.97)", filter: "blur(2px)" }
+        { opacity: 1, transform: "translate3d(0,0,0) scale(1)", filter: "blur(0)" },
+        { opacity: 0, transform: "translate3d(-22px,-5px,0) scale(.94)", filter: "blur(1.5px)" }
+      ], { duration: 460, delay: index * 35, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+      animation.onfinish = () => clone.remove();
+    });
+  }
+
+  function captureGroupRects(root = document) {
+    const rects = new Map();
+    root.querySelectorAll("#orders-list > .orders-card-group").forEach(group => {
+      const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
+      if (heading) rects.set(heading, group.getBoundingClientRect());
+    });
+    return rects;
+  }
+
+  function captureRemovedGroupGhosts(nextList) {
+    const nextNames = new Set(Array.from(nextList?.querySelectorAll(":scope > .orders-card-group .orders-group-heading") || [], heading => heading.textContent.trim()));
+    return Array.from(document.querySelectorAll("#orders-list > .orders-card-group"))
+      .filter(group => {
+        const name = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
+        return name && !nextNames.has(name);
+      })
+      .map(group => {
+        const rect = group.getBoundingClientRect();
+        return { clone: group.cloneNode(true), rect };
+      });
+  }
+
+  function animateRemovedGroups(ghosts) {
+    if (!ghosts?.length) return;
+    ghosts.forEach(({ clone, rect }, index) => {
+      Object.assign(clone.style, {
+        position: "fixed", left: rect.left + "px", top: rect.top + "px",
+        width: rect.width + "px", height: rect.height + "px",
+        margin: "0", zIndex: "998", pointerEvents: "none",
+        transformOrigin: "top center"
+      });
+      document.body.appendChild(clone);
+      const animation = clone.animate([
+        { opacity: 1, transform: "translate3d(0,0,0) scaleY(1)", filter: "blur(0)" },
+        { opacity: 0, transform: "translate3d(0,-10px,0) scaleY(.96)", filter: "blur(1px)" }
       ], { duration: 380, delay: index * 45, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
       animation.onfinish = () => clone.remove();
     });
@@ -82,17 +122,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function animateGroupReflow(previousRects) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.querySelectorAll("#orders-list > .orders-card-group").forEach((group, index) => {
       const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
       const before = previousRects.get(heading);
       const after = group.getBoundingClientRect();
-      const delay = Math.min(index * 45, 180);
+      const delay = Math.min(index * 42, 168);
       if (!before) {
         group.animate([
-          { opacity: 0, transform: "translateY(18px) scale(.985)", clipPath: "inset(0 0 8% 0)" },
-          { opacity: 1, transform: "translateY(0) scale(1)", clipPath: "inset(0 0 0 0)" }
-        ], { duration: 520, delay, easing: "cubic-bezier(.2,1.35,.35,1)" });
+          { opacity: 0, transform: "translate3d(0,12px,0) scale(.99)", clipPath: "inset(0 0 5% 0)" },
+          { opacity: 1, transform: "translate3d(0,0,0) scale(1)", clipPath: "inset(0 0 0 0)" }
+        ], { duration: 560, delay, easing: "cubic-bezier(.22,.61,.36,1)" });
         return;
       }
       const dx = before.left - after.left;
@@ -180,7 +219,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const preservedWindowScroll = window.scrollY;
     const previousPositions = captureCardPositions();
     const previousGroupNames = captureGroupNames();
+    const previousGroupRects = captureGroupRects();
     const removedGhosts = captureRemovedCardGhosts(nextList);
+    const removedGroupGhosts = captureRemovedGroupGhosts(nextList);
     runOrdersViewTransition(() => {
       if (currentList && nextList) {
         currentList.replaceWith(nextList);
@@ -238,6 +279,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // del DOM. No depende de que el navegador soporte View Transitions.
     requestAnimationFrame(() => {
       animateRemovedCards(removedGhosts);
+      animateRemovedGroups(removedGroupGhosts);
+      animateGroupReflow(previousGroupRects);
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
     });
@@ -249,7 +292,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextContent = parsed.getElementById("orders-board-content");
     const preservedListScroll = document.getElementById("orders-list")?.scrollTop || 0;
     const preservedWindowScroll = window.scrollY;
-    const removedGhosts = captureRemovedCardGhosts(nextContent?.querySelector("#orders-list"));
+    const nextList = nextContent?.querySelector("#orders-list");
+    const removedGhosts = captureRemovedCardGhosts(nextList);
+    const removedGroupGhosts = captureRemovedGroupGhosts(nextList);
     const previousGroupRects = new Map(Array.from(document.querySelectorAll("#orders-list > .orders-card-group"), group => {
       const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
       return [heading, group.getBoundingClientRect()];
@@ -280,6 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     requestAnimationFrame(() => {
       animateRemovedCards(removedGhosts);
+      animateRemovedGroups(removedGroupGhosts);
       animateGroupReflow(previousGroupRects);
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
