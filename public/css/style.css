@@ -7762,3 +7762,53 @@ input,select,textarea{
     transform:none!important;
   }
 }
+
+
+/* Acciones superiores de cada pedido: archivar y prioridad en una misma fila. */
+.order-card-top-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  margin:0 12px 12px;
+}
+.order-card-top-actions>.order-archive-form{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+}
+.order-card-top-actions .order-priority-toggle-form{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+}
+.order-card-top-actions .order-priority-toggle{
+  width:29px;
+  height:29px;
+  border:1px solid #e8e2ef;
+  border-radius:8px;
+  background:#fff;
+  color:#9b91a8;
+  font-size:17px;
+  line-height:1;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.order-card-top-actions .order-priority-toggle:hover{
+  border-color:#e6bd72;
+  background:#fff9ed;
+  color:#b7791f;
+}
+.order-card-top-actions .order-priority-toggle.is-active{
+  border-color:#e7c36e;
+  background:#fff5dc;
+  color:#bd841d;
+}
+.order-card-top-actions .order-priority-toggle:focus-visible{
+  outline:2px solid #a98acb;
+  outline-offset:2px;
+}
+@media(max-width:560px){
+  .order-card-top-actions{margin:0 10px 10px;gap:5px}
+}
