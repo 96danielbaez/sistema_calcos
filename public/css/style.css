@@ -5421,10 +5421,15 @@ body{font-size:16px;zoom:1.06}
    disponible y se reorganizan según el espacio real del panel. */
 .orders-card-list{
   display:grid!important;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
   align-items:stretch;
   gap:12px!important;
   padding:14px!important;
+}
+@media(max-width:1050px){
+  .orders-card-list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
 }
 .orders-card-list>.order-card-wrapper{
   width:100%;
