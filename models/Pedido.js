@@ -16,7 +16,7 @@ const pedidoSchema = new mongoose.Schema({
   medioPago: { type: String, enum: ["Efectivo", "Transferencia"], required: true },
   estado: {
     type: String,
-    enum: ["Pendiente", "En curso", "Terminado", "Entregado", "Cancelado"],
+    enum: ["Pendiente", "En curso", "Por entregar", "Entregado", "Cancelado"],
     default: "Pendiente",
     required: true
   },
