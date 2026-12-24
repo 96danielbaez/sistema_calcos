@@ -6876,3 +6876,30 @@ body,button,input,select,textarea{
 .orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-main{
   align-items:stretch!important;
 }
+
+
+/* Pulido visual del detalle del trabajo en las tarjetas: texto secundario, limpio y alineado. */
+.orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-description{
+  display:-webkit-box!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:4px 0 7px!important;
+  padding:0 0 0 9px!important;
+  border:0!important;
+  border-left:2px solid #e5dcf2!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#716b79!important;
+  font-size:11px!important;
+  font-weight:500!important;
+  line-height:1.45!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+}
+.orders-card-list.is-compact:not(.is-list) .order-card-wrapper>.order-card .order-card-main{
+  align-items:flex-start!important;
+}
