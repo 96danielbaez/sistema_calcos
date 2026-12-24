@@ -137,13 +137,28 @@ router.get("/", async (req, res, next) => {
       };
     }
 
+    const periodoSeleccionado = personalizadoActivo
+      ? "personalizado"
+      : (["dia", "semana", "mes"].includes(req.query.periodo) ? req.query.periodo : "dia");
+    const fechaISO = fecha => [
+      fecha.getFullYear(),
+      String(fecha.getMonth() + 1).padStart(2, "0"),
+      String(fecha.getDate()).padStart(2, "0")
+    ].join("-");
+    const desdeSeleccionado = personalizadoActivo
+      ? req.query.desde
+      : fechaISO(iniciosPeriodo[periodoSeleccionado]);
+    const hastaSeleccionado = personalizadoActivo
+      ? req.query.hasta
+      : fechaISO(ahora);
+
     res.render("finanzas", {
       resumenFinanzas, rentabilidadPorPeriodo, pedidosDetalleFinanzas,
       materialesFinanzas, paquetesResumenFinanzas, faltantesFinanzas,
       filtroFinanzas: {
-        periodo: personalizadoActivo ? "personalizado" : (["dia", "semana", "mes"].includes(req.query.periodo) ? req.query.periodo : "mes"),
-        desde: personalizadoActivo ? req.query.desde : "",
-        hasta: personalizadoActivo ? req.query.hasta : "",
+        periodo: periodoSeleccionado,
+        desde: desdeSeleccionado,
+        hasta: hastaSeleccionado,
         personalizadoActivo: Boolean(personalizadoActivo)
       }
     });
