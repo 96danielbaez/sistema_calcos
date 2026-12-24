@@ -108,10 +108,25 @@ document.addEventListener("DOMContentLoaded", () => {
       currentPage = Math.min(currentPage, pages);
       pageCount = pages;
       const from = (currentPage - 1) * pageSize;
+      const section = document.createElement("section");
+      section.className = "orders-card-group";
+      const header = document.createElement("div");
+      header.className = "orders-card-group-header";
+      const heading = document.createElement("h3");
+      heading.className = "orders-group-heading";
+      heading.textContent = selectedStatus === "Prioridad" ? "PRIORIDAD ALTA" : selectedStatus.toLocaleUpperCase("es");
+      const total = document.createElement("span");
+      total.className = "orders-group-count";
+      total.textContent = visible.length + (visible.length === 1 ? " pedido" : " pedidos");
+      header.append(heading, total);
+      const grid = document.createElement("div");
+      grid.className = "orders-card-group-grid";
       visible.slice(from, from + pageSize).forEach(card => {
         const wrapper = card.closest(".order-card-wrapper");
-        if (wrapper) { wrapper.hidden = false; fragment.appendChild(wrapper); }
+        if (wrapper) { wrapper.hidden = false; grid.appendChild(wrapper); }
       });
+      section.append(header, grid);
+      fragment.appendChild(section);
     }
 
     const displayed = new Set(Array.from(fragment.querySelectorAll(".order-card-wrapper > .order-card")));
