@@ -6881,3 +6881,49 @@ body,button,input,select,textarea{
   min-height:0!important;
   align-self:stretch!important;
 }
+
+
+
+/* Layout definitivo: contenido a la izquierda y archivar en columna derecha. */
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 42px!important;
+  grid-template-rows:auto!important;
+  align-items:stretch!important;
+  height:auto!important;
+  min-height:0!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card-left-column{
+  grid-column:1!important;
+  grid-row:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card-left-column>.order-card{
+  width:100%!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  flex:1 0 176px!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card-left-column>.order-show-details-button{
+  grid-column:auto!important;
+  grid-row:auto!important;
+  align-self:flex-start!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-archive-form{
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:stretch!important;
+  display:flex!important;
+  margin:0!important;
+  padding:0!important;
+  min-width:42px!important;
+  border-left:1px solid #eee8f4!important;
+}
+.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-archive-form>.order-archive-button{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  align-self:stretch!important;
+}
