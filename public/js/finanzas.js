@@ -235,7 +235,7 @@ document.addEventListener("finance:refresh", () => {
   }));
   document.addEventListener("click", event => {
     if (!event.target.closest(".finance-date-field")) closeCalendars();
-  }, { once: true });
+  });
   const periodForm = document.getElementById("finance-period-form");
   const presetButtons = Array.from(document.querySelectorAll(".finance-period-option"));
   const setActivePreset = period => {
@@ -263,11 +263,10 @@ document.addEventListener("finance:refresh", () => {
     event.preventDefault();
     selector.value = "personalizado";
     if (!dateFrom?.value || !dateTo?.value || dateFrom.value > dateTo.value) {
-      dateTo?.setCustomValidity("La fecha final debe ser igual o posterior a la fecha inicial.");
-      dateTo?.reportValidity();
+      window.alert("Seleccioná ambas fechas y verificá que «Hasta» sea igual o posterior a «Desde».");
+      document.querySelector('[data-date-target="finance-date-to"]')?.focus();
       return;
     }
-    dateTo?.setCustomValidity("");
     const url = new URL(window.location.href);
     url.searchParams.set("periodo", "personalizado");
     url.searchParams.set("desde", dateFrom.value);
