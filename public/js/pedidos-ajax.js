@@ -43,41 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return positions;
   }
 
-  function captureRemovedCardGhosts(nextList) {
-    const nextIds = new Set(Array.from(nextList?.querySelectorAll(".order-card-wrapper > .order-card") || [], card => card.dataset.orderId || card.dataset.orderNumber).filter(Boolean));
-    return Array.from(document.querySelectorAll("#orders-list .order-card-wrapper > .order-card"))
-      .filter(card => {
-        const key = card.dataset.orderId || card.dataset.orderNumber;
-        return key && !nextIds.has(key);
-      })
-      .map(card => {
-        const wrapper = card.closest(".order-card-wrapper");
-        if (!wrapper) return null;
-        const rect = wrapper.getBoundingClientRect();
-        return { clone: wrapper.cloneNode(true), rect };
-      }).filter(Boolean);
-  }
-
-  function animateRemovedCards(ghosts) {
-    if (!ghosts?.length) return;
-    ghosts.forEach(({ clone, rect }, index) => {
-      Object.assign(clone.style, {
-        position: "fixed", left: rect.left + "px", top: rect.top + "px",
-        width: rect.width + "px", height: rect.height + "px",
-        margin: "0", zIndex: "1000", pointerEvents: "none",
-        transformOrigin: "center center"
-      });
-      clone.classList.remove("order-card-fading-out");
-      document.body.appendChild(clone);
-      // Desvanecer la tarjeta retirada sin desplazar ni deformar su clon.
-      const animation = clone.animate([
-        { opacity: 1 },
-        { opacity: 0 }
-      ], { duration: 320, delay: index * 25, easing: "ease-out", fill: "forwards" });
-      animation.onfinish = () => clone.remove();
-    });
-  }
-
   function refreshPageParts(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const currentList = document.getElementById("orders-list");
@@ -85,8 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const preservedListScroll = currentList?.scrollTop || 0;
     const preservedWindowScroll = window.scrollY;
     const previousPositions = captureCardPositions();
-
-    const removedGhosts = captureRemovedCardGhosts(nextList);
 
     runOrdersViewTransition(() => {
       if (currentList && nextList) {
@@ -144,7 +107,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // WAAPI FLIP: anima la geometría real de las tarjetas después del cambio
     // del DOM. No depende de que el navegador soporte View Transitions.
     requestAnimationFrame(() => {
-      animateRemovedCards(removedGhosts);
 
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
@@ -158,7 +120,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const preservedListScroll = document.getElementById("orders-list")?.scrollTop || 0;
     const preservedWindowScroll = window.scrollY;
     const nextList = nextContent?.querySelector("#orders-list");
-    const removedGhosts = captureRemovedCardGhosts(nextList);
 
     const previousPositions = captureCardPositions();
 
@@ -183,7 +144,6 @@ document.addEventListener("DOMContentLoaded", () => {
   
     });
     requestAnimationFrame(() => {
-      animateRemovedCards(removedGhosts);
 
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
