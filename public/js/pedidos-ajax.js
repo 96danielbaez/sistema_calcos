@@ -2,6 +2,28 @@ document.addEventListener("DOMContentLoaded", () => {
   let busy = false;
   const csrf = document.querySelector('input[name="_csrf"]')?.value || "";
 
+  function assignCardTransitionNames(root = document) {
+    root.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper > .order-card").forEach(card => {
+      const key = card.dataset.orderId || card.dataset.orderNumber;
+      if (!key) return;
+      const safeKey = String(key).replace(/[^a-zA-Z0-9_-]/g, "-");
+      card.style.viewTransitionName = "orders-card-" + safeKey;
+    });
+  }
+
+  function runOrdersViewTransition(update) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && typeof document.startViewTransition === "function") {
+      assignCardTransitionNames(document);
+      return document.startViewTransition(() => {
+        update();
+        assignCardTransitionNames(document);
+      });
+    }
+    update();
+    return null;
+  }
+
   function captureCardPositions() {
     const positions = new Map();
     document.querySelectorAll("#orders-list .order-card-wrapper > .order-card").forEach(card => {
@@ -90,65 +112,63 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function refreshPageParts(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
-    const previousCardPositions = captureCardPositions();
-    const previousGroupNames = captureGroupNames();
     const currentList = document.getElementById("orders-list");
     const nextList = parsed.getElementById("orders-list");
-    const removedCardGhosts = currentList && nextList ? captureRemovedCardGhosts(nextList) : [];
     const preservedListScroll = currentList?.scrollTop || 0;
     const preservedWindowScroll = window.scrollY;
-    if (currentList && nextList) {
-      currentList.replaceWith(nextList);
-      nextList.scrollTop = preservedListScroll;
-    } else if (currentList && !nextList) {
-      // Al eliminar el último pedido, mostrar el mismo estado vacío del
-      // render inicial del servidor en lugar de dejar el panel sin contenido.
-      const emptyState = parsed.querySelector(".orders-panel .empty-state");
-      if (emptyState) currentList.replaceWith(emptyState.cloneNode(true));
-      else currentList.remove();
-      document.getElementById("empty-filter-state")?.remove();
-      document.getElementById("orders-pagination")?.remove();
-      const resultCount = document.getElementById("orders-result-count");
-      if (resultCount) resultCount.textContent = "0 resultados";
-      const visibleCount = document.getElementById("visible-count");
-      if (visibleCount) visibleCount.textContent = "0";
-    } else if (!currentList && nextList) {
-      const panel = document.querySelector(".orders-panel");
-      const nextPanel = parsed.querySelector(".orders-panel");
-      if (panel && nextPanel) panel.replaceWith(nextPanel);
-    }
-
-    // Sincronizar los contadores de estado sin reemplazar los botones:
-    // así se conserva el filtro activo y sus listeners.
-    const currentFilters = document.querySelector(".order-filters");
-    const nextFilters = parsed.querySelector(".order-filters");
-    if (currentFilters && nextFilters) {
-      currentFilters.querySelectorAll(".order-filter[data-filter]").forEach(button => {
-        const nextButton = nextFilters.querySelector(`.order-filter[data-filter="${CSS.escape(button.dataset.filter)}"]`);
-        const currentValue = button.querySelector("span");
-        const nextValue = nextButton?.querySelector("span");
-        if (currentValue && nextValue) currentValue.textContent = nextValue.textContent;
-        else if (currentValue && !nextValue) currentValue.remove();
-        else if (!currentValue && nextValue) button.appendChild(nextValue.cloneNode(true));
-      });
-    }
-
-    // Actualizar también los contadores de Pizarra y Archivados con los
-    // valores recién renderizados por el servidor tras eliminar o modificar.
-    // La navegación usa listeners delegados, por lo que puede reemplazarse completa.
-    const currentBoardTabs = document.querySelector(".orders-board-tabs");
-    const nextBoardTabs = parsed.querySelector(".orders-board-tabs");
-    if (currentBoardTabs && nextBoardTabs) currentBoardTabs.replaceWith(nextBoardTabs);
-
-    const currentStats = document.querySelector(".orders-finance-stats");
-    const nextStats = parsed.querySelector(".orders-finance-stats");
-    if (currentStats && nextStats) currentStats.replaceWith(nextStats);
-    const currentConfig = document.getElementById("calendar-config");
-    const nextConfig = parsed.getElementById("calendar-config");
-    if (currentConfig && nextConfig) currentConfig.textContent = nextConfig.textContent;
-    document.dispatchEvent(new CustomEvent("orders:refreshed"));
-    animateRemovedCards(removedCardGhosts);
-    animateCardReflow(previousCardPositions, previousGroupNames);
+    runOrdersViewTransition(() => {
+      if (currentList && nextList) {
+        currentList.replaceWith(nextList);
+        nextList.scrollTop = preservedListScroll;
+      } else if (currentList && !nextList) {
+        // Al eliminar el último pedido, mostrar el mismo estado vacío del
+        // render inicial del servidor en lugar de dejar el panel sin contenido.
+        const emptyState = parsed.querySelector(".orders-panel .empty-state");
+        if (emptyState) currentList.replaceWith(emptyState.cloneNode(true));
+        else currentList.remove();
+        document.getElementById("empty-filter-state")?.remove();
+        document.getElementById("orders-pagination")?.remove();
+        const resultCount = document.getElementById("orders-result-count");
+        if (resultCount) resultCount.textContent = "0 resultados";
+        const visibleCount = document.getElementById("visible-count");
+        if (visibleCount) visibleCount.textContent = "0";
+      } else if (!currentList && nextList) {
+        const panel = document.querySelector(".orders-panel");
+        const nextPanel = parsed.querySelector(".orders-panel");
+        if (panel && nextPanel) panel.replaceWith(nextPanel);
+      }
+  
+      // Sincronizar los contadores de estado sin reemplazar los botones:
+      // así se conserva el filtro activo y sus listeners.
+      const currentFilters = document.querySelector(".order-filters");
+      const nextFilters = parsed.querySelector(".order-filters");
+      if (currentFilters && nextFilters) {
+        currentFilters.querySelectorAll(".order-filter[data-filter]").forEach(button => {
+          const nextButton = nextFilters.querySelector(`.order-filter[data-filter="${CSS.escape(button.dataset.filter)}"]`);
+          const currentValue = button.querySelector("span");
+          const nextValue = nextButton?.querySelector("span");
+          if (currentValue && nextValue) currentValue.textContent = nextValue.textContent;
+          else if (currentValue && !nextValue) currentValue.remove();
+          else if (!currentValue && nextValue) button.appendChild(nextValue.cloneNode(true));
+        });
+      }
+  
+      // Actualizar también los contadores de Pizarra y Archivados con los
+      // valores recién renderizados por el servidor tras eliminar o modificar.
+      // La navegación usa listeners delegados, por lo que puede reemplazarse completa.
+      const currentBoardTabs = document.querySelector(".orders-board-tabs");
+      const nextBoardTabs = parsed.querySelector(".orders-board-tabs");
+      if (currentBoardTabs && nextBoardTabs) currentBoardTabs.replaceWith(nextBoardTabs);
+  
+      const currentStats = document.querySelector(".orders-finance-stats");
+      const nextStats = parsed.querySelector(".orders-finance-stats");
+      if (currentStats && nextStats) currentStats.replaceWith(nextStats);
+      const currentConfig = document.getElementById("calendar-config");
+      const nextConfig = parsed.getElementById("calendar-config");
+      if (currentConfig && nextConfig) currentConfig.textContent = nextConfig.textContent;
+      document.dispatchEvent(new CustomEvent("orders:refreshed"));
+  
+    });
     requestAnimationFrame(() => {
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
@@ -170,19 +190,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentSummary = document.querySelector(".orders-panel-heading.orders-toolbar p");
     const nextSummary = parsed.querySelector(".orders-panel-heading.orders-toolbar p");
 
-    // Actualizar solo la zona variable. El panel, filtros, toolbar, calendario
-    // y sus nodos permanecen intactos para evitar saltos y reinicializaciones.
-    if (currentContent && nextContent) {
-      currentContent.replaceWith(nextContent);
-      nextContent.classList.add("is-updating");
-      requestAnimationFrame(() => requestAnimationFrame(() => nextContent.classList.remove("is-updating")));
-    }
-    if (currentTabs && nextTabs) currentTabs.replaceWith(nextTabs);
-    if (currentTitle && nextTitle) currentTitle.textContent = nextTitle.textContent;
-    if (currentSummary && nextSummary) currentSummary.innerHTML = nextSummary.innerHTML;
-
-    document.dispatchEvent(new CustomEvent("orders:refreshed"));
-    animateCardReflow(previousCardPositions, previousGroupNames);
+    runOrdersViewTransition(() => {
+      // Actualizar solo la zona variable. El panel, filtros, toolbar, calendario
+      // y sus nodos permanecen intactos para evitar saltos y reinicializaciones.
+      if (currentContent && nextContent) {
+        currentContent.replaceWith(nextContent);
+        nextContent.classList.add("is-updating");
+        requestAnimationFrame(() => requestAnimationFrame(() => nextContent.classList.remove("is-updating")));
+      }
+      if (currentTabs && nextTabs) currentTabs.replaceWith(nextTabs);
+      if (currentTitle && nextTitle) currentTitle.textContent = nextTitle.textContent;
+      if (currentSummary && nextSummary) currentSummary.innerHTML = nextSummary.innerHTML;
+  
+      document.dispatchEvent(new CustomEvent("orders:refreshed"));
+  
+    });
     requestAnimationFrame(() => {
       document.getElementById("orders-list")?.scrollTo({ top: preservedListScroll, behavior: "instant" });
       if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
