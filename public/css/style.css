@@ -7342,3 +7342,32 @@ html body #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>
   width:100%!important;
 }
 .orders-workspace.is-refreshing{opacity:.72;pointer-events:none;transition:opacity .12s ease}
+
+
+/* Tarjetas de pedidos: reservar siempre el espacio del detalle del trabajo.
+   Así, aunque el pedido no tenga descripción, conserva la misma altura visual. */
+#orders-list.orders-card-list.is-compact:not(.is-list){
+  grid-auto-rows:1fr!important;
+  align-items:stretch!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper{
+  height:100%!important;
+  min-height:0!important;
+  align-self:stretch!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card{
+  height:100%!important;
+  min-height:0!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list)>.order-card-wrapper>.order-card .order-card-description{
+  display:-webkit-box!important;
+  min-height:32px!important;
+  height:32px!important;
+  box-sizing:border-box!important;
+  margin:4px 0 7px!important;
+  overflow:hidden!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  text-overflow:ellipsis!important;
+  white-space:normal!important;
+}
