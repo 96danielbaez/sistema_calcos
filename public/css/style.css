@@ -8246,3 +8246,17 @@ input,select,textarea{
 @media(prefers-reduced-motion:reduce){
   .orders-group-enter{animation:none!important}
 }
+
+
+/* Desvanecimiento breve al archivar o restaurar una tarjeta. */
+.order-card-wrapper.order-card-fading-out{
+  pointer-events:none!important;
+  animation:order-card-fade-out 260ms ease forwards!important;
+}
+@keyframes order-card-fade-out{
+  from{opacity:1; transform:translateY(0) scale(1)}
+  to{opacity:0; transform:translateY(-5px) scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){
+  .order-card-wrapper.order-card-fading-out{animation:none!important; opacity:0!important}
+}
