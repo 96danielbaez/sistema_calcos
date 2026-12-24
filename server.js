@@ -225,7 +225,7 @@ app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
 });
 
 function decodeColorHtml(value) {
-  return String(value || "").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([\\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+  return String(value || "").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 }
 function scrapeVinylColors(html) {
   const found = new Map();
@@ -236,35 +236,35 @@ function scrapeVinylColors(html) {
     return "#B8B8B8";
   };
   const add = (rawName, rawHex = "") => {
-    const nombre = decodeColorHtml(String(rawName || "").replace(/<[^>]*>/g, " ")).replace(/\\s+/g, " ").trim().slice(0, 40);
+    const nombre = decodeColorHtml(String(rawName || "").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 40);
     if (!nombre || /^(seleccionar|elegir|color|choose|select|sin stock)$/i.test(nombre)) return;
-    const hexMatch = String(rawHex).match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\\b/i);
+    const hexMatch = String(rawHex).match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\b/i);
     let hex = hexMatch ? hexMatch[0].toUpperCase() : colorHex(nombre);
     if (hex.length === 4) hex = "#" + [...hex.slice(1)].map(ch => ch + ch).join("").toUpperCase();
     const key = nombre.toLocaleLowerCase("es");
     if (!found.has(key)) found.set(key, { nombre, hex });
   };
-  const selectRe = /<select\\b([^>]*)>([\\s\\S]*?)<\\/select>/gi;
+  const selectRe = /<select\b([^>]*)>([\s\S]*?)<\/select>/gi;
   let match;
   while ((match = selectRe.exec(html))) {
     const attrs = match[1];
     const before = html.slice(Math.max(0, match.index - 450), match.index);
-    if (!/color|colour/i.test(attrs) && !/(?:>\\s*Color\\s*<|aria-label=["']Color|data-option-name=["']Color)/i.test(before)) continue;
-    const options = match[2].match(/<option\\b[^>]*>[\\s\\S]*?<\\/option>/gi) || [];
+    if (!/color|colour/i.test(attrs) && !/(?:>\s*Color\s*<|aria-label=["']Color|data-option-name=["']Color)/i.test(before)) continue;
+    const options = match[2].match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
     for (const option of options) {
-      const label = (option.match(/>([\\s\\S]*?)<\\/option>/i) || [])[1] || "";
+      const label = (option.match(/>([\s\S]*?)<\/option>/i) || [])[1] || "";
       const hex = (option.match(/(?:data-color|data-hex|style)=["'][^"']*(#[0-9a-f]{3,6})/i) || [])[1] || "";
       add(label, hex);
     }
   }
-  const swatchRe = /<(?:button|a|label|li|span|div)\\b([^>]*(?:data-option-name|data-variant|data-value|aria-label|title)=["'][^"']*color[^"']*["'][^>]*)>/gi;
+  const swatchRe = /<(?:button|a|label|li|span|div)\b([^>]*(?:data-option-name|data-variant|data-value|aria-label|title)=["'][^"']*color[^"']*["'][^>]*)>/gi;
   while ((match = swatchRe.exec(html))) {
     const attrs = match[1];
     const name = (attrs.match(/(?:data-option-value|data-value|aria-label|title)=["']([^"']+)["']/i) || [])[1];
-    const hex = (attrs.match(/(?:data-color|data-hex|background-color\\s*:)\s*["']?([^;"']+)/i) || [])[1] || "";
+    const hex = (attrs.match(/(?:data-color|data-hex|background-color\s*:)\s*["']?([^;"']+)/i) || [])[1] || "";
     if (name) add(name, hex);
   }
-  const scripts = html.match(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>[\\s\\S]*?<\\/script>/gi) || [];
+  const scripts = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi) || [];
   const visit = (node) => {
     if (!node || typeof node !== "object") return;
     if (Array.isArray(node)) { node.forEach(visit); return; }
@@ -274,7 +274,7 @@ function scrapeVinylColors(html) {
     Object.values(node).forEach(visit);
   };
   for (const script of scripts) {
-    try { visit(JSON.parse(script.replace(/^<script[^>]*>/i, "").replace(/<\\/script>$/i, ""))); } catch {}
+    try { visit(JSON.parse(script.replace(/^<script[^>]*>/i, "").replace(/<\/script>$/i, ""))); } catch {}
   }
   return [...found.values()].slice(0, 100);
 }
@@ -282,7 +282,7 @@ function scrapeVinylColors(html) {
 app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
   try {
     const id = String(req.body.insumoId || "");
-    if (!/^[a-f\\d]{24}$/i.test(id)) return res.status(400).json({ ok: false, message: "Seleccioná un insumo válido." });
+    if (!/^[a-f\d]{24}$/i.test(id)) return res.status(400).json({ ok: false, message: "Seleccioná un insumo válido." });
     const insumo = await Insumo.findOne({ _id: id, categoria: "VINILO" }).lean();
     if (!insumo) return res.status(404).json({ ok: false, message: "No se encontró ese insumo VINILO." });
     if (!insumo.urlProveedor) return res.status(400).json({ ok: false, message: "Este insumo no tiene una URL de producto cargada." });
@@ -294,7 +294,7 @@ app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
     });
     if (response.status >= 300 && response.status < 400) return res.status(422).json({ ok: false, message: "El proveedor redirigió la consulta. Actualizá la URL del insumo con el enlace final." });
     if (!response.ok) return res.status(502).json({ ok: false, message: "El proveedor no permitió consultar el producto (HTTP " + response.status + ")." });
-    if (!/^text\\/(html|xhtml)\\b/i.test(response.headers.get("content-type") || "")) return res.status(422).json({ ok: false, message: "El enlace del insumo no devolvió una página HTML." });
+    if (!/^text\/(html|xhtml)\b/i.test(response.headers.get("content-type") || "")) return res.status(422).json({ ok: false, message: "El enlace del insumo no devolvió una página HTML." });
     const html = await response.text();
     if (html.length > 5000000) return res.status(413).json({ ok: false, message: "La página del proveedor es demasiado grande para analizarla." });
     const colores = scrapeVinylColors(html);
