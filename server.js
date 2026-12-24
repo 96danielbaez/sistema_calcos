@@ -237,26 +237,34 @@ function scrapeVinylColors(html) {
   };
   const add = (rawName, rawHex = "") => {
     const nombre = decodeColorHtml(String(rawName || "").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 40);
-    if (!nombre || /^(seleccionar|elegir|color|choose|select|sin stock)$/i.test(nombre)) return;
+    if (!nombre || /^(seleccionar|elegir|color|modelo|variante|choose|select|sin stock)$/i.test(nombre)) return;
     const hexMatch = String(rawHex).match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\b/i);
     let hex = hexMatch ? hexMatch[0].toUpperCase() : colorHex(nombre);
     if (hex.length === 4) hex = "#" + [...hex.slice(1)].map(ch => ch + ch).join("").toUpperCase();
     const key = nombre.toLocaleLowerCase("es");
     if (!found.has(key)) found.set(key, { nombre, hex });
   };
+
   const selectRe = /<select\b([^>]*)>([\s\S]*?)<\/select>/gi;
+  const selects = [];
   let match;
   while ((match = selectRe.exec(html))) {
     const attrs = match[1];
     const before = html.slice(Math.max(0, match.index - 900), match.index);
     const after = html.slice(match.index, Math.min(html.length, match.index + 180));
-    // En tiendas como Capta las variantes pueden llamarse MODELO y no Color.
-    const isVariantSelect =
-      /(?:name|id|class|aria-label|data-option-name|data-attribute-name)=["'][^"']*(?:color|colour|modelo|model|variante|variant)[^"']*["']/i.test(attrs) ||
-      /(?:>\s*(?:Color|Modelo|Variante)\s*<|aria-label=["'](?:Color|Modelo|Variante)["']|data-option-name=["'](?:Color|Modelo|Variante)["'])/i.test(before) ||
-      /(?:name|id)=["'][^"']*(?:color|colour|modelo|model|variante|variant)[^"']*["']/i.test(after);
-    if (!isVariantSelect) continue;
-    const options = match[2].match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
+    const context = attrs + " " + before + " " + after;
+    const isModel = /modelo|model/i.test(context);
+    const isColor = /color|colour/i.test(context);
+    const isVariant = isModel || isColor || /variante|variant/i.test(context);
+    if (isVariant) selects.push({ html: match[2], isModel });
+  }
+
+  // Si la publicación ofrece un selector MODELO, usar exclusivamente ese
+  // grupo. Solo recurrir a Color cuando no existe selector de modelo.
+  const modelSelects = selects.filter(item => item.isModel);
+  const selectedGroups = modelSelects.length ? modelSelects : selects;
+  for (const item of selectedGroups) {
+    const options = item.html.match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
     for (const option of options) {
       const label = (option.match(/>([\s\S]*?)<\/option>/i) || [])[1] || "";
       const value = (option.match(/\bvalue=["']([^"']+)["']/i) || [])[1] || "";
@@ -265,27 +273,30 @@ function scrapeVinylColors(html) {
       add(optionName, hex);
     }
   }
-  // No interpretar atributos genéricos (por ejemplo data-variant o title)
-  // como opciones: suelen contener metadatos repetidos de toda la ficha.
-  // Solo aceptar swatches cuyo atributo identifica explícitamente el grupo "Color".
-  const swatchRe = /<(?:button|a|label|li|span)\b([^>]*(?:data-option-name|data-attribute-name|data-option)=["']color["'][^>]*)>/gi;
-  while ((match = swatchRe.exec(html))) {
-    const attrs = match[1];
-    const name = (attrs.match(/(?:data-option-value|data-value|aria-label|title)=["']([^"']+)["']/i) || [])[1];
-    const hex = (attrs.match(/(?:data-color|data-hex|background-color\s*:)\s*["']?([^;"']+)/i) || [])[1] || "";
-    if (name) add(name, hex);
-  }
-  const scripts = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi) || [];
-  const visit = (node) => {
-    if (!node || typeof node !== "object") return;
-    if (Array.isArray(node)) { node.forEach(visit); return; }
-    const label = String(node.name || node.label || node.title || node.option || "");
-    const values = node.values || node.options || node.variants;
-    if (/^colou?r$/i.test(label) && Array.isArray(values)) values.forEach(value => add(typeof value === "string" ? value : value?.name || value?.value || value?.label, value?.hex || value?.color || ""));
-    Object.values(node).forEach(visit);
-  };
-  for (const script of scripts) {
-    try { visit(JSON.parse(script.replace(/^<script[^>]*>/i, "").replace(/<\/script>$/i, ""))); } catch {}
+
+  // Swatches y datos estructurados se consultan únicamente cuando no hay
+  // selector MODELO, para no mezclar colores de otro grupo de variantes.
+  if (!modelSelects.length) {
+    const swatchRe = /<(?:button|a|label|li|span)\b([^>]*(?:data-option-name|data-attribute-name|data-option)=["']color["'][^>]*)>/gi;
+    while ((match = swatchRe.exec(html))) {
+      const attrs = match[1];
+      const name = (attrs.match(/(?:data-option-value|data-value|aria-label|title)=["']([^"']+)["']/i) || [])[1];
+      const hex = (attrs.match(/(?:data-color|data-hex|background-color\s*:)\s*["']?([^;"']+)/i) || [])[1] || "";
+      if (name) add(name, hex);
+    }
+
+    const scripts = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi) || [];
+    const visit = (node) => {
+      if (!node || typeof node !== "object") return;
+      if (Array.isArray(node)) { node.forEach(visit); return; }
+      const label = String(node.name || node.label || node.title || node.option || "");
+      const values = node.values || node.options || node.variants;
+      if (/^colou?r$/i.test(label) && Array.isArray(values)) values.forEach(value => add(typeof value === "string" ? value : value?.name || value?.value || value?.label, value?.hex || value?.color || ""));
+      Object.values(node).forEach(visit);
+    };
+    for (const script of scripts) {
+      try { visit(JSON.parse(script.replace(/^<script[^>]*>/i, "").replace(/<\/script>$/i, ""))); } catch {}
+    }
   }
   return [...found.values()].slice(0, 30);
 }
