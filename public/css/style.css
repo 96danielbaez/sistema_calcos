@@ -7064,3 +7064,45 @@ body,button,input,select,textarea{
 .orders-card-list:not(.is-list)>.order-card-wrapper>.order-card{
   display:block!important;
 }
+
+
+/* Pedidos: controles en una segunda línea, debajo del título y el resumen. */
+.orders-panel>.orders-panel-heading.orders-toolbar{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:14px!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions{
+  display:flex!important;
+  width:100%!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:10px!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-view-switch{
+  flex:0 0 auto!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-search{
+  width:auto!important;
+  min-width:160px!important;
+  max-width:none!important;
+  flex:1 1 auto!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar .new-order-button{
+  flex:0 0 auto!important;
+}
+@media(max-width:600px){
+  .orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions{
+    flex-wrap:wrap!important;
+  }
+  .orders-panel>.orders-panel-heading.orders-toolbar .orders-search{
+    flex:1 1 100%!important;
+    order:3!important;
+  }
+  .orders-panel>.orders-panel-heading.orders-toolbar .new-order-button{
+    margin-left:auto!important;
+  }
+}
