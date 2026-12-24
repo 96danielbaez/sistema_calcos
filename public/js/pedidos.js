@@ -316,7 +316,7 @@ document.addEventListener("submit", (event) => {
 });
 
 
-/* Apertura independiente del ticket de detalles desde las tarjetas. */
+/* Detalles del pedido: modal propio, independiente del calendario. */
 document.addEventListener("click", event => {
   const trigger = event.target.closest("[data-show-order-details]");
   if (!trigger) return;
@@ -324,9 +324,9 @@ document.addEventListener("click", event => {
   event.stopPropagation();
 
   const card = trigger.closest(".order-card");
-  const modal = document.getElementById("calendar-order-modal");
-  const title = document.getElementById("calendar-order-modal-title");
-  const content = document.getElementById("calendar-order-modal-content");
+  const modal = document.getElementById("order-details-modal");
+  const title = document.getElementById("order-details-modal-title");
+  const content = document.getElementById("order-details-modal-content");
   if (!card || !modal || !title || !content) return;
 
   let vinyls = [];
@@ -337,9 +337,9 @@ document.addEventListener("click", event => {
   const add = (label, value) => {
     if (value === undefined || value === null || String(value).trim() === "") return;
     const item = document.createElement("div");
-    item.className = "calendar-order-detail";
+    item.className = "order-details-item";
     const name = document.createElement("span");
-    name.className = "calendar-order-detail-label";
+    name.className = "order-details-label";
     name.textContent = label;
     const detail = document.createElement("strong");
     detail.textContent = String(value);
@@ -351,7 +351,7 @@ document.addEventListener("click", event => {
   add("Prioridad", card.dataset.orderPriority);
   add("Descripción", card.dataset.orderDescription);
   add("Vinilos y colores", vinyls.length
-    ? vinyls.map(item => [item.colorNombre, item.cantidad ? item.cantidad + " m" : ""].filter(Boolean).join(" · ")).join(" / ")
+    ? vinyls.map(item => [item.nombre || item.viniloNombre || item.colorNombre, item.colorNombre && item.nombre ? item.colorNombre : "", item.cantidad ? item.cantidad + " m" : ""].filter(Boolean).join(" · ")).join(" / ")
     : "Sin colores asignados");
   add("Información adicional", card.dataset.orderNotes);
   add("WhatsApp", card.dataset.orderWhatsapp);
@@ -367,25 +367,21 @@ document.addEventListener("click", event => {
   add("Saldo pendiente", card.dataset.orderBalance);
 
   modal.hidden = false;
-  modal.style.display = "flex";
-  document.body.classList.add("calendar-modal-open");
+  document.body.classList.add("order-details-modal-open");
+  modal.querySelector("[data-order-details-close]")?.focus();
 });
 
 document.addEventListener("click", event => {
-  if (!event.target.closest("#calendar-order-modal [data-modal-close]")) return;
-  const modal = document.getElementById("calendar-order-modal");
-  if (modal) {
-    modal.hidden = true;
-    modal.style.display = "";
-  }
-  document.body.classList.remove("calendar-modal-open");
+  if (!event.target.closest("#order-details-modal [data-order-details-close]")) return;
+  const modal = document.getElementById("order-details-modal");
+  if (modal) modal.hidden = true;
+  document.body.classList.remove("order-details-modal-open");
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
-  const modal = document.getElementById("calendar-order-modal");
+  const modal = document.getElementById("order-details-modal");
   if (modal && !modal.hidden) {
     modal.hidden = true;
-    modal.style.display = "";
-    document.body.classList.remove("calendar-modal-open");
+    document.body.classList.remove("order-details-modal-open");
   }
 });
