@@ -269,6 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }, true);
 
   document.addEventListener("submit", event => {
+    if (event.defaultPrevented) return;
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
     if (!form.matches("#new-order-quick-form, #edit-order-quick-form, .order-priority-toggle-form, .order-delete-form, .order-archive-form")) return;
