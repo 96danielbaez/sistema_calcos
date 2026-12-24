@@ -60,8 +60,8 @@
   try { data = JSON.parse(hidden.dataset.initial || "{}"); } catch {}
   let colors = Array.isArray(data) ? data : (data.colores || []);
   let categories = Array.isArray(data.categorias) ? data.categorias : [];
-  // Las variantes importadas desde Insumos quedan sin grupo hasta que el usuario las organice manualmente.
-  colors.forEach(color => { if (String(color.categoria || "").startsWith("__insumo_")) color.categoria = ""; });
+  const vinylSupplies = Array.isArray(data.insumos) ? data.insumos : [];
+  const supplyGroupKey = id => "__insumo_" + String(id);
   const clean = value => value.trim().replace(/\s+/g, " ");
   const isUnnamed = value => value.startsWith("__grupo_vacio_");
   const displayGroup = value => isUnnamed(value) ? "Sin nombre" : value;
@@ -119,26 +119,29 @@
   };
   const render = () => {
     list.replaceChildren();
-    const groups = [...categories, ""];
+    const usedSupplyGroups = [...new Set(colors.map(color => String(color.categoria || "")).filter(name => name.startsWith("__insumo_")))];
+    const groups = [...usedSupplyGroups, ...categories, ""];
     groups.forEach(groupName => {
       const groupColors = colors.map((color, index) => ({ color, index }))
         .filter(item => (item.color.categoria || "") === groupName);
       if (!groupColors.length && groupName === "") return;
+      const isSupplyGroup = groupName.startsWith("__insumo_");
+      const supply = isSupplyGroup ? vinylSupplies.find(item => supplyGroupKey(item._id) === groupName) : null;
       const section = document.createElement("section");
       section.className = "ajustes-color-group";
       section.dataset.group = groupName;
       const heading = document.createElement("div");
       heading.className = "ajustes-color-group-heading";
       const title = document.createElement("strong");
-      title.textContent = groupName ? displayGroup(groupName) : "Sin grupo";
+      title.textContent = isSupplyGroup ? (supply ? supply.nombre : "Insumo no disponible") : groupName ? displayGroup(groupName) : "Sin grupo";
       if (groupName && isUnnamed(groupName)) title.classList.add("is-unnamed-group");
       const count = document.createElement("small");
-      count.textContent = groupColors.length + (groupColors.length === 1 ? " color o variante" : " colores o variantes");
+      count.textContent = groupColors.length + (isSupplyGroup ? (groupColors.length === 1 ? " variante" : " variantes") : (groupColors.length === 1 ? " color" : " colores"));
       heading.append(title, count);
       section.addEventListener("dragover", event => { event.preventDefault(); section.classList.add("is-drop-target"); });
       section.addEventListener("dragleave", event => { if (!section.contains(event.relatedTarget)) section.classList.remove("is-drop-target"); });
       section.addEventListener("drop", event => { event.preventDefault(); section.classList.remove("is-drop-target"); if (draggedColorIndex === null || !colors[draggedColorIndex]) return; colors[draggedColorIndex].categoria = groupName; draggedColorIndex = null; render(); });
-      if (groupName) {
+      if (groupName && !isSupplyGroup) {
         const actions = document.createElement("div");
         actions.className = "ajustes-color-group-actions";
         const makeAction = (icon, label, action, className = "") => {
