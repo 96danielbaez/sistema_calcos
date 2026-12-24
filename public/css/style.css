@@ -6260,3 +6260,9 @@ body,button,input,select,textarea{
   content:none!important;
   display:none!important;
 }
+
+
+/* Espaciado del separador: aire respecto de la cabecera y del nombre del cliente. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-header-divider{
+  margin:7px 0 10px!important;
+}
