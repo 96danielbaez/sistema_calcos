@@ -41,11 +41,27 @@ function scrapeVinylVariants(html) {
     if (!found.has(nombre.toLocaleLowerCase("es"))) found.set(nombre.toLocaleLowerCase("es"), { nombre, hex });
   };
   const getType = (attrs, before) => {
-    const attr = attrs.match(/(?:name|id|class|aria-label|data-option-name|data-attribute-name)=["'][^"']*(color|colour|modelo|model)[^"']*["']/i);
-    if (attr) return /modelo|model/i.test(attr[1]) ? "Modelo" : "Color";
-    const tail = before.slice(-700);
-    const labelMatch = tail.match(/(?:<label\b[^>]*>\s*|>\s*)(Color|Modelo)\s*:?\s*(?:<\/label>|<\/span>|<\/div>)?\s*$/i);
-    return labelMatch ? (/modelo/i.test(labelMatch[1]) ? "Modelo" : "Color") : "";
+    const attrType = attrs.match(/(?:name|id|class|aria-label|data-option-name|data-attribute-name)=["'][^"']*(color|colour|modelo|model)[^"']*["']/i);
+    if (attrType) return /modelo|model/i.test(attrType[1]) ? "Modelo" : "Color";
+
+    const lower = before.toLowerCase();
+    const lastOpen = lower.lastIndexOf("<label");
+    const lastClose = lower.lastIndexOf("</label>");
+    let labelHtml = "";
+    if (lastOpen > lastClose) {
+      labelHtml = before.slice(lastOpen).replace(/^<label\b[^>]*>/i, "");
+    } else if (lastClose >= 0) {
+      const open = lower.lastIndexOf("<label", lastClose);
+      if (open >= 0) labelHtml = before.slice(open).replace(/^<label\b[^>]*>/i, "").replace(/<\/label>[\s\S]*$/i, "");
+    }
+    const label = decodeHtml(labelHtml.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim().replace(/:$/, "");
+    if (/^modelo$/i.test(label)) return "Modelo";
+    if (/^colou?r$/i.test(label)) return "Color";
+
+    const nearby = before.slice(-220);
+    const nearbyLabel = nearby.match(/(?:^|>|\s)(Color|Modelo)\s*:?\s*(?:<\/(?:span|strong|div|p)>\s*)*$/i);
+    if (nearbyLabel) return /^modelo$/i.test(nearbyLabel[1]) ? "Modelo" : "Color";
+    return "";
   };
   const selects = [];
   const re = /<select\b([^>]*)>([\s\S]*?)<\/select>/gi;
