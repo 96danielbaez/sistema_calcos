@@ -6,9 +6,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const currentList = document.getElementById("orders-list");
     const nextList = parsed.getElementById("orders-list");
-    if (currentList && nextList) currentList.replaceWith(nextList);
-    else if (currentList && !nextList) currentList.remove();
-    else if (!currentList && nextList) {
+    if (currentList && nextList) {
+      currentList.replaceWith(nextList);
+    } else if (currentList && !nextList) {
+      // Al eliminar el último pedido, mostrar el mismo estado vacío del
+      // render inicial del servidor en lugar de dejar el panel sin contenido.
+      const emptyState = parsed.querySelector(".orders-panel .empty-state");
+      if (emptyState) currentList.replaceWith(emptyState.cloneNode(true));
+      else currentList.remove();
+      document.getElementById("empty-filter-state")?.remove();
+      document.getElementById("orders-pagination")?.remove();
+      const resultCount = document.getElementById("orders-result-count");
+      if (resultCount) resultCount.textContent = "0 resultados";
+      const visibleCount = document.getElementById("visible-count");
+      if (visibleCount) visibleCount.textContent = "0";
+    } else if (!currentList && nextList) {
       const panel = document.querySelector(".orders-panel");
       const nextPanel = parsed.querySelector(".orders-panel");
       if (panel && nextPanel) panel.replaceWith(nextPanel);
