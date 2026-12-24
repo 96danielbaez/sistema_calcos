@@ -214,31 +214,41 @@ document.addEventListener("DOMContentLoaded", () => {
         animation.onfinish = () => ghost.remove();
       });
 
-      // Las tarjetas nuevas aparecen con una entrada escalonada; las que
-      // cambian de grupo se deslizan hasta su nueva posición con un pequeño delay.
-      let cardIndex = 0;
+      // Las tarjetas nuevas entran suavemente y las que cambian de posición
+      // se desplazan con una curva más progresiva, sin saltos de opacidad.
+      let entranceIndex = 0;
+      let movedIndex = 0;
       list.querySelectorAll(".orders-card-group-grid > .order-card-wrapper > .order-card").forEach(card => {
         const key = card.dataset.orderId || card.dataset.orderNumber;
         const wrapper = card.closest(".order-card-wrapper");
         if (!wrapper) return;
         const before = key && previousCards.get(key);
         const after = wrapper.getBoundingClientRect();
-        const delay = Math.min(cardIndex * 55, 275);
-        cardIndex++;
+
         if (!before) {
+          const delay = Math.min(entranceIndex * 38, 150);
+          entranceIndex++;
           wrapper.animate([
-            {opacity:0, transform:"translateY(13px) scale(.985)"},
+            {opacity:0, transform:"translateY(9px) scale(.992)"},
             {opacity:1, transform:"translateY(0) scale(1)"}
-          ], {duration:480, delay, easing:"cubic-bezier(.16,1,.3,1)", fill:"both"});
+          ], {duration:620, delay, easing:"cubic-bezier(.22,.61,.36,1)", fill:"both"});
           return;
         }
+
         const dx = before.left - after.left;
         const dy = before.top - after.top;
         if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+
+        const delay = Math.min(movedIndex * 38, 190);
+        movedIndex++;
         wrapper.animate([
-          {transform:"translate("+dx+"px, "+dy+"px)", opacity:.82},
-          {transform:"translate(0, 0)", opacity:1}
-        ], {duration:620, delay:Math.min(delay, 220), easing:"cubic-bezier(.16,1,.3,1)"});
+          {transform:"translate3d("+dx+"px, "+dy+"px, 0)"},
+          {transform:"translate3d(0, 0, 0)"}
+        ], {
+          duration:780,
+          delay,
+          easing:"cubic-bezier(.22,.61,.36,1)"
+        });
       });
     }
 
