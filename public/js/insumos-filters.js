@@ -14,6 +14,12 @@
   function applyColumnVisibility() {
     const visibleColumns = new Set(columnChecks.filter(input => input.checked).map(input => Number(input.dataset.insumoColumn)));
     groups.querySelectorAll(".insumos-group-table").forEach(table => {
+      // El colgroup fija la misma distribución incluso cuando el grupo está vacío.
+      Array.from(table.querySelectorAll("colgroup col")).forEach((col, index) => {
+        const column = index + 1;
+        if (column === 1 || column === 10) return;
+        col.hidden = !visibleColumns.has(column);
+      });
       Array.from(table.rows).forEach(row => {
         Array.from(row.cells).forEach((cell, index) => {
           const column = index + 1;
