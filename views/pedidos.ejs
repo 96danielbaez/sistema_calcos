@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Carga de pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-42">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-43">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -41,19 +41,30 @@
           <p><span id="visible-count"><%= pedidos.length %></span> de <%= resumen.total %> pedidos · Ordenados por urgencia</p>
         </div>
         <div class="orders-toolbar-actions">
-          <label class="orders-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Buscar por ID, cliente o contacto..." autocomplete="off"></label>
           <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
         </div>
       </div>
 
-      <div class="order-filters" role="group" aria-label="Filtrar pedidos">
-        <button type="button" class="order-filter active" data-filter="Todos">Todos <span><%= resumen.total %></span></button>
-        <button type="button" class="order-filter" data-filter="Pendiente">Pendiente <span><%= resumen.pendientes %></span></button>
-        <button type="button" class="order-filter" data-filter="En curso">En curso <span><%= resumen.enCurso %></span></button>
-        <button type="button" class="order-filter" data-filter="Alta">Prioridad alta <span><%= pedidos.filter(p => p.prioridadCalculada === "Alta" && !["Entregado", "Cancelado"].includes(p.estado)).length %></span></button>
-        <button type="button" class="order-filter" data-filter="Por entregar">Por entregar <span><%= resumen.porEntregar %></span></button>
-        <button type="button" class="order-filter" data-filter="Entregado">Entregado <span><%= pedidos.filter(p => p.estado === "Entregado").length %></span></button>
-        <button type="button" class="order-filter" data-filter="Cancelado">Cancelado <span><%= pedidos.filter(p => p.estado === "Cancelado").length %></span></button>
+      <div class="finance-order-filters orders-list-filters" role="search" aria-label="Filtros de pedidos">
+        <label class="finance-filter-search"><span>Pedido ID</span><input id="order-search" type="search" placeholder="Buscar número o ID…" autocomplete="off"></label>
+        <label><span>Estado</span><select id="order-status-filter">
+          <option value="">Todos los estados</option>
+          <% [...new Set(pedidos.map(p => p.estado).filter(Boolean))].sort().forEach(estado => { %>
+            <option value="<%= estado %>"><%= estado %></option>
+          <% }) %>
+        </select></label>
+      </div>
+      <div class="finance-order-results orders-list-results">
+        <span id="orders-result-count"><%= pedidos.length %> resultados</span>
+        <div class="finance-order-pagination-tools">
+          <span>Mostrar</span>
+          <select id="order-page-size" aria-label="Pedidos por página">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="30" selected>30</option>
+          </select>
+          <span>por página</span>
+        </div>
       </div>
 
       <% if (pedidos.length === 0) { %>
@@ -152,7 +163,12 @@
             </div>
           <% }) %>
         </div>
-        <div class="empty-filter-state" id="empty-filter-state" hidden>No hay pedidos que coincidan con ese filtro o búsqueda.</div>
+        <div class="empty-filter-state" id="empty-filter-state" hidden>No hay pedidos que coincidan con esos filtros.</div>
+        <div class="finance-pagination orders-list-pagination" id="orders-pagination" aria-label="Paginación de pedidos">
+          <button type="button" class="finance-page-button" id="orders-page-prev" disabled>Anterior</button>
+          <span id="orders-page-indicator">Página 1 de 1</span>
+          <button type="button" class="finance-page-button" id="orders-page-next" disabled>Siguiente</button>
+        </div>
       <% } %>
     </section>
     <aside class="delivery-calendar-panel" aria-label="Calendario de entregas">
@@ -283,7 +299,7 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
-  <script src="/js/pedidos.js?v=20261224-6" defer></script>
+  <script src="/js/pedidos.js?v=20261224-7" defer></script>
   <script src="/js/pedidos-ajax.js?v=20261222-4" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js" defer></script>
