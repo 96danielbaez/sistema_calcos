@@ -140,13 +140,6 @@
               data-order-priority="<%= pedido.prioridadCalculada %>"
               data-search="<%= [pedido.numero, pedido.nombre, pedido.whatsapp || pedido.contacto, pedido.instagram, pedido.correo, pedido.descripcion].join(' ').toLowerCase() %>">
               <div class="order-card-main">
-                <div class="order-card-heading">
-                  <div class="order-card-identity">
-                    <div class="order-card-topline">
-                    </div>
-                  </div>
-                </div>
-                <div class="order-card-header-divider" aria-hidden="true"></div>
                 <div class="order-card-identity order-card-client-identity">
                   <div class="order-client">
                     <h3><%= pedido.nombre %></h3>
