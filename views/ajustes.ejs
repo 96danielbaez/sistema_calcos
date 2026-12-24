@@ -48,7 +48,7 @@
           </form>
         </section>
         <section class="planner-settings-panel ajustes-panel ajustes-colors-panel">
-          <div class="planner-panel-heading"><div><p class="eyebrow">CATÁLOGO DE VINILOS</p><h2>Colores disponibles</h2><p>Creá grupos para organizar tus colores. Después asigná los colores a cada insumo VINILO.</p></div></div>
+          <div class="planner-panel-heading"><div><p class="eyebrow">CATÁLOGO DE VINILOS</p><h2>Colores disponibles</h2><p>Cada insumo VINILO tiene su propio grupo de colores. También podés crear grupos manuales y reorganizar las variantes.</p></div></div>
           <form method="POST" action="/ajustes/colores" id="vinyl-colors-form" class="ajustes-colors-form">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <input type="hidden" name="coloresJson" id="vinyl-colors-json" data-initial="<%- JSON.stringify({ colores: colores || [], categorias: categoriasColores || [], insumos: insumosVinilo || [] }).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" value="">
@@ -62,16 +62,7 @@
                   <button type="button" class="secondary-button" id="vinyl-color-add">＋ Agregar</button>
                 </div>
               </section>
-              <section class="ajustes-color-tool-card ajustes-color-scrape-card">
-                <div class="ajustes-color-tool-heading"><strong>Importar desde un insumo</strong><span>Buscá los colores o modelos publicados por el proveedor.</span></div>
-                <div class="ajustes-color-scrape-controls">
-                  <label class="field-group"><span>Insumo VINILO</span><select id="vinyl-color-source" <%= (insumosVinilo || []).length ? "" : "disabled" %>><option value="">Seleccionar insumo cargado…</option><% (insumosVinilo || []).forEach(item => { %><option value="<%= item._id %>" data-url="<%= item.urlProveedor || "" %>"><%= item.nombre %><%= item.proveedor ? " · " + item.proveedor : "" %></option><% }) %></select></label>
-                  <button type="button" class="secondary-button" id="vinyl-color-scrape" <%= (insumosVinilo || []).length ? "" : "disabled" %>>↻ Buscar variantes</button>
-                </div>
-                <p class="field-help ajustes-color-scrape-help" id="vinyl-color-scrape-status" role="status" aria-live="polite"><%= (insumosVinilo || []).length ? "Seleccioná un insumo que tenga una URL de producto." : "Primero cargá un insumo de categoría VINILO en Insumos." %></p>
-                <div class="ajustes-color-scrape-results" id="vinyl-color-scrape-results" hidden></div>
-                <button type="button" class="primary-button ajustes-color-import-button" id="vinyl-color-import" hidden>Importar seleccionados</button>
-              </section>
+
             </div>
 
             <div class="ajustes-colors-layout">
