@@ -6482,9 +6482,6 @@ body,button,input,select,textarea{
   min-height:40px!important;
   box-sizing:border-box!important;
 }
-.orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-view-switch{
-  padding:3px!important;
-}
 .orders-panel>.orders-panel-heading.orders-toolbar>.orders-toolbar-actions .orders-search{
   padding-top:0!important;
   padding-bottom:0!important;
