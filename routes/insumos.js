@@ -761,7 +761,7 @@ router.post("/:id/editar", async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Insumo no encontrado.");
     const d = datos(req.body), error = validar(d);
     if (error) return render(req, res, { ...d, _id: req.params.id }, error, 400);
-    const variantes = parseVariantesSeleccionadas(req.body.coloresDetectadosJson);
+    const variantes = d.categoria === "VINILO" ? parseVariantesSeleccionadas(req.body.coloresDetectadosJson) : [];
     const catalogo = await PreferenciasColores.findOne({ userId: req.session.user.id }).lean();
     const claves = new Set((catalogo?.colores || []).map(color => (color.categoria || "") + "|||" + color.nombre));
     if (d.coloresPermitidos.some(key => !claves.has(key))) return render(req, res, { ...d, _id: req.params.id }, "Hay colores asignados que ya no existen. Actualizá la página.", 400);
