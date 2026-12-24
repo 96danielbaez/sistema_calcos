@@ -6046,3 +6046,66 @@ body,button,input,select,textarea{
     justify-content:flex-start!important;
   }
 }
+
+
+/* Pie de pedido en tres renglones fijos: entrega, fecha de carga y redes.
+   Cada dato conserva su propia línea y nunca comparte espacio horizontal con otro. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-main{
+  display:flex!important;
+  flex-direction:column!important;
+  align-self:stretch!important;
+  height:100%!important;
+  min-height:100%!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-end!important;
+  gap:5px!important;
+  width:100%!important;
+  margin-top:auto!important;
+  padding-top:8px!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-delivery,
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-secondary,
+.orders-card-list .order-card-wrapper>.order-card .order-contact-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:20px!important;
+  margin:0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-delivery{
+  order:1!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-secondary{
+  order:2!important;
+  gap:10px!important;
+  flex-wrap:nowrap!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-card-footer-secondary>span{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+}
+.orders-card-list .order-card-wrapper>.order-card .order-contact-actions{
+  order:3!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:7px!important;
+}
+@media(max-width:600px){
+  .orders-card-list .order-card-wrapper>.order-card .order-card-footer{
+    gap:5px!important;
+    flex-wrap:nowrap!important;
+  }
+  .orders-card-list .order-card-wrapper>.order-card .order-card-footer-secondary,
+  .orders-card-list .order-card-wrapper>.order-card .order-contact-actions{
+    flex-wrap:nowrap!important;
+  }
+}
