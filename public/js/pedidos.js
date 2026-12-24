@@ -241,8 +241,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   orders.forEach(order => {
     const displayNumber = String(order.number || "").padStart(4, "0");
-    if (order.date) events.push({ date: order.date, type: "order", title: "Pedido #" + displayNumber, detail: order.client, order });
-    if (order.delivery) events.push({ date: order.delivery, type: "delivery", title: "Entrega #" + displayNumber, detail: order.client, order });
+    if (order.date) events.push({ date: order.date, type: "order", title: "Pedido #" + displayNumber, order });
+    if (order.delivery) events.push({ date: order.delivery, type: "delivery", title: "Entrega #" + displayNumber, order });
   });
 
   const modal = document.getElementById("calendar-order-modal");
@@ -361,16 +361,19 @@ document.addEventListener("DOMContentLoaded", () => {
       titleRow.appendChild(title);
       const meta = document.createElement("span");
       meta.className = "calendar-order-meta";
-      const detail = document.createElement("span");
-      detail.textContent = item.detail || "";
-      meta.appendChild(detail);
+      if (item.detail) {
+        const detail = document.createElement("span");
+        detail.textContent = item.detail;
+        meta.appendChild(detail);
+      }
       if (item.order) {
         const action = document.createElement("span");
         action.className = "calendar-order-action";
         action.textContent = "Ver pedido ↗";
         titleRow.appendChild(action);
       }
-      element.append(titleRow,meta);
+      element.append(titleRow);
+      if (item.detail) element.appendChild(meta);
       eventsList.appendChild(element);
     });
   }
