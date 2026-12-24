@@ -198,6 +198,8 @@ document.addEventListener("DOMContentLoaded", () => {
     buttons.forEach(button => { button.disabled = true; });
     try {
       const archiveAction = form.matches(".order-archive-form");
+      const deletingArchived = form.matches(".order-delete-form") && new URL(location.href).searchParams.get("vista") === "archivados";
+      const workspaceAction = archiveAction || deletingArchived;
       const response = await fetch(form.action || location.href, {
         method: (form.method || "POST").toUpperCase(),
         body: new URLSearchParams(new FormData(form)),
@@ -213,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // pestaña correcta. fetch sigue esa redirección y devuelve directamente
       // el HTML actualizado; no hace falta disparar un segundo GET.
       const html = await response.text();
-      if (archiveAction) {
+      if (workspaceAction) {
         const resolvedUrl = new URL(response.url || location.href, location.origin);
         if (resolvedUrl.pathname !== location.pathname || resolvedUrl.search !== location.search) {
           history.replaceState({ ordersBoard: true }, "", resolvedUrl.href);
@@ -229,7 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("edit-order-modal")?.setAttribute("hidden", "");
       }
       document.body.classList.remove("new-order-modal-open");
-      if (archiveAction) replaceOrdersWorkspace(html);
+      if (workspaceAction) replaceOrdersWorkspace(html);
       else refreshPageParts(html);
       const deleted = form.matches(".order-delete-form");
       const priority = form.matches(".order-priority-toggle-form");
@@ -281,8 +283,12 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
           }
 
-          if (form.matches(".order-archive-form")) replaceOrdersWorkspace(syncedHtml);
-          else refreshPageParts(syncedHtml);
+          const syncedUrl = new URL(syncResponse.url || location.href, location.origin);
+          const deletingArchived = form.matches(".order-delete-form") && new URL(location.href).searchParams.get("vista") === "archivados";
+          if (form.matches(".order-archive-form") || deletingArchived) {
+            replaceOrdersWorkspace(syncedHtml);
+            if (syncedUrl.pathname !== location.pathname || syncedUrl.search !== location.search) history.replaceState({ ordersBoard: true }, "", syncedUrl.href);
+          } else refreshPageParts(syncedHtml);
           const deleted = form.matches(".order-delete-form");
           const priority = form.matches(".order-priority-toggle-form");
           window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", "success");
