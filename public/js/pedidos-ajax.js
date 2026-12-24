@@ -54,6 +54,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const current = document.querySelector(".orders-panel");
     const next = parsed.querySelector(".orders-panel");
+    // Al restaurar el último archivado cambia el alto del panel. Guardar el
+    // scroll y quitar el foco del botón que será eliminado evita saltos del navegador.
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const activeElement = document.activeElement;
+    if (current && activeElement && current.contains(activeElement)) activeElement.blur();
     // Reemplazar únicamente el panel de pedidos. El calendario es independiente
     // de la pestaña y debe conservar su DOM, estado y controles entre cambios.
     // Mantener los filtros y el tamaño de página al actualizar el listado.
@@ -71,6 +77,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (nextPageSize) nextPageSize.value = filterState.pageSize;
 
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
+    // Restaurar la posición tras el render de filtros/paginación.
+    window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
+    requestAnimationFrame(() => window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" }));
   }
 
   async function switchBoardTab(link, pushHistory = true) {
