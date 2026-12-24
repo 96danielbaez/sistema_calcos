@@ -160,17 +160,65 @@ document.addEventListener("DOMContentLoaded", () => {
       if (wrapper) { wrapper.hidden = false; hiddenWrappers.appendChild(wrapper); }
     });
     if (hiddenWrappers.childElementCount) fragment.appendChild(hiddenWrappers);
-    // Transición entre grupos: conserva la identidad visual de cada sección.
-    Array.from(fragment.querySelectorAll(":scope > .orders-card-group")).forEach(section => {
-      const heading = section.querySelector(".orders-group-heading")?.textContent || "grupo";
-      const key = heading.toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      section.style.viewTransitionName = "orders-group-" + (key || "grupo");
-    });
-    if (document.startViewTransition) {
-      document.startViewTransition(() => list.replaceChildren(fragment));
-    } else {
-      list.replaceChildren(fragment);
-      list.querySelectorAll(":scope > .orders-card-group").forEach(section => section.classList.add("orders-group-enter"));
+    // Captura posiciones anteriores para animar grupos y tarjetas que cambian de lugar.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const previousCards = new Map();
+    const previousGroups = new Map();
+    if (!reduceMotion) {
+      list.querySelectorAll(".order-card-wrapper > .order-card").forEach(card => {
+        const key = card.dataset.orderId || card.dataset.orderNumber;
+        const wrapper = card.closest(".order-card-wrapper");
+        if (key && wrapper) previousCards.set(key, wrapper.getBoundingClientRect());
+      });
+      list.querySelectorAll(":scope > .orders-card-group").forEach(section => {
+        const name = section.querySelector(".orders-group-heading")?.textContent || "";
+        if (name) previousGroups.set(name, section);
+      });
+    }
+
+    list.replaceChildren(fragment);
+
+    if (!reduceMotion) {
+      const currentGroups = new Set();
+      list.querySelectorAll(":scope > .orders-card-group").forEach(section => {
+        const name = section.querySelector(".orders-group-heading")?.textContent || "";
+        currentGroups.add(name);
+        if (!previousGroups.has(name)) section.classList.add("orders-group-enter");
+      });
+
+      // Desvanece una copia del grupo que desaparece, sin bloquear la interfaz.
+      previousGroups.forEach((section, name) => {
+        if (currentGroups.has(name)) return;
+        const rect = section.getBoundingClientRect();
+        const ghost = section.cloneNode(true);
+        Object.assign(ghost.style, {
+          position:"fixed", left:rect.left+"px", top:rect.top+"px",
+          width:rect.width+"px", height:rect.height+"px", margin:"0",
+          zIndex:"999", pointerEvents:"none"
+        });
+        document.body.appendChild(ghost);
+        const animation = ghost.animate([
+          {opacity:1, transform:"translateY(0) scale(1)"},
+          {opacity:0, transform:"translateY(-8px) scale(.99)"}
+        ], {duration:220, easing:"ease-in", fill:"forwards"});
+        animation.onfinish = () => ghost.remove();
+      });
+
+      // FLIP: la tarjeta se desliza desde su posición anterior al nuevo grupo.
+      list.querySelectorAll(".order-card-wrapper > .order-card").forEach(card => {
+        const key = card.dataset.orderId || card.dataset.orderNumber;
+        const wrapper = card.closest(".order-card-wrapper");
+        const before = key && previousCards.get(key);
+        if (!wrapper || !before) return;
+        const after = wrapper.getBoundingClientRect();
+        const dx = before.left - after.left;
+        const dy = before.top - after.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        wrapper.animate([
+          {transform:"translate("+dx+"px, "+dy+"px)", opacity:.82},
+          {transform:"translate(0, 0)", opacity:1}
+        ], {duration:380, easing:"cubic-bezier(.2,.75,.25,1)"});
+      });
     }
 
     if (count) count.textContent = String(visible.length);
