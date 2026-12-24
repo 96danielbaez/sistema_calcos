@@ -229,7 +229,7 @@
               <input name="entregaEstimada" type="date" data-delivery-date-input min="<%= configuracionFechaEntrega.fechaBase %>">
               <div class="delivery-date-quick-options" aria-label="Plazos de entrega">
                 <span>Calcular por días laborables</span>
-                <div><% [1, 3, 5, 7, 14].forEach(dias => { %><button type="button" class="delivery-date-quick-button" data-delivery-days="<%= dias %>"><%= dias %> días</button><% }) %></div>
+                <div><button type="button" class="delivery-date-quick-button is-active" data-delivery-no-date>Sin fecha</button><% [1, 3, 5, 7, 14].forEach(dias => { %><button type="button" class="delivery-date-quick-button" data-delivery-days="<%= dias %>"><%= dias %> días</button><% }) %></div>
               </div>
             </div>
             <label class="new-order-field"><span>Estado del pago <b>*</b></span><select name="estadoPago" id="quick-order-payment" required><option value="Abonado">Abonado</option><option value="No abonado">No abonado</option><option value="Seña">Seña</option></select></label>
