@@ -216,7 +216,13 @@ document.addEventListener("DOMContentLoaded", () => {
       element.className = "calendar-order-item calendar-event-item event-" + item.type;
       if (item.order) {
         element.type = "button";
-        element.addEventListener("click", () => openOrderDetails(item.order));
+        element.setAttribute("aria-label", "Abrir ticket del pedido #" + item.order.number);
+        element.addEventListener("click", () => {
+          const card = Array.from(document.querySelectorAll(".order-card[data-order-number]"))
+            .find(candidate => candidate.dataset.orderNumber === item.order.number);
+          const detailsButton = card?.closest(".order-card-wrapper")?.querySelector("[data-show-order-details]");
+          detailsButton?.click();
+        });
       }
       const titleRow = document.createElement("div");
       titleRow.className = "calendar-order-title-row";
