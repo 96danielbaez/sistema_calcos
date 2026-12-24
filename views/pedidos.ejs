@@ -65,6 +65,7 @@
         </div>
       <% } else { %>
         <div class="orders-card-list is-compact" id="orders-list">
+          <div class="order-list-header" aria-hidden="true"><span>Pedido</span><span>Cliente</span><span>Descripción</span><span>Paquete</span><span>Estado</span><span>Entrega</span><span>Pago</span></div>
           <% pedidos.forEach((pedido) => { %>
             <div class="order-card-wrapper">
             <% const fechaCalendario = pedido.entregaEstimada; %>
@@ -149,12 +150,13 @@
 
             </a>
               <a class="order-plain-row" href="/pedidos/<%= pedido._id %>/editar">
-                <span class="plain-order-id">#<%= String(pedido.numero).padStart(5, "0") %> · <%= pedido.estado %><%= pedido.prioridadCalculada === "Alta" && !["Entregado", "Cancelado"].includes(pedido.estado) ? " · Alta" : "" %></span>
-                <span class="plain-order-client"><%= pedido.nombre %></span>
-                <span class="plain-order-description"><%= pedido.descripcion %></span>
-                <span class="plain-order-contact"><%= [pedido.whatsapp || pedido.contacto, pedido.instagram, pedido.correo].filter(Boolean).join(" · ") %></span>
-                <span class="plain-order-payment"><%= new Date(pedido.fechaPedido).toLocaleDateString("es-AR", { timeZone: "UTC" }) %> · <%= pedido.estadoPago %></span>
+                <span class="plain-order-id">#<%= String(pedido.numero).padStart(5, "0") %></span>
+                <span class="plain-order-client" title="<%= pedido.nombre %>"><%= pedido.nombre %></span>
+                <span class="plain-order-description" title="<%= pedido.descripcion %>"><%= pedido.descripcion %></span>
+                <span class="plain-order-package" title="<%= pedido.paqueteNombre || pedido.paquete?.nombre || 'Personalizado' %>"><%= pedido.paqueteNombre || pedido.paquete?.nombre || 'Personalizado' %></span>
+                <span class="plain-order-status"><span class="order-status status-<%= String(pedido.estado || '').toLowerCase().replace(/ /g, '-') %>"><%= pedido.estado %></span><% if (pedido.prioridadCalculada === "Alta" && !["Entregado", "Cancelado"].includes(pedido.estado)) { %><small class="priority-badge priority-alta">Alta</small><% } %></span>
                 <span class="plain-order-delivery"><%= pedido.etiquetaEntrega %><%= pedido.entregaEstimada ? " · " + new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) : "" %></span>
+                <span class="plain-order-payment"><%= pedido.estadoPago %></span>
               </a>
               <button type="button" class="order-show-details-button" data-show-order-details>Mostrar detalles <span aria-hidden="true">↗</span></button>
             </div>
