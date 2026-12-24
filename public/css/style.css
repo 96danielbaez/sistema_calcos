@@ -8690,3 +8690,8 @@ input,select,textarea{
 .insumos-group-table .insumo-scrape-heading,.insumos-group-table .insumo-scrape-cell{text-align:center!important;vertical-align:middle!important}
 .insumos-group-table .insumo-scrape-cell{padding-left:3px!important;padding-right:3px!important}
 .insumos-group-table .insumo-scrape-check{margin:0 auto}
+
+/* Alinear el encabezado de Acciones con el conjunto de botones */
+.insumos-group-table thead th:last-child{text-align:center!important}
+.insumos-group-table tbody td:last-child{ text-align:center!important }
+.insumos-group-table tbody td:last-child .order-actions{width:100%;box-sizing:border-box;display:flex;justify-content:center!important;align-items:center;gap:4px;margin:0 auto}
