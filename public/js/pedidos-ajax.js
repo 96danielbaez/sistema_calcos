@@ -270,6 +270,33 @@ document.addEventListener("DOMContentLoaded", () => {
           window.showToast?.(deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Cambios sincronizados.", "success");
           return;
         } catch (syncError) {
+          // Al restaurar el último archivado, la vista actual ya no existe:
+          // intentar directamente la Pizarra en lugar de insistir con
+          // /pedidos?vista=archivados y dejar la pestaña obsoleta.
+          const restoring = form.matches(".order-archive-form") && /\/restaurar(?:\?|$)/.test(form.action);
+          if (restoring) {
+            try {
+              const boardResponse = await fetch("/pedidos", {
+                method: "GET",
+                credentials: "same-origin",
+                headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" },
+                cache: "no-store"
+              });
+              if (!boardResponse.ok) throw new Error("No se pudo cargar Pizarra.");
+              const boardHtml = await boardResponse.text();
+              replaceOrdersWorkspace(boardHtml);
+              const boardUrl = new URL(boardResponse.url || "/pedidos", location.origin);
+              history.replaceState({ ordersBoard: true }, "", boardUrl.href);
+              requestSucceeded = true;
+              window.showToast?.("Pedido restaurado. Ya no quedan pedidos archivados.", "success");
+              return;
+            } catch (boardSyncError) {
+              // Último recurso: navegar a la Pizarra para no dejar una pestaña
+              // Archivados vacía o desactualizada.
+              window.location.assign("/pedidos");
+              return;
+            }
+          }
           window.showToast?.("No se pudo actualizar el listado. Revisá tu conexión e intentá actualizarlo.", "error");
           return;
         }
