@@ -120,28 +120,34 @@ document.addEventListener("DOMContentLoaded", () => {
     if (caption) caption.textContent = count + " pedidos " + labels[period] + " · Ganancia sobre facturación";
   };
 
-  const customDates = document.getElementById("finance-custom-dates");
   const dateFrom = document.getElementById("finance-date-from");
   const dateTo = document.getElementById("finance-date-to");
   const periodForm = document.getElementById("finance-period-form");
-  const syncCustomDates = () => {
-    const active = selector.value === "personalizado";
-    if (customDates) customDates.hidden = !active;
-    if (dateFrom) dateFrom.required = active;
-    if (dateTo) dateTo.required = active;
+  const presetButtons = Array.from(document.querySelectorAll(".finance-period-option"));
+  const setActivePreset = period => {
+    presetButtons.forEach(button => {
+      const active = button.dataset.period === period;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
   };
-  selector.addEventListener("change", () => {
-    syncCustomDates();
-    if (selector.value !== "personalizado") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("periodo", selector.value);
-      url.searchParams.delete("desde");
-      url.searchParams.delete("hasta");
-      window.location.href = url.pathname + url.search;
-    }
-  });
+  presetButtons.forEach(button => button.addEventListener("click", () => {
+    const period = button.dataset.period;
+    selector.value = period;
+    setActivePreset(period);
+    const url = new URL(window.location.href);
+    url.searchParams.set("periodo", period);
+    url.searchParams.delete("desde");
+    url.searchParams.delete("hasta");
+    window.location.href = url.pathname + url.search;
+  }));
+  [dateFrom, dateTo].forEach(input => input?.addEventListener("change", () => {
+    selector.value = "personalizado";
+    setActivePreset("");
+  }));
   if (periodForm) periodForm.addEventListener("submit", event => {
-    if (selector.value === "personalizado" && (!dateFrom?.value || !dateTo?.value || dateFrom.value > dateTo.value)) {
+    selector.value = "personalizado";
+    if (!dateFrom?.value || !dateTo?.value || dateFrom.value > dateTo.value) {
       event.preventDefault();
       dateTo?.setCustomValidity("La fecha final debe ser igual o posterior a la fecha inicial.");
       dateTo?.reportValidity();
@@ -149,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dateTo?.setCustomValidity("");
     }
   });
-  syncCustomDates();
+  setActivePreset(selector.value);
   ["pointerdown", "mousedown", "click", "dragstart"].forEach(type =>
     selector.addEventListener(type, event => event.stopPropagation())
   );
