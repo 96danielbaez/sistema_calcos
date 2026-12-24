@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-72">
+  <link rel="stylesheet" href="/css/style.css?v=20261224-73">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -71,7 +71,7 @@
 
       <nav class="orders-board-tabs" aria-label="Vistas de pedidos">
         <a href="/pedidos" class="<%= !vistaArchivados ? 'is-active' : '' %>">Pizarra <span><%= cantidadActivos %></span></a>
-        <a href="/pedidos?vista=archivados" class="<%= vistaArchivados ? 'is-active' : '' %>">Archivados <span><%= cantidadArchivados %></span></a>
+        <% if (cantidadArchivados > 0) { %><a href="/pedidos?vista=archivados" class="<%= vistaArchivados ? 'is-active' : '' %>">Archivados <span><%= cantidadArchivados %></span></a><% } else { %><span class="is-disabled" aria-disabled="true" title="No hay pedidos archivados">Archivados <span>0</span></span><% } %>
       </nav>
 
       <% if (pedidos.length === 0) { %>
