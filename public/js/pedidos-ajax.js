@@ -123,21 +123,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const message = body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
         throw new Error(message || "No se pudo completar la operación.");
       }
-      let html = await response.text();
+      // Las rutas de archivar/restaurar responden con una redirección a la
+      // pestaña correcta. fetch sigue esa redirección y devuelve directamente
+      // el HTML actualizado; no hace falta disparar un segundo GET.
+      const html = await response.text();
       const archiveAction = form.matches(".order-archive-form");
       if (archiveAction) {
-        // Conservar la pestaña visible y consultar su estado actualizado.
-        const refreshUrl = new URL(window.location.href);
-        refreshUrl.searchParams.set("_orders_refresh", String(Date.now()));
-        const refreshResponse = await fetch(refreshUrl.href, {
-          method: "GET",
-          credentials: "same-origin",
-          headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html", "Cache-Control": "no-cache" },
-          cache: "no-store"
-        });
-        if (!refreshResponse.ok) throw new Error("El pedido se archivó, pero no se pudo actualizar la pestaña.");
-        html = await refreshResponse.text();
-        const resolvedUrl = new URL(refreshResponse.url || refreshUrl.href, location.origin);
+        const resolvedUrl = new URL(response.url || location.href, location.origin);
         if (resolvedUrl.pathname !== location.pathname || resolvedUrl.search !== location.search) {
           history.replaceState({ ordersBoard: true }, "", resolvedUrl.href);
         }
@@ -159,6 +151,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (created) form.reset();
       window.showToast?.(created ? "Pedido creado correctamente." : deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : archiveAction ? (form.action.endsWith("/restaurar") ? "Pedido restaurado a la pizarra." : "Pedido archivado.") : "Pedido guardado correctamente.", "success");
     } catch (error) {
+      // Si el navegador pierde la conexión durante archivar/restaurar, no
+      // asumir que el POST falló ni mostrar una confirmación falsa. Recargar
+      // la página permite consultar el estado persistido en MongoDB.
+      if (error instanceof TypeError && form.matches(".order-archive-form")) {
+        window.showToast?.("No se pudo confirmar la operación. Actualizando el estado del pedido…", "error");
+        window.setTimeout(() => window.location.reload(), 150);
+        return;
+      }
       // Nunca reenviar el POST de prioridad/eliminación de forma nativa:
       // podría duplicar la operación y recargar la página. Si la respuesta
       // del POST se perdió, sincronizamos el listado con un GET seguro.
