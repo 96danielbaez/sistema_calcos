@@ -86,7 +86,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .status-pendiente{background:#fff5df;color:#93650b}
 .status-en-curso{background:#eaf2ff;color:#315f9e}
 .status-abonado{background:#e9f7ef;color:#287447}
-.status-terminado{background:#f0ebff;color:#6949a5}
+.status-por-entregar{background:#f0ebff;color:#6949a5}
 .status-entregado{background:#e5f6f4;color:#23776d}
 .status-cancelado{background:#fff0f0;color:#a52a35}
 .order-actions{display:flex;align-items:center;gap:12px}
