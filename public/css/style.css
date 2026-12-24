@@ -6591,3 +6591,95 @@ body,button,input,select,textarea{
   .orders-card-list.is-list .order-card-footer{display:none!important}
   .orders-card-list.is-list>.order-card-wrapper>.order-show-details-button{grid-column:4!important}
 }
+
+/* Vista Lista: tabla compacta, un pedido completo por renglón. */
+.orders-card-list.is-list{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  width:100%!important;
+  overflow-x:auto!important;
+  border-top:1px solid #ece8f1!important;
+}
+.orders-card-list.is-list>.order-card-wrapper{
+  display:grid!important;
+  grid-template-columns:112px minmax(135px,1.15fr) minmax(150px,1.5fr) 92px 118px 96px 104px!important;
+  align-items:center!important;
+  gap:12px!important;
+  min-width:850px!important;
+  min-height:58px!important;
+  padding:8px 14px!important;
+  border:0!important;
+  border-bottom:1px solid #ece8f1!important;
+  border-radius:0!important;
+  background:#fff!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.orders-card-list.is-list>.order-card-wrapper:hover{
+  background:#f8f6fb!important;
+  box-shadow:none!important;
+}
+.orders-card-list.is-list>.order-card-wrapper>.order-card,
+.orders-card-list.is-list>.order-card-wrapper>.order-card>.order-card-main,
+.orders-card-list.is-list .order-card-footer{
+  display:contents!important;
+}
+.orders-card-list.is-list .order-card-heading{grid-column:1!important;grid-row:1!important;min-width:0!important}
+.orders-card-list.is-list .order-card-topline{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:4px!important;min-width:0!important;
+}
+.orders-card-list.is-list .order-card-badges{display:flex!important;gap:4px!important;flex-wrap:wrap!important}
+.orders-card-list.is-list .order-card-badges .order-status,
+.orders-card-list.is-list .order-card-badges .priority-badge{
+  padding:3px 6px!important;font-size:9px!important;line-height:1.2!important;
+}
+.orders-card-list.is-list .order-number{font-size:10px!important;line-height:1.2!important}
+.orders-card-list.is-list .order-card-header-divider{display:none!important}
+.orders-card-list.is-list .order-card-client-identity{
+  grid-column:2!important;grid-row:1!important;display:block!important;min-width:0!important;
+}
+.orders-card-list.is-list .order-card-client-identity .order-client{display:block!important;min-width:0!important}
+.orders-card-list.is-list .order-card-client-identity .order-client h3{
+  display:block!important;margin:0 0 3px!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;font-size:12px!important;
+}
+.orders-card-list.is-list .order-contact-details{
+  display:block!important;margin:0!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;font-size:9px!important;
+  line-height:1.35!important;
+}
+.orders-card-list.is-list .order-contact-details span{display:inline!important}
+.orders-card-list.is-list .order-contact-details span+span:before{content:" · "!important;color:#b5adbf!important}
+.orders-card-list.is-list .order-card-description{
+  grid-column:3!important;grid-row:1!important;display:block!important;
+  min-width:0!important;max-height:2.7em!important;margin:0!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;font-size:10px!important;line-height:1.35!important;
+}
+.orders-card-list.is-list .order-card-footer-row{display:block!important;min-width:0!important;margin:0!important;padding:0!important}
+.orders-card-list.is-list .order-card-footer-delivery{
+  grid-column:5!important;grid-row:1!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;font-size:10px!important;
+}
+.orders-card-list.is-list .order-card-footer-payment{
+  grid-column:4!important;grid-row:1!important;display:flex!important;flex-direction:column!important;
+  gap:3px!important;overflow:hidden!important;font-size:9px!important;
+}
+.orders-card-list.is-list .order-card-footer-payment .order-payment-status{
+  font-size:9px!important;font-weight:700!important;
+}
+.orders-card-list.is-list .order-contact-actions{display:none!important}
+.orders-card-list.is-list>.order-card-wrapper>.order-show-details-button{
+  grid-column:7!important;grid-row:1!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;align-self:center!important;
+  width:100%!important;min-width:0!important;min-height:30px!important;margin:0!important;
+  padding:5px 7px!important;border:1px solid #e5dcef!important;border-radius:7px!important;
+  background:#faf8fd!important;color:#7047ad!important;font:700 10px Manrope,sans-serif!important;
+}
+.orders-card-list.is-list>.order-card-wrapper>.order-show-details-button:hover{
+  background:#f0eafa!important;
+}
+@media(max-width:700px){
+  .orders-card-list.is-list>.order-card-wrapper{min-width:850px!important}
+}
