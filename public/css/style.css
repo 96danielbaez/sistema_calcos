@@ -7718,7 +7718,7 @@ input,select,textarea{
 
 /* Cambio de Pizarra/Archivados sin mover el panel ni el calendario. */
 .orders-workspace.is-refreshing{opacity:1!important;transform:none!important}
-.orders-board-content{display:flex;flex-direction:column;min-height:0}
+.orders-board-content{display:flex;flex-direction:column;min-height:0;transition:opacity 120ms ease}
 .orders-board-content>.orders-card-list.is-compact:not(.is-list),
 .orders-board-content>.empty-state{
   height:560px!important;min-height:560px!important;max-height:560px!important;
