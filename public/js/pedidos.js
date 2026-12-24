@@ -16,10 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const status = card.dataset.status;
       const matchesFilter =
         activeFilter === "Todos" ||
-        status === activeFilter ||
-        (activeFilter === "Alta" && card.dataset.priority === "Alta") ||
-        (activeFilter === "Atrasados" && card.dataset.overdue === "true") ||
-        (activeFilter === "Finalizados" && ["Entregado", "Cancelado"].includes(status));
+        status === activeFilter;
       const matchesSearch = (card.dataset.search || "").includes(query);
       const show = matchesFilter && matchesSearch;
       // Ocultar la tarjeta completa, incluyendo los botones laterales de prioridad y eliminar.
