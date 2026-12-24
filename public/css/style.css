@@ -6847,8 +6847,17 @@ body,button,input,select,textarea{
   color:#8065a1!important;
   font:700 10px Manrope,sans-serif!important;
   letter-spacing:1.1px!important;
-  writing-mode:vertical-rl!important;
-  transform:rotate(180deg)!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  transform:none!important;
+  rotate:0deg!important;
+  white-space:nowrap!important;
+  letter-spacing:0!important;
+  width:auto!important;
+  min-width:max-content!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0 14px!important;
 }
 .orders-card-list .order-card-wrapper>.order-archive-form>.order-archive-button:hover{
   background:#eee6fa!important;
