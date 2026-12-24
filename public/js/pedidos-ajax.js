@@ -3,11 +3,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const csrf = document.querySelector('input[name="_csrf"]')?.value || "";
 
   function assignCardTransitionNames(root = document) {
-    root.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper > .order-card").forEach(card => {
-      const key = card.dataset.orderId || card.dataset.orderNumber;
+    // El wrapper es el elemento que ocupa la celda del grid: al darle un
+    // nombre propio, el navegador interpola también su posición y el espacio
+    // que deja/libera cuando cambia de grupo, se crea o se elimina.
+    root.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper").forEach(wrapper => {
+      const card = wrapper.querySelector(":scope > .order-card");
+      const key = card?.dataset.orderId || card?.dataset.orderNumber;
       if (!key) return;
       const safeKey = String(key).replace(/[^a-zA-Z0-9_-]/g, "-");
-      card.style.viewTransitionName = "orders-card-" + safeKey;
+      wrapper.style.viewTransitionName = "orders-card-" + safeKey;
+    });
+
+    // Los grupos también tienen identidad estable para animar su expansión,
+    // contracción y desaparición cuando quedan vacíos.
+    root.querySelectorAll("#orders-list > .orders-card-group").forEach(group => {
+      const heading = group.querySelector(".orders-group-heading")?.textContent.trim();
+      if (!heading) return;
+      const safeKey = heading.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_-]+/g, "-");
+      group.style.viewTransitionName = "orders-group-" + safeKey;
     });
   }
 
@@ -259,11 +272,9 @@ document.addEventListener("DOMContentLoaded", () => {
     buttons.forEach(button => { button.disabled = true; });
     try {
       const archiveAction = form.matches(".order-archive-form");
-      if (archiveAction) {
-        const wrapper = form.closest(".order-card-wrapper");
-        wrapper?.classList.add("order-card-fading-out");
-        await new Promise(resolve => window.setTimeout(resolve, 260));
-      }
+      // El movimiento/salida se anima en una única transición compartida
+      // después de recibir el HTML actualizado; no ocultar antes la tarjeta,
+      // porque eso rompe la continuidad entre su posición anterior y la nueva.
       const response = await fetch(form.action || location.href, {
         method: (form.method || "POST").toUpperCase(),
         body: new URLSearchParams(new FormData(form)),
