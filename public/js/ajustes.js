@@ -231,6 +231,95 @@
     nameInput.focus();
   });
   nameInput.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); addButton.click(); } });
+  const sourceSelect = document.getElementById("vinyl-color-source");
+  const scrapeButton = document.getElementById("vinyl-color-scrape");
+  const scrapeStatus = document.getElementById("vinyl-color-scrape-status");
+  const scrapeResults = document.getElementById("vinyl-color-scrape-results");
+  const importButton = document.getElementById("vinyl-color-import");
+  let scrapedColors = [];
+  const setScrapeStatus = (message, state = "") => {
+    if (!scrapeStatus) return;
+    scrapeStatus.textContent = message;
+    scrapeStatus.dataset.state = state;
+  };
+  const renderScrapeResults = () => {
+    scrapeResults.replaceChildren();
+    const title = document.createElement("div");
+    title.className = "ajustes-color-scrape-summary";
+    const available = scrapedColors.filter(color => !colors.some(existing => existing.nombre.toLocaleLowerCase("es") === color.nombre.toLocaleLowerCase("es")));
+    title.textContent = scrapedColors.length + " variantes detectadas · " + available.length + " nuevas";
+    scrapeResults.append(title);
+    scrapedColors.forEach((color, index) => {
+      const row = document.createElement("label");
+      row.className = "ajustes-color-scrape-item";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = !colors.some(existing => existing.nombre.toLocaleLowerCase("es") === color.nombre.toLocaleLowerCase("es"));
+      checkbox.disabled = !checkbox.checked;
+      checkbox.dataset.scrapedIndex = String(index);
+      const swatch = document.createElement("input");
+      swatch.type = "color";
+      swatch.value = color.hex || "#B8B8B8";
+      swatch.className = "ajustes-color-scrape-swatch";
+      swatch.title = "Ajustar muestra de color";
+      swatch.addEventListener("click", event => event.stopPropagation());
+      swatch.addEventListener("change", () => { color.hex = swatch.value.toUpperCase(); });
+      const name = document.createElement("span");
+      name.className = "ajustes-color-scrape-name";
+      name.textContent = color.nombre;
+      const state = document.createElement("small");
+      state.textContent = checkbox.disabled ? "Ya existe" : "Nuevo";
+      row.append(checkbox, swatch, name, state);
+      scrapeResults.append(row);
+    });
+    scrapeResults.hidden = false;
+    importButton.hidden = available.length === 0;
+    importButton.textContent = "Importar seleccionados";
+  };
+  if (scrapeButton) scrapeButton.addEventListener("click", async () => {
+    const insumoId = sourceSelect.value;
+    if (!insumoId) { sourceSelect.focus(); setScrapeStatus("Seleccioná un insumo VINILO.", "error"); return; }
+    const option = sourceSelect.selectedOptions[0];
+    if (!option.dataset.url) { setScrapeStatus("Este insumo no tiene una URL de producto cargada. Editalo en Insumos y agregá el enlace del proveedor.", "error"); return; }
+    scrapeButton.disabled = true;
+    importButton.hidden = true;
+    scrapeResults.hidden = true;
+    setScrapeStatus("Consultando la página del proveedor…", "loading");
+    try {
+      const body = new URLSearchParams({ _csrf: csrfToken, insumoId });
+      const response = await fetch("/ajustes/colores/extraer", {
+        method: "POST", credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.ok !== true) throw new Error(result.message || "No se pudieron detectar los colores.");
+      scrapedColors = Array.isArray(result.colores) ? result.colores : [];
+      if (!scrapedColors.length) throw new Error("El proveedor no devolvió variantes de color.");
+      renderScrapeResults();
+      const newCount = scrapedColors.filter(color => !colors.some(existing => existing.nombre.toLocaleLowerCase("es") === color.nombre.toLocaleLowerCase("es"))).length;
+      setScrapeStatus("Se encontraron " + scrapedColors.length + " colores en " + (result.insumo || "el producto") + ". Revisá las muestras y elegí cuáles importar.", "success");
+      if (!newCount) setScrapeStatus("Se detectaron variantes, pero todas ya están en tu catálogo.", "success");
+    } catch (error) {
+      setScrapeStatus(error.message || "No se pudo consultar el proveedor.", "error");
+    } finally {
+      scrapeButton.disabled = false;
+    }
+  });
+  if (importButton) importButton.addEventListener("click", () => {
+    const selected = [...scrapeResults.querySelectorAll('input[type="checkbox"]:checked')];
+    let added = 0;
+    selected.forEach(input => {
+      const color = scrapedColors[Number(input.dataset.scrapedIndex)];
+      if (!color || colors.length >= 100 || colors.some(existing => existing.nombre.toLocaleLowerCase("es") === color.nombre.toLocaleLowerCase("es"))) return;
+      colors.push({ nombre: clean(color.nombre), categoria: "", hex: String(color.hex || "#B8B8B8").toUpperCase() });
+      added++;
+    });
+    if (!added) { setScrapeStatus("No hay colores nuevos seleccionados para importar.", "error"); return; }
+    render();
+    renderScrapeResults();
+    setScrapeStatus(added + (added === 1 ? " color agregado" : " colores agregados") + ". Se guardarán automáticamente.", "success");
+  });
   form.addEventListener("submit", event => event.preventDefault());
   render();
 })();
