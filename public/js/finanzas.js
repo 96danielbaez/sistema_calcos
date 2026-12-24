@@ -233,9 +233,18 @@ document.addEventListener("finance:refresh", () => {
     const selectedDate = parseISODate(input.value) || new Date();
     renderCalendar(field, input, new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1));
   }));
-  document.addEventListener("click", event => {
-    if (!event.target.closest(".finance-date-field")) closeCalendars();
-  });
+  if (!document.documentElement.dataset.financeCalendarDismissBound) {
+    document.documentElement.dataset.financeCalendarDismissBound = "true";
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".finance-date-field")) {
+        document.querySelectorAll(".finance-date-field.is-open").forEach(field => {
+          field.classList.remove("is-open");
+          field.querySelector(".finance-calendar")?.setAttribute("hidden", "");
+          field.querySelector(".finance-date-trigger")?.setAttribute("aria-expanded", "false");
+        });
+      }
+    });
+  }
   const periodForm = document.getElementById("finance-period-form");
   const presetButtons = Array.from(document.querySelectorAll(".finance-period-option"));
   const setActivePreset = period => {
