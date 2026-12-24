@@ -41,7 +41,7 @@
           <p><span id="visible-count"><%= pedidos.length %></span> de <%= resumen.total %> pedidos · Ordenados por urgencia</p>
         </div>
         <div class="orders-toolbar-actions">
-          <div class="orders-view-switch" role="group" aria-label="Tipo de vista"><button type="button" class="orders-view-button is-active" data-orders-view="cards" aria-pressed="true"><span aria-hidden="true">▦</span> Tarjetas</button><button type="button" class="orders-view-button" data-orders-view="list" aria-pressed="false"><span aria-hidden="true">☷</span> Lista</button></div><label class="orders-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Buscar por ID, cliente o contacto..." autocomplete="off"></label>
+          <label class="orders-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Buscar por ID, cliente o contacto..." autocomplete="off"></label>
           <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Nuevo pedido</button>
         </div>
       </div>
@@ -65,7 +65,7 @@
         </div>
       <% } else { %>
         <div class="orders-card-list is-compact" id="orders-list">
-          <div class="order-list-header" aria-hidden="true"><span>ID</span><span>Cliente</span><span>Descripción</span><span>Estado</span><span>Prioridad</span><span>Entrega</span><span>Ticket</span></div>
+          
           <% pedidos.forEach((pedido) => { %>
             <div class="order-card-wrapper">
             <% const fechaCalendario = pedido.entregaEstimada; %>
@@ -149,16 +149,6 @@
               </div>
 
             </a>
-              <div class="order-plain-row">
-                <span class="plain-order-id">#<%= String(pedido.numero).padStart(5, "0") %></span>
-                <span class="plain-order-client" title="<%= pedido.nombre %>"><%= pedido.nombre %></span>
-                <% const descripcionLista = String(pedido.descripcion || '').trim(); const paqueteLista = pedido.paqueteNombre || pedido.paquete?.nombre || 'Personalizado'; const textoLista = descripcionLista || paqueteLista; %>
-                <span class="plain-order-description" title="<%= textoLista %>"><%= textoLista %></span>
-                <span class="plain-order-status"><span class="order-status status-<%= String(pedido.estado || '').toLowerCase().replace(/ /g, '-') %>"><%= pedido.estado %></span></span>
-                <span class="plain-order-priority"><% if (pedido.prioridadCalculada === "Alta" && !["Entregado", "Cancelado"].includes(pedido.estado)) { %><small class="priority-badge priority-alta">Alta</small><% } else { %><span class="priority-normal">Normal</span><% } %></span>
-                <span class="plain-order-delivery"><%= pedido.etiquetaEntrega %><%= pedido.entregaEstimada ? " · " + new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { timeZone: "UTC" }) : "" %></span>
-                <span class="plain-order-ticket"><button type="button" class="order-show-details-button" data-show-order-details aria-label="Abrir ticket del pedido #<%= String(pedido.numero).padStart(5, "0") %>" title="Ver ticket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></button></span>
-              </div>
             </div>
           <% }) %>
         </div>
