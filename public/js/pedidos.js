@@ -160,7 +160,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (wrapper) { wrapper.hidden = false; hiddenWrappers.appendChild(wrapper); }
     });
     if (hiddenWrappers.childElementCount) fragment.appendChild(hiddenWrappers);
-    list.replaceChildren(fragment);
+    // Transición entre grupos: conserva la identidad visual de cada sección.
+    Array.from(fragment.querySelectorAll(":scope > .orders-card-group")).forEach(section => {
+      const heading = section.querySelector(".orders-group-heading")?.textContent || "grupo";
+      const key = heading.toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      section.style.viewTransitionName = "orders-group-" + (key || "grupo");
+    });
+    if (document.startViewTransition) {
+      document.startViewTransition(() => list.replaceChildren(fragment));
+    } else {
+      list.replaceChildren(fragment);
+      list.querySelectorAll(":scope > .orders-card-group").forEach(section => section.classList.add("orders-group-enter"));
+    }
 
     if (count) count.textContent = String(visible.length);
     if (resultCount) resultCount.textContent = !selectedStatus
