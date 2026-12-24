@@ -6966,3 +6966,89 @@ body,button,input,select,textarea{
   padding-top:12px!important;
   padding-bottom:12px!important;
 }
+
+
+/* Vista Lista de pedidos: tabla alineada por columnas, siguiendo el detalle de Finanzas. */
+.orders-card-list.is-list{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;
+  overflow-x:auto!important;
+}
+.orders-card-list.is-list>.order-list-header,
+.orders-card-list.is-list>.order-card-wrapper>.order-plain-row{
+  display:grid!important;
+  grid-template-columns:100px minmax(130px,1.05fr) minmax(220px,2fr) minmax(130px,1.1fr) minmax(115px,.9fr) minmax(155px,1.2fr) minmax(105px,.85fr)!important;
+  align-items:center!important;
+  column-gap:14px!important;
+  min-width:1050px!important;
+}
+.orders-card-list.is-list>.order-list-header{
+  padding:11px 18px!important;
+  background:#faf9fc!important;
+  border-bottom:1px solid #e9e5ef!important;
+  color:#777080!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.025em!important;
+}
+.orders-card-list.is-list>.order-card-wrapper{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  min-width:1050px!important;
+  border-bottom:1px solid #eeeaf2!important;
+}
+.orders-card-list.is-list>.order-card-wrapper>.order-plain-row{
+  width:100%!important;
+  min-width:0!important;
+  min-height:54px!important;
+  padding:10px 18px!important;
+  color:#393440!important;
+  text-decoration:none!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+  background:transparent!important;
+  transition:background .15s ease!important;
+}
+.orders-card-list.is-list>.order-card-wrapper>.order-plain-row:hover{
+  background:#f8f6fc!important;
+}
+.orders-card-list.is-list .order-plain-row>span{
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.orders-card-list.is-list .plain-order-id{
+  color:#7562a5!important;
+  font-weight:700!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.orders-card-list.is-list .plain-order-client{
+  font-weight:650!important;
+  color:#332d3a!important;
+}
+.orders-card-list.is-list .plain-order-description{
+  color:#716b79!important;
+  white-space:nowrap!important;
+}
+.orders-card-list.is-list .plain-order-package{
+  color:#5f5868!important;
+}
+.orders-card-list.is-list .plain-order-status{
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+}
+.orders-card-list.is-list .plain-order-status .priority-badge{
+  font-size:9px!important;
+  padding:2px 5px!important;
+}
+.orders-card-list.is-list .plain-order-delivery,
+.orders-card-list.is-list .plain-order-payment{
+  color:#625b6b!important;
+  white-space:nowrap!important;
+}
+.orders-card-list.is-list>.order-list-header{display:none!important}
+@media(min-width:900px){
+  .orders-card-list.is-list>.order-list-header{display:grid!important}
+}
