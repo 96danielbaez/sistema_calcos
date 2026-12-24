@@ -181,7 +181,6 @@
       row.className = "insumos-drop-placeholder";
       for (let i = 0; i < 10; i++) {
         const cell = document.createElement("td");
-        if (i === 1) cell.textContent = "Arrastrá materiales hasta acá";
         row.appendChild(cell);
       }
       tbody.appendChild(row);
