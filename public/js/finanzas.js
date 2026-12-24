@@ -99,7 +99,7 @@ document.addEventListener("finance:refresh", () => {
 
 
 // Selector compartido para actualizar todas las tarjetas del resumen financiero.
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("finance:refresh", () => {
   const selector = document.getElementById("finance-period");
   const panel = document.querySelector(".orders-finance-stats");
   if (!selector || !panel) return;
@@ -207,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // Búsqueda, filtros y ordenamiento del detalle de pedidos.
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("finance:refresh", () => {
   const body = document.getElementById("finance-orders-body");
   if (!body) return;
 
