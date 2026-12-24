@@ -12,7 +12,20 @@ router.get("/", async (req, res, next) => {
     const pedidosFinanzas = pedidos.filter(pedido => pedido.estado !== "Cancelado");
     const insumos = await Insumo.find().sort({ nombre: 1 }).lean();
     const insumosPorId = new Map(insumos.map(item => [String(item._id), item]));
+    const ahora = new Date();
+    const inicioDia = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+    const inicioSemana = new Date(inicioDia);
+    inicioSemana.setDate(inicioSemana.getDate() - ((inicioSemana.getDay() + 6) % 7));
+    const inicioMes = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
+    const iniciosPeriodo = { dia: inicioDia, semana: inicioSemana, mes: inicioMes };
+    const perteneceAlPeriodo = (pedido, periodo) => {
+      const fecha = new Date(pedido.fechaPedido);
+      return !Number.isNaN(fecha.getTime()) && fecha >= iniciosPeriodo[periodo] && fecha <= ahora;
+    };
     const materialesMap = new Map();
+    const materialesPorPeriodo = {
+      dia: new Map(), semana: new Map(), mes: new Map()
+    };
 
     const pedidosDetalleFinanzas = pedidosFinanzas.map(pedido => {
       const usados = new Set();
@@ -35,17 +48,42 @@ router.get("/", async (req, res, next) => {
         material.costo = material.metros * material.precioMetro;
         material.sinPrecio = !insumo || !Number.isFinite(material.precioMetro) || material.precioMetro <= 0;
         materialesMap.set(clave, material);
+        for (const periodo of Object.keys(materialesPorPeriodo)) {
+          if (!perteneceAlPeriodo(pedido, periodo)) continue;
+          const mapaPeriodo = materialesPorPeriodo[periodo];
+          const materialPeriodo = mapaPeriodo.get(clave) || {
+            metros: 0, precioMetro, costo: 0
+          };
+          materialPeriodo.metros += 1;
+          materialPeriodo.costo = materialPeriodo.metros * materialPeriodo.precioMetro;
+          mapaPeriodo.set(clave, materialPeriodo);
+        }
         costoMateriales += precioMetro;
       }
       return {
         ...pedido,
+        periodoDia: perteneceAlPeriodo(pedido, "dia"),
+        periodoSemana: perteneceAlPeriodo(pedido, "semana"),
+        periodoMes: perteneceAlPeriodo(pedido, "mes"),
         costoMateriales,
         ganancia: Number(pedido.precio || 0) - costoMateriales,
         paqueteNombre: pedido.paqueteNombre || "Sin paquete"
       };
     });
 
-    const materialesFinanzas = [...materialesMap.values()].sort((a,b) =>
+    const materialesFinanzas = [...materialesMap.values()].map(material => {
+      const porPeriodo = {};
+      for (const periodo of Object.keys(materialesPorPeriodo)) {
+        const item = materialesPorPeriodo[periodo].get(material.clave);
+        porPeriodo[periodo] = item || { metros: 0, costo: 0 };
+      }
+      return {
+        ...material,
+        metrosDia: porPeriodo.dia.metros, costoDia: porPeriodo.dia.costo,
+        metrosSemana: porPeriodo.semana.metros, costoSemana: porPeriodo.semana.costo,
+        metrosMes: porPeriodo.mes.metros, costoMes: porPeriodo.mes.costo
+      };
+    }).sort((a,b) =>
       a.insumo.localeCompare(b.insumo, "es") || a.color.localeCompare(b.color, "es")
     );
     const costoTotal = materialesFinanzas.reduce((sum, item) => sum + item.costo, 0);
@@ -71,11 +109,6 @@ router.get("/", async (req, res, next) => {
     };
 
     // Resumen diario, semanal y mensual según la fecha en que se tomó cada pedido.
-    const ahora = new Date();
-    const inicioDia = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
-    const inicioSemana = new Date(inicioDia);
-    inicioSemana.setDate(inicioSemana.getDate() - ((inicioSemana.getDay() + 6) % 7));
-    const inicioMes = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
     const rentabilidadPorPeriodo = {};
     for (const [periodo, inicio] of [["dia", inicioDia], ["semana", inicioSemana], ["mes", inicioMes]]) {
       const pedidosPeriodo = pedidosDetalleFinanzas.filter(pedido => {
