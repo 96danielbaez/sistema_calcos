@@ -176,7 +176,14 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    const preservedListScroll = list.scrollTop;
+    const preservedWindowScroll = window.scrollY;
     list.replaceChildren(fragment);
+    list.scrollTop = preservedListScroll;
+    requestAnimationFrame(() => {
+      list.scrollTop = preservedListScroll;
+      if (Math.abs(window.scrollY - preservedWindowScroll) > 1) window.scrollTo({ top: preservedWindowScroll, behavior: "instant" });
+    });
 
     if (!reduceMotion) {
       const currentGroups = new Set();
@@ -639,15 +646,3 @@ document.addEventListener("keydown", event => {
   }
 });
 
-
-/* Fade de la tarjeta antes de archivar o restaurar el pedido. */
-document.addEventListener("submit", event => {
-  const form = event.target.closest(".order-archive-form");
-  if (!form || form.dataset.fadeSubmitting === "true") return;
-  const wrapper = form.closest(".order-card-wrapper");
-  if (!wrapper) return;
-  event.preventDefault();
-  form.dataset.fadeSubmitting = "true";
-  wrapper.classList.add("order-card-fading-out");
-  window.setTimeout(() => HTMLFormElement.prototype.submit.call(form), 260);
-}, true);
