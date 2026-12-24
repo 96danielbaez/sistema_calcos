@@ -115,6 +115,7 @@
                       </div>
                       <span class="order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
                     </div>
+                    <div class="order-card-header-divider" aria-hidden="true"></div>
                     <div class="order-client">
                       <h3><%= pedido.nombre %></h3>
                     </div>
@@ -126,7 +127,6 @@
                     </div>
                   </div>
                 </div>
-                <div class="order-card-header-divider" aria-hidden="true"></div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
                 <div class="order-card-footer">
                   <div class="order-card-footer-row order-card-footer-delivery">
