@@ -323,7 +323,7 @@ document.addEventListener("click", event => {
   event.preventDefault();
   event.stopPropagation();
 
-  const card = trigger.closest(".order-card");
+  const card = trigger.closest(".order-card-wrapper")?.querySelector(".order-card");
   const modal = document.getElementById("order-details-modal");
   const title = document.getElementById("order-details-modal-title");
   const content = document.getElementById("order-details-modal-content");
