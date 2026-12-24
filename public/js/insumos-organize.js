@@ -171,20 +171,9 @@
 
   const syncPlaceholder = tbody => {
     if (!tbody) return;
-    const placeholders = tbody.querySelectorAll(".insumos-drop-placeholder");
-    if (tbody.querySelector("tr[data-id]")) {
-      placeholders.forEach(row => row.remove());
-      return;
-    }
-    if (!placeholders.length) {
-      const row = document.createElement("tr");
-      row.className = "insumos-drop-placeholder";
-      for (let i = 0; i < 10; i++) {
-        const cell = document.createElement("td");
-        row.appendChild(cell);
-      }
-      tbody.appendChild(row);
-    }
+    // El estado vacío se representa fuera de la tabla mediante .table-scroll::after.
+    // Así no agregamos filas/celdas que alteren el cálculo de anchos del thead.
+    tbody.querySelectorAll(".insumos-drop-placeholder").forEach(row => row.remove());
   };
 
   root.querySelectorAll(".insumos-rename-group").forEach(button => {
