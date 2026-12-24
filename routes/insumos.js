@@ -24,6 +24,92 @@ function decodeHtml(value) {
     .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)));
 }
 
+function scrapeVinylVariants(html) {
+  const found = new Map();
+  const colorHex = (name) => {
+    const value = String(name || "").toLocaleLowerCase("es");
+    const map = { negro:"#202020", black:"#202020", blanco:"#FFFFFF", white:"#FFFFFF", rojo:"#D62828", red:"#D62828", azul:"#1769AA", blue:"#1769AA", amarillo:"#F5D328", yellow:"#F5D328", verde:"#238B45", green:"#238B45", naranja:"#F28C28", orange:"#F28C28", violeta:"#7546A8", purple:"#7546A8", morado:"#7546A8", rosa:"#E889B5", pink:"#E889B5", gris:"#888888", gray:"#888888", grey:"#888888", plata:"#BFC3C7", silver:"#BFC3C7", dorado:"#C6A04A", gold:"#C6A04A", celeste:"#72B9E8", turquoise:"#40B8B0", turquesa:"#40B8B0" };
+    for (const [key, hex] of Object.entries(map)) if (new RegExp("(^|[^a-z])" + key + "([^a-z]|$)", "i").test(value)) return hex;
+    return "#B8B8B8";
+  };
+  const add = (rawName, rawHex = "") => {
+    const nombre = cleanText(rawName).slice(0, 40);
+    if (!nombre || /^(seleccionar|elegir|color|modelo|variante|choose|select|sin stock)$/i.test(nombre)) return;
+    const match = String(rawHex).match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\b/i);
+    let hex = match ? match[0].toUpperCase() : colorHex(nombre);
+    if (hex.length === 4) hex = "#" + [...hex.slice(1)].map(ch => ch + ch).join("").toUpperCase();
+    if (!found.has(nombre.toLocaleLowerCase("es"))) found.set(nombre.toLocaleLowerCase("es"), { nombre, hex });
+  };
+  const getType = (attrs, before) => {
+    const attr = attrs.match(/(?:name|id|class|aria-label|data-option-name|data-attribute-name)=["'][^"']*(color|colour|modelo|model)[^"']*["']/i);
+    if (attr) return /modelo|model/i.test(attr[1]) ? "Modelo" : "Color";
+    const tail = before.slice(-700);
+    const labelMatch = tail.match(/(?:<label\b[^>]*>\s*|>\s*)(Color|Modelo)\s*:?\s*(?:<\/label>|<\/span>|<\/div>)?\s*$/i);
+    return labelMatch ? (/modelo/i.test(labelMatch[1]) ? "Modelo" : "Color") : "";
+  };
+  const selects = [];
+  const re = /<select\b([^>]*)>([\s\S]*?)<\/select>/gi;
+  let match;
+  while ((match = re.exec(html))) {
+    const type = getType(match[1], html.slice(Math.max(0, match.index - 700), match.index));
+    if (type) selects.push({ type, body: match[2] });
+  }
+  const selected = selects.find(item => item.type === "Modelo") || selects.find(item => item.type === "Color");
+  if (selected) {
+    const options = selected.body.match(/<option\b[^>]*>[\s\S]*?<\/option>/gi) || [];
+    options.forEach(option => {
+      const label = (option.match(/>([\s\S]*?)<\/option>/i) || [])[1] || "";
+      const value = (option.match(/\bvalue=["']([^"']+)["']/i) || [])[1] || "";
+      const name = cleanText(label) || value;
+      const hex = (option.match(/(?:data-color|data-hex|style)=["'][^"']*(#[0-9a-f]{3,6})/i) || [])[1] || "";
+      add(name, hex);
+    });
+  } else {
+    const swatches = /<(?:button|a|label|li|span)\b([^>]*(?:data-option-name|data-attribute-name|data-option)=["']color["'][^>]*)>/gi;
+    while ((match = swatches.exec(html))) {
+      const attrs = match[1];
+      const name = (attrs.match(/(?:data-option-value|data-value|aria-label|title)=["']([^"']+)["']/i) || [])[1];
+      const hex = (attrs.match(/(?:data-color|data-hex|background-color\s*:)[\s]*["']?([^;"']+)/i) || [])[1] || "";
+      if (name) add(name, hex);
+    }
+  }
+  return { tipo: selected?.type || "Color", variantes: [...found.values()].slice(0, 100) };
+}
+
+function parseVariantesSeleccionadas(raw) {
+  if (!raw) return [];
+  let items;
+  try { items = JSON.parse(String(raw)); } catch { throw new Error("La selección de colores no es válida. Volvé a aplicar el scrap."); }
+  if (!Array.isArray(items) || items.length > 100) throw new Error("La selección de colores no es válida.");
+  const unique = new Map();
+  for (const item of items) {
+    const nombre = String(item?.nombre || "").trim().replace(/\s+/g, " ").slice(0, 40);
+    const hex = String(item?.hex || "").trim().toUpperCase();
+    if (!nombre || !/^#[0-9A-F]{6}$/.test(hex)) throw new Error("Revisá los colores seleccionados.");
+    unique.set(nombre.toLocaleLowerCase("es"), { nombre, hex });
+  }
+  return [...unique.values()];
+}
+
+async function guardarVariantesSeleccionadas(userId, insumo, variantes) {
+  if (!variantes.length) return;
+  const catalogo = await PreferenciasColores.findOne({ userId });
+  const preferencias = catalogo || new PreferenciasColores({ userId, categorias: [], colores: [] });
+  const grupo = "__insumo_" + String(insumo._id);
+  const claves = new Set((preferencias.colores || []).map(color => (color.categoria || "") + "|||" + color.nombre));
+  const asignadas = new Set(insumo.coloresPermitidos || []);
+  for (const variante of variantes) {
+    const clave = grupo + "|||" + variante.nombre;
+    if (!claves.has(clave)) preferencias.colores.push({ nombre: variante.nombre, categoria: grupo, hex: variante.hex });
+    claves.add(clave);
+    asignadas.add(clave);
+  }
+  preferencias.markModified("colores");
+  await preferencias.save();
+  insumo.coloresPermitidos = [...asignadas].slice(0, 100);
+  await insumo.save();
+}
+
 function cleanText(value) {
   return decodeHtml(String(value || "").replace(/<[^>]*>/g, " "))
     .replace(/\s+/g, " ").trim();
@@ -341,7 +427,8 @@ async function consultarProducto(rawUrl, anchoCm = null) {
   const nombre = findProductName(html);
   const precio = precioVariante ?? findProductPrice(html);
   if (!nombre || precio == null) throw new Error("No se pudo identificar el nombre o el precio normal publicado.");
-  return { nombre, precio, anchoCm: extractor === "elea" ? Number(anchoCm) : null };
+  const variantes = ["polgraf", "capta"].includes(extractor) ? scrapeVinylVariants(html) : { tipo: "Color", variantes: [] };
+  return { nombre, precio, anchoCm: extractor === "elea" ? Number(anchoCm) : null, tipoVariantes: variantes.tipo, variantes: variantes.variantes };
 }
 
 
@@ -615,10 +702,12 @@ router.post("/", async (req, res, next) => {
   try {
     const d = datos(req.body), error = validar(d);
     if (error) return render(req, res, d, error, 400);
+    const variantes = parseVariantesSeleccionadas(req.body.coloresDetectadosJson);
     const catalogo = await PreferenciasColores.findOne({ userId: req.session.user.id }).lean();
     const claves = new Set((catalogo?.colores || []).map(color => (color.categoria || "") + "|||" + color.nombre));
     if (d.coloresPermitidos.some(key => !claves.has(key))) return render(req, res, d, "Hay colores asignados que ya no existen. Actualizá la página.", 400);
-    await Insumo.create(d);
+    const nuevoInsumo = await Insumo.create(d);
+    await guardarVariantesSeleccionadas(req.session.user.id, nuevoInsumo, variantes);
     req.session.toast = { type: "success", message: "Insumo agregado correctamente." };
     res.redirect("/insumos");
   } catch (e) { next(e); }
@@ -656,6 +745,7 @@ router.post("/:id/editar", async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Insumo no encontrado.");
     const d = datos(req.body), error = validar(d);
     if (error) return render(req, res, { ...d, _id: req.params.id }, error, 400);
+    const variantes = parseVariantesSeleccionadas(req.body.coloresDetectadosJson);
     const catalogo = await PreferenciasColores.findOne({ userId: req.session.user.id }).lean();
     const claves = new Set((catalogo?.colores || []).map(color => (color.categoria || "") + "|||" + color.nombre));
     if (d.coloresPermitidos.some(key => !claves.has(key))) return render(req, res, { ...d, _id: req.params.id }, "Hay colores asignados que ya no existen. Actualizá la página.", 400);
@@ -666,6 +756,7 @@ router.post("/:id/editar", async (req, res, next) => {
       enlaceVerificadoEn: null
     }, { runValidators: true });
     if (!insumo) return res.status(404).send("Insumo no encontrado.");
+    await guardarVariantesSeleccionadas(req.session.user.id, insumo, variantes);
     req.session.toast = { type: "success", message: "Insumo actualizado correctamente." };
     res.redirect("/insumos");
   } catch (e) { next(e); }
