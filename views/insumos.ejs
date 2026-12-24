@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f6fa"><title>Insumos y materiales | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261224-82"></head>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f6fa"><title>Insumos y materiales | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261224-83"></head>
 <body class="dashboard-page"><%- include("partials/toast") %>
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "insumos" }) %><div class="app-content">
@@ -31,6 +31,23 @@
     <select id="filter-provider" aria-label="Filtrar por proveedor"><option value="">Todos los proveedores</option><% [...new Set(insumos.map((i) => String(i.proveedor || "").trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, "es")).forEach((p) => { %><option value="<%= p %>" <%= preferenciasInsumos.proveedor === p ? "selected" : "" %>><%= p %></option><% }) %></select>
     <select id="sort-insumos" aria-label="Ordenar insumos"><option value="manual" <%= preferenciasInsumos.orden === "manual" ? "selected" : "" %>>Orden manual</option><option value="precio-asc" <%= preferenciasInsumos.orden === "precio-asc" ? "selected" : "" %>>Precio: menor a mayor</option><option value="precio-desc" <%= preferenciasInsumos.orden === "precio-desc" ? "selected" : "" %>>Precio: mayor a menor</option><option value="nombre" <%= preferenciasInsumos.orden === "nombre" ? "selected" : "" %>>Nombre</option><option value="proveedor" <%= preferenciasInsumos.orden === "proveedor" ? "selected" : "" %>>Proveedor</option><option value="fecha" <%= preferenciasInsumos.orden === "fecha" ? "selected" : "" %>>Fecha de carga</option></select>
     <button id="clear-insumos-filters" type="button">Limpiar</button>
+  </div>
+  <div class="insumos-columns-control">
+    <button class="secondary-button" type="button" id="toggle-insumos-columns" aria-expanded="false" aria-controls="insumos-columns-panel">☷ Columnas</button>
+    <div class="insumos-columns-panel" id="insumos-columns-panel" hidden>
+      <div class="insumos-columns-heading"><strong>Columnas visibles</strong><button type="button" id="reset-insumos-columns">Restablecer</button></div>
+      <div class="insumos-columns-options">
+        <label><input type="checkbox" data-insumo-column="2" checked> Material</label>
+        <label><input type="checkbox" data-insumo-column="3" checked> Categoría</label>
+        <label><input type="checkbox" data-insumo-column="4" checked> Cantidad</label>
+        <label><input type="checkbox" data-insumo-column="5" checked> Unidad</label>
+        <label><input type="checkbox" data-insumo-column="6" checked> Ancho</label>
+        <label><input type="checkbox" data-insumo-column="7" checked> Precio total</label>
+        <label><input type="checkbox" data-insumo-column="8" checked> Precio por unidad</label>
+        <label><input type="checkbox" data-insumo-column="9" checked> Proveedor</label>
+      </div>
+      <p>La selección se guarda automáticamente en este navegador.</p>
+    </div>
   </div>
   <form class="insumos-new-group" id="insumos-new-group" method="POST" action="/insumos/grupos"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input name="nombre" maxlength="80" placeholder="Nombre del nuevo grupo" aria-label="Nombre del nuevo grupo" required><button class="secondary-button" type="submit">＋ Crear grupo</button></form>
 </div>
@@ -91,7 +108,7 @@
 </footer>
 <script src="/js/insumos-form.js" defer></script>
 <script src="/js/insumos-modal.js" defer></script>
-<script src="/js/insumos-filters.js" defer></script>
+<script src="/js/insumos-filters.js?v=20261224-1" defer></script>
 <script src="/js/insumos-favorites.js" defer></script>
 <script src="/js/insumos-organize.js" defer></script>
 <script src="/js/toast.js" defer></script>
