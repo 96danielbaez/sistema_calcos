@@ -108,55 +108,55 @@ document.addEventListener("DOMContentLoaded", () => {
   function animateCardReflow(previousPositions, previousGroupNames = new Set()) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    document.querySelectorAll("#orders-list > .orders-card-group").forEach(group => {
+    document.querySelectorAll("#orders-list > .orders-card-group").forEach((group, index) => {
       const heading = group.querySelector(".orders-group-heading")?.textContent.trim() || "";
       if (!previousGroupNames.has(heading)) {
         group.animate([
-          { opacity: 0, transform: "translate3d(0,18px,0) scale(.985)" },
-          { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }
-        ], { duration: 560, easing: "cubic-bezier(.2,.9,.25,1)", fill: "both" });
+          { opacity: 0, translate: "0 16px", scale: ".985" },
+          { opacity: 1, translate: "0 0", scale: "1" }
+        ], { duration: 520, delay: Math.min(index * 45, 180), easing: "cubic-bezier(.2,.9,.25,1)" });
       }
     });
 
-    // FLIP real: cada tarjeta superviviente arranca visualmente en su
-    // coordenada anterior y recorre el espacio que quedó libre. El pequeño
-    // desfase entre tarjetas hace perceptible el efecto de arrastre en cadena.
-    let movedIndex = 0;
-    document.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper").forEach(wrapper => {
+    // Animar el desplazamiento físico de cada tarjeta que permanece en pantalla.
+    // Se usa la propiedad individual "translate" (en vez de transform) para que
+    // ningún transform definido por el CSS de la tarjeta pueda anular el FLIP.
+    let chainIndex = 0;
+    const wrappers = document.querySelectorAll("#orders-list .orders-card-group-grid > .order-card-wrapper");
+    wrappers.forEach(wrapper => {
       const card = wrapper.querySelector(":scope > .order-card");
       const key = card?.dataset.orderId || card?.dataset.orderNumber;
       if (!key) return;
+
       const before = previousPositions.get(key);
+      const after = wrapper.getBoundingClientRect();
       if (!before) {
         wrapper.animate([
-          { opacity: 0, transform: "translate3d(0,20px,0) scale(.96)" },
-          { opacity: 1, transform: "translate3d(0,-3px,0) scale(1.015)", offset: .78 },
-          { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }
-        ], { duration: 620, delay: Math.min(movedIndex * 55, 220), easing: "cubic-bezier(.2,.85,.25,1)", fill: "both" });
-        movedIndex++;
+          { opacity: 0, translate: "0 22px", scale: ".96" },
+          { opacity: 1, translate: "0 -4px", scale: "1.015", offset: .78 },
+          { opacity: 1, translate: "0 0", scale: "1" }
+        ], { duration: 620, delay: Math.min(chainIndex * 55, 220), easing: "cubic-bezier(.2,.85,.25,1)" });
+        chainIndex++;
         return;
       }
 
-      const after = wrapper.getBoundingClientRect();
       const dx = before.left - after.left;
       const dy = before.top - after.top;
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
 
       wrapper.getAnimations().forEach(animation => animation.cancel());
-      wrapper.style.willChange = "transform";
-      const duration = 920;
-      const delay = Math.min(movedIndex * 75, 300);
-      movedIndex++;
+      wrapper.style.willChange = "translate";
+      const delay = Math.min(chainIndex * 85, 340);
+      chainIndex++;
       const animation = wrapper.animate([
-        { transform: `translate3d(${dx}px,${dy}px,0)`, opacity: .92, offset: 0 },
-        { transform: `translate3d(${-dx * .035}px,${-dy * .035}px,0)`, opacity: 1, offset: .84 },
-        { transform: "translate3d(0,0,0)", opacity: 1, offset: 1 }
+        { translate: dx + "px " + dy + "px", opacity: .94, offset: 0 },
+        { translate: (-dx * .07) + "px " + (-dy * .07) + "px", opacity: 1, offset: .78 },
+        { translate: "0 0", opacity: 1, offset: 1 }
       ], {
-        duration,
+        duration: 1050,
         delay,
-        easing: "cubic-bezier(.18,.82,.22,1)",
-        fill: "both",
-        composite: "replace"
+        easing: "cubic-bezier(.2,.9,.25,1)",
+        fill: "both"
       });
       animation.onfinish = () => {
         wrapper.style.willChange = "";
