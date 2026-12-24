@@ -235,8 +235,10 @@
     const index = button.dataset.templateIndex;
     const templates = readTemplates();
     if (!templates[Number(index)]) return;
-    applyData(templates[Number(index)].data);
+    // Actualizar la plantilla activa antes de aplicar los datos: calculate() guarda automáticamente.
+    // Así evitamos que la configuración recién cargada sobrescriba la plantilla anterior.
     refreshTemplateSelect(index);
+    applyData(templates[Number(index)].data);
     status.textContent = 'Plantilla "' + templates[Number(index)].name + '" cargada.';
   });
 
