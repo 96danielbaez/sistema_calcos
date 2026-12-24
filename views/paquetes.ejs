@@ -13,10 +13,10 @@
 <% if (!paquetes.length) { %><div class="empty-state"><div class="empty-state-icon">◇</div><h3>Tu catálogo está vacío</h3><p>Cargá los paquetes que ofrecés y asignales sus precios manualmente.</p><button class="secondary-button" type="button" id="open-paquete-modal-empty">Crear primer paquete</button></div><% } else { %>
 <div class="table-scroll"><table class="orders-table"><thead><tr><th></th><th>Paquete / servicio</th><th>Unidades</th><th>Características</th><th>Precio de venta</th><th>Acciones</th></tr></thead><tbody id="paquetes-sortable" data-csrf="<%= csrfToken %>"><% paquetes.forEach((p) => { %><tr draggable="true" data-id="<%= p._id %>" data-order="<%= p.orden || 0 %>" data-price="<%= p.precio || 0 %>" data-units="<%= p.unidades ?? '' %>"><td class="paquete-drag-cell"><span class="paquete-drag-handle" title="Arrastrar para ordenar">⠿</span></td><td><strong><%= p.nombre %></strong><% if (p.descripcion) { %><span class="table-subtext"><%= p.descripcion %></span><% } %></td><td><%= p.unidades || "—" %></td><td><%= p.caracteristicas || "—" %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(p.precio) %></td><td><div class="order-actions"><a class="table-action" href="/paquetes/<%= p._id %>/editar">Editar</a><a class="table-action" href="/paquetes/<%= p._id %>/duplicar">Duplicar</a><form method="POST" action="/paquetes/<%= p._id %>/eliminar" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este paquete? Esta acción no se puede deshacer."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="table-action delete-action" type="submit">Eliminar</button></form></div></td></tr><% }) %></tbody></table></div><% } %></section>
 </div></div>
-<footer class="dashboard-footer">
+</main>
+  <footer class="dashboard-footer">
   <div class="dashboard-footer-inner">
     <span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span>
     <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
   </div>
-</footer>
-</main><script src="/js/paquetes-organize.js" defer></script><script src="/js/paquetes-modal.js" defer></script><script src="/js/toast.js" defer></script></body></html>
+</footer><script src="/js/paquetes-organize.js" defer></script><script src="/js/paquetes-modal.js" defer></script><script src="/js/toast.js" defer></script></body></html>
