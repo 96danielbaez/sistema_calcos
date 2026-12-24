@@ -5982,3 +5982,17 @@ body,button,input,select,textarea{
     gap:7px!important;
   }
 }
+
+
+/* Descripción del pedido: tipografía más discreta y equilibrada dentro de la tarjeta. */
+.orders-card-list .order-card-wrapper>.order-card .order-card-description{
+  font-size:13px!important;
+  line-height:1.4!important;
+  font-weight:450!important;
+  letter-spacing:-.1px!important;
+  color:#626878!important;
+  margin:4px 0!important;
+}
+.orders-card-list .order-card-wrapper>.order-card.order-card-finished[data-status="Cancelado"] .order-card-description{
+  color:#b94b53!important;
+}
