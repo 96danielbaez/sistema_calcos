@@ -7951,3 +7951,45 @@ input,select,textarea{
 @media(max-width:480px){
   .orders-board-content>.orders-card-list.is-compact:not(.is-list){max-height:380px!important}
 }
+
+/* FIX: los grupos de pedidos tienen altura natural y no reparten
+   el espacio disponible entre filas. El scroll sigue perteneciendo
+   al contenedor de la pizarra (560px), no a cada grupo. */
+#orders-list.orders-card-list.is-compact:not(.is-list){
+  grid-auto-rows:max-content!important;
+  align-items:start!important;
+  align-content:start!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list)>.orders-card-group{
+  grid-column:1 / -1!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  align-self:start!important;
+  overflow:visible!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list)>.orders-card-group>.orders-card-group-grid{
+  grid-auto-rows:auto!important;
+  align-items:stretch!important;
+  align-content:start!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  align-self:stretch!important;
+  overflow:visible!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper>.order-card{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#orders-list.orders-card-list.is-compact:not(.is-list) .orders-card-group-grid>.order-card-wrapper>.order-card>.order-card-main{
+  height:auto!important;
+  min-height:0!important;
+}
