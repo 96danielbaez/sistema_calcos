@@ -90,10 +90,19 @@
           <% pedidos.forEach((pedido) => { %>
             <div class="order-card-wrapper">
             <% const fechaCalendario = pedido.entregaEstimada; %>
-            <form class="order-archive-form" action="/pedidos/<%= pedido._id %>/<%= vistaArchivados ? 'restaurar' : 'archivar' %>" method="POST">
-              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-              <button type="submit" class="order-archive-button"><%= vistaArchivados ? "↶ Restaurar a la pizarra" : "↓ Archivar pedido" %></button>
-            </form>
+            <div class="order-card-top-actions">
+              <form class="order-archive-form" action="/pedidos/<%= pedido._id %>/<%= vistaArchivados ? 'restaurar' : 'archivar' %>" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="order-archive-button"><%= vistaArchivados ? "↶ Restaurar a la pizarra" : "↓ Archivar pedido" %></button>
+              </form>
+              <% if (!vistaArchivados) { %>
+                <form class="order-priority-toggle-form" action="/pedidos/<%= pedido._id %>/prioridad" method="POST">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="prioridad" value="<%= pedido.prioridad === 'Alta' ? 'Normal' : 'Alta' %>">
+                  <button type="button" class="order-priority-toggle <%= pedido.prioridad === 'Alta' ? 'is-active' : '' %>" aria-label="<%= pedido.prioridad === 'Alta' ? 'Quitar prioridad alta' : 'Marcar como prioridad alta' %>" title="<%= pedido.prioridad === 'Alta' ? 'Quitar prioridad alta' : 'Marcar como prioridad alta' %>"><%= pedido.prioridad === 'Alta' ? '★' : '☆' %></button>
+                </form>
+              <% } %>
+            </div>
             <a href="/pedidos/<%= pedido._id %>/editar" class="order-card order-card-link <%= pedido.atrasado ? 'order-card-overdue' : '' %> <%= pedido.prioridadCalculada === 'Alta' && !['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-high-priority' : '' %> <%= ['Entregado', 'Cancelado'].includes(pedido.estado) ? 'order-card-finished' : pedido.estado === 'Por entregar' ? 'order-card-ready' : pedido.estado === 'En curso' ? 'order-card-production' : 'order-card-pending' %> <%= pedido.estado === 'Entregado' ? 'order-card-delivered' : '' %>"
               data-status="<%= pedido.estado %>"
               data-payment="<%= pedido.estadoPago %>"
