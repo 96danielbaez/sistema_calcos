@@ -132,7 +132,7 @@
       const heading = document.createElement("div");
       heading.className = "ajustes-color-group-heading";
       const title = document.createElement("strong");
-      title.textContent = isSupplyGroup ? (supply ? supply.nombre : "Insumo no disponible") : groupName ? displayGroup(groupName) : "Sin grupo";
+      title.textContent = isSupplyGroup ? (supply ? "Insumo · " + supply.nombre : "Insumo no disponible") : groupName ? displayGroup(groupName) : "Sin grupo";
       if (groupName && isUnnamed(groupName)) title.classList.add("is-unnamed-group");
       const count = document.createElement("small");
       count.textContent = groupColors.length + (groupColors.length === 1 ? " color" : " colores");
@@ -140,7 +140,7 @@
       section.addEventListener("dragover", event => { event.preventDefault(); section.classList.add("is-drop-target"); });
       section.addEventListener("dragleave", event => { if (!section.contains(event.relatedTarget)) section.classList.remove("is-drop-target"); });
       section.addEventListener("drop", event => { event.preventDefault(); section.classList.remove("is-drop-target"); if (draggedColorIndex === null || !colors[draggedColorIndex]) return; colors[draggedColorIndex].categoria = groupName; draggedColorIndex = null; render(); });
-      if (groupName) {
+      if (groupName && !isSupplyGroup) {
         const actions = document.createElement("div");
         actions.className = "ajustes-color-group-actions";
         const makeAction = (icon, label, action, className = "") => {
