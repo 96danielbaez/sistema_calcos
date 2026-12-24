@@ -7517,3 +7517,41 @@ html body #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>
 .toast-stack .toast-notification:not(.toast-hiding){
   animation:toastBounceIn .78s cubic-bezier(.2,.75,.25,1) both!important;
 }
+
+
+/* Acciones de la pizarra: agregar a la izquierda de las pestañas. */
+.orders-board-toolbar-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:18px 14px 10px;
+}
+.orders-board-toolbar-row>.new-order-button{
+  flex:0 0 auto;
+  min-height:38px;
+  white-space:nowrap;
+}
+.orders-board-toolbar-row>.orders-board-tabs{
+  margin:0!important;
+  flex:0 0 auto;
+}
+@media(max-width:560px){
+  .orders-board-toolbar-row{
+    gap:8px;
+    margin:16px 10px 10px;
+  }
+  .orders-board-toolbar-row>.new-order-button{
+    min-height:36px;
+    padding:7px 10px;
+    font-size:11px;
+  }
+  .orders-board-toolbar-row>.orders-board-tabs{
+    gap:3px;
+  }
+  .orders-board-toolbar-row>.orders-board-tabs a,
+  .orders-board-toolbar-row>.orders-board-tabs>.is-disabled{
+    padding:6px 8px!important;
+    min-height:32px;
+  }
+}
