@@ -7580,3 +7580,98 @@ html body #orders-list.orders-card-list>.order-card-wrapper>.order-archive-form>
   .dashboard-footer-brand{font-size:10px}
   .dashboard-footer-copy{font-size:9px;text-align:right}
 }
+
+
+/* Sistema global de microinteracciones: respuestas suaves y consistentes. */
+:root{
+  --ui-motion-fast:150ms;
+  --ui-motion-base:200ms;
+  --ui-motion-slow:260ms;
+  --ui-motion-ease:cubic-bezier(.2,.7,.25,1);
+}
+button,a,[role="button"],input,select,textarea,
+.module-card,.order-card,.orders-panel,.order-form-panel,
+.insumo-card,.paquete-card,.provider-card,
+.orders-board-tabs a,.order-filter,.finance-period-option{
+  transition:
+    color var(--ui-motion-fast) var(--ui-motion-ease),
+    background-color var(--ui-motion-fast) var(--ui-motion-ease),
+    border-color var(--ui-motion-fast) var(--ui-motion-ease),
+    box-shadow var(--ui-motion-base) var(--ui-motion-ease),
+    opacity var(--ui-motion-base) var(--ui-motion-ease),
+    transform var(--ui-motion-base) var(--ui-motion-ease);
+}
+button:not(:disabled),[role="button"],a.button-like{
+  -webkit-tap-highlight-color:transparent;
+}
+button:not(:disabled):active,[role="button"]:active,a.button-like:active{
+  transform:translateY(1px) scale(.985);
+}
+button:disabled{
+  cursor:wait!important;
+  opacity:.62;
+}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid rgba(126,87,177,.62);
+  outline-offset:2px;
+}
+input,select,textarea{
+  transition:border-color var(--ui-motion-fast) var(--ui-motion-ease),
+    box-shadow var(--ui-motion-fast) var(--ui-motion-ease),
+    background-color var(--ui-motion-fast) var(--ui-motion-ease);
+}
+.module-card-link,.dashboard-module-card,.order-card,.insumo-card,.paquete-card,.provider-card{
+  transition:transform var(--ui-motion-base) var(--ui-motion-ease),
+    border-color var(--ui-motion-base) var(--ui-motion-ease),
+    box-shadow var(--ui-motion-base) var(--ui-motion-ease),
+    background-color var(--ui-motion-base) var(--ui-motion-ease);
+}
+.ui-enter{
+  animation:uiEnter 220ms var(--ui-motion-ease) both;
+}
+.ui-exit{
+  pointer-events:none!important;
+  animation:uiExit 170ms var(--ui-motion-ease) both!important;
+}
+@keyframes uiEnter{
+  from{opacity:0;transform:translate3d(0,8px,0) scale(.99)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes uiExit{
+  from{opacity:1;transform:translate3d(0,0,0) scale(1);max-height:var(--ui-exit-height,1000px)}
+  to{opacity:0;transform:translate3d(0,-4px,0) scale(.985);max-height:0}
+}
+.insumo-modal:not([hidden]),.delete-confirm-modal:not([hidden]),
+.order-details-modal:not([hidden]),.paquete-modal:not([hidden]){
+  animation:uiOverlayIn 190ms var(--ui-motion-ease) both;
+}
+.insumo-modal:not([hidden]) .insumo-modal-dialog,
+.delete-confirm-modal:not([hidden]) .delete-confirm-dialog,
+.order-details-modal:not([hidden]) .order-details-dialog,
+.paquete-modal:not([hidden]) .paquete-modal-dialog{
+  animation:uiDialogIn 220ms var(--ui-motion-ease) both;
+}
+@keyframes uiOverlayIn{from{opacity:0}to{opacity:1}}
+@keyframes uiDialogIn{
+  from{opacity:0;transform:translate3d(0,9px,0) scale(.975)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.orders-workspace.is-refreshing{
+  opacity:.72;
+  transform:translateY(2px);
+  transition:opacity 160ms ease,transform 160ms ease;
+}
+@media(hover:hover){
+  .primary-button:hover,.secondary-button:hover,.new-order-button:hover{
+    transform:translateY(-1px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
