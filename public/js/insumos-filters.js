@@ -5,6 +5,78 @@
   const sort = document.getElementById("sort-insumos");
   const groups = document.getElementById("insumos-groups");
   const visibleCount = document.getElementById("insumos-visible-count");
+  const columnsToggle = document.getElementById("toggle-insumos-columns");
+  const columnsPanel = document.getElementById("insumos-columns-panel");
+  const columnsReset = document.getElementById("reset-insumos-columns");
+  const columnChecks = Array.from(document.querySelectorAll("[data-insumo-column]"));
+  const columnsStorageKey = "sistema-calcos-insumos-columns-v1";
+
+  function applyColumnVisibility() {
+    const visibleColumns = new Set(columnChecks.filter(input => input.checked).map(input => Number(input.dataset.insumoColumn)));
+    groups.querySelectorAll(".insumos-group-table").forEach(table => {
+      Array.from(table.rows).forEach(row => {
+        Array.from(row.cells).forEach((cell, index) => {
+          const column = index + 1;
+          if (column === 1 || column === 10) return;
+          cell.hidden = !visibleColumns.has(column);
+        });
+      });
+    });
+  }
+
+  function saveColumnVisibility() {
+    try {
+      localStorage.setItem(columnsStorageKey, JSON.stringify(columnChecks.map(input => ({
+        column: Number(input.dataset.insumoColumn),
+        visible: input.checked
+      }))));
+    } catch (error) {
+      console.warn("No se pudo guardar la preferencia de columnas.", error);
+    }
+  }
+
+  try {
+    const savedColumns = JSON.parse(localStorage.getItem(columnsStorageKey) || "null");
+    if (Array.isArray(savedColumns)) {
+      savedColumns.forEach(item => {
+        const input = columnChecks.find(check => Number(check.dataset.insumoColumn) === Number(item.column));
+        if (input) input.checked = item.visible !== false;
+      });
+    }
+  } catch (error) {
+    console.warn("No se pudieron recuperar las columnas guardadas.", error);
+  }
+
+  columnChecks.forEach(input => input.addEventListener("change", () => {
+    applyColumnVisibility();
+    saveColumnVisibility();
+  }));
+
+  columnsToggle?.addEventListener("click", () => {
+    const opening = columnsPanel.hidden;
+    columnsPanel.hidden = !opening;
+    columnsToggle.setAttribute("aria-expanded", String(opening));
+  });
+
+  columnsReset?.addEventListener("click", () => {
+    columnChecks.forEach(input => { input.checked = true; });
+    applyColumnVisibility();
+    saveColumnVisibility();
+  });
+
+  document.addEventListener("click", event => {
+    if (!columnsPanel || columnsPanel.hidden) return;
+    if (columnsPanel.contains(event.target) || columnsToggle?.contains(event.target)) return;
+    columnsPanel.hidden = true;
+    columnsToggle?.setAttribute("aria-expanded", "false");
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !columnsPanel || columnsPanel.hidden) return;
+    columnsPanel.hidden = true;
+    columnsToggle?.setAttribute("aria-expanded", "false");
+  });
+
   if (!category || !provider || !clear || !groups) return;
   const rows = Array.from(groups.querySelectorAll("tr[data-id]"));
   const token = groups.dataset.csrf;
@@ -74,6 +146,7 @@
     applyFilters();
     queueSave();
   });
+  applyColumnVisibility();
   applySort();
   applyFilters();
 })();
