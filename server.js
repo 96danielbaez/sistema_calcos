@@ -23,6 +23,7 @@ const PreferenciasMenu = require("./models/PreferenciasMenu");
 const PreferenciasPlanificador = require("./models/PreferenciasPlanificador");
 const PreferenciasColores = require("./models/PreferenciasColores");
 const Insumo = require("./models/Insumo");
+const { safeUrl } = require("./services/extractorProductos");
 const Pedido = require("./models/Pedido");
 
 const app = express();
@@ -223,17 +224,99 @@ app.post("/ajustes/colores", requireAuth, async (req, res, next) => {
   }
 });
 
+function decodeColorHtml(value) {
+  return String(value || "").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([\\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+}
+function scrapeVinylColors(html) {
+  const found = new Map();
+  const colorHex = (name) => {
+    const value = String(name || "").toLocaleLowerCase("es");
+    const map = { negro:"#202020", black:"#202020", blanco:"#FFFFFF", white:"#FFFFFF", rojo:"#D62828", red:"#D62828", azul:"#1769AA", blue:"#1769AA", amarillo:"#F5D328", yellow:"#F5D328", verde:"#238B45", green:"#238B45", naranja:"#F28C28", orange:"#F28C28", violeta:"#7546A8", purple:"#7546A8", morado:"#7546A8", rosa:"#E889B5", pink:"#E889B5", gris:"#888888", gray:"#888888", grey:"#888888", plata:"#BFC3C7", silver:"#BFC3C7", dorado:"#C6A04A", gold:"#C6A04A", celeste:"#72B9E8", turquoise:"#40B8B0", turquesa:"#40B8B0" };
+    for (const [key, hex] of Object.entries(map)) if (new RegExp("(^|[^a-z])" + key + "([^a-z]|$)", "i").test(value)) return hex;
+    return "#B8B8B8";
+  };
+  const add = (rawName, rawHex = "") => {
+    const nombre = decodeColorHtml(String(rawName || "").replace(/<[^>]*>/g, " ")).replace(/\\s+/g, " ").trim().slice(0, 40);
+    if (!nombre || /^(seleccionar|elegir|color|choose|select|sin stock)$/i.test(nombre)) return;
+    const hexMatch = String(rawHex).match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\\b/i);
+    let hex = hexMatch ? hexMatch[0].toUpperCase() : colorHex(nombre);
+    if (hex.length === 4) hex = "#" + [...hex.slice(1)].map(ch => ch + ch).join("").toUpperCase();
+    const key = nombre.toLocaleLowerCase("es");
+    if (!found.has(key)) found.set(key, { nombre, hex });
+  };
+  const selectRe = /<select\\b([^>]*)>([\\s\\S]*?)<\\/select>/gi;
+  let match;
+  while ((match = selectRe.exec(html))) {
+    const attrs = match[1];
+    const before = html.slice(Math.max(0, match.index - 450), match.index);
+    if (!/color|colour/i.test(attrs) && !/(?:>\\s*Color\\s*<|aria-label=["']Color|data-option-name=["']Color)/i.test(before)) continue;
+    const options = match[2].match(/<option\\b[^>]*>[\\s\\S]*?<\\/option>/gi) || [];
+    for (const option of options) {
+      const label = (option.match(/>([\\s\\S]*?)<\\/option>/i) || [])[1] || "";
+      const hex = (option.match(/(?:data-color|data-hex|style)=["'][^"']*(#[0-9a-f]{3,6})/i) || [])[1] || "";
+      add(label, hex);
+    }
+  }
+  const swatchRe = /<(?:button|a|label|li|span|div)\\b([^>]*(?:data-option-name|data-variant|data-value|aria-label|title)=["'][^"']*color[^"']*["'][^>]*)>/gi;
+  while ((match = swatchRe.exec(html))) {
+    const attrs = match[1];
+    const name = (attrs.match(/(?:data-option-value|data-value|aria-label|title)=["']([^"']+)["']/i) || [])[1];
+    const hex = (attrs.match(/(?:data-color|data-hex|background-color\\s*:)\s*["']?([^;"']+)/i) || [])[1] || "";
+    if (name) add(name, hex);
+  }
+  const scripts = html.match(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>[\\s\\S]*?<\\/script>/gi) || [];
+  const visit = (node) => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) { node.forEach(visit); return; }
+    const label = String(node.name || node.label || node.title || node.option || "");
+    const values = node.values || node.options || node.variants;
+    if (/^colou?r$/i.test(label) && Array.isArray(values)) values.forEach(value => add(typeof value === "string" ? value : value?.name || value?.value || value?.label, value?.hex || value?.color || ""));
+    Object.values(node).forEach(visit);
+  };
+  for (const script of scripts) {
+    try { visit(JSON.parse(script.replace(/^<script[^>]*>/i, "").replace(/<\\/script>$/i, ""))); } catch {}
+  }
+  return [...found.values()].slice(0, 100);
+}
+
+app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
+  try {
+    const id = String(req.body.insumoId || "");
+    if (!/^[a-f\\d]{24}$/i.test(id)) return res.status(400).json({ ok: false, message: "Seleccioná un insumo válido." });
+    const insumo = await Insumo.findOne({ _id: id, categoria: "VINILO" }).lean();
+    if (!insumo) return res.status(404).json({ ok: false, message: "No se encontró ese insumo VINILO." });
+    if (!insumo.urlProveedor) return res.status(400).json({ ok: false, message: "Este insumo no tiene una URL de producto cargada." });
+    const url = safeUrl(insumo.urlProveedor);
+    const response = await fetch(url.toString(), {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; SistemaCalcos/1.0)", Accept: "text/html,application/xhtml+xml" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(18000)
+    });
+    if (response.status >= 300 && response.status < 400) return res.status(422).json({ ok: false, message: "El proveedor redirigió la consulta. Actualizá la URL del insumo con el enlace final." });
+    if (!response.ok) return res.status(502).json({ ok: false, message: "El proveedor no permitió consultar el producto (HTTP " + response.status + ")." });
+    if (!/^text\\/(html|xhtml)\\b/i.test(response.headers.get("content-type") || "")) return res.status(422).json({ ok: false, message: "El enlace del insumo no devolvió una página HTML." });
+    const html = await response.text();
+    if (html.length > 5000000) return res.status(413).json({ ok: false, message: "La página del proveedor es demasiado grande para analizarla." });
+    const colores = scrapeVinylColors(html);
+    if (!colores.length) return res.status(422).json({ ok: false, message: "No pude detectar una lista de variantes de color en este producto. El proveedor puede estar cargándolas dinámicamente." });
+    return res.json({ ok: true, insumo: insumo.nombre, proveedor: insumo.proveedor || url.hostname, colores });
+  } catch (error) {
+    console.error("[Catálogo de colores] Error al extraer colores:", error);
+    return res.status(502).json({ ok: false, message: error.message || "No se pudieron extraer los colores del proveedor." });
+  }
+});
+
 app.get("/ajustes", requireAuth, async (req, res, next) => {
   try {
-    const [settings, preferenciasColores] = await Promise.all([PreferenciasPlanificador.findOneAndUpdate(
+    const [settings, preferenciasColores, insumosVinilo] = await Promise.all([PreferenciasPlanificador.findOneAndUpdate(
       { userId: req.session.user.id },
       { $setOnInsert: { diaCompra: 3, diasCompra: [3], horarios: [{ dias: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" }], diasLaborables: [1, 2, 3, 4, 5], horaInicio: "09:00", horaFin: "18:00" } },
       { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
-    ).lean(), PreferenciasColores.findOne({ userId: req.session.user.id }).lean()]);
+     ).lean(), PreferenciasColores.findOne({ userId: req.session.user.id }).lean(), Insumo.find({ categoria: "VINILO" }).select("nombre proveedor urlProveedor").sort({ nombre: 1 }).lean()]);
     const horariosLaborales = Array.isArray(settings.horarios) && settings.horarios.length
       ? settings.horarios.map(item => ({ dias: Array.isArray(item.dias) ? item.dias : [], horaInicio: item.horaInicio || "09:00", horaFin: item.horaFin || "18:00" }))
       : [{ dias: settings.diasLaborables || [1, 2, 3, 4, 5], horaInicio: settings.horaInicio || "09:00", horaFin: settings.horaFin || "18:00" }];
-    res.render("ajustes", { settings, colores: preferenciasColores?.colores || [], categoriasColores: preferenciasColores?.categorias || [], horariosLaborales, dias: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] });
+    res.render("ajustes", { settings, colores: preferenciasColores?.colores || [], categoriasColores: preferenciasColores?.categorias || [], insumosVinilo, horariosLaborales, dias: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] });
   } catch (error) { next(error); }
 });
 
