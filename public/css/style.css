@@ -6789,3 +6789,7 @@ body,button,input,select,textarea{
 .quick-order-contact-add:hover{text-decoration:underline}
 .quick-order-contact-add:disabled{opacity:.45;cursor:default}
 @media(max-width:560px){.quick-order-contact-row{grid-template-columns:minmax(105px,.85fr) minmax(0,1.3fr) 32px;gap:6px}}
+
+
+/* Estado vacío centrado dentro del panel al filtrar pedidos. */
+.orders-group-empty{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;min-height:150px;padding:24px 16px;text-align:center;color:#858c99;font-size:12px;font-weight:500;}
