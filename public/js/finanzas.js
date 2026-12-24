@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     materiales: { id: "finance-materiales", caption: "finance-materiales-caption", type: "cost" },
     ganancia: { id: "finance-ganancia", caption: "finance-ganancia-caption", type: "profit" }
   };
-  const labels = { dia: "del día", semana: "de la semana", mes: "del mes" };
+  const labels = { dia: "de hoy", semana: "de esta semana", mes: "de este mes", personalizado: "del período seleccionado" };
   const money = number => Number(number || 0).toLocaleString("es-AR", {
     style: "currency", currency: "ARS", maximumFractionDigits: 2
   });
@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const update = () => {
     const period = selector.value in labels ? selector.value : "mes";
-    const suffix = period === "dia" ? "day" : period === "semana" ? "week" : "month";
+    const suffix = period === "dia" ? "day" : period === "semana" ? "week" : period === "personalizado" ? "custom" : "month";
     const count = Number(panel.querySelector('[data-finance-card="rentabilidad"]')?.dataset["count" + suffix[0].toUpperCase() + suffix.slice(1)] || 0);
 
     Object.entries(cards).forEach(([key, config]) => {
@@ -120,7 +120,36 @@ document.addEventListener("DOMContentLoaded", () => {
     if (caption) caption.textContent = count + " pedidos " + labels[period] + " · Ganancia sobre facturación";
   };
 
-  selector.addEventListener("change", update);
+  const customDates = document.getElementById("finance-custom-dates");
+  const dateFrom = document.getElementById("finance-date-from");
+  const dateTo = document.getElementById("finance-date-to");
+  const periodForm = document.getElementById("finance-period-form");
+  const syncCustomDates = () => {
+    const active = selector.value === "personalizado";
+    if (customDates) customDates.hidden = !active;
+    if (dateFrom) dateFrom.required = active;
+    if (dateTo) dateTo.required = active;
+  };
+  selector.addEventListener("change", () => {
+    syncCustomDates();
+    if (selector.value !== "personalizado") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("periodo", selector.value);
+      url.searchParams.delete("desde");
+      url.searchParams.delete("hasta");
+      window.location.href = url.pathname + url.search;
+    }
+  });
+  if (periodForm) periodForm.addEventListener("submit", event => {
+    if (selector.value === "personalizado" && (!dateFrom?.value || !dateTo?.value || dateFrom.value > dateTo.value)) {
+      event.preventDefault();
+      dateTo?.setCustomValidity("La fecha final debe ser igual o posterior a la fecha inicial.");
+      dateTo?.reportValidity();
+    } else {
+      dateTo?.setCustomValidity("");
+    }
+  });
+  syncCustomDates();
   ["pointerdown", "mousedown", "click", "dragstart"].forEach(type =>
     selector.addEventListener(type, event => event.stopPropagation())
   );
@@ -155,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const selectedStatus = status?.value || "";
     const sortBy = sort?.value || "default";
     const period = periodSelector?.value || "mes";
-    const periodKey = period === "dia" ? "day" : period === "semana" ? "week" : "month";
+    const periodKey = period === "dia" ? "day" : period === "semana" ? "week" : period === "personalizado" ? "custom" : "month";
     const visible = rows.filter(row => {
       if (row.dataset["period" + periodKey[0].toUpperCase() + periodKey.slice(1)] !== "1") return false;
       const number = String(row.dataset.orderNumber || "").toLocaleLowerCase("es");
@@ -190,7 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const materialCost = materialRows.reduce((sum, row) => sum + Number(row.dataset["cost" + periodKey[0].toUpperCase() + periodKey.slice(1)] || 0), 0);
     if (materialsTotal) materialsTotal.textContent = money(materialCost);
-    if (materialsCaption) materialsCaption.textContent = "Materiales utilizados en los pedidos " + (period === "dia" ? "de hoy" : period === "semana" ? "de esta semana" : "de este mes") + ". Se cuenta 1 metro por pedido y combinación de vinilo/color.";
+    if (materialsCaption) materialsCaption.textContent = "Materiales utilizados en los pedidos " + (period === "dia" ? "de hoy" : period === "semana" ? "de esta semana" : period === "personalizado" ? "del período seleccionado" : "de este mes") + ". Se cuenta 1 metro por pedido y combinación de vinilo/color.";
     if (count) count.textContent = visible.length + (visible.length === 1 ? " resultado" : " resultados");
     if (total) total.textContent = visible.length + (visible.length === 1 ? " pedido" : " pedidos");
     if (direction) {
