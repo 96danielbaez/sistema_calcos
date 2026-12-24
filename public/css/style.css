@@ -8208,3 +8208,28 @@ input,select,textarea{
   padding:5px 6px 6px!important;
   box-sizing:border-box!important;
 }
+
+
+/* Transiciones discretas al crear, reorganizar o quitar grupos de pedidos. */
+::view-transition-old(*){
+  animation:orders-group-out 180ms ease both;
+}
+::view-transition-new(*){
+  animation:orders-group-in 220ms cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes orders-group-out{
+  from{opacity:1; transform:translateY(0)}
+  to{opacity:0; transform:translateY(-5px)}
+}
+@keyframes orders-group-in{
+  from{opacity:0; transform:translateY(7px)}
+  to{opacity:1; transform:translateY(0)}
+}
+.orders-group-enter{
+  animation:orders-group-in 220ms cubic-bezier(.2,.7,.2,1) both;
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  .orders-group-enter{animation:none!important}
+}
