@@ -90,6 +90,25 @@
     }
   });
 
+  const syncPlaceholder = tbody => {
+    if (!tbody) return;
+    const placeholders = tbody.querySelectorAll(".insumos-drop-placeholder");
+    if (tbody.querySelector("tr[data-id]")) {
+      placeholders.forEach(row => row.remove());
+      return;
+    }
+    if (!placeholders.length) {
+      const row = document.createElement("tr");
+      row.className = "insumos-drop-placeholder";
+      for (let i = 0; i < 10; i++) {
+        const cell = document.createElement("td");
+        if (i === 1) cell.textContent = "Arrastrá materiales hasta acá";
+        row.appendChild(cell);
+      }
+      tbody.appendChild(row);
+    }
+  };
+
   root.querySelectorAll("tbody[data-drop-group]").forEach(tbody => {
     tbody.addEventListener("dragover", event => {
       if (!dragged || root.classList.contains("is-sorted")) return;
@@ -102,8 +121,8 @@
       const oldNext = dragged.nextElementSibling;
       if (oldParent !== tbody || oldNext !== after) changed = true;
       tbody.insertBefore(dragged, after || null);
-      const placeholder = tbody.querySelector(".insumos-drop-placeholder");
-      if (placeholder) tbody.appendChild(placeholder);
+      syncPlaceholder(oldParent);
+      syncPlaceholder(tbody);
       tbody.classList.add("is-drag-over");
     });
 
@@ -116,6 +135,8 @@
       event.preventDefault();
       tbody.classList.remove("is-drag-over");
       dragged.dataset.group = tbody.dataset.dropGroup;
+      syncPlaceholder(tbody);
+      syncPlaceholder(dragged.parentElement);
       changed = true;
     });
   });
