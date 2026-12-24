@@ -8416,3 +8416,185 @@ input,select,textarea{
 .insumo-scrape-check{display:inline-flex;align-items:center;justify-content:center;flex:0 0 21px;width:21px;height:21px;margin-left:3px;border-radius:50%;font-size:13px;font-weight:800;line-height:1;cursor:help}
 .insumo-scrape-check.is-complete{background:#e7f6ed;color:#238451;border:1px solid #c8ead5}
 .insumo-scrape-check.is-pending{background:#fff5e6;color:#a96a16;border:1px solid #f2dfbd}
+
+
+/* Refinamiento visual de las tablas agrupadas de Insumos */
+.insumos-group{
+  border-color:#e8e4ef;
+  box-shadow:0 3px 12px rgba(42,31,64,.035);
+}
+.insumos-group-heading{
+  min-height:56px;
+  background:linear-gradient(180deg,#fff 0%,#fdfcff 100%);
+}
+.insumos-group-heading>div:first-child{align-items:center;gap:10px}
+.insumos-group-heading h3{
+  max-width:min(70%,520px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#393247;
+  font-size:12px;
+  letter-spacing:.025em;
+}
+.insumos-group-heading>div:first-child>span{
+  display:inline-flex;
+  align-items:center;
+  min-height:21px;
+  padding:2px 8px;
+  border:1px solid #e9e2f3;
+  border-radius:20px;
+  background:#f7f3fc;
+  color:#79658f;
+  font-size:10px;
+  font-weight:650;
+  white-space:nowrap;
+}
+.insumos-group-actions{gap:7px}
+.insumos-group-actions button{
+  min-height:27px;
+  padding:5px 9px;
+  border:1px solid #e9e2f1;
+  border-radius:7px;
+  background:#fff;
+  color:#7653a8;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.insumos-group-actions button:hover{
+  border-color:#d8c8ed;
+  background:#f7f2fd;
+  color:#6136a4;
+  text-decoration:none;
+}
+.insumos-group .table-scroll{
+  border-top:1px solid #eeeaf3;
+  background:#fff;
+}
+.insumos-group-table thead th{
+  height:38px;
+  padding-top:8px!important;
+  padding-bottom:8px!important;
+  background:#f8f7fb!important;
+  color:#777184!important;
+  font-size:9px!important;
+  font-weight:750!important;
+  letter-spacing:.035em;
+  line-height:1.25;
+  text-align:center;
+  vertical-align:middle;
+  border-bottom:1px solid #eae6f0!important;
+}
+.insumos-group-table thead th:nth-child(2),
+.insumos-group-table thead th:nth-child(9),
+.insumos-group-table thead th:nth-child(10){text-align:left}
+.insumos-group-table tbody tr{
+  height:48px;
+  border-bottom:1px solid #f0edf4;
+  transition:background .14s ease;
+}
+.insumos-group-table tbody tr:nth-child(even){background:#fdfcff}
+.insumos-group-table tbody tr:hover{background:#f7f3fc!important}
+.insumos-group-table tbody td{
+  padding-top:8px!important;
+  padding-bottom:8px!important;
+  color:#514b5c;
+  font-size:10px!important;
+  line-height:1.35;
+  text-align:center;
+  vertical-align:middle;
+  border-bottom:0!important;
+}
+.insumos-group-table tbody td:nth-child(2),
+.insumos-group-table tbody td:nth-child(9),
+.insumos-group-table tbody td:nth-child(10){text-align:left}
+.insumos-group-table td:nth-child(2)>strong{
+  color:#373143;
+  font-size:10.5px!important;
+  font-weight:700;
+  line-height:1.4;
+}
+.insumos-group-table td:nth-child(2) .table-subtext{
+  margin-top:3px;
+  color:#9992a3;
+}
+.insumos-group-table td:nth-child(3){
+  color:#76618f;
+  font-size:9px!important;
+  font-weight:700;
+}
+.insumos-group-table td:nth-child(7){color:#625b6d;font-variant-numeric:tabular-nums}
+.insumos-group-table td.insumo-unit-price{
+  color:#754bb7!important;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+.insumos-group-table th.insumo-unit-price-heading{
+  background:#f1ebfa!important;
+  color:#7651ad!important;
+}
+.insumos-group-table .insumos-drag-cell{padding-left:8px!important;padding-right:2px!important}
+.insumos-group-table .insumos-drag-handle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:19px;
+  height:24px;
+  border-radius:5px;
+  color:#b7adc5;
+  font-size:16px;
+}
+.insumos-group-table tbody tr:hover .insumos-drag-handle{color:#8c70b3}
+.insumos-group-table .order-actions{
+  align-items:center;
+  gap:4px;
+  flex-wrap:nowrap;
+}
+.insumos-group-table .order-actions .table-action{
+  min-height:25px;
+  padding:5px 7px;
+  border:1px solid #e9e4f0;
+  border-radius:6px;
+  background:#fff;
+  color:#7452a5;
+  font-size:9px;
+  line-height:1;
+  white-space:nowrap;
+}
+.insumos-group-table .order-actions .table-action:hover{
+  border-color:#d8c9eb;
+  background:#f7f2fc;
+}
+.insumos-group-table .order-actions .delete-action{
+  color:#b45d68;
+  border-color:#f0e1e3;
+}
+.insumos-group-table .order-actions .delete-action:hover{
+  background:#fff6f6;
+  border-color:#e9c9ce;
+}
+.insumos-group-table .insumo-favorite-toggle{
+  width:24px;
+  height:24px;
+  flex:0 0 24px;
+  border-radius:6px;
+  color:#a18a62;
+}
+.insumos-drop-placeholder td{
+  height:44px;
+  background:#faf7ff!important;
+  color:#8b70b3!important;
+}
+@media(max-width:900px){
+  .insumos-group{margin-left:8px;margin-right:8px}
+  .insumos-group-heading{padding-left:14px!important;padding-right:14px!important}
+  .insumos-group-table thead th{font-size:8px!important;letter-spacing:0}
+  .insumos-group-table tbody td{font-size:9px!important}
+  .insumos-group-table .order-actions{gap:2px;flex-wrap:wrap}
+  .insumos-group-table .order-actions .table-action{padding:4px 5px;font-size:8px}
+}
+@media(max-width:600px){
+  .insumos-group-heading{gap:7px}
+  .insumos-group-heading h3{max-width:58%;font-size:11px}
+  .insumos-group-actions{gap:4px}
+  .insumos-group-actions button{padding:4px 6px;font-size:9px}
+}
