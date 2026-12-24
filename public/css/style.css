@@ -6178,3 +6178,9 @@ body,button,input,select,textarea{
   border-color:#d9dce1!important;
   box-shadow:0 3px 10px rgba(40,45,55,.06)!important;
 }
+
+/* Centrar el texto del botón para desplegar los detalles del pedido. */
+.orders-card-list .order-card-wrapper>.order-show-details-button{
+  justify-content:center!important;
+  text-align:center!important;
+}
