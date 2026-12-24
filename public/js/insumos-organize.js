@@ -140,14 +140,13 @@
     tbody.addEventListener("drop", event => {
       if (!dragged || !dropMarker || dropMarker.parentElement !== tbody) return;
       event.preventDefault();
-      const previousGroup = dragged.dataset.group || sourceTbody.dataset.dropGroup;
       tbody.insertBefore(dragged, dropMarker);
       dragged.dataset.group = tbody.dataset.dropGroup;
       dropMarker.remove();
       dropMarker = null;
       syncPlaceholder(sourceTbody);
       syncPlaceholder(tbody);
-      changed = changed || previousGroup !== tbody.dataset.dropGroup || sourceTbody !== tbody;
+      changed = true;
       cleanupDrag();
       if (changed) {
         changed = false;
