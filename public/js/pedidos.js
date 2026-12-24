@@ -476,6 +476,7 @@ document.addEventListener("click", event => {
     if (value === undefined || value === null || String(value).trim() === "") return;
     const item = document.createElement("div");
     item.className = "order-details-item";
+    if (label === "Medio de pago" || label === "Estado de pago") item.classList.add("order-details-item-no-border");
     const name = document.createElement("span");
     name.className = "order-details-label";
     name.textContent = label;
@@ -483,6 +484,7 @@ document.addEventListener("click", event => {
     detail.textContent = String(value);
     item.append(name, detail);
     content.appendChild(item);
+    return item;
   };
 
   add("Estado del pedido", card.dataset.status);
@@ -496,8 +498,23 @@ document.addEventListener("click", event => {
   add("Instagram", card.dataset.orderInstagram);
   add("Correo", card.dataset.orderEmail);
   add("Otro contacto", card.dataset.orderOtherContact);
-  add("Fecha del pedido", card.dataset.orderCreated);
-  add("Entrega estimada", card.dataset.orderEstimatedDelivery);
+  const dateRow = document.createElement("div");
+  dateRow.className = "order-details-date-row";
+  const addDate = (label, value) => {
+    if (value === undefined || value === null || String(value).trim() === "") return;
+    const item = document.createElement("div");
+    item.className = "order-details-item";
+    const name = document.createElement("span");
+    name.className = "order-details-label";
+    name.textContent = label;
+    const detail = document.createElement("strong");
+    detail.textContent = String(value);
+    item.append(name, detail);
+    dateRow.appendChild(item);
+  };
+  addDate("Fecha del pedido", card.dataset.orderCreated);
+  addDate("Fecha estimada", card.dataset.orderEstimatedDelivery);
+  if (dateRow.childElementCount) content.appendChild(dateRow);
   add("Medio de pago", card.dataset.orderMethod);
   add("Estado de pago", card.dataset.orderPayment);
   const financialSummary = document.createElement("div");
