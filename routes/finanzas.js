@@ -17,14 +17,26 @@ router.get("/", async (req, res, next) => {
     const inicioSemana = new Date(inicioDia);
     inicioSemana.setDate(inicioSemana.getDate() - ((inicioSemana.getDay() + 6) % 7));
     const inicioMes = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
+    const parseFechaLocal = value => {
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value || ""))) return null;
+      const [year, month, day] = value.split("-").map(Number);
+      const date = new Date(year, month - 1, day);
+      return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
+    };
+    const desde = parseFechaLocal(req.query.desde);
+    const hasta = parseFechaLocal(req.query.hasta);
+    const personalizadoActivo = req.query.periodo === "personalizado" && desde && hasta && desde <= hasta;
+    const finPersonalizado = personalizadoActivo ? new Date(hasta.getFullYear(), hasta.getMonth(), hasta.getDate(), 23, 59, 59, 999) : null;
     const iniciosPeriodo = { dia: inicioDia, semana: inicioSemana, mes: inicioMes };
     const perteneceAlPeriodo = (pedido, periodo) => {
       const fecha = new Date(pedido.fechaPedido);
-      return !Number.isNaN(fecha.getTime()) && fecha >= iniciosPeriodo[periodo] && fecha <= ahora;
+      if (Number.isNaN(fecha.getTime())) return false;
+      if (periodo === "personalizado") return Boolean(personalizadoActivo && fecha >= desde && fecha <= finPersonalizado);
+      return fecha >= iniciosPeriodo[periodo] && fecha <= ahora;
     };
     const materialesMap = new Map();
     const materialesPorPeriodo = {
-      dia: new Map(), semana: new Map(), mes: new Map()
+      dia: new Map(), semana: new Map(), mes: new Map(), personalizado: new Map()
     };
 
     const pedidosDetalleFinanzas = pedidosFinanzas.map(pedido => {
@@ -65,6 +77,7 @@ router.get("/", async (req, res, next) => {
         periodoDia: perteneceAlPeriodo(pedido, "dia"),
         periodoSemana: perteneceAlPeriodo(pedido, "semana"),
         periodoMes: perteneceAlPeriodo(pedido, "mes"),
+        periodoPersonalizado: perteneceAlPeriodo(pedido, "personalizado"),
         costoMateriales,
         ganancia: Number(pedido.precio || 0) - costoMateriales,
         paqueteNombre: pedido.paqueteNombre || "Sin paquete"
@@ -81,7 +94,8 @@ router.get("/", async (req, res, next) => {
         ...material,
         metrosDia: porPeriodo.dia.metros, costoDia: porPeriodo.dia.costo,
         metrosSemana: porPeriodo.semana.metros, costoSemana: porPeriodo.semana.costo,
-        metrosMes: porPeriodo.mes.metros, costoMes: porPeriodo.mes.costo
+        metrosMes: porPeriodo.mes.metros, costoMes: porPeriodo.mes.costo,
+        metrosPersonalizado: porPeriodo.personalizado.metros, costoPersonalizado: porPeriodo.personalizado.costo
       };
     }).sort((a,b) =>
       a.insumo.localeCompare(b.insumo, "es") || a.color.localeCompare(b.color, "es")
@@ -110,11 +124,8 @@ router.get("/", async (req, res, next) => {
 
     // Resumen diario, semanal y mensual según la fecha en que se tomó cada pedido.
     const rentabilidadPorPeriodo = {};
-    for (const [periodo, inicio] of [["dia", inicioDia], ["semana", inicioSemana], ["mes", inicioMes]]) {
-      const pedidosPeriodo = pedidosDetalleFinanzas.filter(pedido => {
-        const fecha = new Date(pedido.fechaPedido);
-        return !Number.isNaN(fecha.getTime()) && fecha >= inicio && fecha <= ahora;
-      });
+    for (const periodo of ["dia", "semana", "mes", ...(personalizadoActivo ? ["personalizado"] : [])]) {
+      const pedidosPeriodo = pedidosDetalleFinanzas.filter(pedido => perteneceAlPeriodo(pedido, periodo));
       const totalFacturacion = pedidosPeriodo.reduce((sum, pedido) => sum + Number(pedido.precio || 0), 0);
       const totalCosto = pedidosPeriodo.reduce((sum, pedido) => sum + Number(pedido.costoMateriales || 0), 0);
       const totalCobrado = pedidosPeriodo.reduce((sum, pedido) => sum + Math.min(Number(pedido.precio || 0), Number(pedido.montoAbonado || 0)), 0);
@@ -128,7 +139,13 @@ router.get("/", async (req, res, next) => {
 
     res.render("finanzas", {
       resumenFinanzas, rentabilidadPorPeriodo, pedidosDetalleFinanzas,
-      materialesFinanzas, paquetesResumenFinanzas, faltantesFinanzas
+      materialesFinanzas, paquetesResumenFinanzas, faltantesFinanzas,
+      filtroFinanzas: {
+        periodo: personalizadoActivo ? "personalizado" : (["dia", "semana", "mes"].includes(req.query.periodo) ? req.query.periodo : "mes"),
+        desde: personalizadoActivo ? req.query.desde : "",
+        hasta: personalizadoActivo ? req.query.hasta : "",
+        personalizadoActivo: Boolean(personalizadoActivo)
+      }
     });
   } catch (error) {
     next(error);
