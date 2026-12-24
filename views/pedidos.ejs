@@ -129,9 +129,6 @@
                   <% if (pedido.whatsapp || pedido.contacto) { %>
                     <span class="order-card-compact-whatsapp">WhatsApp: <%= pedido.whatsapp || pedido.contacto %></span>
                   <% } %>
-                  <% if (Array.isArray(pedido.vinilos) && pedido.vinilos.length) { %>
-                    <div class="order-card-color-swatches" aria-label="Colores del pedido"><% pedido.vinilos.forEach((item) => { %><span title="<%= item.colorNombre %>" style="--vinyl-color:<%= item.colorHex || '#000000' %>"></span><% }) %></div>
-                  <% } %>
                 </div>
                 <p class="order-card-description"><%= pedido.descripcion %></p>
                 <div class="order-card-meta">
@@ -150,24 +147,8 @@
                 <% } %>
               </div>
 
-              <div class="order-card-side-modules">
-                <div class="order-card-materials-module">
-                  <% if (Array.isArray(pedido.vinilos) && pedido.vinilos.length) { %>
-                    <div class="order-card-materials" aria-label="Colores del pedido"><% pedido.vinilos.forEach((item) => { %><span class="order-card-material" title="<%= item.colorNombre %>"><i style="--vinyl-color:<%= item.colorHex || '#000000' %>"></i><span class="order-card-material-name"><%= item.colorNombre %></span></span><% }) %></div>
-                  <% } else { %>
-                    <span class="order-card-materials-empty">Sin colores asignados</span>
-                  <% } %>
-                </div>
-                <div class="order-card-finance-details">
-                  <strong><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.precio) %></strong>
-                  <span class="payment-state <%= pedido.estadoPago === 'Abonado' ? 'payment-paid' : pedido.estadoPago === 'Seña' ? 'payment-partial' : 'payment-unpaid' %>"><%= pedido.estadoPago %></span>
-                  <% if (pedido.estadoPago === 'Seña') { %>
-                    <small>Abonado: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.montoAbonado) %></small>
-                    <% if (pedido.saldoPendiente > 0) { %><small class="balance-due">Debe: <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(pedido.saldoPendiente) %></small><% } %>
-                  <% } %>
-                </div>
-              </div>
             </a>
+              <button type="button" class="order-show-details-button" data-show-order-details>Mostrar detalles <span aria-hidden="true">↗</span></button>
             </div>
           <% }) %>
         </div>
