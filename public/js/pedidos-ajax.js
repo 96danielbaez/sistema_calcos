@@ -50,6 +50,35 @@ document.addEventListener("DOMContentLoaded", () => {
     document.dispatchEvent(new CustomEvent("orders:refreshed"));
   }
 
+  function replaceOrdersWorkspace(html) {
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    const current = document.querySelector(".orders-workspace");
+    const next = parsed.querySelector(".orders-workspace");
+    if (current && next) current.replaceWith(next);
+    document.dispatchEvent(new CustomEvent("orders:refreshed"));
+  }
+
+  async function switchBoardTab(link, pushHistory = true) {
+    if (busy) return;
+    busy = true;
+    document.querySelector(".orders-workspace")?.classList.add("is-refreshing");
+    try {
+      const response = await fetch(link.href, {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" },
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error("No se pudo cambiar de pestaña.");
+      replaceOrdersWorkspace(await response.text());
+      if (pushHistory) history.pushState({ ordersBoard: true }, "", link.href);
+    } catch (error) {
+      window.showToast?.(error.message || "No se pudo cambiar de pestaña.", "error");
+    } finally {
+      document.querySelector(".orders-workspace")?.classList.remove("is-refreshing");
+      busy = false;
+    }
+  }
+
   async function send(form) {
     if (busy || form.dataset.ajaxBusy === "true") return;
     busy = true;
@@ -81,11 +110,13 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("edit-order-modal")?.setAttribute("hidden", "");
       }
       document.body.classList.remove("new-order-modal-open");
-      refreshPageParts(html);
+      const archiveAction = form.matches(".order-archive-form");
+      if (archiveAction) replaceOrdersWorkspace(html);
+      else refreshPageParts(html);
       const deleted = form.matches(".order-delete-form");
       const priority = form.matches(".order-priority-toggle-form");
       if (created) form.reset();
-      window.showToast?.(created ? "Pedido creado correctamente." : deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : "Pedido guardado correctamente.", "success");
+      window.showToast?.(created ? "Pedido creado correctamente." : deleted ? "Pedido eliminado." : priority ? "Prioridad actualizada." : archiveAction ? (form.action.endsWith("/restaurar") ? "Pedido restaurado a la pizarra." : "Pedido archivado.") : "Pedido guardado correctamente.", "success");
     } catch (error) {
       // Nunca reenviar el POST de prioridad/eliminación de forma nativa:
       // podría duplicar la operación y recargar la página. Si la respuesta
@@ -154,6 +185,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  document.addEventListener("click", event => {
+    const tab = event.target.closest(".orders-board-tabs a");
+    if (!tab || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    switchBoardTab(tab);
+  });
+
+  window.addEventListener("popstate", () => {
+    const link = document.createElement("a");
+    link.href = location.href;
+    switchBoardTab(link, false);
+  });
+
   // La prioridad se procesa desde el clic del botón para que ningún listener
   // de la tarjeta o del formulario interfiera con la acción.
   document.addEventListener("click", event => {
@@ -169,9 +213,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("submit", event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
-    if (!form.matches("#new-order-quick-form, #edit-order-quick-form, .order-priority-toggle-form, .order-delete-form")) return;
+    if (!form.matches("#new-order-quick-form, #edit-order-quick-form, .order-priority-toggle-form, .order-delete-form, .order-archive-form")) return;
     event.preventDefault();
-    if (form.matches(".order-delete-form")) return;
     send(form);
   });
 
