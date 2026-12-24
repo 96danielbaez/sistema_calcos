@@ -24,15 +24,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Actualizar el DOM de forma síncrona. View Transitions ejecutaba
+  // el callback en otro momento y la animación FLIP se medía antes de que
+  // existieran las nuevas posiciones. La transición geométrica se controla
+  // después con WAAPI, una vez que el nuevo listado ya está renderizado.
   function runOrdersViewTransition(update) {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduceMotion && typeof document.startViewTransition === "function") {
-      assignCardTransitionNames(document);
-      return document.startViewTransition(() => {
-        update();
-        assignCardTransitionNames(document);
-      });
-    }
     update();
     return null;
   }
