@@ -1,48 +1,78 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const list = document.getElementById("orders-list");
-  if (!list) return;
-
-  const search = document.getElementById("order-search");
   const count = document.getElementById("visible-count");
   const empty = document.getElementById("empty-filter-state");
-  const filters = Array.from(document.querySelectorAll(".order-filter"));
-  let activeFilter = "Todos";
-  function updateList() {
-    const query = (search?.value || "").trim().toLocaleLowerCase("es");
-    let visible = 0;
+  const resultCount = document.getElementById("orders-result-count");
+  const pagination = document.getElementById("orders-pagination");
+  const pageIndicator = document.getElementById("orders-page-indicator");
+  const pagePrev = document.getElementById("orders-page-prev");
+  const pageNext = document.getElementById("orders-page-next");
+  const search = document.getElementById("order-search");
+  const statusFilter = document.getElementById("order-status-filter");
+  const pageSizeSelect = document.getElementById("order-page-size");
+  let currentPage = 1;
 
-    Array.from(document.querySelectorAll("#orders-list .order-card")).forEach((card) => {
-      const status = card.dataset.status;
-      const isHighPriority = (card.dataset.priority || card.dataset.orderPriority || "").trim().toLocaleLowerCase("es") === "alta";
-      const matchesFilter =
-        activeFilter === "Todos" ||
-        (activeFilter === "Alta"
-          ? isHighPriority && status !== "Entregado" && status !== "Cancelado"
-          : status === activeFilter);
-      const matchesSearch = (card.dataset.search || "").includes(query);
-      const show = matchesFilter && matchesSearch;
-      // Ocultar la tarjeta completa, incluyendo los botones laterales de prioridad y eliminar.
+  const getCards = () => Array.from(document.querySelectorAll("#orders-list .order-card"));
+  const render = () => {
+    const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
+    const selectedStatus = statusFilter?.value || "";
+    const cards = getCards();
+    const visible = cards.filter(card => {
+      const number = String(card.dataset.orderNumber || "").toLocaleLowerCase("es");
+      const id = String(card.dataset.orderId || "").toLocaleLowerCase("es");
+      const padded = number.padStart(5, "0");
+      const matchesSearch = !query || number.includes(query) || padded.includes(query) || id.includes(query);
+      const matchesStatus = !selectedStatus || card.dataset.status === selectedStatus;
+      return matchesSearch && matchesStatus;
+    });
+
+    const pageSize = Math.max(1, Number(pageSizeSelect?.value || 30));
+    const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
+    currentPage = Math.min(currentPage, pageCount);
+    const start = (currentPage - 1) * pageSize;
+    const pageCards = visible.slice(start, start + pageSize);
+    const visibleSet = new Set(pageCards);
+
+    cards.forEach(card => {
       const wrapper = card.closest(".order-card-wrapper");
-      if (wrapper) wrapper.hidden = !show;
-      else card.hidden = !show;
-      if (show) visible += 1;
+      if (wrapper) wrapper.hidden = !visibleSet.has(card);
+      else card.hidden = !visibleSet.has(card);
     });
 
-    count.textContent = String(visible);
-    empty.hidden = visible !== 0;
-  }
+    if (count) count.textContent = String(visible.length);
+    if (resultCount) resultCount.textContent = visible.length
+      ? (start + 1) + "–" + Math.min(start + pageSize, visible.length) + " de " + visible.length + " resultados"
+      : "0 resultados";
+    if (empty) empty.hidden = visible.length !== 0;
+    if (pagination) pagination.hidden = visible.length <= pageSize;
+    if (pageIndicator) pageIndicator.textContent = "Página " + currentPage + " de " + pageCount;
+    if (pagePrev) pagePrev.disabled = currentPage <= 1;
+    if (pageNext) pageNext.disabled = currentPage >= pageCount;
+  };
 
-  filters.forEach((button) => {
-    button.addEventListener("click", () => {
-      activeFilter = button.dataset.filter;
-      filters.forEach((item) => item.classList.toggle("active", item === button));
-      updateList();
-    });
+  document.addEventListener("input", event => {
+    if (!event.target.matches("#order-search")) return;
+    currentPage = 1;
+    render();
   });
-
-  search?.addEventListener("input", updateList);
-  document.addEventListener("orders:refreshed", updateList);
-  updateList();
+  document.addEventListener("change", event => {
+    if (event.target.matches("#order-status-filter, #order-page-size")) {
+      currentPage = 1;
+      render();
+    }
+  });
+  pagePrev?.addEventListener("click", () => {
+    currentPage = Math.max(1, currentPage - 1);
+    render();
+  });
+  pageNext?.addEventListener("click", () => {
+    currentPage += 1;
+    render();
+  });
+  document.addEventListener("orders:refreshed", () => {
+    currentPage = 1;
+    render();
+  });
+  render();
 });
 
 document.addEventListener("DOMContentLoaded", () => {
