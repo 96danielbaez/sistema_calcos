@@ -48,7 +48,6 @@
               <input type="hidden" id="finance-date-to" name="hasta" value="<%= filtroFinanzas.hasta %>">
               <div class="finance-calendar" hidden></div>
             </div>
-            <button type="submit" class="button button-primary finance-apply-dates">Aplicar</button>
           </div>
         </form>
         <style>
@@ -89,8 +88,8 @@
           .button.button-primary.finance-apply-dates:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 12px rgba(103,56,169,.25)}
           .button.button-primary.finance-apply-dates:active{transform:translateY(0);box-shadow:0 2px 5px rgba(103,56,169,.18)}
           .button.button-primary.finance-apply-dates:disabled{opacity:.65;cursor:wait;transform:none}
-          @media(max-width:760px){.orders-finance-period-control{align-items:stretch}.finance-period-presets{align-self:flex-start}.finance-date-range{width:100%;gap:8px}.finance-date-heading{width:100%;margin-bottom:2px}.finance-date-field{flex:1;min-width:0;align-items:flex-start;flex-direction:column;gap:5px}.finance-date-field input{width:100%;min-width:0;box-sizing:border-box}.finance-apply-dates{align-self:flex-end}}
-          @media(max-width:420px){.finance-period-presets{width:100%;box-sizing:border-box}.finance-period-option{flex:1;padding:0 8px}.finance-date-range{display:grid;grid-template-columns:1fr 1fr}.finance-date-heading{grid-column:1/-1}.finance-date-separator{display:none}.finance-apply-dates{grid-column:1/-1;width:100%}}
+          @media(max-width:760px){.orders-finance-period-control{align-items:stretch}.finance-period-presets{align-self:flex-start}.finance-date-range{width:100%;gap:8px}.finance-date-heading{width:100%;margin-bottom:2px}.finance-date-field{flex:1;min-width:0;align-items:flex-start;flex-direction:column;gap:5px}.finance-date-field input{width:100%;min-width:0;box-sizing:border-box}.finance-date-field{flex:0 0 auto}}
+          @media(max-width:420px){.finance-period-presets{width:100%;box-sizing:border-box}.finance-period-option{flex:1;padding:0 8px}.finance-date-range{display:grid;grid-template-columns:1fr 1fr}.finance-date-heading{grid-column:1/-1}.finance-date-separator{display:none}.finance-date-field{min-width:0}}
         </style>
         <section class="finance-stats orders-finance-stats" aria-label="Resumen financiero">
           <article class="finance-stat" draggable="true" data-finance-card="facturacion" data-finance-day="<%= rentabilidadPorPeriodo.dia.facturacion %>" data-finance-week="<%= rentabilidadPorPeriodo.semana.facturacion %>" data-finance-month="<%= rentabilidadPorPeriodo.mes.facturacion %>" data-finance-custom="<%= rentabilidadPorPeriodo.personalizado?.facturacion || 0 %>"><span>Facturación estimada</span><strong id="finance-facturacion"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(rentabilidadPorPeriodo.mes.facturacion || 0) %></strong><small id="finance-facturacion-caption"><%= rentabilidadPorPeriodo.mes.pedidos %> pedidos del mes</small></article>
@@ -149,7 +148,7 @@
       </div>
     </div>
   </main>
-  <script src="/js/finanzas.js?v=20261224-5" defer></script>
+  <script src="/js/finanzas.js?v=20261224-6" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
 </html>
