@@ -156,6 +156,9 @@ async function obtenerPlan(userId) {
   const [anioActual] = fechaArgentina().split("-").map(Number);
   const feriados = obtenerFeriadosEntre(anioActual, anioActual + 2);
   const siguienteCompra = proximaCompraISO(diasCompra, diasLaborables, feriados);
+  const hoy = fechaArgentina();
+  const fechaProgramada = preferencias?.fechaCompraProgramada && preferencias.fechaCompraProgramada >= hoy
+    ? preferencias.fechaCompraProgramada : siguienteCompra;
   const calendario = crearCalendarioSemanal(diasCompra, diasLaborables, feriados);
   const grupos = crearGrupos(pedidos, insumos, comprasRealizadas);
   for (const grupo of grupos) {
@@ -163,7 +166,7 @@ async function obtenerPlan(userId) {
     grupo.envio = moneda((preferencias?.envios || []).find(x => x.proveedor.toLocaleLowerCase("es") === grupo.proveedor.toLocaleLowerCase("es"))?.costo);
     grupo.totalEstimado = grupo.costoMateriales + grupo.envio;
   }
-  return { grupos, diasCompra, diasLaborables, siguienteCompra, preferencias, calendario };
+  return { grupos, diasCompra, diasLaborables, siguienteCompra, fechaProgramada, hoy, preferencias, calendario };
 }
 
 router.get("/", async (req, res, next) => {
@@ -206,6 +209,24 @@ router.post("/configuracion", async (req, res, next) => {
     );
     req.session.toast = { type: "success", message: "Días habituales de compra actualizados." };
     res.redirect("/compras");
+  } catch (error) { next(error); }
+});
+
+router.post("/fecha-programada", async (req, res, next) => {
+  try {
+    const fecha = String(req.body.fechaProgramada || "").trim();
+    const hoy = fechaArgentina();
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(fecha) || fecha < hoy || new Date(fecha + "T12:00:00Z").toISOString().slice(0, 10) !== fecha) {
+      req.session.toast = { type: "error", message: "Seleccioná una fecha válida, desde hoy en adelante." };
+      return res.redirect("/compras");
+    }
+    await PreferenciasCompras.findOneAndUpdate(
+      { userId: req.session.user.id },
+      { $set: { fechaCompraProgramada: fecha } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
+    );
+    req.session.toast = { type: "success", message: "Fecha de compra actualizada para todos los proveedores." };
+    return res.redirect("/compras");
   } catch (error) { next(error); }
 });
 
@@ -258,10 +279,13 @@ router.post("/marcar", async (req, res, next) => {
     }));
     const costoMateriales = materialesRegistro.reduce((total, material) => total + material.subtotal, 0);
     const costoEnvio = moneda(grupo.envio);
+    const preferenciasCompra = await PreferenciasCompras.findOne({ userId: req.session.user.id }).lean();
+    const fechaProgramada = preferenciasCompra?.fechaCompraProgramada || plan.siguienteCompra;
     await CompraRealizada.create({
       userId: new mongoose.Types.ObjectId(req.session.user.id),
       proveedor: grupo.proveedor,
       fechaCompra: new Date(),
+      fechaProgramada,
       pedidos: pedidosElegidos,
       materiales: materialesRegistro,
       costoMateriales,
