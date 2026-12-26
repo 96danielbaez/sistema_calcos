@@ -4086,3 +4086,57 @@ input,select,textarea{
   .orders-list-controls .orders-list-filters label:not(.finance-filter-search){flex-basis:auto}
 }
 
+/* Pedidos: filtros con controles a la misma altura y paginación inferior visible. */
+.orders-list-controls{
+  align-items:center;
+}
+.orders-list-controls .orders-list-filters{
+  align-self:center;
+  align-items:flex-end;
+}
+.orders-list-controls .orders-list-filters label{
+  justify-content:flex-end;
+  gap:5px;
+  min-height:52px;
+}
+.orders-list-controls .orders-list-filters label>span{
+  display:block;
+  min-height:12px;
+  line-height:12px;
+}
+.orders-list-controls .orders-list-filters input,
+.orders-list-controls .orders-list-filters select{
+  height:36px!important;
+  min-height:36px;
+  box-sizing:border-box;
+}
+.orders-list-controls .orders-list-results{
+  align-self:center;
+  min-height:52px;
+  align-items:center;
+}
+.orders-table-pagination{
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:48px;
+  padding:10px 14px;
+  border-top:1px solid #f0edf4!important;
+  background:#fff;
+}
+.orders-table-pagination[hidden]{display:none!important}
+.orders-table-pagination span{
+  color:#756b80;
+  font-size:11px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:900px){
+  .orders-list-controls .orders-list-filters label{min-height:52px}
+}
+@media(max-width:560px){
+  .orders-list-controls .orders-list-results{min-height:34px}
+  .orders-list-controls .orders-list-filters label{min-height:48px}
+}
+
