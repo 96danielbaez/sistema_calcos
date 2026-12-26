@@ -54,7 +54,14 @@ async function actualizarModuloPedidos(form) {
     }
 
     if (form.matches("#new-order-quick-form, #edit-order-quick-form")) {
+      // Notificar primero para que el módulo del modal pueda limpiar y resetear
+      // su estado; el cierre directo actúa como respaldo si ese listener no está.
       window.dispatchEvent(new CustomEvent("orders:updated", { detail: { form } }));
+      const modalId = form.id === "new-order-quick-form" ? "new-order-modal" : "edit-order-modal";
+      const modal = document.getElementById(modalId);
+      if (modal) modal.hidden = true;
+      document.body.classList.remove("new-order-modal-open");
+      if (form.id === "new-order-quick-form") form.reset();
     }
     if (form.matches(".orders-table-delete-form, #edit-order-delete-form")) {
       window.showToast?.("Pedido eliminado correctamente.", "success");
