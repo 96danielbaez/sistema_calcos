@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.querySelectorAll("[data-open-new-order]").forEach(b=>b.addEventListener("click",open));modal.querySelectorAll("[data-close-new-order]").forEach(b=>b.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close()});
  next.addEventListener("click",()=>{if(valid())show(Math.min(3,current+1))});back.addEventListener("click",()=>show(Math.max(1,current-1)));contactList.querySelectorAll("[data-contact-row]").forEach(configureContactRow);addContact.addEventListener("click",addContactRow);pkg.addEventListener("change",syncPackage);clear.addEventListener("click",()=>{pkg.value="";syncPackage()});price.addEventListener("input",()=>{if(pkg.value){const entered=price.value;pkg.value="";syncPackage();price.value=entered;}if(payment.value==="Abonado")deposit.value=price.value});payment.addEventListener("change",syncDeposit);
  form.addEventListener("submit",e=>{syncContact();if(current!==3||!valid()){e.preventDefault();return;}let total=Number(price.value),paid=payment.value==="Abonado"?total:payment.value==="No abonado"?0:Number(deposit.value);if(payment.value==="Seña"&&(!(paid>0)||paid>=total)){e.preventDefault();deposit.setCustomValidity("La seña debe ser mayor a cero y menor que el precio total.");deposit.reportValidity();deposit.addEventListener("input",()=>deposit.setCustomValidity(""),{once:true});return;}save.disabled=true;save.textContent="Guardando...";});
+  window.addEventListener("orders:updated",event=>{if(event.detail?.form===form){close();form.reset();syncContact();syncPackage();syncDeposit();show(1);save.disabled=false;save.textContent="Guardar pedido";}});
  syncContact();syncPackage();syncDeposit();show(1);
   
 
@@ -87,6 +88,7 @@ document.addEventListener("DOMContentLoaded",()=>{
      editIndicators.forEach(ind=>ind.addEventListener("click",()=>showEditStep(Number(ind.dataset.editStepIndicator))));
      editModal.querySelectorAll("[data-close-edit-order]").forEach(b=>b.addEventListener("click",closeEdit));
      editForm.addEventListener("submit",event=>{if(editStep!==3){event.preventDefault();showEditStep(3);return;}const total=Number(editForm.querySelector("#edit-order-price")?.value||0),paid=Number(editForm.querySelector("#edit-order-deposit")?.value||0),status=editForm.querySelector("#edit-order-payment")?.value;if(status==="Seña"&&(!(paid>0)||paid>=total)){event.preventDefault();const field=editForm.querySelector("#edit-order-deposit");field.setCustomValidity("La seña debe ser mayor a cero y menor que el precio total.");field.reportValidity();field.addEventListener("input",()=>field.setCustomValidity(""),{once:true});}});
+      window.addEventListener("orders:updated",event=>{if(event.detail?.form===editForm||event.detail?.form===editDelete)closeEdit();});
      document.addEventListener("click",event=>{const row=event.target.closest(".orders-table-row");if(row&&!event.target.closest("a,button,form,input,select,textarea")){event.preventDefault();openEdit(row);}});
      document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!editModal.hidden)closeEdit();});
    }
