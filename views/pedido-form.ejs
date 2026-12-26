@@ -64,7 +64,7 @@
         <template data-vinyl-template>
           <div class="pedido-vinilo-row" data-vinyl-row>
             <label class="field-group"><span>Vinilo</span><select data-vinyl-material required><option value="">Elegir vinilo</option><% catalogoVinilos.vinilos.forEach((vinilo) => { %><option value="<%= vinilo._id %>" data-colors="<%- JSON.stringify(vinilo.coloresPermitidos || []).replace(/"/g, '&quot;') %>"><%= vinilo.nombre %></option><% }) %></select></label>
-            <label class="field-group"><span>Color</span><select data-vinyl-color required><option value="">Elegir color</option><% catalogoVinilos.colores.forEach((color) => { %><option value="<%= (color.categoria || '') + '|||' + color.nombre %>" data-name="<%= color.nombre %>" data-category="<%= color.categoria || '' %>" data-hex="<%= color.hex %>"><%= color.categoria && !String(color.categoria).startsWith('__insumo_') ? color.categoria + ' · ' : '' %><%= color.nombre %></option><% }) %></select></label>
+            <label class="field-group"><span>Color</span><select data-vinyl-color required><option value="">Elegir color</option><% catalogoVinilos.colores.forEach((color) => { %><option value="<%= (color.categoria || '') + '|||' + color.nombre %>" data-name="<%= color.nombre %>" data-category="<%= color.categoria || '' %>" data-hex="<%= color.hex %>"><%= color.nombre %></option><% }) %></select></label>
             <span class="pedido-vinilo-preview" data-vinyl-preview title="Color seleccionado"></span>
             <button type="button" class="pedido-vinilo-remove" data-vinyl-remove aria-label="Quitar vinilo">×</button>
           </div>
