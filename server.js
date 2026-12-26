@@ -363,6 +363,10 @@ app.get("/panel", requireAuth, (req, res) => {
   res.render("dashboard", { user: req.session.user });
 });
 
+app.get("/propuesta-gestion", requireAuth, (req, res) => {
+  res.render("propuesta-gestion", { user: req.session.user });
+});
+
 app.use("/pedidos", pedidosRoutes);
 app.use("/detalles", (req, res) => res.redirect(301, "/pedidos"));
 app.use("/insumos", insumosRoutes);
