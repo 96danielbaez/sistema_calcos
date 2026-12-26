@@ -3791,6 +3791,15 @@ input,select,textarea{
 
 
 /* Listado de pedidos: fila interactiva para edición y acción independiente de ticket. */
+/* Colores de fila: los estados finales prevalecen sobre la prioridad alta. */
+.orders-compact-table tbody tr.orders-table-row.is-high-priority>td{background:#f5f0fb}
+.orders-compact-table tbody tr.orders-table-row.is-high-priority:hover>td{background:#eee5f8}
+.orders-compact-table tbody tr.orders-table-row.is-finalized>td{background:#f1f1f3;color:#898791}
+.orders-compact-table tbody tr.orders-table-row.is-finalized:hover>td{background:#eaeaec}
+.orders-compact-table tbody tr.orders-table-row.is-finalized td:nth-child(2)>strong{color:#777480}
+.orders-compact-table tbody tr.orders-table-row.is-finalized .orders-table-description{color:#96939d}
+.orders-compact-table tbody tr.orders-table-row.is-finalized .orders-table-priority{color:#898791}
+.orders-table-priority-toggle:disabled{opacity:.45;cursor:not-allowed}
 .orders-table-row{cursor:pointer}
 .orders-table-row td:last-child,.orders-table-row td:last-child *{cursor:default}
 .orders-table-detail-link{font:inherit;cursor:pointer;background:#fff}
