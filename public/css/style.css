@@ -8714,9 +8714,6 @@ input,select,textarea{
 .finance-orders-panel .finance-orders-table .finance-order-view-button{margin-inline:auto}
 
 /* Vista alternativa de pedidos: listado compacto, conectado a las mismas tarjetas. */
-.orders-view-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid #e8e2f0;border-radius:9px;background:#faf9fc}
-.orders-view-switch button{min-height:32px;padding:6px 10px;border:0;border-radius:7px;background:transparent;color:#777084;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap}
-.orders-view-switch button.is-active{background:#eee7f8;color:#6943a2;box-shadow:0 1px 3px #34204a12}
 .orders-table-view{width:100%;min-width:0;margin-top:12px}
 .orders-table-view[hidden]{display:none!important}
 .orders-table-scroll{width:100%;overflow-x:auto;border:1px solid #ece8f1;border-radius:11px;background:#fff}
@@ -8750,11 +8747,14 @@ input,select,textarea{
 .orders-table-pagination[hidden]{display:none!important}
 .orders-table-pagination button{min-height:29px;padding:5px 10px;border:1px solid #e7e2ed;border-radius:7px;background:#fff;color:#70519a;font-size:10px;cursor:pointer}
 .orders-table-pagination button:disabled{opacity:.4;cursor:not-allowed}
-@media(max-width:700px){.orders-view-switch{order:3}.orders-board-toolbar-row{flex-wrap:wrap}.orders-view-switch button{padding-inline:8px}}
-
-/* Asegura que el atributo hidden prevalezca sobre el display:grid de la pizarra. */
-.orders-card-list[hidden],
-#orders-table-view[hidden]{display:none!important}
 
 /* Indicador discreto de pedidos archivados dentro del listado general. */
 .orders-table-archived-label{display:block;margin-top:3px;color:#8b8797;font-size:.72rem;font-weight:600}
+.orders-table-actions{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.orders-table-archive-form{display:inline-flex;margin:0}
+.orders-table-archive-button{min-height:29px;padding:5px 8px;border:1px solid #e8e1f0;border-radius:7px;background:#fff;color:#777084;font-size:10px;font-weight:650;cursor:pointer}
+.orders-table-archive-button:hover{border-color:#d5c4e9;background:#f8f4fd;color:#7650a9}
+.orders-compact-table th:nth-child(6){width:180px;text-align:center}
+.orders-compact-table td.orders-table-actions{text-align:center}
+.orders-board-content.orders-table-only{min-height:0}
+.orders-table-row[hidden]{display:none!important}
