@@ -60,6 +60,45 @@
 
   document.querySelectorAll(".purchase-provider").forEach(refresh);
 
+  let ticketTrigger = null;
+  document.addEventListener("click", event => {
+    const openButton = event.target.closest("[data-open-ticket]");
+    if (openButton) {
+      const template = document.getElementById(openButton.dataset.openTicket);
+      const modal = document.querySelector("[data-purchase-ticket-modal]");
+      const content = modal?.querySelector("[data-purchase-ticket-content]");
+      if (!template || !modal || !content) return;
+      ticketTrigger = openButton;
+      content.replaceChildren(template.content.cloneNode(true));
+      modal.hidden = false;
+      document.body.classList.add("purchase-ticket-open");
+      modal.querySelector("[data-close-ticket]")?.focus();
+      return;
+    }
+
+    if (event.target.closest("[data-close-ticket]")) {
+      const modal = document.querySelector("[data-purchase-ticket-modal]");
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove("purchase-ticket-open");
+      const content = modal.querySelector("[data-purchase-ticket-content]");
+      content?.replaceChildren();
+      if (ticketTrigger?.isConnected) ticketTrigger.focus();
+      ticketTrigger = null;
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const modal = document.querySelector("[data-purchase-ticket-modal]");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("purchase-ticket-open");
+    modal.querySelector("[data-purchase-ticket-content]")?.replaceChildren();
+    if (ticketTrigger?.isConnected) ticketTrigger.focus();
+    ticketTrigger = null;
+  });
+
   document.addEventListener("change", event => {
     const target = event.target;
     if (!(target instanceof HTMLInputElement)) return;
