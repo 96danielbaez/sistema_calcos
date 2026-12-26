@@ -317,4 +317,37 @@
       }
     }
   }, true);
+  // Navegación semanal sin recargar toda la página.
+  async function cargarSemana(url, actualizarHistorial = true) {
+    const calendarioActual = document.querySelector(".purchase-week");
+    if (!calendarioActual) return;
+    calendarioActual.setAttribute("aria-busy", "true");
+    try {
+      const response = await fetch(url, {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest" }
+      });
+      if (!response.ok) throw new Error("No se pudo cargar la semana.");
+      const html = await response.text();
+      const parsed = new DOMParser().parseFromString(html, "text/html");
+      const nuevoCalendario = parsed.querySelector(".purchase-week");
+      if (!nuevoCalendario) throw new Error("No se encontró el calendario actualizado.");
+      calendarioActual.replaceWith(nuevoCalendario);
+      if (actualizarHistorial) history.pushState({ comprasSemana: true }, "", url);
+    } catch (error) {
+      window.location.assign(url);
+    }
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest(".purchase-week-nav a");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    cargarSemana(link.href);
+  });
+
+  window.addEventListener("popstate", () => {
+    cargarSemana(window.location.href, false);
+  });
+
 })();
