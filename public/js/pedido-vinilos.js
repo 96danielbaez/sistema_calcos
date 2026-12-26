@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const option = color.selectedOptions[0];
         const hex = option?.dataset.hex || "transparent";
         preview.style.backgroundColor = hex;
-        preview.title = option?.dataset.name ? (option.dataset.category ? option.dataset.category + " · " : "") + option.dataset.name + " · " + hex : "Sin color seleccionado";
+        preview.title = option?.dataset.name ? option.dataset.name + " · " + hex : "Sin color seleccionado";
         sync();
       }
       material.addEventListener("change", () => { filterColors(); paint(); });
