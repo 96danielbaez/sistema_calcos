@@ -93,9 +93,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("form").forEach(form => init(form));
   window.PedidoVinilos = {
-    set(form, values) {
+    set(form, values, options = {}) {
       if (!form?._setVinyls) init(form, []);
-      form?._setVinyls?.(values);
+      form?._setVinyls?.(values, options);
     }
   };
 });
