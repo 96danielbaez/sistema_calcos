@@ -3739,13 +3739,13 @@ input,select,textarea{
 .orders-compact-table tbody tr:last-child td{border-bottom:0}
 .orders-compact-table tbody tr:hover{background:#fbf9fe}
 .orders-compact-table th:nth-child(1){width:90px}
-.orders-compact-table th:nth-child(2){width:100px}
-.orders-compact-table th:nth-child(3){width:105px}
-.orders-compact-table th:nth-child(4){width:auto}
-.orders-compact-table th:nth-child(5){width:88px}
-.orders-compact-table th:nth-child(6){width:112px}
-.orders-compact-table th:nth-child(7){width:120px}
-.orders-compact-table th:nth-child(8){width:95px}
+.orders-compact-table th:nth-child(2){width:auto}
+.orders-compact-table th:nth-child(3){width:88px}
+.orders-compact-table th:nth-child(4){width:112px}
+.orders-compact-table th:nth-child(5){width:120px}
+.orders-compact-table th:nth-child(6){width:95px}
+.orders-compact-table th:nth-child(7){width:100px}
+.orders-compact-table th:nth-child(8){width:105px}
 .orders-compact-table th:nth-child(9){width:245px;text-align:center}
 .orders-compact-table td:last-child{text-align:center}
 .orders-table-color-swatches{display:flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:100%}
@@ -3753,7 +3753,7 @@ input,select,textarea{
 .orders-table-no-colors{color:#aaa3b2}
 .orders-table-price{color:#674494!important;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
 .orders-table-number{color:#7651aa!important;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
-.orders-compact-table td:nth-child(4)>strong{display:block;overflow:hidden;color:#393345;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.orders-compact-table td:nth-child(2)>strong{display:block;overflow:hidden;color:#393345;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
 .orders-table-description{display:block;max-width:100%;margin-top:3px;overflow:hidden;color:#8a8494;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
 .orders-table-state{font-weight:650}
 .orders-table-state:before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:#a99bb9}
@@ -4198,11 +4198,11 @@ input,select,textarea{
 .orders-compact-table tbody td{
   text-align:center;
 }
-.orders-compact-table thead th:nth-child(4),
-.orders-compact-table tbody td:nth-child(4){
+.orders-compact-table thead th:nth-child(2),
+.orders-compact-table tbody td:nth-child(2){
   text-align:left;
 }
-.orders-compact-table tbody td:nth-child(5) .orders-table-color-swatches{
+.orders-compact-table tbody td:nth-child(3) .orders-table-color-swatches{
   justify-content:center;
   margin-inline:auto;
 }
