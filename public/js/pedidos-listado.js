@@ -33,8 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
     allRows.forEach(row => { row.hidden = !visibleRows.has(row); });
     tableEmpty.hidden = matches.length > 0;
     if (!matches.length && allRows.length) tableEmpty.textContent = "No hay pedidos que coincidan con esos filtros.";
-    pageControls.hidden = matches.length <= size;
-    pageLabel.textContent = "Página " + page + " de " + pages + " · " + matches.length + " pedidos";
+    pageControls.hidden = false;
+    pageLabel.textContent = "Página " + page + "-" + pages + " · " + matches.length + " pedidos";
     if (resultCount) resultCount.textContent = matches.length + " resultados";
     if (visibleCount) visibleCount.textContent = String(matches.length);
     pageControls.querySelector('[data-table-page="-1"]').disabled = page <= 1;
