@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   function openTicket(row){
     if(!ticketModal||!ticketContent)return;
     const number=ticketValue(row,"orderNumber"),client=ticketValue(row,"orderClient");
-    ticketTitle.textContent="#"+number+" "+(client||"Sin cliente");
+    ticketTitle.replaceChildren();const ticketNumber=document.createElement("span");ticketNumber.className="calendar-order-ticket-number";ticketNumber.textContent="#"+number;const ticketClient=document.createElement("span");ticketClient.className="calendar-order-ticket-client-name";ticketClient.textContent=client||"Sin cliente";ticketTitle.append(ticketNumber,document.createTextNode(" "),ticketClient);
     ticketContent.replaceChildren();
     ticketAdd("Descripción",ticketValue(row,"orderDescription"));
     ticketAddPair([["Estado",ticketValue(row,"status")],["Prioridad",ticketValue(row,"priority")]]);
