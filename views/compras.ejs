@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#f5f6fa"><title>Compras | Sistema Calcos</title>
   <link rel="stylesheet" href="/css/style.css?v=20261225-1">
   <style>
-    .purchase-settings{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .purchase-settings{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}.purchase-schedule-copy{max-width:520px}.purchase-schedule-copy h2{margin:0 0 5px;font-size:17px}.purchase-schedule-copy p:last-child{margin:0;font-size:12px}.purchase-next-date{margin-left:auto}.purchase-next-date strong{text-transform:capitalize}.purchase-setting-form{align-items:end}.purchase-setting-form .planner-purchase-days{min-width:280px}.purchase-setting-form .planner-work-days{margin-top:7px}
     .purchase-setting-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
     .purchase-setting-form .field-group{min-width:180px}
     .purchase-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
@@ -30,8 +30,13 @@
   <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "compras" }) %><div class="app-content">
     <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Planificador de compras</h1><p class="muted">Agrupá los materiales de los pedidos pendientes y evitá pagar varios envíos innecesarios.</p></div></div>
     <section class="orders-panel purchase-settings">
-      <form class="purchase-setting-form" method="POST" action="/compras/configuracion"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><label class="field-group"><span>Día habitual de compra</span><select name="diaCompra"><% dias.forEach((dia,i)=>{ %><option value="<%= i+1 %>" <%= diaCompra===i+1?"selected":"" %>><%= dia %></option><% }) %></select></label><button class="primary-button" type="submit">Guardar día</button></form>
-      <div><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= dias[new Date(siguienteCompra + "T12:00:00Z").getUTCDay()===0?6:new Date(siguienteCompra + "T12:00:00Z").getUTCDay()-1] %>, <%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{timeZone:"UTC"}) %></strong></div>
+      <div class="purchase-schedule-copy"><p class="eyebrow">PLANIFICACIÓN SEMANAL</p><h2>Días habituales de compra</h2><p class="muted">Elegí uno o varios días fijos para organizar los pedidos a proveedores. Si un pedido vence antes de la próxima fecha programada o tiene prioridad alta, aparecerá como urgente para adelantar la compra.</p></div>
+      <form class="purchase-setting-form" method="POST" action="/compras/configuracion">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field-group planner-purchase-days"><span>Días de compra</span><div class="planner-work-days"><% dias.forEach((dia,i)=>{ %><label class="planner-work-day"><input type="checkbox" name="diasCompra" value="<%= i+1 %>" <%= diasCompra.includes(i+1)?"checked":"" %>><span><%= dia.slice(0,3) %></span></label><% }) %></div></div>
+        <button class="primary-button" type="submit">Guardar días</button>
+      </form>
+      <div class="purchase-next-date"><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) %></strong></div>
     </section>
     <div class="purchase-summary">
       <div class="purchase-stat"><span>Proveedores pendientes</span><strong><%= grupos.length %></strong></div>
