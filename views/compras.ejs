@@ -102,7 +102,7 @@
       <% if (!registrosCompras.length) { %>
         <div class="purchase-history-empty">Todavía no hay compras registradas. Cuando confirmes una compra, va a aparecer acá.</div>
       <% } else { %>
-        <form method="POST" action="/compras/eliminar-registros" data-confirm-delete data-confirm-message="¿Eliminar los registros seleccionados? Los insumos volverán a aparecer en el abastecimiento si sus pedidos siguen pendientes.">
+        <form method="POST" action="/compras/eliminar-registros" data-confirm-message="¿Eliminar los registros seleccionados? Los insumos volverán a aparecer en el abastecimiento si sus pedidos siguen pendientes.">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <div class="purchase-history-toolbar">
             <label><input type="checkbox" data-select-all-history> Seleccionar todos los registros</label>
