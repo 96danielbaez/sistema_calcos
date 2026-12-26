@@ -22,14 +22,19 @@ function fechaArgentina() {
   return `${data.year}-${data.month}-${data.day}`;
 }
 
-function proximaCompraISO(diaCompra) {
+function proximaCompraISO(diasCompra) {
   const hoy = fechaArgentina();
   const [y, m, d] = hoy.split("-").map(Number);
-  const fecha = new Date(Date.UTC(y, m - 1, d));
-  const diaActual = fecha.getUTCDay() || 7;
-  const diferencia = (Number(diaCompra) - diaActual + 7) % 7;
-  fecha.setUTCDate(fecha.getUTCDate() + diferencia);
-  return fecha.toISOString().slice(0, 10);
+  const fechaBase = new Date(Date.UTC(y, m - 1, d));
+  const dias = [...new Set((diasCompra || []).map(Number).filter(d => Number.isInteger(d) && d >= 1 && d <= 7))];
+  if (!dias.length) dias.push(3);
+  const opciones = dias.map(dia => {
+    const fecha = new Date(fechaBase);
+    const diaActual = fecha.getUTCDay() || 7;
+    fecha.setUTCDate(fecha.getUTCDate() + ((dia - diaActual + 7) % 7));
+    return fecha.toISOString().slice(0, 10);
+  });
+  return opciones.sort()[0];
 }
 
 function firmaMateriales(pedido, proveedor, insumosPorId) {
@@ -138,17 +143,16 @@ async function obtenerPlan(userId) {
     PreferenciasCompras.findOne({ userId }).lean(),
     PreferenciasPlanificador.findOne({ userId }).lean()
   ]);
-  const dias = Array.isArray(planificador?.diasCompra) && planificador.diasCompra.length
-    ? planificador.diasCompra : [planificador?.diaCompra || 3];
-  const diaCompra = Number(dias[0] || 3);
-  const siguienteCompra = proximaCompraISO(diaCompra);
+  const diasCompra = Array.isArray(planificador?.diasCompra) && planificador.diasCompra.length
+    ? planificador.diasCompra.map(Number) : [Number(planificador?.diaCompra || 3)];
+  const siguienteCompra = proximaCompraISO(diasCompra);
   const grupos = crearGrupos(pedidos, insumos, comprasRealizadas);
   for (const grupo of grupos) {
     if (grupo.fechaEntregaMasProxima && grupo.fechaEntregaMasProxima <= siguienteCompra) grupo.urgente = true;
     grupo.envio = moneda((preferencias?.envios || []).find(x => x.proveedor.toLocaleLowerCase("es") === grupo.proveedor.toLocaleLowerCase("es"))?.costo);
     grupo.totalEstimado = grupo.costoMateriales + grupo.envio;
   }
-  return { grupos, diaCompra, siguienteCompra, preferencias };
+  return { grupos, diasCompra, siguienteCompra, preferencias };
 }
 
 router.get("/", async (req, res, next) => {
@@ -160,17 +164,18 @@ router.get("/", async (req, res, next) => {
 
 router.post("/configuracion", async (req, res, next) => {
   try {
-    const diaCompra = Number(req.body.diaCompra);
-    if (!Number.isInteger(diaCompra) || diaCompra < 1 || diaCompra > 7) {
-      req.session.toast = { type: "error", message: "Seleccioná un día de compra válido." };
+    const rawDias = req.body.diasCompra === undefined ? [] : (Array.isArray(req.body.diasCompra) ? req.body.diasCompra : [req.body.diasCompra]);
+    const diasCompra = [...new Set(rawDias.map(Number))].sort((a, b) => a - b);
+    if (!diasCompra.length || diasCompra.some(dia => !Number.isInteger(dia) || dia < 1 || dia > 7)) {
+      req.session.toast = { type: "error", message: "Seleccioná al menos un día de compra válido." };
       return res.redirect("/compras");
     }
     await PreferenciasPlanificador.findOneAndUpdate(
       { userId: req.session.user.id },
-      { $set: { diaCompra, diasCompra: [diaCompra] } },
+      { $set: { diaCompra: diasCompra[0], diasCompra } },
       { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     );
-    req.session.toast = { type: "success", message: "Día habitual de compra actualizado." };
+    req.session.toast = { type: "success", message: "Días habituales de compra actualizados." };
     res.redirect("/compras");
   } catch (error) { next(error); }
 });
