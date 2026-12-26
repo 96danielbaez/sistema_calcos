@@ -305,7 +305,7 @@ router.get("/", async (req, res, next) => {
     const insumosFinanzasPorId = new Map(insumosFinanzas.map(item => [String(item._id), item]));
     const fechaKeyFinanzas = date => date.toISOString().slice(0, 10);
     const parseFechaFinanzas = value => {
-      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value || ""))) return null;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return null;
       const [year, month, day] = value.split("-").map(Number);
       const date = new Date(Date.UTC(year, month - 1, day));
       return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? value : null;
@@ -323,7 +323,7 @@ router.get("/", async (req, res, next) => {
     const financeFrom = parseFechaFinanzas(req.query.desde);
     const financeTo = parseFechaFinanzas(req.query.hasta);
     const financeCustom = req.query.periodo === "personalizado" && financeFrom && financeTo && financeFrom <= financeTo;
-    const financePeriod = financeCustom ? "personalizado" : (["dia", "semana", "mes"].includes(req.query.periodo) ? req.query.periodo : "mes");
+    const financePeriod = financeCustom ? "personalizado" : (["dia", "semana", "mes"].includes(req.query.periodo) ? req.query.periodo : "dia");
     const financeContainsDate = (dateKey, period) => {
       if (!dateKey) return false;
       if (period === "personalizado") return Boolean(financeCustom && dateKey >= financeFrom && dateKey <= financeTo);
@@ -332,7 +332,7 @@ router.get("/", async (req, res, next) => {
     const pedidosDetalleFinanzas = todosLosPedidosFinanzas
       .filter(pedido => pedido.estado !== "Cancelado")
       .map(pedido => {
-        const orderDate = pedido.fechaPedido ? new Date(pedido.fechaPedido).toISOString().slice(0, 10) : "";
+        const fechaPedidoFinanzas = pedido.fechaPedido || pedido.createdAt;\n        const orderDate = fechaPedidoFinanzas && !Number.isNaN(new Date(fechaPedidoFinanzas).getTime()) ? new Date(fechaPedidoFinanzas).toISOString().slice(0, 10) : "";
         const vinylKeys = new Set();
         let materialCost = 0;
         for (const vinyl of (pedido.vinilos || [])) {
@@ -380,7 +380,7 @@ router.get("/", async (req, res, next) => {
       ? resumenFinanzasPeriodo.ganancia / resumenFinanzasPeriodo.facturacion * 100 : 0;
     const filtroFinanzas = {
       periodo: financePeriod,
-      desde: financeCustom ? financeFrom : financeStarts[financePeriod] || financeStarts.mes,
+      desde: financeCustom ? financeFrom : financeStarts[financePeriod] || financeStarts.dia,
       hasta: financeCustom ? financeTo : hoy
     };
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
