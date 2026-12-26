@@ -86,11 +86,15 @@
     const form = event.detail?.form;
     if (!(form instanceof HTMLFormElement) || form.action.indexOf("/compras/eliminar-registros") === -1) return;
 
+    // Evita dos peticiones si el evento se procesa más de una vez.
+    if (form.dataset.deleting === "true") return;
+
     if (!form.querySelector('input[name="registrosSeleccionados"]:checked')) {
       window.showToast?.("Seleccioná al menos un registro para eliminar.", "warning");
       return;
     }
 
+    form.dataset.deleting = "true";
     const button = form.querySelector('button[type="submit"]');
     const originalText = button?.textContent || "Eliminar seleccionados";
     if (button) {
@@ -125,6 +129,7 @@
     } catch (error) {
       window.showToast?.(error.message || "No se pudieron eliminar los registros.", "error");
     } finally {
+      delete form.dataset.deleting;
       if (button && button.isConnected) {
         button.disabled = false;
         button.textContent = originalText;
