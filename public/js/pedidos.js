@@ -66,7 +66,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const visible = cards.filter(card => {
       const number = String(card.dataset.orderNumber || "").toLocaleLowerCase("es");
       const id = String(card.dataset.orderId || "").toLocaleLowerCase("es");
-      const matchesSearch = !query || number.includes(query) || number.padStart(5, "0").includes(query) || id.includes(query);
+      const searchable = String(card.dataset.search || "").toLocaleLowerCase("es");
+      const matchesSearch = !query || number.includes(query) || number.padStart(5, "0").includes(query) || id.includes(query) || searchable.includes(query);
       const matchesStatus = !selectedStatus || (selectedStatus === "Prioridad"
         ? card.dataset.priority === "Alta" : card.dataset.status === selectedStatus);
       return matchesSearch && matchesStatus;
