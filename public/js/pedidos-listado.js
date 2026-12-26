@@ -76,11 +76,5 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   });
 
-  // La eliminación conserva su flujo de confirmación independiente.
-  document.addEventListener("delete-confirmed", event => {
-    const form = event.detail?.form;
-    if (!form?.matches(".orders-table-delete-form, #edit-order-delete-form")) return;
-    HTMLFormElement.prototype.submit.call(form);
-  });
   render();
 });
