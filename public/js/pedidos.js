@@ -6,35 +6,63 @@ document.addEventListener("submit", (event) => {
   }
 });
 
-/*
- * Conserva la posición de la página cuando las acciones de pedidos terminan
- * en una redirección del servidor (alta, edición o cambio de prioridad).
- */
-const ORDER_SCROLL_KEY = "pedidos:scroll-after-submit";
-document.addEventListener("submit", (event) => {
+// Alta, edición y prioridad se guardan por AJAX: la página y el scroll no se recargan.
+document.addEventListener("submit", async (event) => {
   const form = event.target.closest("#new-order-quick-form, #edit-order-quick-form, .orders-table-priority-form");
   if (!form) return;
-  try {
-    sessionStorage.setItem(ORDER_SCROLL_KEY, JSON.stringify({
-      x: window.scrollX,
-      y: window.scrollY
-    }));
-  } catch {}
-}, true);
+  event.preventDefault();
+  if (form.dataset.ajaxSubmitting === "true") return;
+  form.dataset.ajaxSubmitting = "true";
 
-window.addEventListener("pageshow", () => {
-  let saved;
+  const submitButton = event.submitter || form.querySelector('button[type="submit"]');
+  const originalText = submitButton?.textContent;
+  if (submitButton) submitButton.disabled = true;
+
   try {
-    saved = sessionStorage.getItem(ORDER_SCROLL_KEY);
-    if (!saved) return;
-    sessionStorage.removeItem(ORDER_SCROLL_KEY);
-  } catch {
-    return;
+    const response = await fetch(form.action || window.location.href, {
+      method: "POST",
+      body: new FormData(form),
+      credentials: "same-origin",
+      headers: { "X-Requested-With": "XMLHttpRequest" }
+    });
+    const html = await response.text();
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    const newBody = parsed.querySelector("#orders-table-body");
+    const currentBody = document.querySelector("#orders-table-body");
+
+    if (!response.ok || !newBody || !currentBody) {
+      const message = parsed.querySelector(".form-error, .alert, .error-message")?.textContent?.trim()
+        || "No se pudieron guardar los cambios. Revisá los datos e intentá nuevamente.";
+      window.showToast?.(message, "error");
+      return;
+    }
+
+    currentBody.replaceChildren(...Array.from(newBody.children));
+    document.dispatchEvent(new CustomEvent("orders:list-updated"));
+    const toastMessage = parsed.querySelector("[data-toast-initial] .toast-message")?.textContent?.trim();
+    const toastType = parsed.querySelector("[data-toast-initial]")?.classList.contains("toast-error") ? "error" : "success";
+    if (toastMessage) window.showToast?.(toastMessage, toastType);
+
+    if (form.matches("#new-order-quick-form, #edit-order-quick-form")) {
+      window.dispatchEvent(new CustomEvent("orders:updated", { detail: { form } }));
+    }
+  } catch (error) {
+    window.showToast?.("No se pudo conectar con el servidor. Los cambios no se confirmaron.", "error");
+  } finally {
+    delete form.dataset.ajaxSubmitting;
+    if (submitButton?.isConnected) {
+      submitButton.disabled = false;
+      if (originalText !== undefined) submitButton.textContent = originalText;
+    }
+    if (form.matches("#new-order-quick-form")) {
+      const save = form.querySelector("#new-order-submit");
+      if (save) { save.disabled = false; save.textContent = "Guardar pedido"; }
+      delete form.dataset.nativeSubmitting;
+    }
+    if (form.matches("#edit-order-quick-form")) {
+      const save = form.querySelector("[data-edit-save]");
+      if (save) { save.disabled = false; save.textContent = "Guardar cambios"; }
+      delete form.dataset.submitting;
+    }
   }
-  try {
-    const position = JSON.parse(saved);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      window.scrollTo({ left: Number(position.x) || 0, top: Number(position.y) || 0, behavior: "instant" });
-    }));
-  } catch {}
-});
+}, false);
