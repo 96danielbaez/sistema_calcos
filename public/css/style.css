@@ -3998,3 +3998,91 @@ input,select,textarea{
   min-width:0;
   max-width:none;
 }
+
+/* Pedidos: unificar filtros y selector de páginas, sin bordes duplicados. */
+.orders-list-controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  column-gap:22px;
+  row-gap:10px;
+  padding:12px 20px 13px;
+  border-bottom:1px solid #eeeaf3;
+  background:#fdfcff;
+}
+.orders-list-controls .orders-list-filters{
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  min-width:0;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+.orders-list-controls .orders-list-filters .finance-filter-search{
+  flex:1 1 300px;
+  max-width:420px;
+}
+.orders-list-controls .orders-list-filters label:not(.finance-filter-search){
+  flex:0 1 190px;
+}
+.orders-list-controls .orders-list-filters input,
+.orders-list-controls .orders-list-filters select{
+  height:36px;
+}
+.orders-list-controls .orders-list-results{
+  align-self:end;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:15px;
+  min-height:36px;
+  padding:0;
+  white-space:nowrap;
+}
+.orders-list-controls .orders-list-results>span{
+  color:#81788b;
+  font-size:10px;
+  font-weight:650;
+}
+.orders-list-controls .finance-order-pagination-tools{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#81788b;
+  font-size:10px;
+}
+.orders-list-controls .finance-order-pagination-tools select{
+  width:58px;
+  height:34px;
+  min-height:34px;
+  padding:0 22px 0 9px;
+  border:1px solid #e5dfed;
+  border-radius:8px;
+  background-color:#fff;
+  color:#383143;
+  font:600 11px Manrope,sans-serif;
+}
+.orders-table-pagination{
+  border-top:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:900px){
+  .orders-list-controls{
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+  .orders-list-controls .orders-list-results{
+    justify-content:space-between;
+  }
+}
+@media(max-width:560px){
+  .orders-list-controls{padding:10px 14px}
+  .orders-list-controls .orders-list-filters{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(120px,.8fr);
+  }
+  .orders-list-controls .orders-list-filters .finance-filter-search{max-width:none}
+  .orders-list-controls .orders-list-filters label:not(.finance-filter-search){flex-basis:auto}
+}
+
