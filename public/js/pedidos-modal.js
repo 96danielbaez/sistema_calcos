@@ -94,6 +94,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const ticketModal=document.getElementById("order-ticket-modal");
   const ticketContent=document.getElementById("order-ticket-content");
   const ticketTitle=document.getElementById("order-ticket-title");
+  const ticketClient=document.getElementById("order-ticket-client");
   function ticketValue(row,key){return row.dataset[key]||"";}
   function ticketAdd(label,value){
     if(value===undefined||value===null||value==="")return;
@@ -122,9 +123,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   function openTicket(row){
     if(!ticketModal||!ticketContent)return;
     const number=ticketValue(row,"orderNumber"),client=ticketValue(row,"orderClient");
-    ticketTitle.textContent="Pedido #"+number+" · "+client;
+    ticketTitle.textContent="Pedido #"+number;
+    if(ticketClient)ticketClient.textContent=client;
     ticketContent.replaceChildren();
-    ticketPaymentSummary(row);
     ticketAdd("Cliente",client);
     ticketAdd("Descripción",ticketValue(row,"orderDescription"));
     ticketAdd("Estado",ticketValue(row,"status"));
@@ -139,6 +140,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     ticketAdd("Medio de pago",ticketValue(row,"orderMethod"));
 
     ticketAdd("Información adicional",ticketValue(row,"orderNotes"));
+    ticketPaymentSummary(row);
     try{
       const vinyls=JSON.parse(row.dataset.orderVinyls||"[]");
       if(vinyls.length)ticketAdd("Vinilos y colores",vinyls.map(v=>[v.insumoNombre||v.nombre,v.colorNombre].filter(Boolean).join(" · ")).join(" / "));
