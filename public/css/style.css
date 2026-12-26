@@ -8758,6 +8758,5 @@ input,select,textarea{
 .orders-table-delete-button{min-height:29px;padding:5px 8px;border:1px solid #f0dfe2;border-radius:7px;background:#fff;color:#ad5965;font-size:10px;font-weight:650;cursor:pointer}
 .orders-table-delete-button:hover{border-color:#e7c4ca;background:#fff7f8;color:#a33e4c}
 .orders-compact-table th:nth-child(6){width:245px;text-align:center}
-.orders-compact-table td.orders-table-actions{text-align:center}
 .orders-board-content.orders-table-only{min-height:0}
 .orders-table-row[hidden]{display:none!important}
