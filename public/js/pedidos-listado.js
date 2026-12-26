@@ -78,9 +78,13 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const response = await fetch(form.action || window.location.href, {
         method: (form.method || "POST").toUpperCase(),
-        body: new FormData(form),
+        body: new URLSearchParams(new FormData(form)),
         credentials: "same-origin",
-        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" }
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+          "Accept": "text/html",
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+        }
       });
       const html = await response.text();
       const parsed = new DOMParser().parseFromString(html, "text/html");
