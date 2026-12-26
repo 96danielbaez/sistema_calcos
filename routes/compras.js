@@ -32,18 +32,29 @@ function proximaCompraISO(diaCompra) {
   return fecha.toISOString().slice(0, 10);
 }
 
+function firmaMateriales(pedido) {
+  const vinilos = (pedido.vinilos || []).map(item =>
+    [String(item.insumoId || ""), String(item.colorCategoria || ""), String(item.colorNombre || "")].join("|")
+  ).sort();
+  const insumos = (pedido.insumos || []).map(item =>
+    [String(item.insumoId || ""), String(Number(item.cantidad || 0)), String(item.unidad || "")].join("|")
+  ).sort();
+  return JSON.stringify({ vinilos, insumos });
+}
+
 function crearGrupos(pedidos, insumos, comprasRealizadas) {
   const insumosPorId = new Map(insumos.map(i => [String(i._id), i]));
   const comprasCubiertas = new Set();
   for (const compra of comprasRealizadas) {
     for (const item of compra.pedidos || []) {
-      comprasCubiertas.add(`${compra.proveedor.toLocaleLowerCase("es")}::${String(item.pedidoId)}::${new Date(item.pedidoUpdatedAt).getTime()}`);
+      comprasCubiertas.add(`${compra.proveedor.toLocaleLowerCase("es")}::${String(item.pedidoId)}::${String(item.materialesFirma || "")}`);
     }
   }
 
   const grupos = new Map();
   for (const pedido of pedidos) {
-    const pedidoKey = (proveedor) => `${proveedor.toLocaleLowerCase("es")}::${String(pedido._id)}::${new Date(pedido.updatedAt || pedido.createdAt || pedido.fechaPedido).getTime()}`;
+    const materialesFirma = firmaMateriales(pedido);
+    const pedidoKey = (proveedor) => `${proveedor.toLocaleLowerCase("es")}::${String(pedido._id)}::${materialesFirma}`;
     const ensureGroup = proveedor => {
       if (comprasCubiertas.has(pedidoKey(proveedor))) return null;
       const grupo = grupos.get(proveedor) || {
@@ -52,7 +63,7 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
       };
       grupo.pedidos.set(String(pedido._id), {
         pedidoId: pedido._id,
-        pedidoUpdatedAt: pedido.updatedAt || pedido.createdAt || pedido.fechaPedido
+        materialesFirma
       });
       if (pedido.prioridad === "Alta") grupo.urgente = true;
       if (pedido.entregaEstimada) {
