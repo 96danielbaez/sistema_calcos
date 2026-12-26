@@ -1974,16 +1974,17 @@ body{font-size:16px;zoom:1.06}
 @media(max-width:600px){.ajustes-color-add-row{grid-template-columns:minmax(0,1fr) 72px}.ajustes-color-add-row>button{grid-column:1 / -1}}
 
 /* Selección de materiales y colores en pedidos */
-.pedido-vinilos{display:grid;gap:9px;margin-top:2px}
-.pedido-vinilos-list{display:grid;gap:8px}
-.pedido-vinilo-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 30px 30px;align-items:end;gap:9px;padding:10px;border:1px solid #ebe8f2;border-radius:11px;background:#fbfaff}
+.pedido-vinilos{display:grid;gap:6px;margin-top:2px}
+.pedido-vinilos-list{display:grid;gap:5px}
+.pedido-vinilo-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 25px 27px;align-items:end;gap:7px;padding:7px 8px;border:1px solid #ebe8f2;border-radius:9px;background:#fbfaff}
 .pedido-vinilo-row .field-group,.pedido-vinilo-row .new-order-field{min-width:0;margin:0}
-.pedido-vinilo-row label>span{display:block;margin-bottom:5px;font-size:11px;color:#716c80}
-.pedido-vinilo-preview{width:25px;height:25px;border:1px solid #d8d5df;border-radius:7px;margin-bottom:8px;background:transparent}
-.pedido-vinilo-remove{width:29px;height:29px;margin-bottom:6px;border:0;border-radius:8px;background:#f4edf1;color:#a33b55;font-size:19px;cursor:pointer}
+.pedido-vinilo-row label>span{display:block;margin-bottom:3px;font-size:10px;color:#716c80}
+.pedido-vinilo-row select{min-width:0;padding:7px 8px;font-size:12px}
+.pedido-vinilo-preview{width:23px;height:23px;border:1px solid #d8d5df;border-radius:6px;margin-bottom:5px;background:transparent}
+.pedido-vinilo-remove{width:27px;height:27px;margin-bottom:3px;border:0;border-radius:7px;background:#f4edf1;color:#a33b55;font-size:18px;cursor:pointer}
 .pedido-vinilo-remove:hover{background:#fce4e9}
-.pedido-vinilo-add{justify-self:start;padding:8px 12px;font-size:12px}
-@media(max-width:600px){.pedido-vinilo-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 26px 26px;gap:6px;padding:8px}.pedido-vinilo-preview{width:22px;height:22px}}
+.pedido-vinilo-add{justify-self:start;padding:7px 10px;font-size:11px}
+@media(max-width:600px){.pedido-vinilo-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px 25px;gap:5px;padding:6px}.pedido-vinilo-row select{padding:7px 5px;font-size:11px}.pedido-vinilo-preview{width:21px;height:21px}.pedido-vinilo-remove{width:25px;height:25px}}
 @media(max-width:600px){
 }
 @media(max-width:900px){
