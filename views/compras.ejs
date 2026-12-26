@@ -13,6 +13,10 @@
     .purchase-week{margin:18px 0;padding:18px;border:1px solid #e9e2f0;border-radius:15px;background:#fff}
     .purchase-week-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
     .purchase-week-head h2{margin:0;color:#352b43;font-size:16px}.purchase-week-head p{margin:4px 0 0;color:#82798c;font-size:11px}
+    .purchase-week-nav{display:flex;align-items:center;gap:6px}
+    .purchase-week-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 10px;border:1px solid #e5d9f0;border-radius:8px;background:#fff;color:#7042a8;font-size:17px;font-weight:750;text-decoration:none;transition:background .15s,border-color .15s}
+    .purchase-week-nav a:hover{background:#f5effb;border-color:#cdb8e3}
+    .purchase-week-nav a.week-reset{min-width:auto;font-size:10px;font-weight:750}
     .purchase-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
     .purchase-week-day{min-width:0;min-height:108px;padding:11px 9px;border:1px solid #eee9f3;border-radius:11px;background:#fcfbfd}
     .purchase-week-day.is-today{border-color:#a986d0;background:#faf6ff;box-shadow:inset 0 0 0 1px #eadcf8}
@@ -112,7 +116,7 @@
       <div class="purchase-next-date"><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) %></strong></div>
     </section>
     <section class="purchase-week">
-      <div class="purchase-week-head"><div><h2>Calendario semanal</h2><p><%= calendario.titulo %> · Se respetan la jornada de Ajustes y los feriados y días no laborables de Argentina.</p></div></div>
+      <div class="purchase-week-head"><div><h2>Calendario semanal</h2><p><%= calendario.titulo %> · Se respetan la jornada de Ajustes y los feriados y días no laborables de Argentina.</p></div><nav class="purchase-week-nav" aria-label="Navegar semanas"><a href="/compras?semana=<%= calendario.anterior %>" aria-label="Semana anterior" title="Semana anterior">‹</a><% if(!calendario.esSemanaActual){ %><a class="week-reset" href="/compras" title="Volver a la semana actual">Hoy</a><% } %><a href="/compras?semana=<%= calendario.siguiente %>" aria-label="Semana siguiente" title="Semana siguiente">›</a></nav></div>
       <div class="purchase-week-grid">
         <% calendario.dias.forEach(dia=>{ %>
           <article class="purchase-week-day <%= dia.esHoy?'is-today':'' %> <%= !dia.laborable?'is-weekend':'' %> <%= dia.feriado?'is-holiday':'' %>">
