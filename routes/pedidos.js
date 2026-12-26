@@ -72,7 +72,7 @@ function parsearVinilos(body) {
       colorCategoria: String(item?.colorCategoria || "").trim(),
       colorHex: String(item?.colorHex || "").toUpperCase(),
       cantidad: Number(item?.cantidad || 1),
-      paqueteItemIndex: Number.isInteger(Number(item?.paqueteItemIndex)) ? Number(item.paqueteItemIndex) : null
+      paqueteItemIndex: item?.paqueteItemIndex !== null && item?.paqueteItemIndex !== undefined && Number.isInteger(Number(item.paqueteItemIndex)) ? Number(item.paqueteItemIndex) : null
     }));
   } catch { return null; }
 }
