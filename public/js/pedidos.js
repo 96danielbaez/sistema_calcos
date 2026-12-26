@@ -63,7 +63,29 @@ async function actualizarModuloPedidos(form) {
       }
     }
   } catch (error) {
-    window.showToast?.("No se pudo conectar con el servidor. Los cambios no se confirmaron.", "error");
+    // El POST puede haberse procesado aunque la respuesta se haya interrumpido.
+    // Recuperar el listado evita dejar la interfaz desactualizada y evita
+    // reenviar el formulario (lo que podría duplicar un pedido nuevo).
+    try {
+      const recovery = await fetch(window.location.pathname + window.location.search, {
+        method: "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "X-Requested-With": "XMLHttpRequest", "Cache-Control": "no-cache" }
+      });
+      if (!recovery.ok) throw new Error("No se pudo recuperar el listado");
+      const recoveryHtml = await recovery.text();
+      const recoveryDocument = new DOMParser().parseFromString(recoveryHtml, "text/html");
+      const currentBody = document.querySelector("#orders-table-body");
+      const recoveredBody = recoveryDocument.querySelector("#orders-table-body");
+      if (!currentBody || !recoveredBody) throw new Error("La respuesta no contiene el listado de pedidos");
+
+      currentBody.replaceChildren(...Array.from(recoveredBody.children));
+      document.dispatchEvent(new CustomEvent("orders:list-updated"));
+      window.showToast?.("Listado actualizado. Verificá que el cambio se haya aplicado.", "info");
+    } catch (recoveryError) {
+      window.showToast?.("No se pudo actualizar el listado. Comprobá tu conexión y volvé a intentar.", "error");
+    }
   } finally {
     delete form.dataset.ajaxSubmitting;
     if (submitButton?.isConnected) {
