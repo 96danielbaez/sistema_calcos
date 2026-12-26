@@ -4304,3 +4304,17 @@ input,select,textarea{
     margin-top:17px!important;
   }
 }
+
+
+/* Pedidos: alinear el selector de páginas con la base de los campos de filtro. */
+.orders-list-controls .orders-list-results{
+  align-items:flex-end!important;
+}
+.orders-list-controls .finance-order-pagination-tools{
+  align-items:flex-end!important;
+  align-self:flex-end!important;
+}
+.orders-list-controls .finance-order-pagination-tools select{
+  align-self:flex-end!important;
+  margin:0!important;
+}
