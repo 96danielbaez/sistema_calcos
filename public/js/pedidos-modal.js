@@ -140,11 +140,11 @@ document.addEventListener("DOMContentLoaded",()=>{
     ticketAdd("Medio de pago",ticketValue(row,"orderMethod"));
 
     ticketAdd("Información adicional",ticketValue(row,"orderNotes"));
-    ticketPaymentSummary(row);
     try{
       const vinyls=JSON.parse(row.dataset.orderVinyls||"[]");
       if(vinyls.length)ticketAdd("Vinilos y colores",vinyls.map(v=>[v.insumoNombre||v.nombre,v.colorNombre].filter(Boolean).join(" · ")).join(" / "));
     }catch{}
+    ticketPaymentSummary(row);
     ticketModal.hidden=false;document.body.classList.add("calendar-modal-open");
   }
   document.addEventListener("click",event=>{
