@@ -19,6 +19,7 @@ const paquetesRoutes = require("./routes/paquetes");
 const cotizarRoutes = require("./routes/cotizar");
 const menuRoutes = require("./routes/menu");
 const planificadorRoutes = require("./routes/planificador");
+const comprasRoutes = require("./routes/compras");
 const PreferenciasMenu = require("./models/PreferenciasMenu");
 const PreferenciasPlanificador = require("./models/PreferenciasPlanificador");
 const PreferenciasColores = require("./models/PreferenciasColores");
@@ -117,6 +118,7 @@ const MENU_ITEMS = [
   { id: "finanzas", label: "Detalle de pedidos", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 19.5h17"/><path d="M6 16v-4M11 16V7M16 16v-6M21 16V4"/></svg>', href: "/detalles" },
   { id: "insumos", label: "Insumos y materiales", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12.1V21M8 5.3l8 4.6"/></svg>', href: "/insumos" },
   { id: "proveedores", label: "Proveedores", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/><path d="M6 10h5M6 13h3"/></svg>', href: "/proveedores" },
+  { id: "compras", label: "Compras", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M9 12h9"/></svg>', href: "/compras" },
   { id: "paquetes", label: "Paquetes y servicios", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12.1V21"/></svg>', href: "/paquetes" },
   { id: "cotizar", label: "Calculadora de corte", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 19.5 4.5M6.5 4.5h13v13"/><path d="M4 9V4h5M15 20h5v-5"/><path d="M8 16h.01M12 12h.01"/></svg>', href: "/calculadora" }
 ];
@@ -374,6 +376,7 @@ app.use("/cotizar", (req, res) => res.redirect(301, "/calculadora" + req.url));
 
 app.use("/menu", menuRoutes);
 app.use("/planificador", planificadorRoutes);
+app.use("/compras", comprasRoutes);
 
 app.use((req, res) => {
   res.status(404).send("Página no encontrada.");
