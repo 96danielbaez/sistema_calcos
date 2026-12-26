@@ -42,6 +42,38 @@
     .purchase-total{text-align:right}.purchase-total span{display:block;color:#837b8d;font-size:11px}.purchase-total strong{font-size:20px;color:#342943}
     .purchase-empty{padding:32px;text-align:center;color:#766d80;border:1px dashed #d9cde7;border-radius:14px;background:#fff}
     .purchase-history{margin:24px 0;padding:18px;border:1px solid #e9e2f0;border-radius:15px;background:#fff}.purchase-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.purchase-history-head h2{margin:0;color:#352b43;font-size:17px}.purchase-history-head p{margin:4px 0 0;color:#82798c;font-size:11px}.purchase-history-list{display:grid;gap:12px}.purchase-history-item{padding:14px;border:1px solid #eee9f3;border-radius:11px;background:#fdfcff}.purchase-history-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}.purchase-history-item-head strong{color:#453653;font-size:13px}.purchase-history-item-head span{color:#82798c;font-size:11px}.purchase-history-table{width:100%;border-collapse:collapse;font-size:11px}.purchase-history-table th,.purchase-history-table td{padding:8px 9px;border-bottom:1px solid #eee9f3;text-align:left;vertical-align:middle}.purchase-history-table th{color:#81788c;font-size:10px;font-weight:750}.purchase-history-table td:last-child,.purchase-history-table th:last-child{text-align:right;white-space:nowrap}.purchase-history-total{display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;margin-top:10px;color:#81788c;font-size:11px}.purchase-history-total strong{color:#382c46;font-size:13px}.purchase-history-empty{padding:18px;text-align:center;color:#81788c;font-size:12px;border:1px dashed #e3dbea;border-radius:10px}.purchase-history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;border:1px solid #eee8f4;border-radius:9px;background:#faf8fc}.purchase-history-toolbar label{display:flex;align-items:center;gap:8px;color:#756b82;font-size:11px;font-weight:650}.purchase-history-toolbar input,.purchase-history-item-select input{width:16px;height:16px;accent-color:#7950a8;cursor:pointer}.purchase-history-item-select{display:inline-flex;align-items:center;gap:8px;color:#81788c;font-size:10px;font-weight:650}.purchase-history-delete{min-height:34px;padding:0 12px;border:1px solid #edcece;border-radius:8px;background:#fff7f7;color:#a34d4d;font-size:11px;font-weight:750;cursor:pointer}.purchase-history-delete:hover{background:#ffeded;border-color:#dfaead}
+    .purchase-history-list{gap:7px}
+    .purchase-history-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;background:#fff}
+    .purchase-history-item-select{white-space:nowrap}
+    .purchase-history-item-head{align-items:center;margin:0;min-width:0}
+    .purchase-history-item-head strong{font-size:12px}
+    .purchase-history-item-head .purchase-provider-meta{margin-top:3px;font-size:10px}
+    .purchase-history-item-head>span{display:none}
+    .purchase-history-actions{display:flex;align-items:center;gap:12px}
+    .purchase-history-amount{color:#392d47;font-size:13px;font-weight:800;white-space:nowrap}
+    .purchase-history-detail{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:0 11px;border:1px solid #e5d9f0;border-radius:8px;background:#faf7fd;color:#7042a8;font-size:10px;font-weight:750;cursor:pointer}
+    .purchase-history-detail:hover{background:#f1e8fb;border-color:#cdb7e3}
+    .purchase-ticket-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px}
+    .purchase-ticket-modal[hidden]{display:none}
+    .purchase-ticket-backdrop{position:absolute;inset:0;border:0;background:rgba(31,23,40,.48);backdrop-filter:blur(3px);cursor:pointer}
+    .purchase-ticket-dialog{position:relative;width:min(100%,480px);max-height:min(88vh,760px);overflow:auto;padding:22px;border:1px solid #e8dfef;border-radius:16px;background:#fff;box-shadow:0 24px 70px rgba(31,20,45,.24)}
+    .purchase-ticket-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px dashed #ded3e8}
+    .purchase-ticket-head h3{margin:0;color:#392d47;font-size:18px}
+    .purchase-ticket-head p{margin:4px 0 0;color:#847a90;font-size:11px}
+    .purchase-ticket-close{width:30px;height:30px;border:0;border-radius:8px;background:#f4f0f7;color:#6e627c;font-size:19px;cursor:pointer}
+    .purchase-ticket-body{padding-top:14px}
+    .purchase-ticket-table{width:100%;border-collapse:collapse;font-size:11px}
+    .purchase-ticket-table th,.purchase-ticket-table td{padding:8px 4px;border-bottom:1px dashed #eee8f2;text-align:left;vertical-align:top}
+    .purchase-ticket-table th{color:#8a8095;font-size:9px;text-transform:uppercase;letter-spacing:.5px}
+    .purchase-ticket-table td:last-child,.purchase-ticket-table th:last-child{text-align:right;white-space:nowrap}
+    .purchase-ticket-orders{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+    .purchase-ticket-orders a{color:#7042a8;font-size:10px;font-weight:700;text-decoration:none}
+    .purchase-ticket-totals{display:grid;gap:7px;margin-top:14px;padding-top:12px;border-top:1px dashed #ded3e8}
+    .purchase-ticket-total-row{display:flex;justify-content:space-between;gap:12px;color:#82788e;font-size:11px}
+    .purchase-ticket-total-row strong{color:#453653}
+    .purchase-ticket-total-row.grand{margin-top:3px;padding-top:9px;border-top:1px solid #eee8f2;color:#392d47;font-size:13px;font-weight:800}
+    .purchase-ticket-legacy{padding:12px;border-radius:9px;background:#faf8fc;color:#81788c;font-size:11px;line-height:1.5}
+    @media(max-width:600px){.purchase-history-item{grid-template-columns:1fr auto;gap:8px}.purchase-history-item-select{grid-column:1/-1}.purchase-history-item-head{grid-column:1}.purchase-history-actions{grid-column:2;grid-row:2;gap:8px}.purchase-history-amount{font-size:12px}.purchase-ticket-dialog{padding:17px}}
     @media(max-width:1050px){.purchase-settings{grid-template-columns:minmax(0,1fr) auto}.purchase-schedule-copy{grid-column:1/-1}.purchase-setting-form{grid-column:1}.purchase-next-date{grid-column:2;grid-row:2}}
     @media(max-width:1000px){.purchase-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
     @media(max-width:720px){.purchase-settings{grid-template-columns:minmax(0,1fr);gap:15px;padding:16px}.purchase-schedule-copy,.purchase-setting-form,.purchase-next-date{grid-column:1;grid-row:auto}.purchase-setting-form{flex-wrap:wrap}.purchase-setting-form .planner-work-days{flex-wrap:wrap}.purchase-setting-form .planner-work-day span{width:39px}.purchase-next-date{min-width:0}.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{align-items:stretch}.purchase-total{text-align:left}.purchase-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.purchase-week-day{min-height:92px}}
@@ -110,26 +142,48 @@
             <button class="purchase-history-delete" type="submit">Eliminar seleccionados</button>
           </div>
           <div class="purchase-history-list">
-          <% registrosCompras.forEach(registro=>{ %>
+          <% registrosCompras.forEach(registro=>{ const ticketId = "purchase-ticket-" + registro._id; %>
             <article class="purchase-history-item">
-              <label class="purchase-history-item-select"><input type="checkbox" name="registrosSeleccionados" value="<%= registro._id %>"> Seleccionar registro</label>
-              <div class="purchase-history-item-head"><div><strong><%= registro.proveedor %></strong><div class="purchase-provider-meta"><span><%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %></span><span>·</span><span><%= (registro.materiales || []).length || registro.pedidos.length %> materiales / referencias</span></div></div><span>Compra registrada</span></div>
-              <% if (registro.materiales && registro.materiales.length) { %>
-                <div class="table-scroll"><table class="purchase-history-table"><thead><tr><th>Insumo</th><th>Color</th><th>Cantidad</th><th>Precio / unidad</th><th>Subtotal</th><th>Pedido(s)</th></tr></thead><tbody>
-                  <% registro.materiales.forEach(material=>{ %>
-                    <tr><td><strong><%= material.insumo %></strong></td><td><%= material.color || "—" %></td><td><%= material.cantidad %> <%= material.unidad %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(material.precioUnidad || 0) %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(material.subtotal || 0) %></td><td><div class="purchase-order-links"><% (material.pedidos || []).forEach(pedido=>{ %><a href="/pedidos/<%= pedido.pedidoId %>/editar">Pedido #<%= String(pedido.numero || "").padStart(5,"0") %></a><% }) %></div></td></tr>
-                  <% }) %>
-                </tbody></table></div>
-                <div class="purchase-history-total"><span>Materiales: <strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.costoMateriales || 0) %></strong></span><span>Envío: <strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.costoEnvio || 0) %></strong></span><span>Total: <strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.total || 0) %></strong></span></div>
-              <% } else { %>
-                <div class="purchase-history-empty">Este registro es anterior al historial detallado. Se conserva la fecha, el proveedor y las referencias de pedidos, pero en ese momento no se guardaban los nombres ni los importes de los materiales.</div>
-              <% } %>
+              <label class="purchase-history-item-select"><input type="checkbox" name="registrosSeleccionados" value="<%= registro._id %>"> Seleccionar</label>
+              <div class="purchase-history-item-head">
+                <div><strong><%= registro.proveedor %></strong><div class="purchase-provider-meta"><span><%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %></span><span>·</span><span><%= (registro.materiales || []).length || registro.pedidos.length %> materiales</span></div></div>
+              </div>
+              <div class="purchase-history-actions">
+                <strong class="purchase-history-amount"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.total || 0) %></strong>
+                <button class="purchase-history-detail" type="button" data-open-ticket="<%= ticketId %>">▤ Ver ticket</button>
+              </div>
+              <template id="<%= ticketId %>">
+                <div class="purchase-ticket-head"><div><h3><%= registro.proveedor %></h3><p>Compra · <%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %></p></div><button type="button" class="purchase-ticket-close" data-close-ticket aria-label="Cerrar">×</button></div>
+                <div class="purchase-ticket-body">
+                  <% if (registro.materiales && registro.materiales.length) { %>
+                    <table class="purchase-ticket-table"><thead><tr><th>Insumo</th><th>Cant.</th><th>Subtotal</th></tr></thead><tbody>
+                      <% registro.materiales.forEach(material=>{ %>
+                        <tr><td><strong><%= material.insumo %></strong><% if (material.color) { %><div class="purchase-provider-meta"><%= material.color %></div><% } %><% if (material.pedidos && material.pedidos.length) { %><div class="purchase-ticket-orders"><% material.pedidos.forEach(pedido=>{ %><a href="/pedidos/<%= pedido.pedidoId %>/editar">#<%= String(pedido.numero || "").padStart(5,"0") %></a><% }) %></div><% } %></td><td><%= material.cantidad %> <%= material.unidad %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(material.subtotal || 0) %></td></tr>
+                      <% }) %>
+                    </tbody></table>
+                    <div class="purchase-ticket-totals">
+                      <div class="purchase-ticket-total-row"><span>Materiales</span><strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.costoMateriales || 0) %></strong></div>
+                      <div class="purchase-ticket-total-row"><span>Envío</span><strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.costoEnvio || 0) %></strong></div>
+                      <div class="purchase-ticket-total-row grand"><span>TOTAL</span><strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.total || 0) %></strong></div>
+                    </div>
+                  <% } else { %>
+                    <div class="purchase-ticket-legacy">Este registro es anterior al historial detallado. No se guardaron los nombres ni los importes de los materiales.</div>
+                    <div class="purchase-ticket-totals"><div class="purchase-ticket-total-row grand"><span>TOTAL</span><strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.total || 0) %></strong></div></div>
+                  <% } %>
+                </div>
+              </template>
             </article>
           <% }) %>
           </div>
         </form>
       <% } %>
     </section>
+    <div class="purchase-ticket-modal" data-purchase-ticket-modal hidden>
+      <button type="button" class="purchase-ticket-backdrop" data-close-ticket aria-label="Cerrar detalle"></button>
+      <section class="purchase-ticket-dialog" role="dialog" aria-modal="true" aria-label="Detalle de compra">
+        <div data-purchase-ticket-content></div>
+      </section>
+    </div>
   </div></div></main>
   <footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
   <script src="/js/toast.js" defer></script>
