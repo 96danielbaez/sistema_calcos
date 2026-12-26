@@ -14,20 +14,6 @@ const ESTADOS = ["Pendiente", "En curso", "Por entregar", "Entregado", "Cancelad
 const ESTADOS_PAGO = ["No abonado", "Seña", "Abonado"];
 const MEDIOS_PAGO = ["Efectivo", "Transferencia"];
 const PRIORIDADES = ["Normal", "Alta"];
-const DIAS_HASTA_ARCHIVAR = 7;
-
-async function archivarFinalizadosVencidos() {
-  const limite = new Date(Date.now() - DIAS_HASTA_ARCHIVAR * 86400000);
-  await Pedido.updateMany({
-    archivadoEn: null,
-    estado: { $in: ["Entregado", "Cancelado"] },
-    $or: [
-      { estadoFinalizadoEn: { $lte: limite } },
-      { estadoFinalizadoEn: null, updatedAt: { $lte: limite } }
-    ]
-  }, { $set: { archivadoEn: new Date() } });
-}
-
 router.use(requireAuth);
 
 function fechaInput(fecha) {
@@ -282,7 +268,6 @@ router.get("/", async (req, res, next) => {
   try {
     res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
     res.set("Pragma", "no-cache");
-    await archivarFinalizadosVencidos();
     const registros = await Pedido.find({}).lean();
     const hoy = hoyArgentina();
 
@@ -299,7 +284,7 @@ router.get("/", async (req, res, next) => {
       b.numero - a.numero
     );
 
-    const activos = pedidos.filter((pedido) => !["Entregado", "Cancelado"].includes(pedido.estado) && !pedido.archivadoEn);
+    const activos = pedidos.filter((pedido) => !["Entregado", "Cancelado"].includes(pedido.estado));
     const pedidosDeHoy = pedidos.filter((pedido) => {
       if (pedido.estado === "Cancelado") return false;
       const fecha = pedido.entregaEstimada;
@@ -524,45 +509,6 @@ router.post("/:id/prioridad", async (req, res, next) => {
   }
 });
 
-
-router.post("/:id/archivar", async (req, res, next) => {
-  try {
-    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
-    const pedido = await Pedido.findById(req.params.id);
-    if (!pedido) return res.status(404).send("Pedido no encontrado.");
-    if (!pedido.archivadoEn) pedido.archivadoEn = new Date();
-    await pedido.save();
-    req.session.toast = { type: "success", message: `Pedido #${String(pedido.numero).padStart(5, "0")} archivado. Podés restaurarlo cuando quieras.` };
-    res.redirect("/pedidos");
-  } catch (error) { next(error); }
-});
-
-router.post("/:id/restaurar", async (req, res, next) => {
-  try {
-    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
-
-    // Actualizar directamente en MongoDB para garantizar que archivadoEn
-    // quede persistido como null y el pedido vuelva a entrar en Pizarra.
-    const pedido = await Pedido.findById(req.params.id).select("numero estado").lean();
-    if (!pedido) return res.status(404).send("Pedido no encontrado.");
-
-    const cambios = { archivadoEn: null };
-    if (["Entregado", "Cancelado"].includes(pedido.estado)) {
-      cambios.estadoFinalizadoEn = new Date();
-    }
-
-    const resultado = await Pedido.updateOne(
-      { _id: pedido._id },
-      { $set: cambios },
-      { runValidators: true }
-    );
-    if (!resultado.matchedCount) return res.status(404).send("Pedido no encontrado.");
-
-    req.session.toast = { type: "success", message: `Pedido #${String(pedido.numero).padStart(5, "0")} restaurado a la pizarra.` };
-    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
-    res.redirect(302, "/pedidos");
-  } catch (error) { next(error); }
-});
 
 router.post("/:id/eliminar", async (req, res, next) => {
   try {
