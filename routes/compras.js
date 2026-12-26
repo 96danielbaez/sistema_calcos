@@ -172,7 +172,7 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
 }
 async function obtenerPlan(userId, semanaSolicitada = "") {
   const [pedidos, insumos, comprasRealizadas, preferencias, planificador] = await Promise.all([
-    Pedido.find({ archivadoEn: null, estado: { $nin: ["Entregado", "Terminado", "Cancelado"] } }).lean(),
+    Pedido.find({ archivadoEn: null, estado: "Esperando Insumo" }).lean(),
     Insumo.find().select("nombre proveedor precio urlProveedor categoria").lean(),
     CompraRealizada.find({ userId }).lean(),
     PreferenciasCompras.findOne({ userId }).lean(),
