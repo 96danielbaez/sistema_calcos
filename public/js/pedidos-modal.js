@@ -135,8 +135,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     ticketTitle.textContent="#"+number+" "+(client||"Sin cliente");
     ticketContent.replaceChildren();
     ticketAdd("Descripción",ticketValue(row,"orderDescription"));
-    ticketAdd("Estado",ticketValue(row,"status"));
-    ticketAdd("Prioridad",ticketValue(row,"priority"));
+    ticketAddPair([["Estado",ticketValue(row,"status")],["Prioridad",ticketValue(row,"priority")]]);
     ticketAdd("WhatsApp",ticketValue(row,"orderWhatsapp"));
     ticketAdd("Instagram",ticketValue(row,"orderInstagramValue"));
     ticketAdd("Correo",ticketValue(row,"orderEmailValue"));
