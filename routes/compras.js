@@ -43,31 +43,13 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
 
   const grupos = new Map();
   for (const pedido of pedidos) {
-    const usados = new Set();
-    for (const vinilo of pedido.vinilos || []) {
-      const insumoId = String(vinilo.insumoId || "");
-      const colorNombre = String(vinilo.colorNombre || "").trim();
-      if (!insumoId || !colorNombre) continue;
-      const claveUnico = insumoId + "::" + String(vinilo.colorCategoria || "") + "::" + colorNombre;
-      if (usados.has(claveUnico)) continue;
-      usados.add(claveUnico);
-
-      const insumo = insumosPorId.get(insumoId);
-      const proveedor = String(insumo?.proveedor || "").trim() || "Sin proveedor";
-      const compraKey = `${proveedor.toLocaleLowerCase("es")}::${String(pedido._id)}::${new Date(pedido.updatedAt || pedido.createdAt || pedido.fechaPedido).getTime()}`;
-      if (comprasCubiertas.has(compraKey)) continue;
-
+    const pedidoKey = (proveedor) => `${proveedor.toLocaleLowerCase("es")}::${String(pedido._id)}::${new Date(pedido.updatedAt || pedido.createdAt || pedido.fechaPedido).getTime()}`;
+    const ensureGroup = proveedor => {
+      if (comprasCubiertas.has(pedidoKey(proveedor))) return null;
       const grupo = grupos.get(proveedor) || {
         proveedor, materiales: new Map(), pedidos: new Map(), urgente: false,
         fechaEntregaMasProxima: null, costoMateriales: 0
       };
-      const material = grupo.materiales.get(claveUnico) || {
-        insumoId, insumo: insumo?.nombre || vinilo.insumoNombre || "Insumo eliminado",
-        color: colorNombre, metros: 0, precioMetro: moneda(insumo?.precio),
-        urlProveedor: insumo?.urlProveedor || ""
-      };
-      material.metros += 1;
-      grupo.materiales.set(claveUnico, material);
       grupo.pedidos.set(String(pedido._id), {
         pedidoId: pedido._id,
         pedidoUpdatedAt: pedido.updatedAt || pedido.createdAt || pedido.fechaPedido
@@ -78,15 +60,57 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
         if (!grupo.fechaEntregaMasProxima || entrega < grupo.fechaEntregaMasProxima) grupo.fechaEntregaMasProxima = entrega;
       }
       grupos.set(proveedor, grupo);
+      return grupo;
+    };
+
+    const usadosVinilos = new Set();
+    for (const vinilo of pedido.vinilos || []) {
+      const insumoId = String(vinilo.insumoId || "");
+      const color = String(vinilo.colorNombre || "").trim();
+      if (!insumoId || !color) continue;
+      const key = insumoId + "::" + String(vinilo.colorCategoria || "") + "::" + color;
+      if (usadosVinilos.has(key)) continue;
+      usadosVinilos.add(key);
+      const insumo = insumosPorId.get(insumoId);
+      const proveedor = String(insumo?.proveedor || "").trim() || "Sin proveedor";
+      const grupo = ensureGroup(proveedor);
+      if (!grupo) continue;
+      const materialKey = key + "::vinilo";
+      const material = grupo.materiales.get(materialKey) || {
+        insumoId, insumo: insumo?.nombre || vinilo.insumoNombre || "Insumo eliminado",
+        color, unidad: "m", cantidad: 0, precioUnidad: moneda(insumo?.precio),
+        urlProveedor: insumo?.urlProveedor || ""
+      };
+      material.cantidad += 1;
+      grupo.materiales.set(materialKey, material);
+    }
+
+    for (const componente of pedido.insumos || []) {
+      const insumoId = String(componente.insumoId || "");
+      const cantidad = moneda(componente.cantidad);
+      if (!insumoId || cantidad <= 0) continue;
+      const insumo = insumosPorId.get(insumoId);
+      const proveedor = String(insumo?.proveedor || "").trim() || "Sin proveedor";
+      const grupo = ensureGroup(proveedor);
+      if (!grupo) continue;
+      const materialKey = insumoId + "::paquete";
+      const material = grupo.materiales.get(materialKey) || {
+        insumoId, insumo: insumo?.nombre || componente.nombre || "Insumo eliminado",
+        color: "—", unidad: componente.unidad || "unidad", cantidad: 0,
+        precioUnidad: moneda(insumo?.precio), urlProveedor: insumo?.urlProveedor || ""
+      };
+      material.cantidad += cantidad;
+      grupo.materiales.set(materialKey, material);
     }
   }
-  return [...grupos.values()].map(grupo => {
+
+  return [...grupos.values()].filter(grupo => grupo.materiales.size).map(grupo => {
     const materiales = [...grupo.materiales.values()].sort((a,b) =>
       a.insumo.localeCompare(b.insumo, "es") || a.color.localeCompare(b.color, "es")
     );
     grupo.materiales = materiales;
     grupo.cantidadPedidos = grupo.pedidos.size;
-    grupo.costoMateriales = materiales.reduce((sum, item) => sum + item.metros * item.precioMetro, 0);
+    grupo.costoMateriales = materiales.reduce((sum, item) => sum + item.cantidad * item.precioUnidad, 0);
     return grupo;
   }).sort((a,b) => Number(b.urgente) - Number(a.urgente) || a.proveedor.localeCompare(b.proveedor, "es"));
 }
