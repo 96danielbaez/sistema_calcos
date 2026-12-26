@@ -84,11 +84,11 @@
         <section class="purchase-provider">
           <div class="purchase-provider-head"><div><h2><%= grupo.proveedor %></h2><div class="purchase-provider-meta"><span><%= grupo.cantidadPedidos %> pedidos</span><span>·</span><span>Entrega más próxima: <%= grupo.fechaEntregaMasProxima ? new Date(grupo.fechaEntregaMasProxima+"T12:00:00Z").toLocaleDateString("es-AR",{timeZone:"UTC"}) : "Sin fecha" %></span><% if(grupo.urgente){ %><span class="purchase-urgent">Conviene adelantar la compra</span><% } %></div></div></div>
           <div class="table-scroll purchase-table"><table class="orders-table"><thead><tr><th class="purchase-select-cell">Comprar</th><th>Insumo y pedido(s)</th><th>Color</th><th>Cantidad</th><th>Precio / unidad</th><th>Subtotal</th><th>Proveedor</th></tr></thead><tbody>
-            <% grupo.materiales.forEach(item=>{ %><tr><td class="purchase-select-cell"><input type="checkbox" name="materialesSeleccionados" value="<%= item.key %>" form="purchase-form-<%= gi %>" checked aria-label="Incluir <%= item.insumo %> en la compra"></td><td><strong><%= item.insumo %></strong><div class="purchase-order-links"><% item.pedidos.forEach(pedido=>{ %><a href="/pedidos/<%= pedido.pedidoId %>/editar" title="Abrir pedido de <%= pedido.nombre %>">Pedido #<%= String(pedido.numero).padStart(5,"0") %></a><% }) %></div></td><td><%= item.color %></td><td><%= item.cantidad %> <%= item.unidad %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.precioUnidad) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.cantidad*item.precioUnidad) %></td><td><% if(item.urlProveedor){ %><a href="<%= item.urlProveedor %>" target="_blank" rel="noopener noreferrer">Ver producto ↗</a><% }else{ %>—<% } %></td></tr><% }) %>
+            <% grupo.materiales.forEach(item=>{ %><tr data-purchase-row data-subtotal="<%= item.cantidad*item.precioUnidad %>"><td class="purchase-select-cell"><input type="checkbox" name="materialesSeleccionados" value="<%= item.key %>" form="purchase-form-<%= gi %>" checked aria-label="Incluir <%= item.insumo %> en la compra"></td><td><strong><%= item.insumo %></strong><div class="purchase-order-links"><% item.pedidos.forEach(pedido=>{ %><a href="/pedidos/<%= pedido.pedidoId %>/editar" title="Abrir pedido de <%= pedido.nombre %>">Pedido #<%= String(pedido.numero).padStart(5,"0") %></a><% }) %></div></td><td><%= item.color %></td><td><%= item.cantidad %> <%= item.unidad %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.precioUnidad) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.cantidad*item.precioUnidad) %></td><td><% if(item.urlProveedor){ %><a href="<%= item.urlProveedor %>" target="_blank" rel="noopener noreferrer">Ver producto ↗</a><% }else{ %>—<% } %></td></tr><% }) %>
           </tbody></table></div>
           <div class="purchase-provider-footer">
             <form class="purchase-shipping-form" method="POST" action="/compras/envio"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="field-group"><span>Envío estimado ($)</span><input type="number" name="costoEnvio" min="0" step="0.01" value="<%= grupo.envio %>" required></label><button class="secondary-button" type="submit">Guardar envío</button></form>
-            <div class="purchase-total"><span>Materiales + envío (estimado total)</span><strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(grupo.totalEstimado) %></strong></div>
+            <div class="purchase-total"><span>Seleccionados + envío</span><strong data-selected-total data-shipping="<%= grupo.envio %>"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(grupo.totalEstimado) %></strong><span data-selected-count><%= grupo.materiales.length %> insumos seleccionados</span></div>
             <form id="purchase-form-<%= gi %>" method="POST" action="/compras/marcar" data-confirm-delete data-confirm-message="¿Registrar la compra de los insumos seleccionados de este proveedor?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="purchase-select-all"><input type="checkbox" checked data-select-all-purchase="<%= gi %>"> Seleccionar todos</label><button class="primary-button" type="submit">Registrar seleccionados</button></form>
           </div>
         </section>
@@ -98,12 +98,31 @@
   </div></div></main>
   <footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
   <script>
+    function refreshPurchaseGroup(id){
+      const formId="purchase-form-"+id;
+      const boxes=[...document.querySelectorAll('input[name="materialesSeleccionados"][form="'+formId+'"]')];
+      const selected=boxes.filter(box=>box.checked);
+      const master=document.querySelector('[data-select-all-purchase="'+id+'"]');
+      if(master)master.checked=boxes.length>0&&selected.length===boxes.length;
+      const form=document.getElementById(formId);
+      const section=form?.closest(".purchase-provider");
+      if(!section)return;
+      const total=selected.reduce((sum,box)=>sum+Number(box.closest("tr")?.dataset.subtotal||0),0)+Number(form.querySelector("[data-shipping]")?.dataset.shipping||section.querySelector("[data-selected-total]")?.dataset.shipping||0);
+      const output=section.querySelector("[data-selected-total]");
+      if(output)output.textContent=new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(total);
+      const count=section.querySelector("[data-selected-count]");
+      if(count)count.textContent=selected.length+" insumos seleccionados";
+    }
     document.addEventListener("change",event=>{
       const all=event.target.closest("[data-select-all-purchase]");
-      if(all){const id=all.dataset.selectAllPurchase;document.querySelectorAll('input[name="materialesSeleccionados"][form="purchase-form-'+id+'"]').forEach(input=>input.checked=all.checked);return;}
+      if(all){const id=all.dataset.selectAllPurchase;document.querySelectorAll('input[name="materialesSeleccionados"][form="purchase-form-'+id+'"]').forEach(input=>input.checked=all.checked);refreshPurchaseGroup(id);return;}
       const item=event.target;
-      if(item.name==="materialesSeleccionados"&&item.form){const id=item.form.id.replace("purchase-form-","");const boxes=[...document.querySelectorAll('input[name="materialesSeleccionados"][form="purchase-form-'+id+'"]')];const master=document.querySelector('[data-select-all-purchase="'+id+'"]');if(master)master.checked=boxes.length>0&&boxes.every(box=>box.checked);}
+      if(item.name==="materialesSeleccionados"&&item.form)refreshPurchaseGroup(item.form.id.replace("purchase-form-",""));
     });
+    document.querySelectorAll("[data-select-all-purchase]").forEach(control=>refreshPurchaseGroup(control.dataset.selectAllPurchase));
+    document.querySelectorAll('[id^="purchase-form-"]').forEach(form=>form.addEventListener("submit",event=>{
+      if(!form.querySelector('input[name="materialesSeleccionados"]:checked')){event.preventDefault();alert("Seleccioná al menos un insumo para registrar la compra.");}
+    }));
   </script>
   <script src="/js/toast.js" defer></script>
 </body></html>
