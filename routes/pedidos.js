@@ -560,10 +560,7 @@ router.post("/:id/restaurar", async (req, res, next) => {
 
     req.session.toast = { type: "success", message: `Pedido #${String(pedido.numero).padStart(5, "0")} restaurado a la pizarra.` };
     res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
-    // Mantener al usuario en Archivados mientras queden pedidos allí.
-    // Al restaurar el último, volver automáticamente a Pizarra.
-    const quedanArchivados = await Pedido.countDocuments({ archivadoEn: { $ne: null } });
-    res.redirect(302, quedanArchivados > 0 ? "/pedidos?vista=archivados" : "/pedidos");
+    res.redirect(302, "/pedidos");
   } catch (error) { next(error); }
 });
 
@@ -580,14 +577,7 @@ router.post("/:id/eliminar", async (req, res, next) => {
       };
     }
     res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
-    // Si se elimina desde Archivados, conservar esa vista mientras queden
-    // registros; al borrar el último, volver a Pizarra como al restaurarlo.
-    const referer = req.get("Referer");
-    const vistaArchivados = req.get("X-Orders-View") === "archivados" || (referer && new URL(referer).searchParams.get("vista") === "archivados");
-    const quedanArchivados = vistaArchivados
-      ? await Pedido.countDocuments({ archivadoEn: { $ne: null } })
-      : null;
-    res.redirect(302, vistaArchivados && quedanArchivados > 0 ? "/pedidos?vista=archivados" : "/pedidos");
+    res.redirect(302, "/pedidos");
   } catch (error) {
     next(error);
   }
