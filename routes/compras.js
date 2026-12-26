@@ -51,90 +51,68 @@ function firmaMateriales(pedido, proveedor, insumosPorId) {
   return JSON.stringify({ vinilos, insumos });
 }
 
+function claveVinilo(item) {
+  return "vinilo::" + String(item.insumoId || "") + "::" + String(item.colorCategoria || "") + "::" + String(item.colorNombre || "");
+}
+function claveInsumo(item) {
+  return "insumo::" + String(item.insumoId || "") + "::" + String(item.unidad || "");
+}
+function crearCalendarioSemanal(diasCompra, diasLaborables) {
+  const hoy = fechaArgentina();
+  const [y,m,d] = hoy.split("-").map(Number);
+  const lunes = new Date(Date.UTC(y,m-1,d));
+  lunes.setUTCDate(lunes.getUTCDate() - ((lunes.getUTCDay() || 7) - 1));
+  const dias = Array.from({length:7},(_,i)=>{
+    const fecha = new Date(lunes); fecha.setUTCDate(lunes.getUTCDate()+i);
+    const iso = fecha.toISOString().slice(0,10);
+    return { fecha:iso, nombre:DIAS[i], fechaCorta:new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(iso+"T12:00:00Z")), esHoy:iso===hoy, laborable:diasLaborables.includes(i+1), compra:diasCompra.includes(i+1) };
+  });
+  return { dias, titulo:new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(dias[0].fecha+"T12:00:00Z"))+" – "+new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(dias[6].fecha+"T12:00:00Z")) };
+}
 function crearGrupos(pedidos, insumos, comprasRealizadas) {
-  const insumosPorId = new Map(insumos.map(i => [String(i._id), i]));
-  const comprasCubiertas = new Set();
-  for (const compra of comprasRealizadas) {
-    for (const item of compra.pedidos || []) {
-      comprasCubiertas.add(`${compra.proveedor.toLocaleLowerCase("es")}::${String(item.pedidoId)}::${String(item.materialesFirma || "")}`);
-    }
-  }
-
+  const insumosPorId = new Map(insumos.map(i=>[String(i._id),i]));
+  const cubiertos = new Set();
+  for (const compra of comprasRealizadas) for (const item of compra.pedidos||[]) cubiertos.add(compra.proveedor.toLocaleLowerCase("es")+"::"+String(item.pedidoId)+"::"+String(item.materialesFirma||""));
   const grupos = new Map();
   for (const pedido of pedidos) {
-    const ensureGroup = proveedor => {
-      const materialesFirma = firmaMateriales(pedido, proveedor, insumosPorId);
-      const pedidoKey = `${proveedor.toLocaleLowerCase("es")}::${String(pedido._id)}::${materialesFirma}`;
-      if (comprasCubiertas.has(pedidoKey)) return null;
-      const grupo = grupos.get(proveedor) || {
-        proveedor, materiales: new Map(), pedidos: new Map(), urgente: false,
-        fechaEntregaMasProxima: null, costoMateriales: 0
-      };
-      grupo.pedidos.set(String(pedido._id), {
-        pedidoId: pedido._id,
-        materialesFirma
-      });
-      if (pedido.prioridad === "Alta") grupo.urgente = true;
-      if (pedido.entregaEstimada) {
-        const entrega = new Date(pedido.entregaEstimada).toISOString().slice(0, 10);
-        if (!grupo.fechaEntregaMasProxima || entrega < grupo.fechaEntregaMasProxima) grupo.fechaEntregaMasProxima = entrega;
-      }
-      grupos.set(proveedor, grupo);
-      return grupo;
-    };
-
     const usadosVinilos = new Set();
-    for (const vinilo of pedido.vinilos || []) {
-      const insumoId = String(vinilo.insumoId || "");
-      const color = String(vinilo.colorNombre || "").trim();
-      if (!insumoId || !color) continue;
-      const key = insumoId + "::" + String(vinilo.colorCategoria || "") + "::" + color;
-      if (usadosVinilos.has(key)) continue;
+    for (const vinilo of pedido.vinilos||[]) {
+      const insumoId=String(vinilo.insumoId||""), color=String(vinilo.colorNombre||"").trim();
+      if(!insumoId||!color) continue;
+      const key=claveVinilo(vinilo), insumo=insumosPorId.get(insumoId);
+      const proveedor=String(insumo?.proveedor||"").trim()||"Sin proveedor";
+      const firmaCompleta=firmaMateriales(pedido,proveedor,insumosPorId);
+      if(cubiertos.has(proveedor.toLocaleLowerCase("es")+"::"+String(pedido._id)+"::"+firmaCompleta)) continue;
+      const compraKey=proveedor.toLocaleLowerCase("es")+"::"+String(pedido._id)+"::"+key;
+      if(cubiertos.has(compraKey)||usadosVinilos.has(key)) continue;
       usadosVinilos.add(key);
-      const insumo = insumosPorId.get(insumoId);
-      const proveedor = String(insumo?.proveedor || "").trim() || "Sin proveedor";
-      const grupo = ensureGroup(proveedor);
-      if (!grupo) continue;
-      const materialKey = key + "::vinilo";
-      const material = grupo.materiales.get(materialKey) || {
-        insumoId, insumo: insumo?.nombre || vinilo.insumoNombre || "Insumo eliminado",
-        color, unidad: "m", cantidad: 0, precioUnidad: moneda(insumo?.precio),
-        urlProveedor: insumo?.urlProveedor || ""
-      };
-      material.cantidad += 1;
-      grupo.materiales.set(materialKey, material);
+      const grupo=grupos.get(proveedor)||{proveedor,materiales:new Map(),pedidos:new Map(),urgente:false,fechaEntregaMasProxima:null,costoMateriales:0};
+      grupo.pedidos.set(String(pedido._id),{pedidoId:pedido._id,numero:pedido.numero,nombre:pedido.nombre});
+      if(pedido.prioridad==="Alta") grupo.urgente=true;
+      if(pedido.entregaEstimada){const entrega=new Date(pedido.entregaEstimada).toISOString().slice(0,10);if(!grupo.fechaEntregaMasProxima||entrega<grupo.fechaEntregaMasProxima)grupo.fechaEntregaMasProxima=entrega;}
+      const material=grupo.materiales.get(key)||{key,insumoId,insumo:insumo?.nombre||vinilo.insumoNombre||"Insumo eliminado",color,unidad:"m",cantidad:0,precioUnidad:moneda(insumo?.precio),urlProveedor:insumo?.urlProveedor||"",pedidos:new Map()};
+      material.cantidad+=1; material.pedidos.set(String(pedido._id),{pedidoId:pedido._id,numero:pedido.numero,nombre:pedido.nombre}); grupo.materiales.set(key,material); grupos.set(proveedor,grupo);
     }
-
-    for (const componente of pedido.insumos || []) {
-      const insumoId = String(componente.insumoId || "");
-      const cantidad = moneda(componente.cantidad);
-      if (!insumoId || cantidad <= 0) continue;
-      const insumo = insumosPorId.get(insumoId);
-      const proveedor = String(insumo?.proveedor || "").trim() || "Sin proveedor";
-      const grupo = ensureGroup(proveedor);
-      if (!grupo) continue;
-      const materialKey = insumoId + "::paquete";
-      const material = grupo.materiales.get(materialKey) || {
-        insumoId, insumo: insumo?.nombre || componente.nombre || "Insumo eliminado",
-        color: "—", unidad: componente.unidad || "unidad", cantidad: 0,
-        precioUnidad: moneda(insumo?.precio), urlProveedor: insumo?.urlProveedor || ""
-      };
-      material.cantidad += cantidad;
-      grupo.materiales.set(materialKey, material);
+    for(const componente of pedido.insumos||[]){
+      const insumoId=String(componente.insumoId||""),cantidad=moneda(componente.cantidad);
+      if(!insumoId||cantidad<=0) continue;
+      const insumo=insumosPorId.get(insumoId),proveedor=String(insumo?.proveedor||"").trim()||"Sin proveedor",key=claveInsumo(componente);
+      const firmaCompleta=firmaMateriales(pedido,proveedor,insumosPorId);
+      if(cubiertos.has(proveedor.toLocaleLowerCase("es")+"::"+String(pedido._id)+"::"+firmaCompleta)||cubiertos.has(proveedor.toLocaleLowerCase("es")+"::"+String(pedido._id)+"::"+key)) continue;
+      const grupo=grupos.get(proveedor)||{proveedor,materiales:new Map(),pedidos:new Map(),urgente:false,fechaEntregaMasProxima:null,costoMateriales:0};
+      grupo.pedidos.set(String(pedido._id),{pedidoId:pedido._id,numero:pedido.numero,nombre:pedido.nombre});
+      if(pedido.prioridad==="Alta")grupo.urgente=true;
+      if(pedido.entregaEstimada){const entrega=new Date(pedido.entregaEstimada).toISOString().slice(0,10);if(!grupo.fechaEntregaMasProxima||entrega<grupo.fechaEntregaMasProxima)grupo.fechaEntregaMasProxima=entrega;}
+      const material=grupo.materiales.get(key)||{key,insumoId,insumo:insumo?.nombre||componente.nombre||"Insumo eliminado",color:"—",unidad:componente.unidad||"unidad",cantidad:0,precioUnidad:moneda(insumo?.precio),urlProveedor:insumo?.urlProveedor||"",pedidos:new Map()};
+      material.cantidad+=cantidad;material.pedidos.set(String(pedido._id),{pedidoId:pedido._id,numero:pedido.numero,nombre:pedido.nombre});grupo.materiales.set(key,material);grupos.set(proveedor,grupo);
     }
   }
-
-  return [...grupos.values()].filter(grupo => grupo.materiales.size).map(grupo => {
-    const materiales = [...grupo.materiales.values()].sort((a,b) =>
-      a.insumo.localeCompare(b.insumo, "es") || a.color.localeCompare(b.color, "es")
-    );
-    grupo.materiales = materiales;
-    grupo.cantidadPedidos = grupo.pedidos.size;
-    grupo.costoMateriales = materiales.reduce((sum, item) => sum + item.cantidad * item.precioUnidad, 0);
-    return grupo;
-  }).sort((a,b) => Number(b.urgente) - Number(a.urgente) || a.proveedor.localeCompare(b.proveedor, "es"));
+  return [...grupos.values()].filter(g=>g.materiales.size).map(g=>{
+    const materiales=[...g.materiales.values()].sort((a,b)=>a.insumo.localeCompare(b.insumo,"es")||a.color.localeCompare(b.color,"es")).map(item=>({...item,pedidos:[...item.pedidos.values()]}));
+    g.materiales=materiales;g.cantidadPedidos=new Set(materiales.flatMap(item=>item.pedidos.map(p=>String(p.pedidoId)))).size;
+    g.costoMateriales=materiales.reduce((sum,item)=>sum+item.cantidad*item.precioUnidad,0);return g;
+  }).sort((a,b)=>Number(b.urgente)-Number(a.urgente)||a.proveedor.localeCompare(b.proveedor,"es"));
 }
-
 async function obtenerPlan(userId) {
   const [pedidos, insumos, comprasRealizadas, preferencias, planificador] = await Promise.all([
     Pedido.find({ archivadoEn: null, estado: { $nin: ["Entregado", "Cancelado"] } }).lean(),
@@ -145,14 +123,16 @@ async function obtenerPlan(userId) {
   ]);
   const diasCompra = Array.isArray(planificador?.diasCompra) && planificador.diasCompra.length
     ? planificador.diasCompra.map(Number) : [Number(planificador?.diaCompra || 3)];
+  const diasLaborables = Array.isArray(planificador?.diasLaborables) && planificador.diasLaborables.length ? planificador.diasLaborables.map(Number) : [1,2,3,4,5];
   const siguienteCompra = proximaCompraISO(diasCompra);
+  const calendario = crearCalendarioSemanal(diasCompra, diasLaborables);
   const grupos = crearGrupos(pedidos, insumos, comprasRealizadas);
   for (const grupo of grupos) {
     if (grupo.fechaEntregaMasProxima && grupo.fechaEntregaMasProxima <= siguienteCompra) grupo.urgente = true;
     grupo.envio = moneda((preferencias?.envios || []).find(x => x.proveedor.toLocaleLowerCase("es") === grupo.proveedor.toLocaleLowerCase("es"))?.costo);
     grupo.totalEstimado = grupo.costoMateriales + grupo.envio;
   }
-  return { grupos, diasCompra, siguienteCompra, preferencias };
+  return { grupos, diasCompra, diasLaborables, siguienteCompra, preferencias, calendario };
 }
 
 router.get("/", async (req, res, next) => {
@@ -204,17 +184,22 @@ router.post("/marcar", async (req, res, next) => {
     if (!proveedor) return res.redirect("/compras");
     const plan = await obtenerPlan(req.session.user.id);
     const grupo = plan.grupos.find(item => item.proveedor.toLocaleLowerCase("es") === proveedor.toLocaleLowerCase("es"));
-    if (!grupo || !grupo.pedidos.size) {
-      req.session.toast = { type: "error", message: "No hay materiales pendientes para registrar en este proveedor." };
+    const raw = req.body.materialesSeleccionados === undefined ? [] : (Array.isArray(req.body.materialesSeleccionados) ? req.body.materialesSeleccionados : [req.body.materialesSeleccionados]);
+    const seleccionados = new Set(raw.map(String));
+    const materialesElegidos = (grupo?.materiales || []).filter(item => seleccionados.has(item.key));
+    if (!grupo || !materialesElegidos.length) {
+      req.session.toast = { type: "error", message: "Seleccioná al menos un insumo para registrar la compra." };
       return res.redirect("/compras");
     }
+    const pedidosElegidos = [];
+    for (const material of materialesElegidos) for (const pedido of material.pedidos) pedidosElegidos.push({ pedidoId: pedido.pedidoId, materialesFirma: material.key });
     await CompraRealizada.create({
       userId: new mongoose.Types.ObjectId(req.session.user.id),
       proveedor: grupo.proveedor,
       fechaCompra: new Date(),
-      pedidos: [...grupo.pedidos.values()]
+      pedidos: pedidosElegidos
     });
-    req.session.toast = { type: "success", message: "Compra de " + grupo.proveedor + " registrada. Los pedidos incluidos ya no aparecerán como faltantes." };
+    req.session.toast = { type: "success", message: "Compra registrada para " + materialesElegidos.length + " insumos de " + grupo.proveedor + "." };
     res.redirect("/compras");
   } catch (error) { next(error); }
 });
