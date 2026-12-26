@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f6fa">
+  <title>Objetivos | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261225-1">
+  <style>
+    .goals-layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.5fr);gap:18px;align-items:start}
+    .goal-create-panel,.goal-card{background:#fff;border:1px solid #ebe5f1;border-radius:14px;padding:18px}
+    .goal-create-panel h2,.goal-list-heading h2{margin:0 0 6px;font-size:17px}.goal-create-panel p,.goal-list-heading p{margin:0;color:#82798c;font-size:12px}
+    .goal-form{display:grid;gap:12px;margin-top:16px}.goal-form .field-group{display:grid;gap:6px}.goal-form label,.goal-form span{font-size:12px;font-weight:650;color:#5f566b}
+    .goal-list{display:grid;gap:12px}.goal-list-heading{margin-bottom:12px}.goal-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.goal-card h3{margin:0;font-size:15px}.goal-meta{color:#837b8d;font-size:11px;margin-top:4px}
+    .goal-value{font-size:20px;font-weight:800;color:#3b3048;white-space:nowrap}.goal-progress{height:9px;border-radius:20px;background:#f0ebf5;overflow:hidden;margin:13px 0 7px}.goal-progress>span{display:block;height:100%;border-radius:20px;background:#8b5cf6}
+    .goal-progress-caption{display:flex;justify-content:space-between;color:#837b8d;font-size:11px}.goal-card-footer{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-top:12px}
+    .goal-manual-form{display:flex;align-items:end;gap:7px}.goal-manual-form .field-group{width:145px}.goal-delete{border:0;background:transparent;color:#9a5260;font-size:12px;font-weight:700;cursor:pointer;padding:7px}
+    .goal-empty{padding:28px;border:1px dashed #d9cde7;border-radius:14px;text-align:center;color:#786f82;background:#fff}
+    @media(max-width:800px){.goals-layout{grid-template-columns:1fr}.goal-card-footer{align-items:stretch;flex-direction:column}.goal-manual-form{flex-wrap:wrap}}
+  </style>
+</head>
+<body class="dashboard-page"><%- include("partials/toast") %>
+<header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
+<main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "objetivos" }) %><div class="app-content">
+  <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Objetivos</h1><p class="muted">Definí metas y seguí cuánto falta para alcanzarlas.</p></div></div>
+  <div class="goals-layout">
+    <section class="goal-create-panel"><h2>Crear objetivo</h2><p>Las metas de ventas, pedidos y ganancia se actualizan automáticamente. El ahorro se actualiza manualmente.</p>
+      <form class="goal-form" method="POST" action="/objetivos"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label class="field-group"><span>Nombre del objetivo</span><input name="titulo" maxlength="80" required placeholder="Ej. Ahorrar para una plotter"></label>
+        <label class="field-group"><span>Tipo de objetivo</span><select name="tipo" id="goal-type"><option value="ganancia">Ganancia estimada</option><option value="facturacion">Facturación</option><option value="pedidos">Cantidad de pedidos</option><option value="ahorro">Ahorro manual</option></select></label>
+        <label class="field-group" id="goal-period-field"><span>Período</span><select name="periodo"><option value="semanal">Semanal</option><option value="mensual" selected>Mensual</option><option value="anual">Anual</option></select></label>
+        <label class="field-group"><span id="goal-target-label">Meta ($)</span><input name="meta" type="number" min="0.01" step="0.01" required placeholder="250000"></label>
+        <button class="primary-button" type="submit">＋ Crear objetivo</button>
+      </form>
+    </section>
+    <section><div class="goal-list-heading"><h2>Mis objetivos</h2><p>El progreso se calcula con los pedidos registrados.</p></div>
+      <% if(!objetivos.length){ %><div class="goal-empty"><strong>Todavía no creaste objetivos.</strong><p>Creá tu primera meta para empezar a medir el crecimiento del negocio.</p></div><% } else { %>
+        <div class="goal-list"><% objetivos.forEach(obj=>{ const dinero=obj.tipo!=="pedidos"; %><article class="goal-card">
+          <div class="goal-card-head"><div><h3><%= obj.titulo %></h3><div class="goal-meta"><%= ({ganancia:"Ganancia estimada",facturacion:"Facturación",pedidos:"Pedidos",ahorro:"Ahorro"})[obj.tipo] %> · <%= ({semanal:"Esta semana",mensual:"Este mes",anual:"Este año",unico:"Objetivo único"})[obj.periodo] %></div></div><div class="goal-value"><%= dinero?new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(obj.actual):Math.round(obj.actual)+" pedidos" %></div></div>
+          <div class="goal-progress"><span style="width:<%= obj.porcentaje %>%"></span></div><div class="goal-progress-caption"><span><%= obj.porcentaje.toFixed(0) %>% completado</span><span>Meta: <%= dinero?new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(obj.meta):obj.meta+" pedidos" %></span></div>
+          <div class="goal-card-footer">
+            <% if(obj.tipo==="ahorro"){ %><form class="goal-manual-form" method="POST" action="/objetivos/<%= obj._id %>/avance"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><label class="field-group"><span>Ahorro acumulado ($)</span><input name="avanceManual" type="number" min="0" step="0.01" value="<%= obj.avanceManual %>" required></label><button class="secondary-button" type="submit">Actualizar</button></form><% } else { %><span class="field-help">Se actualiza automáticamente con tus pedidos.</span><% } %>
+            <form method="POST" action="/objetivos/<%= obj._id %>/eliminar" data-confirm-delete data-confirm-message="¿Eliminar este objetivo?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="goal-delete" type="submit">Eliminar</button></form>
+          </div>
+        </article><% }) %></div>
+      <% } %>
+    </section>
+  </div>
+</div></div></main>
+<footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
+<script>
+  (()=>{const type=document.getElementById("goal-type"),period=document.getElementById("goal-period-field"),label=document.getElementById("goal-target-label");if(!type)return;const sync=()=>{const saving=type.value==="ahorro";period.hidden=saving;period.querySelector("select").disabled=saving;label.textContent=type.value==="pedidos"?"Cantidad de pedidos":"Meta ($)";};type.addEventListener("change",sync);sync();})();
+</script>
+<script src="/js/toast.js" defer></script></body></html>
