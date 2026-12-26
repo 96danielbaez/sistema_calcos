@@ -59,9 +59,9 @@ function firmaMateriales(pedido, proveedor, insumosPorId) {
     return nombre.toLocaleLowerCase("es") === proveedor.toLocaleLowerCase("es");
   };
   const vinilos = (pedido.vinilos || []).filter(item => coincideProveedor(item.insumoId)).map(item =>
-    [String(item.insumoId || ""), String(item.colorCategoria || ""), String(item.colorNombre || "")].join("|")
+    [String(item.insumoId || ""), String(item.colorCategoria || ""), String(item.colorNombre || ""), String(Number(item.cantidad || 1))].join("|")
   ).sort();
-  const insumos = (pedido.insumos || []).filter(item => coincideProveedor(item.insumoId)).map(item =>
+  const insumos = (pedido.insumos || []).filter(item => coincideProveedor(item.insumoId) && insumosPorId.get(String(item.insumoId))?.categoria !== "VINILO").map(item =>
     [String(item.insumoId || ""), String(Number(item.cantidad || 0)), String(item.unidad || "")].join("|")
   ).sort();
   return JSON.stringify({ vinilos, insumos });
@@ -118,7 +118,7 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
       if(pedido.prioridad==="Alta") grupo.urgente=true;
       if(pedido.entregaEstimada){const entrega=new Date(pedido.entregaEstimada).toISOString().slice(0,10);if(!grupo.fechaEntregaMasProxima||entrega<grupo.fechaEntregaMasProxima)grupo.fechaEntregaMasProxima=entrega;}
       const material=grupo.materiales.get(key)||{key,insumoId,insumo:insumo?.nombre||vinilo.insumoNombre||"Insumo eliminado",color,unidad:"m",cantidad:0,precioUnidad:moneda(insumo?.precio),urlProveedor:insumo?.urlProveedor||"",pedidos:new Map()};
-      material.cantidad+=1; material.pedidos.set(String(pedido._id),{pedidoId:pedido._id,numero:pedido.numero,nombre:pedido.nombre}); grupo.materiales.set(key,material); grupos.set(proveedor,grupo);
+      material.cantidad+=moneda(vinilo.cantidad || 1); material.pedidos.set(String(pedido._id),{pedidoId:pedido._id,numero:pedido.numero,nombre:pedido.nombre}); grupo.materiales.set(key,material); grupos.set(proveedor,grupo);
     }
     for(const componente of pedido.insumos||[]){
       const insumoId=String(componente.insumoId||""),cantidad=moneda(componente.cantidad);
@@ -143,7 +143,7 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
 async function obtenerPlan(userId) {
   const [pedidos, insumos, comprasRealizadas, preferencias, planificador] = await Promise.all([
     Pedido.find({ archivadoEn: null, estado: { $nin: ["Entregado", "Terminado", "Cancelado"] } }).lean(),
-    Insumo.find().select("nombre proveedor precio urlProveedor").lean(),
+    Insumo.find().select("nombre proveedor precio urlProveedor categoria").lean(),
     CompraRealizada.find({ userId }).lean(),
     PreferenciasCompras.findOne({ userId }).lean(),
     PreferenciasPlanificador.findOne({ userId }).lean()
