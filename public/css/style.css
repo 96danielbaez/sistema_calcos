@@ -3901,10 +3901,10 @@ input,select,textarea{
 
 /* Encabezado de Pedidos: jerarquía clara y acción alineada al título. */
 .orders-panel>.orders-panel-heading.orders-toolbar{
-  display:flex!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
   align-items:center!important;
-  justify-content:space-between!important;
-  gap:24px;
+  column-gap:24px;
   width:100%;
   min-height:88px;
   box-sizing:border-box;
@@ -3915,9 +3915,12 @@ input,select,textarea{
 .orders-panel>.orders-panel-heading.orders-toolbar>div{
   display:flex;
   flex-direction:column;
+  align-items:flex-start;
   justify-content:center;
   gap:7px;
   min-width:0;
+  grid-column:1;
+  grid-row:1;
 }
 .orders-panel>.orders-panel-heading.orders-toolbar h2{
   margin:0!important;
@@ -3952,6 +3955,8 @@ input,select,textarea{
 }
 .orders-panel>.orders-panel-heading.orders-toolbar>[data-open-new-order]{
   display:inline-flex!important;
+  grid-column:2;
+  grid-row:1;
   align-items:center;
   justify-content:center;
   flex:0 0 auto;
@@ -3968,8 +3973,9 @@ input,select,textarea{
 }
 @media(max-width:560px){
   .orders-panel>.orders-panel-heading.orders-toolbar{
+    grid-template-columns:minmax(0,1fr) auto;
     min-height:76px;
-    gap:12px;
+    column-gap:12px;
     padding:14px 15px!important;
   }
   .orders-panel>.orders-panel-heading.orders-toolbar h2{font-size:16px}
