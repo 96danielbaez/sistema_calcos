@@ -157,7 +157,7 @@ router.get("/", async (req, res, next) => {
     ].join("-");
     const desdeSeleccionado = personalizadoActivo
       ? req.query.desde
-      : fechaISO(iniciosPeriodo[periodoSeleccionado]);
+      : iniciosPeriodo[periodoSeleccionado];
     const hastaSeleccionado = personalizadoActivo
       ? req.query.hasta
       : hoyISO;
