@@ -441,7 +441,6 @@ a.module-nav-link:hover{background:#f7f3fd;color:#6d3cc7}
 .delete-confirm-submit:focus-visible,.delete-confirm-actions button:focus-visible{outline:3px solid rgba(119,77,190,.3);outline-offset:3px}
 body.delete-confirm-open{overflow:hidden}
 @keyframes delete-confirm-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-}
 @media(max-width:480px){.delete-confirm-dialog{padding:26px 20px 20px}.delete-confirm-actions{flex-direction:column-reverse}.delete-confirm-actions button{width:100%}}
 
 
