@@ -6,7 +6,7 @@ const compraRealizadaSchema = new mongoose.Schema({
   fechaCompra: { type: Date, default: Date.now },
   pedidos: [{
     pedidoId: { type: mongoose.Schema.Types.ObjectId, ref: "Pedido", required: true },
-    pedidoUpdatedAt: { type: Date, required: true }
+    materialesFirma: { type: String, required: true, maxlength: 2000 }
   }]
 }, { timestamps: true });
 
