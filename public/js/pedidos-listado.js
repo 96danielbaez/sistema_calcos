@@ -15,6 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let page = 1;
   const allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
   const resultCount = document.getElementById("orders-result-count");
+  const panelTitle = document.getElementById("orders-panel-title");
+  const panelSubtitle = document.getElementById("orders-panel-subtitle");
+  const visibleCount = document.getElementById("visible-count");
   const render = () => {
     const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
     const selected = status?.value || "";
@@ -37,6 +40,9 @@ document.addEventListener("DOMContentLoaded", () => {
     pageControls.hidden = matches.length <= size;
     pageLabel.textContent = "Página " + page + " de " + pages + " · " + matches.length + " pedidos";
     if (resultCount) resultCount.textContent = matches.length + " pedidos en total";
+    if (visibleCount) visibleCount.textContent = String(matches.length);
+    if (panelTitle) panelTitle.textContent = "Todos los pedidos";
+    if (panelSubtitle) panelSubtitle.textContent = "pedidos registrados, incluidos los archivados";
     pageControls.querySelector('[data-table-page="-1"]').disabled = page <= 1;
     pageControls.querySelector('[data-table-page="1"]').disabled = page >= pages;
   };
