@@ -72,7 +72,7 @@
       </div>
 
       <div class="orders-board-toolbar-row">
-        <nav class="orders-board-tabs" aria-label="Vistas de pedidos">
+        <nav class="orders-board-tabs" aria-label="Vistas de pedidos" data-cards-only>
         <a href="/pedidos" class="<%= !vistaArchivados ? 'is-active' : '' %>">Pizarra <span><%= cantidadActivos %></span></a>
         <% if (cantidadArchivados > 0) { %><a href="/pedidos?vista=archivados" class="<%= vistaArchivados ? 'is-active' : '' %>">Archivados <span><%= cantidadArchivados %></span></a><% } else { %><span class="is-disabled" aria-disabled="true" title="No hay pedidos archivados">Archivados <span>0</span></span><% } %>
         </nav>
@@ -185,7 +185,18 @@
           <div class="orders-table-scroll">
             <table class="orders-compact-table">
               <thead><tr><th>Pedido</th><th>Cliente y detalle</th><th>Estado</th><th>Prioridad</th><th>Entrega</th><th>Detalles</th></tr></thead>
-              <tbody id="orders-table-body"></tbody>
+              <tbody id="orders-table-body">
+                <% (pedidosListado || []).forEach((pedido) => { %>
+                  <tr class="orders-table-row" data-order-number="<%= String(pedido.numero).padStart(5, '0') %>" data-order-id="<%= pedido._id %>" data-order-client="<%= pedido.nombre || '' %>" data-order-description="<%= pedido.descripcion || pedido.paqueteNombre || '' %>" data-order-whatsapp="<%= pedido.whatsapp || pedido.contacto || '' %>" data-order-instagram="<%= pedido.instagram || '' %>" data-order-email="<%= pedido.correo || '' %>" data-status="<%= pedido.estado %>" data-priority="<%= pedido.prioridadCalculada %>" data-archived="<%= pedido.archivadoEn ? 'true' : 'false' %>" data-delivery="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : 'Sin fecha' %>" data-edit-url="/pedidos/<%= pedido._id %>/editar">
+                    <td class="orders-table-number">#<%= String(pedido.numero).padStart(5, '0') %></td>
+                    <td><strong><%= pedido.nombre || 'Sin cliente' %></strong><span class="orders-table-description"><%= pedido.descripcion || pedido.paqueteNombre || 'Sin descripción' %></span></td>
+                    <td class="orders-table-state" data-state="<%= pedido.estado %>"><%= pedido.estado %><% if (pedido.archivadoEn) { %><small class="orders-table-archived-label">Archivado</small><% } %></td>
+                    <td class="orders-table-priority <%= pedido.prioridadCalculada === 'Alta' ? 'is-high' : '' %>"><%= pedido.prioridadCalculada || 'Normal' %></td>
+                    <td class="orders-table-date"><%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : 'Sin fecha' %></td>
+                    <td><a class="orders-table-detail-link" href="/pedidos/<%= pedido._id %>/editar">Ver detalles ↗</a></td>
+                  </tr>
+                <% }) %>
+              </tbody>
             </table>
           </div>
           <div class="orders-table-empty" id="orders-table-empty" hidden>No hay pedidos que coincidan con esos filtros.</div>
