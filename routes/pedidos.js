@@ -10,7 +10,7 @@ const feriadosArgentina = require("../utils/feriadosArgentina");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
-const ESTADOS = ["Pendiente", "En curso", "Por entregar", "Entregado", "Cancelado"];
+const ESTADOS = ["Pendiente", "Esperando Insumo", "En curso", "Por entregar", "Entregado", "Cancelado"];
 const ESTADOS_PAGO = ["No abonado", "Seña", "Abonado"];
 const MEDIOS_PAGO = ["Efectivo", "Transferencia"];
 const PRIORIDADES = ["Normal", "Alta"];
