@@ -47,7 +47,7 @@
 
       </div>
       <div class="finance-order-filters orders-list-filters" role="search" aria-label="Filtros de pedidos">
-        <label class="finance-filter-search"><span>Pedido ID</span><input id="order-search" type="search" placeholder="Buscar número o ID…" autocomplete="off"></label>
+        <label class="finance-filter-search"><span>Buscar pedido</span><input id="order-search" type="search" placeholder="Número, ID o cliente…" autocomplete="off"></label>
         <label><span>Estado</span><select id="order-status-filter">
           <option value="">Todos los estados</option>
           <option value="Prioridad">Prioridad</option>
@@ -88,7 +88,7 @@
                     <td class="orders-table-state" data-state="<%= pedido.estado %>"><%= pedido.estado %><% if (pedido.archivadoEn) { %><small class="orders-table-archived-label">Archivado</small><% } %></td>
                     <td class="orders-table-priority <%= pedido.prioridadCalculada === 'Alta' ? 'is-high' : '' %>"><%= pedido.prioridadCalculada || 'Normal' %></td>
                     <td class="orders-table-date"><%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : 'Sin fecha' %></td>
-                    <td class="orders-table-actions">
+                    <td><div class="orders-table-actions">
                       <a class="orders-table-detail-link" href="/pedidos/<%= pedido._id %>/editar">Ver detalles ↗</a>
                       <form action="/pedidos/<%= pedido._id %>/<%= pedido.archivadoEn ? 'restaurar' : 'archivar' %>" method="POST" class="orders-table-archive-form">
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -98,7 +98,7 @@
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                         <button type="submit" class="orders-table-delete-button">Eliminar</button>
                       </form>
-                    </td>
+                    </div></td>
                   </tr>
                 <% }) %>
               </tbody>
