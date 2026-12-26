@@ -60,6 +60,35 @@
 
   document.querySelectorAll(".purchase-provider").forEach(refresh);
 
+  document.addEventListener("change", event => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.matches("[data-select-all-history]")) {
+      document.querySelectorAll('input[name="registrosSeleccionados"]').forEach(box => {
+        box.checked = target.checked;
+      });
+      return;
+    }
+    if (target.matches('input[name="registrosSeleccionados"]')) {
+      const boxes = Array.from(document.querySelectorAll('input[name="registrosSeleccionados"]'));
+      const master = document.querySelector("[data-select-all-history]");
+      const selected = boxes.filter(box => box.checked).length;
+      if (master) {
+        master.checked = boxes.length > 0 && selected === boxes.length;
+        master.indeterminate = selected > 0 && selected < boxes.length;
+      }
+    }
+  }, true);
+
+  document.addEventListener("submit", event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || form.action.indexOf("/compras/eliminar-registros") === -1) return;
+    if (form.querySelector('input[name="registrosSeleccionados"]:checked')) return;
+    event.preventDefault();
+    window.showToast?.("Seleccioná al menos un registro para eliminar.", "warning");
+  }, true);
+
+
   document.addEventListener("submit", async event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.matches(".purchase-shipping-form")) return;
