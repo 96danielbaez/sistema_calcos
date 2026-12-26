@@ -8712,3 +8712,42 @@ input,select,textarea{
 .finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(8){text-align:center!important}
 .finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(8){padding-left:8px!important;padding-right:8px!important}
 .finance-orders-panel .finance-orders-table .finance-order-view-button{margin-inline:auto}
+
+/* Vista alternativa de pedidos: listado compacto, conectado a las mismas tarjetas. */
+.orders-view-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid #e8e2f0;border-radius:9px;background:#faf9fc}
+.orders-view-switch button{min-height:32px;padding:6px 10px;border:0;border-radius:7px;background:transparent;color:#777084;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap}
+.orders-view-switch button.is-active{background:#eee7f8;color:#6943a2;box-shadow:0 1px 3px #34204a12}
+.orders-table-view{width:100%;min-width:0;margin-top:12px}
+.orders-table-view[hidden]{display:none!important}
+.orders-table-scroll{width:100%;overflow-x:auto;border:1px solid #ece8f1;border-radius:11px;background:#fff}
+.orders-compact-table{width:100%;min-width:650px;border-collapse:collapse;table-layout:fixed}
+.orders-compact-table th{height:39px;padding:9px 12px;background:#f8f6fb;color:#777084;font-size:9px;font-weight:750;letter-spacing:.035em;text-align:left;white-space:nowrap;border-bottom:1px solid #ebe6f1}
+.orders-compact-table td{height:54px;padding:9px 12px;color:#514b5d;font-size:11px;vertical-align:middle;border-bottom:1px solid #f0edf4}
+.orders-compact-table tbody tr:last-child td{border-bottom:0}
+.orders-compact-table tbody tr:hover{background:#fbf9fe}
+.orders-compact-table th:nth-child(1){width:90px}
+.orders-compact-table th:nth-child(2){width:auto}
+.orders-compact-table th:nth-child(3){width:120px}
+.orders-compact-table th:nth-child(4){width:95px}
+.orders-compact-table th:nth-child(5){width:105px}
+.orders-compact-table th:nth-child(6){width:112px;text-align:center}
+.orders-compact-table td:last-child{text-align:center}
+.orders-table-number{color:#7651aa!important;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.orders-compact-table td:nth-child(2)>strong{display:block;overflow:hidden;color:#393345;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.orders-table-description{display:block;max-width:100%;margin-top:3px;overflow:hidden;color:#8a8494;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.orders-table-state{font-weight:650}
+.orders-table-state:before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:#a99bb9}
+.orders-table-state[data-state="En curso"]:before{background:#6d9bd4}
+.orders-table-state[data-state="Por entregar"]:before{background:#c79545}
+.orders-table-state[data-state="Entregado"]:before{background:#55a77b}
+.orders-table-state[data-state="Cancelado"]:before{background:#c77a83}
+.orders-table-priority.is-high{color:#b34c5b;font-weight:750}
+.orders-table-date{font-variant-numeric:tabular-nums;white-space:nowrap}
+.orders-table-detail-link{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:5px 8px;border:1px solid #e8e1f0;border-radius:7px;color:#7650a9;font-size:10px;font-weight:650;text-decoration:none;white-space:nowrap}
+.orders-table-detail-link:hover{border-color:#d5c4e9;background:#f8f4fd}
+.orders-table-empty{padding:28px 12px;color:#898294;font-size:12px;text-align:center}
+.orders-table-pagination{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 0;color:#817b8d;font-size:10px}
+.orders-table-pagination[hidden]{display:none!important}
+.orders-table-pagination button{min-height:29px;padding:5px 10px;border:1px solid #e7e2ed;border-radius:7px;background:#fff;color:#70519a;font-size:10px;cursor:pointer}
+.orders-table-pagination button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:700px){.orders-view-switch{order:3}.orders-board-toolbar-row{flex-wrap:wrap}.orders-view-switch button{padding-inline:8px}}
