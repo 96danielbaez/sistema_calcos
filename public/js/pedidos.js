@@ -6,15 +6,10 @@ document.addEventListener("submit", (event) => {
   }
 });
 
-// Alta, edición y prioridad se guardan por AJAX: la página y el scroll no se recargan.
-document.addEventListener("submit", async (event) => {
-  const form = event.target.closest("#new-order-quick-form, #edit-order-quick-form, .orders-table-priority-form");
-  if (!form) return;
-  event.preventDefault();
-  if (form.dataset.ajaxSubmitting === "true") return;
+async function actualizarModuloPedidos(form) {
+  if (!form || form.dataset.ajaxSubmitting === "true") return;
   form.dataset.ajaxSubmitting = "true";
-
-  const submitButton = event.submitter || form.querySelector('button[type="submit"]');
+  const submitButton = form.querySelector('button[type="submit"]:not([form])');
   const originalText = submitButton?.textContent;
   if (submitButton) submitButton.disabled = true;
 
@@ -27,29 +22,36 @@ document.addEventListener("submit", async (event) => {
     });
     const html = await response.text();
     const parsed = new DOMParser().parseFromString(html, "text/html");
-    const newBody = parsed.querySelector("#orders-table-body");
     const currentBody = document.querySelector("#orders-table-body");
+    const newBody = parsed.querySelector("#orders-table-body");
 
-    if (!response.ok || !newBody || !currentBody) {
-      const visibleError = parsed.querySelector(".form-error, .alert, .error-message, [role='alert']")?.textContent?.trim();
-      const plainResponse = (parsed.body?.innerText || html.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ")).trim();
-      const redirectedToLogin = /\\/(login|ingresar)(?:[?#]|$)/i.test(response.url || "");
-      const message = visibleError
-        || (redirectedToLogin ? "La sesión expiró. Iniciá sesión nuevamente." : "")
-        || (plainResponse && plainResponse.length < 240 ? plainResponse : "")
-        || `El servidor respondió con un error (HTTP ${response.status}). Revisá los datos e intentá nuevamente.`;
+    if (!response.ok || !currentBody || !newBody) {
+      const detail = parsed.querySelector(".form-error, .alert, .error-message, [role='alert']")?.textContent?.trim();
+      const text = (parsed.body?.innerText || "").trim();
+      const message = detail || (text.length > 0 && text.length < 240 ? text : "No se pudieron guardar los cambios. Revisá los datos e intentá nuevamente.");
       window.showToast?.(message, "error");
       return;
     }
 
+    // Actualiza únicamente las filas del módulo. No reemplaza la página ni mueve el scroll.
     currentBody.replaceChildren(...Array.from(newBody.children));
     document.dispatchEvent(new CustomEvent("orders:list-updated"));
-    const toastMessage = parsed.querySelector("[data-toast-initial] .toast-message")?.textContent?.trim();
-    const toastType = parsed.querySelector("[data-toast-initial]")?.classList.contains("toast-error") ? "error" : "success";
-    if (toastMessage) window.showToast?.(toastMessage, toastType);
+
+    const toast = parsed.querySelector("[data-toast-initial]");
+    const toastMessage = toast?.querySelector(".toast-message")?.textContent?.trim();
+    if (toastMessage) {
+      const type = toast.classList.contains("toast-error") ? "error" : toast.classList.contains("toast-info") ? "info" : "success";
+      window.showToast?.(toastMessage, type);
+    }
 
     if (form.matches("#new-order-quick-form, #edit-order-quick-form")) {
       window.dispatchEvent(new CustomEvent("orders:updated", { detail: { form } }));
+    }
+    if (form.matches(".orders-table-delete-form, #edit-order-delete-form")) {
+      window.showToast?.("Pedido eliminado correctamente.", "success");
+      if (form.id === "edit-order-delete-form") {
+        window.dispatchEvent(new CustomEvent("orders:deleted"));
+      }
     }
   } catch (error) {
     window.showToast?.("No se pudo conectar con el servidor. Los cambios no se confirmaron.", "error");
@@ -65,9 +67,23 @@ document.addEventListener("submit", async (event) => {
       delete form.dataset.nativeSubmitting;
     }
     if (form.matches("#edit-order-quick-form")) {
-      const save = form.querySelector("[data-edit-save]");
+      const save = form.querySelector("[data-edit-save], button[type='submit']:not(.delete-order-button)");
       if (save) { save.disabled = false; save.textContent = "Guardar cambios"; }
       delete form.dataset.submitting;
     }
+    if (form.hasAttribute("data-ajax-delete")) delete form.dataset.confirmed;
   }
-}, false);
+}
+
+document.addEventListener("submit", (event) => {
+  const form = event.target.closest("#new-order-quick-form, #edit-order-quick-form, .orders-table-priority-form");
+  if (!form) return;
+  event.preventDefault();
+  actualizarModuloPedidos(form);
+});
+
+document.addEventListener("delete-confirmed", (event) => {
+  const form = event.detail?.form;
+  if (!form?.matches(".orders-table-delete-form, #edit-order-delete-form")) return;
+  actualizarModuloPedidos(form);
+});
