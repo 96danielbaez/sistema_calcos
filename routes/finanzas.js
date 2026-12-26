@@ -84,6 +84,40 @@ router.get("/", async (req, res, next) => {
         }
         costoMateriales += precioMetro;
       }
+
+      // Los componentes del paquete quedan guardados como una foto en el pedido.
+      // Así, cambios posteriores del paquete no alteran los costos históricos.
+      for (const componente of (pedido.insumos || [])) {
+        const insumoId = String(componente.insumoId || "");
+        const cantidad = Number(componente.cantidad || 0);
+        if (!insumoId || !Number.isFinite(cantidad) || cantidad <= 0) continue;
+        const clave = insumoId + "::PAQUETE";
+        const insumo = insumosPorId.get(insumoId);
+        const precioUnidad = Number(insumo?.precio || 0);
+        const material = materialesMap.get(clave) || {
+          clave, insumoId, insumo: insumo?.nombre || componente.nombre || "Insumo eliminado",
+          urlProveedor: insumo?.urlProveedor || "", proveedor: insumo?.proveedor || "",
+          color: "—", categoriaColor: "", unidad: componente.unidad || "unidad",
+          metros: 0, precioMetro: precioUnidad, costo: 0,
+          sinPrecio: !insumo || precioUnidad <= 0
+        };
+        material.metros += cantidad;
+        material.costo = material.metros * material.precioMetro;
+        material.sinPrecio = !insumo || !Number.isFinite(material.precioMetro) || material.precioMetro <= 0;
+        materialesMap.set(clave, material);
+        for (const periodo of Object.keys(materialesPorPeriodo)) {
+          if (!perteneceAlPeriodo(pedido, periodo)) continue;
+          const mapaPeriodo = materialesPorPeriodo[periodo];
+          const materialPeriodo = mapaPeriodo.get(clave) || {
+            metros: 0, precioMetro, costo: 0
+          };
+          materialPeriodo.metros += cantidad;
+          materialPeriodo.precioMetro = precioUnidad;
+          materialPeriodo.costo = materialPeriodo.metros * materialPeriodo.precioMetro;
+          mapaPeriodo.set(clave, materialPeriodo);
+        }
+        costoMateriales += cantidad * precioUnidad;
+      }
       return {
         ...pedido,
         periodoDia: perteneceAlPeriodo(pedido, "dia"),
