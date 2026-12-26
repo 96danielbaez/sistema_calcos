@@ -397,3 +397,91 @@ document.addEventListener("finance:refresh", () => {
 
 // Inicialización inicial y recarga parcial del módulo sin perder la posición de scroll.
 document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new Event("finance:refresh")), { once: true });
+
+
+/* Ticket de pedido desde el detalle financiero. */
+document.addEventListener("click", event => {
+  const trigger = event.target.closest("[data-show-finance-ticket]");
+  if (!trigger) return;
+  event.preventDefault();
+  const row = trigger.closest(".finance-order-row");
+  const modal = document.getElementById("finance-order-details-modal");
+  const title = document.getElementById("finance-order-details-title");
+  const content = document.getElementById("finance-order-details-content");
+  if (!row || !modal || !title || !content) return;
+
+  let vinyls = [];
+  try { vinyls = JSON.parse(row.dataset.ticketVinyls || "[]"); } catch {}
+  title.textContent = "#" + String(row.dataset.orderNumber || "").padStart(5, "0") + " · " + (row.dataset.ticketClient || "");
+  content.replaceChildren();
+  const add = (label, value) => {
+    if (value === undefined || value === null || String(value).trim() === "") return;
+    const item = document.createElement("div");
+    item.className = "order-details-item";
+    if (label === "Medio de pago" || label === "Estado de pago") item.classList.add("order-details-item-no-border");
+    const name = document.createElement("span");
+    name.className = "order-details-label";
+    name.textContent = label;
+    const detail = document.createElement("strong");
+    detail.textContent = String(value);
+    item.append(name, detail);
+    content.appendChild(item);
+  };
+  add("Estado del pedido", row.dataset.ticketStatus);
+  add("Prioridad", row.dataset.ticketPriority);
+  add("Descripción", row.dataset.ticketDescription);
+  add("Vinilos y colores", vinyls.length
+    ? vinyls.map(item => [item.nombre || item.viniloNombre || item.colorNombre, item.colorNombre && item.nombre ? item.colorNombre : "", item.cantidad ? item.cantidad + " m" : ""].filter(Boolean).join(" · ")).join(" / ")
+    : "Sin colores asignados");
+  add("Información adicional", row.dataset.ticketNotes);
+  add("WhatsApp", row.dataset.ticketWhatsapp);
+  add("Instagram", row.dataset.ticketInstagram);
+  add("Correo", row.dataset.ticketEmail);
+  add("Otro contacto", row.dataset.ticketOtherContact);
+  const dateRow = document.createElement("div");
+  dateRow.className = "order-details-date-row";
+  [["Fecha del pedido", row.dataset.ticketCreated], ["Fecha estimada", row.dataset.ticketDelivery]].forEach(([label, value]) => {
+    if (!value) return;
+    const item = document.createElement("div");
+    item.className = "order-details-item";
+    const name = document.createElement("span");
+    name.className = "order-details-label";
+    name.textContent = label;
+    const detail = document.createElement("strong");
+    detail.textContent = value;
+    item.append(name, detail);
+    dateRow.appendChild(item);
+  });
+  if (dateRow.childElementCount) content.appendChild(dateRow);
+  add("Medio de pago", row.dataset.ticketMethod);
+  add("Estado de pago", row.dataset.ticketPayment);
+  const summary = document.createElement("div");
+  summary.className = "order-details-financial-summary";
+  [["Precio total", row.dataset.ticketPrice], ["Saldo pendiente", row.dataset.ticketBalance], ["Saldo abonado", row.dataset.ticketPaid]].forEach(([label, value]) => {
+    const item = document.createElement("div");
+    item.className = "order-details-financial-item";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const amount = document.createElement("strong");
+    amount.textContent = value || "$ 0,00";
+    item.append(name, amount);
+    summary.appendChild(item);
+  });
+  content.appendChild(summary);
+  modal.hidden = false;
+  document.body.classList.add("order-details-modal-open");
+  modal.querySelector("[data-finance-ticket-close]")?.focus();
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest("#finance-order-details-modal [data-finance-ticket-close]")) return;
+  const modal = document.getElementById("finance-order-details-modal");
+  if (modal) modal.hidden = true;
+  document.body.classList.remove("order-details-modal-open");
+});
+document.addEventListener("keydown", event => {
+  const modal = document.getElementById("finance-order-details-modal");
+  if (event.key === "Escape" && modal && !modal.hidden) {
+    modal.hidden = true;
+    document.body.classList.remove("order-details-modal-open");
+  }
+});
