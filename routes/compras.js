@@ -194,7 +194,9 @@ router.post("/envio", async (req, res, next) => {
     const proveedor = String(req.body.proveedor || "").trim().slice(0, 120);
     const costo = Number(req.body.costoEnvio);
     if (!proveedor || !Number.isFinite(costo) || costo < 0 || costo > 100000000) {
-      req.session.toast = { type: "error", message: "Ingresá un costo de envío válido." };
+      const message = "Ingresá un costo de envío válido.";
+      if (req.get("X-Requested-With") === "XMLHttpRequest") return res.status(400).json({ ok: false, message });
+      req.session.toast = { type: "error", message };
       return res.redirect("/compras");
     }
     const preferencias = await PreferenciasCompras.findOne({ userId: req.session.user.id }) || new PreferenciasCompras({ userId: req.session.user.id });
@@ -202,7 +204,9 @@ router.post("/envio", async (req, res, next) => {
     envios.push({ proveedor, costo });
     preferencias.envios = envios;
     await preferencias.save();
-    req.session.toast = { type: "success", message: "Costo de envío guardado para " + proveedor + "." };
+    const message = "Costo de envío guardado para " + proveedor + ".";
+    if (req.get("X-Requested-With") === "XMLHttpRequest") return res.json({ ok: true, message, proveedor, costo });
+    req.session.toast = { type: "success", message };
     res.redirect("/compras");
   } catch (error) { next(error); }
 });
