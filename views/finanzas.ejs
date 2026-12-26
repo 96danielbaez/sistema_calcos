@@ -154,7 +154,7 @@
               <td class="finance-profit-value <%= p.ganancia >= 0 ? 'is-positive' : 'is-negative' %>"><%= p.ganancia >= 0 ? '+ ' : '− ' %><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(Math.abs(p.ganancia || 0)) %></td>
               <td class="finance-order-view-cell"><button type="button" class="finance-order-view-button" data-show-finance-ticket>Ver pedido <span aria-hidden="true">↗</span></button></td>
             </tr><% }) %>
-            <% if (!pedidosDetalleFinanzas.length) { %><tr class="finance-orders-empty"><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
+            <% if (!pedidosDetalleFinanzas.length) { %><tr class="finance-orders-empty"><td colspan="8">No hay pedidos para mostrar.</td></tr><% } %>
             <tr class="finance-orders-no-results" id="finance-orders-no-results" hidden><td colspan="8">No hay pedidos que coincidan con esos filtros.</td></tr>
           </tbody></table></div><div class="finance-pagination" id="finance-order-pagination" aria-label="Paginación de pedidos"><button type="button" class="finance-page-button" id="finance-page-prev" disabled>Anterior</button><span id="finance-page-indicator">Página 1 de 1</span><button type="button" class="finance-page-button" id="finance-page-next" disabled>Siguiente</button></div>
         </section>
