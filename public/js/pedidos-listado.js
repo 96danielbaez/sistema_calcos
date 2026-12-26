@@ -107,6 +107,13 @@ document.addEventListener("DOMContentLoaded", () => {
       window.showToast?.(isDelete ? "Pedido eliminado correctamente." : isPriority ? "Prioridad actualizada." : isCreate ? "Pedido agregado correctamente." : "Pedido actualizado correctamente.", "success");
       window.dispatchEvent(new CustomEvent("orders:updated", { detail: { form } }));
     } catch (error) {
+      // Si el navegador no puede completar fetch (fallo de red, proxy o conexión
+      // interrumpida), usar el envío HTML tradicional como respaldo. Las rutas
+      // de prioridad reciben el valor explícito y la eliminación es idempotente.
+      if (error instanceof TypeError && /fetch/i.test(error.message || "")) {
+        HTMLFormElement.prototype.submit.call(form);
+        return;
+      }
       window.showToast?.(error.message || "Ocurrió un error al guardar el pedido.", "error");
     } finally {
       delete form.dataset.ajaxBusy;
