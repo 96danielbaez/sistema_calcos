@@ -94,13 +94,22 @@ document.addEventListener("DOMContentLoaded",()=>{
  const ticketModal=document.getElementById("order-ticket-modal");
   const ticketContent=document.getElementById("order-ticket-content");
   const ticketTitle=document.getElementById("order-ticket-title");
-  const ticketClient=document.getElementById("order-ticket-client");
   function ticketValue(row,key){return row.dataset[key]||"";}
   function ticketAdd(label,value){
     if(value===undefined||value===null||value==="")return;
     const item=document.createElement("div");item.className="calendar-order-detail";
     const name=document.createElement("span");name.className="calendar-order-detail-label";name.textContent=label;
     const content=document.createElement("strong");content.textContent=value;item.append(name,content);ticketContent.appendChild(item);
+  }
+  function ticketAddPair(entries){
+    const pair=document.createElement("div");pair.className="calendar-order-detail-pair";
+    entries.forEach(([label,value])=>{
+      if(value===undefined||value===null||value==="")return;
+      const item=document.createElement("div");item.className="calendar-order-detail";
+      const name=document.createElement("span");name.className="calendar-order-detail-label";name.textContent=label;
+      const content=document.createElement("strong");content.textContent=value;item.append(name,content);pair.appendChild(item);
+    });
+    if(pair.childElementCount)ticketContent.appendChild(pair);
   }
   function ticketMoney(value){return window.money?window.money(value):"$"+(Number(value)||0).toLocaleString("es-AR");}
   function ticketPaymentSummary(row){
@@ -123,10 +132,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   function openTicket(row){
     if(!ticketModal||!ticketContent)return;
     const number=ticketValue(row,"orderNumber"),client=ticketValue(row,"orderClient");
-    ticketTitle.textContent="Pedido #"+number;
-    if(ticketClient)ticketClient.textContent=client;
+    ticketTitle.textContent="#"+number+" "+(client||"Sin cliente");
     ticketContent.replaceChildren();
-    ticketAdd("Cliente",client);
     ticketAdd("Descripción",ticketValue(row,"orderDescription"));
     ticketAdd("Estado",ticketValue(row,"status"));
     ticketAdd("Prioridad",ticketValue(row,"priority"));
@@ -134,10 +141,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     ticketAdd("Instagram",ticketValue(row,"orderInstagramValue"));
     ticketAdd("Correo",ticketValue(row,"orderEmailValue"));
     ticketAdd("Otro contacto",ticketValue(row,"orderOtherContact"));
-    ticketAdd("Fecha del pedido",ticketValue(row,"orderDate"));
-    ticketAdd("Entrega estimada",ticketValue(row,"orderDeliveryDate"));
-    ticketAdd("Estado del pago",ticketValue(row,"orderPayment"));
-    ticketAdd("Medio de pago",ticketValue(row,"orderMethod"));
+    ticketAddPair([["Fecha del pedido",ticketValue(row,"orderDate")],["Fecha de entrega",ticketValue(row,"orderDeliveryDate")]]);
+    ticketAddPair([["Estado del pago",ticketValue(row,"orderPayment")],["Medio de pago",ticketValue(row,"orderMethod")]]);
 
     ticketAdd("Información adicional",ticketValue(row,"orderNotes"));
     try{
