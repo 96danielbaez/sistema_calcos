@@ -125,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.defaultPrevented) return;
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
-    if (form.id !== "new-order-quick-form" && form.id !== "edit-order-quick-form" && !form.classList.contains("orders-table-priority-form")) return;
+    if (form.id !== "new-order-quick-form" && form.id !== "edit-order-quick-form") return;
     event.preventDefault();
     submitOrderWithoutReload(form);
   });
