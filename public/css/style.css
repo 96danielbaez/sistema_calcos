@@ -8751,3 +8751,7 @@ input,select,textarea{
 .orders-table-pagination button{min-height:29px;padding:5px 10px;border:1px solid #e7e2ed;border-radius:7px;background:#fff;color:#70519a;font-size:10px;cursor:pointer}
 .orders-table-pagination button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:700px){.orders-view-switch{order:3}.orders-board-toolbar-row{flex-wrap:wrap}.orders-view-switch button{padding-inline:8px}}
+
+/* Asegura que el atributo hidden prevalezca sobre el display:grid de la pizarra. */
+.orders-card-list[hidden],
+#orders-table-view[hidden]{display:none!important}
