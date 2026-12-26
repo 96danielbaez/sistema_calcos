@@ -89,9 +89,10 @@ function claveVinilo(item) {
 function claveInsumo(item) {
   return "insumo::" + String(item.insumoId || "") + "::" + String(item.unidad || "");
 }
-function crearCalendarioSemanal(diasCompra, diasLaborables, feriados) {
+function crearCalendarioSemanal(diasCompra, diasLaborables, feriados, semanaSolicitada) {
   const hoy = fechaArgentina();
-  const [y,m,d] = hoy.split("-").map(Number);
+  const fechaBase = /^\\d{4}-\\d{2}-\\d{2}$/.test(String(semanaSolicitada || "")) ? semanaSolicitada : hoy;
+  const [y,m,d] = fechaBase.split("-").map(Number);
   const lunes = new Date(Date.UTC(y,m-1,d));
   lunes.setUTCDate(lunes.getUTCDate() - ((lunes.getUTCDay() || 7) - 1));
   const dias = Array.from({length:7},(_,i)=>{
@@ -110,7 +111,18 @@ function crearCalendarioSemanal(diasCompra, diasLaborables, feriados) {
       tipoFeriado:feriado?.tipo || ""
     };
   });
-  return { dias, titulo:new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(dias[0].fecha+"T12:00:00Z"))+" – "+new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(dias[6].fecha+"T12:00:00Z")) };
+  const moverSemana = cantidad => {
+    const fecha = new Date(lunes);
+    fecha.setUTCDate(fecha.getUTCDate() + cantidad * 7);
+    return fecha.toISOString().slice(0, 10);
+  };
+  return {
+    dias,
+    titulo:new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(dias[0].fecha+"T12:00:00Z"))+" – "+new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(dias[6].fecha+"T12:00:00Z")),
+    anterior:moverSemana(-1),
+    siguiente:moverSemana(1),
+    esSemanaActual: dias.some(dia => dia.esHoy)
+  };
 }
 function crearGrupos(pedidos, insumos, comprasRealizadas) {
   const insumosPorId = new Map(insumos.map(i=>[String(i._id),i]));
@@ -158,7 +170,7 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
     g.costoMateriales=materiales.reduce((sum,item)=>sum+item.cantidad*item.precioUnidad,0);return g;
   }).sort((a,b)=>Number(b.urgente)-Number(a.urgente)||a.proveedor.localeCompare(b.proveedor,"es"));
 }
-async function obtenerPlan(userId) {
+async function obtenerPlan(userId, semanaSolicitada = "") {
   const [pedidos, insumos, comprasRealizadas, preferencias, planificador] = await Promise.all([
     Pedido.find({ archivadoEn: null, estado: { $nin: ["Entregado", "Terminado", "Cancelado"] } }).lean(),
     Insumo.find().select("nombre proveedor precio urlProveedor categoria").lean(),
@@ -176,7 +188,7 @@ async function obtenerPlan(userId) {
   const hoy = fechaArgentina();
   const fechaProgramada = proximasCompras.includes(preferencias?.fechaCompraProgramada)
     ? preferencias.fechaCompraProgramada : siguienteCompra;
-  const calendario = crearCalendarioSemanal(diasCompra, diasLaborables, feriados);
+  const calendario = crearCalendarioSemanal(diasCompra, diasLaborables, feriados, semanaSolicitada);
   const grupos = crearGrupos(pedidos, insumos, comprasRealizadas);
   for (const grupo of grupos) {
     if (grupo.fechaEntregaMasProxima && grupo.fechaEntregaMasProxima <= siguienteCompra) grupo.urgente = true;
@@ -189,7 +201,7 @@ async function obtenerPlan(userId) {
 router.get("/", async (req, res, next) => {
   try {
     const [plan, registrosCompras] = await Promise.all([
-      obtenerPlan(req.session.user.id),
+      obtenerPlan(req.session.user.id, req.query.semana),
       CompraRealizada.find({ userId: req.session.user.id }).sort({ fechaCompra: -1, _id: -1 }).limit(100).lean()
     ]);
     res.render("compras", { ...plan, dias: DIAS, registrosCompras });
