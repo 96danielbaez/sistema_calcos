@@ -9,7 +9,7 @@ router.use(requireAuth);
 
 function datos(body) {
   const unidades = body.unidades === "" || body.unidades === undefined ? null : Number(body.unidades);
-  return {
+  const d = {
     nombre: String(body.nombre || "").trim(),
     descripcion: String(body.descripcion || "").trim(),
     unidades,
@@ -21,7 +21,10 @@ function datos(body) {
     const raw = JSON.parse(String(body.insumosJson || "[]"));
     if (!Array.isArray(raw) || raw.length > 100) throw new Error();
     d.insumos = raw.map(item => ({ insumoId: String(item.insumoId || ""), cantidad: Number(item.cantidad) }));
-  } catch { d.insumos = null; }
+  } catch {
+    d.insumos = null;
+  }
+  return d;
 }
 function validar(d) {
   if (!d.nombre || d.nombre.length > 140) return "Ingresá un nombre de hasta 140 caracteres.";
