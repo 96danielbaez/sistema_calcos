@@ -52,6 +52,12 @@ async function metricasActuales() {
         usados.add(key);
         costo += precioPorId.get(String(vinilo.insumoId)) || 0;
       }
+      for (const componente of pedido.insumos || []) {
+        const cantidad = Number(componente.cantidad || 0);
+        if (componente.insumoId && Number.isFinite(cantidad) && cantidad > 0) {
+          costo += (precioPorId.get(String(componente.insumoId)) || 0) * cantidad;
+        }
+      }
     }
     cache[periodo] = { facturacion, pedidos: seleccionados.length, ganancia: facturacion - costo };
     return cache[periodo];
