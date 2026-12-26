@@ -3985,3 +3985,16 @@ input,select,textarea{
     font-size:10px;
   }
 }
+
+
+/* Pedidos: el listado ocupa todo el ancho al retirar el calendario lateral. */
+.orders-workspace{
+  display:block!important;
+  width:100%;
+  min-width:0;
+}
+.orders-workspace>.orders-panel{
+  width:100%;
+  min-width:0;
+  max-width:none;
+}
