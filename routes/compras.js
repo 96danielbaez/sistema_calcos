@@ -256,4 +256,28 @@ router.post("/marcar", async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+router.post("/eliminar-registros", async (req, res, next) => {
+  try {
+    const raw = req.body.registrosSeleccionados === undefined
+      ? []
+      : (Array.isArray(req.body.registrosSeleccionados) ? req.body.registrosSeleccionados : [req.body.registrosSeleccionados]);
+    const ids = [...new Set(raw.map(String).filter(id => mongoose.Types.ObjectId.isValid(id)))];
+    if (!ids.length) {
+      req.session.toast = { type: "error", message: "Seleccioná al menos un registro para eliminar." };
+      return res.redirect("/compras");
+    }
+    const resultado = await CompraRealizada.deleteMany({
+      _id: { $in: ids },
+      userId: new mongoose.Types.ObjectId(req.session.user.id)
+    });
+    req.session.toast = {
+      type: "success",
+      message: resultado.deletedCount === 1
+        ? "Se eliminó 1 registro de compra. Sus insumos volvieron al abastecimiento."
+        : "Se eliminaron " + resultado.deletedCount + " registros de compra. Sus insumos volvieron al abastecimiento."
+    };
+    return res.redirect("/compras");
+  } catch (error) { next(error); }
+});
+
 module.exports = router;
