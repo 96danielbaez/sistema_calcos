@@ -76,6 +76,10 @@
         <a href="/pedidos" class="<%= !vistaArchivados ? 'is-active' : '' %>">Pizarra <span><%= cantidadActivos %></span></a>
         <% if (cantidadArchivados > 0) { %><a href="/pedidos?vista=archivados" class="<%= vistaArchivados ? 'is-active' : '' %>">Archivados <span><%= cantidadArchivados %></span></a><% } else { %><span class="is-disabled" aria-disabled="true" title="No hay pedidos archivados">Archivados <span>0</span></span><% } %>
         </nav>
+        <div class="orders-view-switch" role="group" aria-label="Formato de visualización">
+          <button type="button" class="is-active" data-orders-view="cards" aria-pressed="true">▦ Tarjetas</button>
+          <button type="button" data-orders-view="list" aria-pressed="false">☷ Listado</button>
+        </div>
         <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Agregar pedido</button>
       </div>
 
@@ -176,6 +180,20 @@
               <button type="button" class="order-show-details-button" data-show-order-details>Ver más detalles <span aria-hidden="true">↗</span></button>
             </div>
           <% }) %>
+        </div>
+        <div class="orders-table-view" id="orders-table-view" hidden>
+          <div class="orders-table-scroll">
+            <table class="orders-compact-table">
+              <thead><tr><th>Pedido</th><th>Cliente y detalle</th><th>Estado</th><th>Prioridad</th><th>Entrega</th><th>Detalles</th></tr></thead>
+              <tbody id="orders-table-body"></tbody>
+            </table>
+          </div>
+          <div class="orders-table-empty" id="orders-table-empty" hidden>No hay pedidos que coincidan con esos filtros.</div>
+          <div class="orders-table-pagination" id="orders-table-pagination">
+            <button type="button" data-table-page="-1" disabled>Anterior</button>
+            <span id="orders-table-page-label">Página 1 de 1</span>
+            <button type="button" data-table-page="1" disabled>Siguiente</button>
+          </div>
         </div>
         <div class="empty-filter-state" id="empty-filter-state" hidden>No hay pedidos que coincidan con esos filtros.</div>
       <% } %>
@@ -332,7 +350,8 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script type="application/json" id="calendar-config"><%- JSON.stringify(calendarioConfig).replace(/</g, "\u003c") %></script>
   <script src="/js/fecha-entrega.js" defer></script>
-  <script src="/js/pedidos.js?v=20261224-28" defer></script>
+  <script src="/js/pedidos.js?v=20261226-1" defer></script>
+  <script src="/js/pedidos-listado.js?v=20261226-1" defer></script>
   <script src="/js/pedidos-ajax.js?v=20261224-41" defer></script>
   <script src="/js/pedido-vinilos.js" defer></script>
   <script src="/js/pedidos-modal.js?v=20261224-6" defer></script>
