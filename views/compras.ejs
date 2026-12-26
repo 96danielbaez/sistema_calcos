@@ -5,12 +5,14 @@
   <meta name="theme-color" content="#f5f6fa"><title>Compras | Sistema Calcos</title>
   <link rel="stylesheet" href="/css/style.css?v=20261225-1">
   <style>
-    .purchase-settings{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}.purchase-schedule-copy{max-width:520px}.purchase-schedule-copy h2{margin:0 0 5px;font-size:17px}.purchase-schedule-copy p:last-child{margin:0;font-size:12px}.purchase-next-date{margin-left:auto}.purchase-next-date strong{text-transform:capitalize}.purchase-setting-form{align-items:end}.purchase-setting-form .planner-purchase-days{min-width:280px}.purchase-setting-form .planner-work-days{margin-top:7px}
-    .purchase-setting-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
-    .purchase-setting-form .field-group{min-width:180px}
+    .purchase-settings{display:grid;grid-template-columns:minmax(190px,.9fr) minmax(300px,1.35fr) auto;align-items:center;gap:22px;margin-bottom:18px;padding:20px 22px;border:1px solid #e9e2f1;border-radius:15px;background:linear-gradient(115deg,#fff 0%,#fdfbff 100%);box-shadow:0 4px 16px rgba(47,31,70,.035)}
+    .purchase-schedule-copy{min-width:0}.purchase-schedule-copy .eyebrow{margin:0 0 7px;font-size:9px;letter-spacing:1.35px}.purchase-schedule-copy h2{margin:0 0 6px;color:#352b43;font-size:17px;line-height:1.25}.purchase-schedule-copy p:last-child{margin:0;color:#81788d;font-size:11px;line-height:1.55}
+    .purchase-setting-form{display:flex;align-items:flex-end;gap:12px;min-width:0;margin:0}.purchase-setting-form .planner-purchase-days{display:grid;gap:8px;min-width:0;margin:0}.purchase-setting-form .planner-purchase-days>span{color:#5f566d;font-size:10px;font-weight:750}.purchase-setting-form .planner-work-days{display:flex;flex-wrap:nowrap;gap:5px}.purchase-setting-form .planner-work-day{flex:0 0 auto}.purchase-setting-form .planner-work-day span{width:37px;height:36px;border-radius:8px;font-size:9px}
+    .purchase-setting-form .primary-button{min-height:36px;padding:0 13px;white-space:nowrap;font-size:10px}
+    .purchase-next-date{min-width:155px;padding:11px 13px;border:1px solid #e8def4;border-radius:11px;background:#f7f2fc}.purchase-next-date .eyebrow{margin:0 0 6px;font-size:8px;letter-spacing:1px}.purchase-next-date strong{display:block;color:#68439b;font-size:12px;font-weight:750;text-transform:capitalize;line-height:1.35}
     .purchase-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-    .purchase-stat{padding:17px;border:1px solid #ece6f3;border-radius:13px;background:#fff}
-    .purchase-stat span{display:block;color:#82798c;font-size:12px;font-weight:650}.purchase-stat strong{display:block;margin-top:6px;color:#30283b;font-size:24px}
+    .purchase-stat{position:relative;overflow:hidden;padding:14px 17px;border:1px solid #ece6f3;border-radius:12px;background:#fff}.purchase-stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#b79bd9}
+    .purchase-stat span{display:block;color:#82798c;font-size:11px;font-weight:650}.purchase-stat strong{display:block;margin-top:5px;color:#30283b;font-size:22px;font-variant-numeric:tabular-nums}
     .purchase-provider{margin:16px 0;padding:18px;border:1px solid #e9e2f0;border-radius:15px;background:#fff}
     .purchase-provider-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
     .purchase-provider-head h2{margin:0;font-size:17px}.purchase-provider-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#81788b;font-size:12px;margin-top:5px}
@@ -21,7 +23,8 @@
     .purchase-shipping-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.purchase-shipping-form .field-group{width:150px}
     .purchase-total{text-align:right}.purchase-total span{display:block;color:#837b8d;font-size:11px}.purchase-total strong{font-size:20px;color:#342943}
     .purchase-empty{padding:32px;text-align:center;color:#766d80;border:1px dashed #d9cde7;border-radius:14px;background:#fff}
-    @media(max-width:720px){.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{align-items:stretch}.purchase-total{text-align:left}}
+    @media(max-width:1050px){.purchase-settings{grid-template-columns:minmax(0,1fr) auto}.purchase-schedule-copy{grid-column:1/-1}.purchase-setting-form{grid-column:1}.purchase-next-date{grid-column:2;grid-row:2}}
+    @media(max-width:720px){.purchase-settings{grid-template-columns:minmax(0,1fr);gap:15px;padding:16px}.purchase-schedule-copy,.purchase-setting-form,.purchase-next-date{grid-column:1;grid-row:auto}.purchase-setting-form{flex-wrap:wrap}.purchase-setting-form .planner-work-days{flex-wrap:wrap}.purchase-setting-form .planner-work-day span{width:39px}.purchase-next-date{min-width:0}.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{align-items:stretch}.purchase-total{text-align:left}}
   </style>
 </head>
 <body class="dashboard-page">
