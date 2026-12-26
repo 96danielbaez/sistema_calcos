@@ -31,8 +31,13 @@ document.addEventListener("submit", async (event) => {
     const currentBody = document.querySelector("#orders-table-body");
 
     if (!response.ok || !newBody || !currentBody) {
-      const message = parsed.querySelector(".form-error, .alert, .error-message")?.textContent?.trim()
-        || "No se pudieron guardar los cambios. Revisá los datos e intentá nuevamente.";
+      const visibleError = parsed.querySelector(".form-error, .alert, .error-message, [role='alert']")?.textContent?.trim();
+      const plainResponse = (parsed.body?.innerText || html.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ")).trim();
+      const redirectedToLogin = /\\/(login|ingresar)(?:[?#]|$)/i.test(response.url || "");
+      const message = visibleError
+        || (redirectedToLogin ? "La sesión expiró. Iniciá sesión nuevamente." : "")
+        || (plainResponse && plainResponse.length < 240 ? plainResponse : "")
+        || `El servidor respondió con un error (HTTP ${response.status}). Revisá los datos e intentá nuevamente.`;
       window.showToast?.(message, "error");
       return;
     }
