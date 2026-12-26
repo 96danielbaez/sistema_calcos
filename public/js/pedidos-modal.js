@@ -66,15 +66,15 @@ document.addEventListener("DOMContentLoaded",()=>{
      arrows.innerHTML='<button type="button" class="edit-order-step-arrow" data-edit-back aria-label="Etapa anterior" title="Etapa anterior">‹</button><button type="button" class="edit-order-step-arrow" data-edit-next aria-label="Etapa siguiente" title="Etapa siguiente">›</button>';
      if(editClose)editHeading.insertBefore(arrows,editClose);
      oldFooter.replaceChildren();
-     const left=document.createElement("div");left.className="edit-order-footer-left";
+     const left=document.createElement("div");left.className="edit-order-footer-secondary";
      const label=document.createElement("span");label.className="edit-order-step-caption";label.id="edit-order-step-label";label.textContent="Paso 1 de 3 · Datos del cliente";left.appendChild(label);
      const del=editForm.querySelector('button[form="edit-order-delete-form"]');if(del)left.appendChild(del);
-     const right=document.createElement("div");right.className="edit-order-footer-right";right.innerHTML='<button type="button" class="secondary-button" data-close-edit-order>Cancelar</button><button type="submit" class="primary-button" data-edit-save hidden>Guardar cambios</button>';
+     const right=document.createElement("div");right.className="edit-order-footer-primary";right.innerHTML='<button type="button" class="secondary-button" data-close-edit-order>Cancelar</button><button type="submit" class="primary-button" data-edit-save>Guardar cambios</button>';
      oldFooter.append(left,right);
      const editSections=[...editForm.querySelectorAll("[data-edit-step]")],editIndicators=[...editForm.querySelectorAll("[data-edit-step-indicator]")],editLabel=editForm.querySelector("#edit-order-step-label"),editBack=arrows.querySelector("[data-edit-back]"),editNext=arrows.querySelector("[data-edit-next]"),editSave=editForm.querySelector("[data-edit-save]");
      let editStep=1,editFocus=null;
      const editTitles=["Datos del cliente","Contenido del pedido","Precio y entrega"];
-     function showEditStep(n){editStep=n;editSections.forEach(s=>s.hidden=Number(s.dataset.editStep)!==n);editIndicators.forEach(i=>{const k=Number(i.dataset.editStepIndicator);i.classList.toggle("is-active",k===n);i.classList.toggle("is-complete",k<n)});editLabel.textContent="Paso "+n+" de 3 · "+editTitles[n-1];editBack.disabled=n===1;editNext.disabled=n===3;editSave.hidden=n!==3;editModal.querySelector(".edit-order-dialog").scrollTop=0;}
+     function showEditStep(n){editStep=n;editSections.forEach(s=>s.hidden=Number(s.dataset.editStep)!==n);editIndicators.forEach(i=>{const k=Number(i.dataset.editStepIndicator);i.classList.toggle("is-active",k===n);i.classList.toggle("is-complete",k<n)});editLabel.textContent="Paso "+n+" de 3 · "+editTitles[n-1];editBack.disabled=n===1;editNext.disabled=n===3;editSave.hidden=false;editModal.querySelector(".edit-order-dialog").scrollTop=0;}
      function closeEdit(){editModal.hidden=true;document.body.classList.remove("new-order-modal-open");editFocus?.focus?.();}
      function openEdit(row){
        editFocus=document.activeElement;editForm.action=row.dataset.orderEditUrl||row.dataset.editUrl||"";editDelete.action=(editForm.action||"").replace(/\/editar(?:\?.*)?$/,"/eliminar");
