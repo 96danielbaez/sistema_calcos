@@ -53,6 +53,22 @@ function proximaCompraISO(diasCompra, diasLaborables, feriados) {
   return fecha.toISOString().slice(0, 10);
 }
 
+function proximasComprasISO(diasCompra, diasLaborables, feriados, cantidad = 2) {
+  const [y, m, d] = fechaArgentina().split("-").map(Number);
+  const inicio = new Date(Date.UTC(y, m - 1, d));
+  const dias = [...new Set((diasCompra || []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 7))];
+  if (!dias.length) dias.push(3);
+  const fechas = [];
+  for (let offset = 0; offset <= 740 && fechas.length < cantidad; offset++) {
+    const candidato = new Date(inicio);
+    candidato.setUTCDate(inicio.getUTCDate() + offset);
+    const iso = candidato.toISOString().slice(0, 10);
+    const diaSemana = candidato.getUTCDay() || 7;
+    if (dias.includes(diaSemana) && esDiaLaborable(iso, diasLaborables, feriados)) fechas.push(iso);
+  }
+  return fechas;
+}
+
 function firmaMateriales(pedido, proveedor, insumosPorId) {
   const coincideProveedor = id => {
     const nombre = String(insumosPorId.get(String(id))?.proveedor || "").trim() || "Sin proveedor";
@@ -155,9 +171,10 @@ async function obtenerPlan(userId) {
   const diasLaborables = Array.isArray(planificador?.diasLaborables) && planificador.diasLaborables.length ? planificador.diasLaborables.map(Number) : [1,2,3,4,5];
   const [anioActual] = fechaArgentina().split("-").map(Number);
   const feriados = obtenerFeriadosEntre(anioActual, anioActual + 2);
-  const siguienteCompra = proximaCompraISO(diasCompra, diasLaborables, feriados);
+  const proximasCompras = proximasComprasISO(diasCompra, diasLaborables, feriados, 2);
+  const siguienteCompra = proximasCompras[0] || proximaCompraISO(diasCompra, diasLaborables, feriados);
   const hoy = fechaArgentina();
-  const fechaProgramada = preferencias?.fechaCompraProgramada && preferencias.fechaCompraProgramada >= hoy
+  const fechaProgramada = proximasCompras.includes(preferencias?.fechaCompraProgramada)
     ? preferencias.fechaCompraProgramada : siguienteCompra;
   const calendario = crearCalendarioSemanal(diasCompra, diasLaborables, feriados);
   const grupos = crearGrupos(pedidos, insumos, comprasRealizadas);
@@ -166,7 +183,7 @@ async function obtenerPlan(userId) {
     grupo.envio = moneda((preferencias?.envios || []).find(x => x.proveedor.toLocaleLowerCase("es") === grupo.proveedor.toLocaleLowerCase("es"))?.costo);
     grupo.totalEstimado = grupo.costoMateriales + grupo.envio;
   }
-  return { grupos, diasCompra, diasLaborables, siguienteCompra, fechaProgramada, hoy, preferencias, calendario };
+  return { grupos, diasCompra, diasLaborables, siguienteCompra, proximasCompras, fechaProgramada, hoy, preferencias, calendario };
 }
 
 router.get("/", async (req, res, next) => {
@@ -283,7 +300,14 @@ router.post("/marcar", async (req, res, next) => {
     }));
     const costoMateriales = materialesRegistro.reduce((total, material) => total + material.subtotal, 0);
     const costoEnvio = moneda(grupo.envio);
-    const fechaProgramada = plan.fechaProgramada;
+    const fechasDisponibles = plan.proximasCompras || [plan.siguienteCompra];
+    const fechaSolicitada = String(req.body.fechaProgramada || plan.fechaProgramada);
+    const fechaProgramada = fechasDisponibles.includes(fechaSolicitada) ? fechaSolicitada : plan.fechaProgramada;
+    await PreferenciasCompras.findOneAndUpdate(
+      { userId: req.session.user.id },
+      { $set: { fechaCompraProgramada: fechaProgramada } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
+    );
     await CompraRealizada.create({
       userId: new mongoose.Types.ObjectId(req.session.user.id),
       proveedor: grupo.proveedor,
