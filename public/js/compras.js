@@ -80,25 +80,17 @@
     }
   }, true);
 
-  document.addEventListener("submit", async event => {
-    const form = event.target;
+  // El modal visual global confirma primero y luego emite este evento.
+  // La petición AJAX sólo se ejecuta después de aceptar en ese modal.
+  document.addEventListener("delete-confirmed", async event => {
+    const form = event.detail?.form;
     if (!(form instanceof HTMLFormElement) || form.action.indexOf("/compras/eliminar-registros") === -1) return;
-    if (event.defaultPrevented) return;
 
     if (!form.querySelector('input[name="registrosSeleccionados"]:checked')) {
-      event.preventDefault();
       window.showToast?.("Seleccioná al menos un registro para eliminar.", "warning");
       return;
     }
 
-    // Confirmar antes de interceptar el envío o iniciar cualquier petición.
-    const confirmationMessage = form.getAttribute("data-confirm-message") || "¿Eliminar los registros seleccionados?";
-    if (!window.confirm(confirmationMessage)) {
-      event.preventDefault();
-      return;
-    }
-
-    event.preventDefault();
     const button = form.querySelector('button[type="submit"]');
     const originalText = button?.textContent || "Eliminar seleccionados";
     if (button) {
@@ -138,7 +130,7 @@
         button.textContent = originalText;
       }
     }
-  }, true);
+  });
 
 
   document.addEventListener("submit", async event => {
