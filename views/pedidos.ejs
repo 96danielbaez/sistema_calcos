@@ -96,7 +96,7 @@
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                         <button type="submit" class="orders-table-priority-toggle <%= pedido.prioridadCalculada === 'Alta' && pedido.estado !== 'Entregado' ? 'is-high' : '' %>" <%= ["Terminado", "Entregado", "Cancelado"].includes(pedido.estado) ? 'disabled' : '' %> aria-label="<%= ["Terminado", "Entregado", "Cancelado"].includes(pedido.estado) ? 'No se puede cambiar la prioridad de un pedido finalizado' : (pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta') %>" title="<%= ["Terminado", "Entregado", "Cancelado"].includes(pedido.estado) ? 'No se puede cambiar la prioridad de un pedido finalizado' : (pedido.prioridadCalculada === 'Alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta') %>">★</button>
                       </form>
-                      <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="orders-table-delete-form" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este pedido? Esta acción no se puede deshacer.">
+                      <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="orders-table-delete-form" data-ajax-delete="true" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este pedido? Esta acción no se puede deshacer.">
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                         <button type="submit" class="orders-table-delete-button">Eliminar</button>
                       </form>
