@@ -142,7 +142,7 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
 }
 async function obtenerPlan(userId) {
   const [pedidos, insumos, comprasRealizadas, preferencias, planificador] = await Promise.all([
-    Pedido.find({ archivadoEn: null, estado: { $nin: ["Entregado", "Cancelado"] } }).lean(),
+    Pedido.find({ archivadoEn: null, estado: { $nin: ["Entregado", "Terminado", "Cancelado"] } }).lean(),
     Insumo.find().select("nombre proveedor precio urlProveedor").lean(),
     CompraRealizada.find({ userId }).lean(),
     PreferenciasCompras.findOne({ userId }).lean(),
@@ -171,6 +171,21 @@ router.get("/", async (req, res, next) => {
       CompraRealizada.find({ userId: req.session.user.id }).sort({ fechaCompra: -1, _id: -1 }).limit(100).lean()
     ]);
     res.render("compras", { ...plan, dias: DIAS, registrosCompras });
+  } catch (error) { next(error); }
+});
+
+router.post("/actualizar", async (req, res, next) => {
+  try {
+    const { grupos } = await obtenerPlan(req.session.user.id);
+    const cantidadPedidos = new Set(grupos.flatMap(grupo => grupo.materiales.flatMap(material => material.pedidos.map(pedido => String(pedido.pedidoId))))).size;
+    const cantidadMateriales = grupos.reduce((total, grupo) => total + grupo.materiales.length, 0);
+    req.session.toast = {
+      type: "success",
+      message: cantidadMateriales
+        ? "Abastecimiento actualizado: " + cantidadMateriales + " materiales de " + cantidadPedidos + " pedidos activos revisados."
+        : "Abastecimiento actualizado. No hay materiales pendientes para comprar."
+    };
+    return res.redirect("/compras");
   } catch (error) { next(error); }
 });
 
