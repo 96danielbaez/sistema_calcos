@@ -143,15 +143,58 @@
     }
   }, true);
 
-  document.addEventListener("submit", event => {
+  document.addEventListener("submit", async event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.matches('form[id^="purchase-form-"]')) return;
-    // Los checkboxes están en la tabla, fuera del formulario, y se asocian mediante el atributo HTML form.
+
+    // Los checkboxes están fuera del formulario y se asocian mediante el atributo HTML form.
     const seleccionados = Array.from(document.querySelectorAll('input[name="materialesSeleccionados"]:checked'))
       .some(input => input.form === form);
-    if (seleccionados) return;
+    if (!seleccionados) {
+      event.preventDefault();
+      window.showToast?.("Seleccioná al menos un insumo para registrar la compra.", "warning");
+      return;
+    }
 
     event.preventDefault();
-    window.showToast?.("Seleccioná al menos un insumo para registrar la compra.", "warning");
+    const button = form.querySelector('button[type="submit"]');
+    const originalText = button?.textContent || "Registrar seleccionados";
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Registrando...";
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        credentials: "same-origin",
+        body: new URLSearchParams(new FormData(form)),
+        headers: { "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" }
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || "No se pudo registrar la compra.");
+
+      const pageResponse = await fetch("/compras", {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest" }
+      });
+      if (!pageResponse.ok) throw new Error("La compra se registró, pero no se pudo actualizar el abastecimiento.");
+      const html = await pageResponse.text();
+      const parsed = new DOMParser().parseFromString(html, "text/html");
+      const currentContent = document.querySelector(".app-content");
+      const updatedContent = parsed.querySelector(".app-content");
+      if (!currentContent || !updatedContent) throw new Error("La compra se registró, pero no se pudo actualizar la vista.");
+
+      currentContent.innerHTML = updatedContent.innerHTML;
+      document.querySelectorAll(".purchase-provider").forEach(refresh);
+      window.showToast?.(result.message || "Compra registrada.", "success");
+    } catch (error) {
+      window.showToast?.(error.message || "No se pudo registrar la compra.", "error");
+    } finally {
+      if (button && button.isConnected) {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
   }, true);
 })();
