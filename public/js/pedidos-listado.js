@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const pageControls = document.getElementById("orders-table-pagination");
   const search = document.getElementById("order-search");
   const status = document.getElementById("order-status-filter");
+  const dateSort = document.getElementById("order-date-sort");
+  const dateReset = document.getElementById("order-date-reset");
   const pageSize = document.getElementById("order-page-size");
   if (!tableBody || !tableEmpty || !pageControls || !pageLabel) return;
 
@@ -25,6 +27,15 @@ document.addEventListener("DOMContentLoaded", () => {
         ? row.dataset.priority === "Alta" : row.dataset.status === selected);
       return matchSearch && matchStatus;
     });
+    const direction = dateSort?.value === "asc" ? 1 : -1;
+    matches.sort((a, b) => {
+      const dateA = a.dataset.orderDate ? Date.parse(a.dataset.orderDate) : NaN;
+      const dateB = b.dataset.orderDate ? Date.parse(b.dataset.orderDate) : NaN;
+      if (Number.isNaN(dateA) && Number.isNaN(dateB)) return 0;
+      if (Number.isNaN(dateA)) return 1;
+      if (Number.isNaN(dateB)) return -1;
+      return (dateA - dateB) * direction;
+    });
     const size = Math.max(1, Number(pageSize?.value || 30));
     const pages = Math.max(1, Math.ceil(matches.length / size));
     page = Math.min(page, pages);
@@ -41,8 +52,13 @@ document.addEventListener("DOMContentLoaded", () => {
     pageControls.querySelector('[data-table-page="1"]').disabled = page >= pages;
   };
 
-  [search, status, pageSize].filter(Boolean).forEach(control => {
+  [search, status, dateSort, pageSize].filter(Boolean).forEach(control => {
     control.addEventListener(control === search ? "input" : "change", () => { page = 1; render(); });
+  });
+  dateReset?.addEventListener("click", () => {
+    if (dateSort) dateSort.value = "desc";
+    page = 1;
+    render();
   });
   pageControls.addEventListener("click", event => {
     const button = event.target.closest("[data-table-page]");
