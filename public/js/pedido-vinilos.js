@@ -19,7 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
           colorCategoria: option?.dataset.category || "",
           colorHex: option?.dataset.hex || "",
           cantidad: Number(row.dataset.quantity || 1),
-          paqueteItemIndex: row.dataset.packageItemIndex === undefined ? null : Number(row.dataset.packageItemIndex)
+          paqueteItemIndex: row.dataset.packageItemIndex === undefined ? null : Number(row.dataset.packageItemIndex),
+          paqueteMetroIndex: row.dataset.packageMetroIndex === undefined ? null : Number(row.dataset.packageMetroIndex)
         };
       }).filter(item => item.insumoId && item.colorNombre && item.colorHex);
       hidden.value = JSON.stringify(values);
@@ -34,6 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
       row.dataset.quantity = String(quantity);
       if (value.paqueteItemIndex !== undefined && value.paqueteItemIndex !== null) row.dataset.packageItemIndex = String(value.paqueteItemIndex);
       else delete row.dataset.packageItemIndex;
+      if (value.paqueteMetroIndex !== undefined && value.paqueteMetroIndex !== null) row.dataset.packageMetroIndex = String(value.paqueteMetroIndex);
+      else delete row.dataset.packageMetroIndex;
       const quantityLabel = row.querySelector("[data-vinyl-quantity]");
       if (quantityLabel) quantityLabel.textContent = quantity.toLocaleString("es-AR") + " m";
       material.value = value.insumoId || "";
