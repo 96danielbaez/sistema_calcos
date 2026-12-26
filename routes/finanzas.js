@@ -64,7 +64,7 @@ router.get("/", async (req, res, next) => {
           clave, insumoId, insumo: insumo?.nombre || vinilo.insumoNombre || "Insumo eliminado",
           urlProveedor: insumo?.urlProveedor || "",
           proveedor: insumo?.proveedor || "",
-          color: vinilo.colorNombre, categoriaColor: vinilo.colorCategoria || "",
+          color: vinilo.colorNombre, categoriaColor: vinilo.colorCategoria || "", unidad: "m",
           metros: 0, precioMetro, costo: 0,
           sinPrecio: !insumo || precioMetro <= 0
         };
@@ -109,7 +109,7 @@ router.get("/", async (req, res, next) => {
           if (!perteneceAlPeriodo(pedido, periodo)) continue;
           const mapaPeriodo = materialesPorPeriodo[periodo];
           const materialPeriodo = mapaPeriodo.get(clave) || {
-            metros: 0, precioMetro, costo: 0
+            metros: 0, precioMetro: precioUnidad, costo: 0
           };
           materialPeriodo.metros += cantidad;
           materialPeriodo.precioMetro = precioUnidad;
