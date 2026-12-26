@@ -77,12 +77,20 @@
         <div class="orders-table-view" id="orders-table-view">
           <div class="orders-table-scroll">
             <table class="orders-compact-table">
-              <thead><tr><th>Pedido</th><th>Cliente y detalle</th><th>Estado</th><th>Prioridad</th><th>Entrega</th><th>Acciones</th></tr></thead>
+              <thead><tr><th>Pedido</th><th>Cliente y detalle</th><th>Colores</th><th>Precio</th><th>Estado</th><th>Prioridad</th><th>Entrega</th><th>Acciones</th></tr></thead>
               <tbody id="orders-table-body">
-                <% (pedidos || []).forEach((pedido) => { %>
+                <% (pedidos || []).forEach((pedido) => { 
+                  const coloresPedido = [...new Map((pedido.vinilos || []).map((vinilo) => {
+                    const nombre = String(vinilo.colorNombre || "").trim();
+                    const hex = String(vinilo.colorHex || "").trim();
+                    return [nombre + "|" + hex, { nombre, hex }];
+                  }).filter(([key, color]) => color.nombre || color.hex)).values()];
+                %>
                   <tr class="orders-table-row" data-order-number="<%= String(pedido.numero).padStart(5, '0') %>" data-order-id="<%= pedido._id %>" data-order-client="<%= pedido.nombre || '' %>" data-order-description="<%= pedido.descripcion || pedido.paqueteNombre || '' %>" data-order-whatsapp="<%= pedido.whatsapp || pedido.contacto || '' %>" data-order-instagram="<%= pedido.instagram || '' %>" data-order-email="<%= pedido.correo || '' %>" data-status="<%= pedido.estado %>" data-priority="<%= pedido.prioridadCalculada %>" data-order-date="<%= pedido.fechaPedido ? new Date(pedido.fechaPedido).toISOString().slice(0, 10) : '' %>" data-delivery="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>" data-edit-url="/pedidos/<%= pedido._id %>/editar" data-order-edit-url="/pedidos/<%= pedido._id %>/editar" data-order-instagram-value="<%= pedido.instagram || '' %>" data-order-email-value="<%= pedido.correo || '' %>" data-order-other-contact="<%= pedido.otroContacto || '' %>" data-order-notes="<%= pedido.informacionAdicional || '' %>" data-order-delivery-date="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>" data-order-status-value="<%= pedido.estado %>" data-order-priority-value="<%= pedido.prioridadCalculada || pedido.prioridad || 'Normal' %>" data-order-amount-total="<%= pedido.precio || 0 %>" data-order-payment="<%= pedido.estadoPago || 'No abonado' %>" data-order-method="<%= pedido.medioPago || 'Efectivo' %>" data-order-amount="<%= pedido.montoAbonado || 0 %>" data-order-vinyls='<%- JSON.stringify(pedido.vinilos || []).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/</g, '&lt;') %>'>
                     <td class="orders-table-number">#<%= String(pedido.numero).padStart(5, '0') %></td>
                     <td><strong><%= pedido.nombre || 'Sin cliente' %></strong><span class="orders-table-description"><%= pedido.descripcion || pedido.paqueteNombre || 'Sin descripción' %></span></td>
+                    <td class="orders-table-colors"><% if (coloresPedido.length) { %><div class="orders-table-color-swatches"><% coloresPedido.forEach((color) => { %><span class="orders-table-color-swatch" style="--order-swatch-color:<%= /^#[0-9A-F]{6}$/i.test(color.hex) ? color.hex : '#e8e3ed' %>" title="<%= color.nombre || 'Color' %>" aria-label="<%= color.nombre || 'Color' %>"></span><% }) %></div><% } else { %><span class="orders-table-no-colors">—</span><% } %></td>
+                    <td class="orders-table-price"><%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(Number(pedido.precio) || 0) %></td>
                     <td class="orders-table-state" data-state="<%= pedido.estado %>"><%= pedido.estado %></td>
                     <td class="orders-table-priority <%= pedido.prioridadCalculada === 'Alta' ? 'is-high' : '' %>"><%= pedido.prioridadCalculada || 'Normal' %></td>
                     <td class="orders-table-date"><%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : 'Sin fecha' %></td>
