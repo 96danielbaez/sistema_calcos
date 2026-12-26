@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded",()=>{
          3:{step:3,selector:"#edit-order-price"},
          4:{step:3,selector:"#edit-order-status"},
          5:{step:3,selector:"#edit-order-priority"},
-         6:{step:1,selector:"#edit-order-name"},
+         6:{step:1,selector:"#edit-order-date"},
          7:{step:3,selector:"#edit-order-delivery"}
        };
        const target=targetByColumn[cell.cellIndex]||targetByColumn[1];
