@@ -104,7 +104,7 @@
               </tbody>
             </table>
           </div>
-          <div class="orders-table-empty" id="orders-table-empty"><%= pedidos.length ? 'No hay pedidos que coincidan con esos filtros.' : 'Todavía no hay pedidos. Agregá el primero para comenzar.' %></div>
+          <div class="orders-table-empty" id="orders-table-empty" hidden><%= pedidos.length ? 'No hay pedidos que coincidan con esos filtros.' : 'Todavía no hay pedidos. Agregá el primero para comenzar.' %></div>
           <div class="orders-table-pagination" id="orders-table-pagination" hidden><button type="button" data-table-page="-1" disabled>Anterior</button><span id="orders-table-page-label">Página 1 de 1</span><button type="button" data-table-page="1" disabled>Siguiente</button></div>
         </div>
       </div>
