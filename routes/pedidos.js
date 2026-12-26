@@ -71,7 +71,8 @@ function parsearVinilos(body) {
       colorNombre: String(item?.colorNombre || "").trim(),
       colorCategoria: String(item?.colorCategoria || "").trim(),
       colorHex: String(item?.colorHex || "").toUpperCase(),
-      cantidad: Number(item?.cantidad || 1)
+      cantidad: Number(item?.cantidad || 1),
+      paqueteItemIndex: Number.isInteger(Number(item?.paqueteItemIndex)) ? Number(item.paqueteItemIndex) : null
     }));
   } catch { return null; }
 }
@@ -372,7 +373,7 @@ router.post("/", async (req, res, next) => {
       datos.vinilos = datos.vinilos.map((item) => {
         const insumo = catalogoVinilos.vinilos.find((v) => String(v._id) === item.insumoId);
         const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || "") && (insumo?.coloresPermitidos || []).includes((c.categoria || "") + "|||" + c.nombre));
-        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, cantidad: Number(item.cantidad || 1), colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: color.hex } : null;
+        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, cantidad: Number(item.cantidad || 1), colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: color.hex, paqueteItemIndex: item.paqueteItemIndex } : null;
       });
       if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
     }
