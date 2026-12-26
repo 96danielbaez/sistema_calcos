@@ -83,7 +83,7 @@
     <% } else { %>
       <% grupos.forEach((grupo,gi)=>{ %>
         <section class="purchase-provider">
-          <div class="purchase-provider-head"><div><h2><%= grupo.proveedor %></h2><div class="purchase-provider-meta"><span><%= grupo.cantidadPedidos %> pedidos</span><span>·</span><span>Entrega más próxima: <%= grupo.fechaEntregaMasProxima ? new Date(grupo.fechaEntregaMasProxima+"T12:00:00Z").toLocaleDateString("es-AR",{timeZone:"UTC"}) : "Sin fecha" %></span><% if(grupo.urgente){ %><span class="purchase-urgent">Conviene adelantar la compra</span><% } %></div></div></div>
+          <div class="purchase-provider-head"><div><h2>Insumos de <%= grupo.proveedor %></h2><div class="purchase-provider-meta"><span><%= grupo.cantidadPedidos %> pedidos</span><span>·</span><span>Entrega más próxima: <%= grupo.fechaEntregaMasProxima ? new Date(grupo.fechaEntregaMasProxima+"T12:00:00Z").toLocaleDateString("es-AR",{timeZone:"UTC"}) : "Sin fecha" %></span><% if(grupo.urgente){ %><span class="purchase-urgent">Conviene adelantar la compra</span><% } %></div></div></div>
           <div class="table-scroll purchase-table"><table class="orders-table"><thead><tr><th class="purchase-select-cell">Comprar</th><th>Insumo y pedido(s)</th><th>Color</th><th>Cantidad</th><th>Precio / unidad</th><th>Subtotal</th><th>Proveedor</th></tr></thead><tbody>
             <% grupo.materiales.forEach(item=>{ %><tr data-purchase-row data-subtotal="<%= item.cantidad*item.precioUnidad %>"><td class="purchase-select-cell"><input type="checkbox" name="materialesSeleccionados" value="<%= item.key %>" form="purchase-form-<%= gi %>" checked aria-label="Incluir <%= item.insumo %> en la compra"></td><td><strong><%= item.insumo %></strong><div class="purchase-order-links"><% item.pedidos.forEach(pedido=>{ %><a href="/pedidos/<%= pedido.pedidoId %>/editar" title="Abrir pedido de <%= pedido.nombre %>">Pedido #<%= String(pedido.numero).padStart(5,"0") %></a><% }) %></div></td><td><%= item.color %></td><td><%= item.cantidad %> <%= item.unidad %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.precioUnidad) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.cantidad*item.precioUnidad) %></td><td><% if(item.urlProveedor){ %><a href="<%= item.urlProveedor %>" target="_blank" rel="noopener noreferrer">Ver producto ↗</a><% }else{ %>—<% } %></td></tr><% }) %>
           </tbody></table></div>
@@ -98,83 +98,106 @@
     <p class="field-help">El cálculo actual usa la regla de 1 metro por pedido y combinación de insumo/color. Al registrar una compra, los pedidos incluidos dejan de figurar como faltantes. Si modificás un pedido después, sus materiales vuelven a calcularse.</p>
   </div></div></main>
   <footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
+  <script src="/js/toast.js"></script>
   <script>
-    function refreshPurchaseGroup(id){
-      const formId="purchase-form-"+id;
-      const boxes=Array.from(document.querySelectorAll('input[name="materialesSeleccionados"][form="'+formId+'"]'));
-      const selected=boxes.filter(input=>input.checked);
-      const master=document.querySelector('[data-select-all-purchase="'+id+'"]');
-      if(master){
-        master.checked=boxes.length>0&&selected.length===boxes.length;
-        master.indeterminate=selected.length>0&&selected.length<boxes.length;
-      }
-      const form=document.getElementById(formId);
-      const section=form?.closest(".purchase-provider");
-      if(!section)return;
-      const output=section.querySelector("[data-selected-total]");
-      const shipping=Number(output?.dataset.shipping||0);
-      const materialsTotal=selected.reduce((sum,input)=>{
-        const row=input.closest("tr");
-        return sum+Number(row?.dataset.subtotal||0);
-      },0);
-      if(output)output.textContent=new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(materialsTotal+shipping);
-      const count=section.querySelector("[data-selected-count]");
-      if(count)count.textContent=selected.length+" de "+boxes.length+" insumos seleccionados";
-    }
+    (() => {
+      const money = value => new Intl.NumberFormat("es-AR", {
+        style: "currency", currency: "ARS", maximumFractionDigits: 2
+      }).format(value);
 
-    document.addEventListener("change",event=>{
-      const control=event.target;
-      if(control.matches("[data-select-all-purchase]")){
-        const id=control.dataset.selectAllPurchase;
-        document.querySelectorAll('input[name="materialesSeleccionados"][form="purchase-form-'+id+'"]').forEach(input=>{input.checked=control.checked;});
-        refreshPurchaseGroup(id);
-        return;
-      }
-      if(control.matches('input[name="materialesSeleccionados"][form^="purchase-form-"]')){
-        refreshPurchaseGroup(control.getAttribute("form").replace("purchase-form-",""));
-      }
-    });
-
-    document.querySelectorAll("[data-select-all-purchase]").forEach(control=>refreshPurchaseGroup(control.dataset.selectAllPurchase));
-
-    document.querySelectorAll(".purchase-shipping-form").forEach(form=>{
-      form.addEventListener("submit",async event=>{
-        event.preventDefault();
-        const button=form.querySelector('button[type="submit"]');
-        const originalLabel=button?.textContent;
-        if(button){button.disabled=true;button.textContent="Guardando...";}
-        try{
-          const response=await fetch(form.action,{
-            method:"POST",
-            body:new URLSearchParams(new FormData(form)),
-            credentials:"same-origin",
-            headers:{"Accept":"application/json","X-Requested-With":"XMLHttpRequest"}
-          });
-          const result=await response.json().catch(()=>null);
-          if(!response.ok||!result?.ok)throw new Error(result?.message||"No se pudo guardar el costo de envío.");
-          const section=form.closest(".purchase-provider");
-          const output=section?.querySelector("[data-selected-total]");
-          if(output)output.dataset.shipping=String(result.costo);
-          const id=section?.querySelector('form[id^="purchase-form-"]')?.id.replace("purchase-form-","");
-          if(id!==undefined)refreshPurchaseGroup(id);
-          const shippingInput=form.querySelector('[name="costoEnvio"]');
-          if(shippingInput)shippingInput.value=String(result.costo);
-          if(typeof window.showToast==="function")window.showToast(result.message||"Costo de envío actualizado.","success");
-        }catch(error){
-          if(typeof window.showToast==="function")window.showToast(error.message||"No se pudo guardar el costo de envío.","error");
-          else alert(error.message||"No se pudo guardar el costo de envío.");
-        }finally{
-          if(button){button.disabled=false;button.textContent=originalLabel;}
+      function refreshPurchaseGroup(section) {
+        if (!section) return;
+        const boxes = Array.from(section.querySelectorAll('tr[data-purchase-row] input[name="materialesSeleccionados"]'));
+        const selected = boxes.filter(input => input.checked);
+        const master = section.querySelector("[data-select-all-purchase]");
+        if (master) {
+          master.checked = boxes.length > 0 && selected.length === boxes.length;
+          master.indeterminate = selected.length > 0 && selected.length < boxes.length;
         }
-      });
-    });
-
-    document.querySelectorAll('[id^="purchase-form-"]').forEach(form=>form.addEventListener("submit",event=>{
-      if(!form.querySelector('input[name="materialesSeleccionados"]:checked')){
-        event.preventDefault();
-        alert("Seleccioná al menos un insumo para registrar la compra.");
+        const output = section.querySelector("[data-selected-total]");
+        const shipping = Number(output?.dataset.shipping || 0);
+        const materialsTotal = selected.reduce((sum, input) => {
+          return sum + Number(input.closest("tr")?.dataset.subtotal || 0);
+        }, 0);
+        if (output) output.textContent = money(materialsTotal + shipping);
+        const count = section.querySelector("[data-selected-count]");
+        if (count) count.textContent = selected.length + " de " + boxes.length + " insumos seleccionados";
       }
-    }));
+
+      document.querySelectorAll(".purchase-provider").forEach(section => {
+        const master = section.querySelector("[data-select-all-purchase]");
+        const boxes = section.querySelectorAll('tr[data-purchase-row] input[name="materialesSeleccionados"]');
+
+        boxes.forEach(input => {
+          input.addEventListener("change", () => refreshPurchaseGroup(section));
+          input.addEventListener("input", () => refreshPurchaseGroup(section));
+        });
+
+        master?.addEventListener("change", () => {
+          boxes.forEach(input => { input.checked = master.checked; });
+          refreshPurchaseGroup(section);
+        });
+
+        refreshPurchaseGroup(section);
+
+        const shippingForm = section.querySelector(".purchase-shipping-form");
+        shippingForm?.addEventListener("submit", async event => {
+          event.preventDefault();
+          const button = shippingForm.querySelector('button[type="submit"]');
+          const originalLabel = button?.textContent || "Guardar envío";
+          const input = shippingForm.querySelector('[name="costoEnvio"]');
+          const amount = Number(input?.value);
+
+          if (!Number.isFinite(amount) || amount < 0) {
+            window.showToast?.("Ingresá un costo de envío válido.", "error");
+            return;
+          }
+
+          if (button) {
+            button.disabled = true;
+            button.textContent = "Guardando...";
+          }
+
+          try {
+            const response = await fetch(shippingForm.action, {
+              method: "POST",
+              body: new URLSearchParams(new FormData(shippingForm)),
+              credentials: "same-origin",
+              redirect: "follow",
+              headers: {
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest"
+              }
+            });
+            const contentType = response.headers.get("content-type") || "";
+            if (!contentType.includes("application/json")) {
+              throw new Error("El servidor no confirmó el guardado. Revisá tu sesión e intentá nuevamente.");
+            }
+            const result = await response.json();
+            if (!response.ok || !result.ok) throw new Error(result.message || "No se pudo guardar el costo de envío.");
+
+            const output = section.querySelector("[data-selected-total]");
+            if (output) output.dataset.shipping = String(result.costo);
+            refreshPurchaseGroup(section);
+            window.showToast?.(result.message || "Costo de envío guardado.", "success");
+          } catch (error) {
+            window.showToast?.(error.message || "No se pudo guardar el costo de envío.", "error");
+          } finally {
+            if (button) {
+              button.disabled = false;
+              button.textContent = originalLabel;
+            }
+          }
+        });
+
+        const purchaseForm = section.querySelector('form[id^="purchase-form-"]');
+        purchaseForm?.addEventListener("submit", event => {
+          if (!purchaseForm.querySelector('input[name="materialesSeleccionados"]:checked')) {
+            event.preventDefault();
+            window.showToast?.("Seleccioná al menos un insumo para registrar la compra.", "warning");
+          }
+        });
+      });
+    })();
   </script>
-  <script src="/js/toast.js" defer></script>
 </body></html>
