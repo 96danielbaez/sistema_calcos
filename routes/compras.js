@@ -287,12 +287,13 @@ router.post("/eliminar-registros", async (req, res, next) => {
       _id: { $in: ids },
       userId: new mongoose.Types.ObjectId(req.session.user.id)
     });
-    req.session.toast = {
-      type: "success",
-      message: resultado.deletedCount === 1
-        ? "Se eliminó 1 registro de compra. Sus insumos volvieron al abastecimiento."
-        : "Se eliminaron " + resultado.deletedCount + " registros de compra. Sus insumos volvieron al abastecimiento."
-    };
+    const message = resultado.deletedCount === 1
+      ? "Se eliminó 1 registro de compra. Sus insumos volvieron al abastecimiento."
+      : "Se eliminaron " + resultado.deletedCount + " registros de compra. Sus insumos volvieron al abastecimiento.";
+    if (req.get("X-Requested-With") === "XMLHttpRequest") {
+      return res.json({ ok: true, message });
+    }
+    req.session.toast = { type: "success", message };
     return res.redirect("/compras");
   } catch (error) { next(error); }
 });
