@@ -89,6 +89,18 @@ async function actualizarModuloPedidos(form) {
 
       currentBody.replaceChildren(...Array.from(recoveredBody.children));
       document.dispatchEvent(new CustomEvent("orders:list-updated"));
+
+      // Si el servidor alcanzó a guardar el pedido pero se perdió la respuesta,
+      // la recuperación del listado también debe completar el cierre del modal.
+      if (form.matches("#new-order-quick-form, #edit-order-quick-form")) {
+        window.dispatchEvent(new CustomEvent("orders:updated", { detail: { form } }));
+        const modalId = form.id === "new-order-quick-form" ? "new-order-modal" : "edit-order-modal";
+        const modal = document.getElementById(modalId);
+        if (modal) modal.hidden = true;
+        document.body.classList.remove("new-order-modal-open");
+        if (form.id === "new-order-quick-form") form.reset();
+      }
+
       window.showToast?.("Listado actualizado. Verificá que el cambio se haya aplicado.", "info");
     } catch (recoveryError) {
       window.showToast?.("No se pudo actualizar el listado. Comprobá tu conexión y volvé a intentar.", "error");
