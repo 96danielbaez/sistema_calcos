@@ -59,7 +59,7 @@ function firmaMateriales(pedido, proveedor, insumosPorId) {
     return nombre.toLocaleLowerCase("es") === proveedor.toLocaleLowerCase("es");
   };
   const vinilos = (pedido.vinilos || []).filter(item => coincideProveedor(item.insumoId)).map(item =>
-    [String(item.insumoId || ""), String(item.colorCategoria || ""), String(item.colorNombre || ""), String(Number(item.cantidad || 1))].join("|")
+    ([String(item.insumoId || ""), String(item.colorCategoria || ""), String(item.colorNombre || ""), ...(Number(item.cantidad || 1) !== 1 ? [String(Number(item.cantidad || 1))] : [])]).join("|")
   ).sort();
   const insumos = (pedido.insumos || []).filter(item => coincideProveedor(item.insumoId) && insumosPorId.get(String(item.insumoId))?.categoria !== "VINILO").map(item =>
     [String(item.insumoId || ""), String(Number(item.cantidad || 0)), String(item.unidad || "")].join("|")
