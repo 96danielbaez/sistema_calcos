@@ -311,11 +311,6 @@ router.get("/", async (req, res, next) => {
     const anioActual = Number(hoy.slice(0, 4));
     const feriadosCalendario = [anioActual - 1, anioActual, anioActual + 1, anioActual + 2]
       .flatMap(anio => feriadosArgentina(anio, "Buenos Aires"));
-    const calendarioConfig = {
-      diasLaborables: diasLaborablesEntrega,
-      diasCompra: Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : []),
-      feriados: feriadosCalendario
-    };
     const configuracionFechaEntrega = {
       fechaBase: hoy,
       diasLaborables: diasLaborablesEntrega,
@@ -333,7 +328,7 @@ router.get("/", async (req, res, next) => {
 
     res.render("pedidos", {
       pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
-      configuracionFechaEntrega, calendarioConfig,
+      configuracionFechaEntrega,
     });
   } catch (error) {
     next(error);
