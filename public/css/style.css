@@ -4151,3 +4151,23 @@ input,select,textarea{
 .calendar-order-ticket-client{margin:1px 0 0;color:#777083;font-size:12px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
 .calendar-order-ticket-close{display:grid;place-items:center;align-self:center;flex:0 0 34px;width:34px;height:34px;margin-left:auto;padding:0;font-size:22px;line-height:1}
 @media(max-width:520px){.calendar-order-modal-heading{gap:12px}.calendar-order-ticket-heading-copy h2{font-size:18px}.calendar-order-ticket-client{font-size:11px}}
+
+
+/* Ticket: agrupar fechas y datos de pago en filas dobles. */
+.calendar-order-detail-pair{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:22px;
+  min-width:0;
+}
+.calendar-order-detail-pair .calendar-order-detail{min-width:0}
+.order-ticket-payment-summary{
+  margin-top:8px!important;
+  padding-top:14px;
+  border-top:1px solid #eee9f3;
+}
+@media(max-width:560px){
+  .calendar-order-detail-pair{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  .calendar-order-detail-pair .calendar-order-detail strong{font-size:10px}
+}
