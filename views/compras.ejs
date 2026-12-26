@@ -10,6 +10,23 @@
     .purchase-setting-form{display:flex;align-items:flex-end;gap:12px;min-width:0;margin:0}.purchase-setting-form .planner-purchase-days{display:grid;gap:8px;min-width:0;margin:0}.purchase-setting-form .planner-purchase-days>span{color:#5f566d;font-size:10px;font-weight:750}.purchase-setting-form .planner-work-days{display:flex;flex-wrap:nowrap;gap:5px}.purchase-setting-form .planner-work-day{flex:0 0 auto}.purchase-setting-form .planner-work-day span{width:37px;height:36px;border-radius:8px;font-size:9px}
     .purchase-setting-form .primary-button{min-height:36px;padding:0 13px;white-space:nowrap;font-size:10px}
     .purchase-next-date{min-width:155px;padding:11px 13px;border:1px solid #e8def4;border-radius:11px;background:#f7f2fc}.purchase-next-date .eyebrow{margin:0 0 6px;font-size:8px;letter-spacing:1px}.purchase-next-date strong{display:block;color:#68439b;font-size:12px;font-weight:750;text-transform:capitalize;line-height:1.35}
+    .purchase-week{margin:18px 0;padding:18px;border:1px solid #e9e2f0;border-radius:15px;background:#fff}
+    .purchase-week-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+    .purchase-week-head h2{margin:0;color:#352b43;font-size:16px}.purchase-week-head p{margin:4px 0 0;color:#82798c;font-size:11px}
+    .purchase-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+    .purchase-week-day{min-width:0;min-height:108px;padding:11px 9px;border:1px solid #eee9f3;border-radius:11px;background:#fcfbfd}
+    .purchase-week-day.is-today{border-color:#a986d0;background:#faf6ff;box-shadow:inset 0 0 0 1px #eadcf8}
+    .purchase-week-day.is-weekend{background:#f7f6f8}
+    .purchase-week-day-head{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:12px}
+    .purchase-week-day-head strong{font-size:10px;color:#50465e;text-transform:uppercase}.purchase-week-day-head span{font-size:10px;color:#8b8294}
+    .purchase-day-status{display:block;margin-top:6px;font-size:9px;line-height:1.3;color:#81788c}
+    .purchase-day-badge{display:block;margin-top:7px;padding:6px 5px;border-radius:7px;background:#f0e8fa;color:#7042a8;font-size:9px;font-weight:800;line-height:1.25}
+    .purchase-day-badge.work{background:#f0f1f4;color:#6c6575;font-weight:650}
+    .purchase-week-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;color:#81788c;font-size:10px}.purchase-week-legend span{display:flex;align-items:center;gap:6px}.purchase-week-legend i{width:8px;height:8px;border-radius:50%;background:#8d65b8}.purchase-week-legend .work-dot{background:#aaa3b2}
+    .purchase-order-links{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.purchase-order-links a{display:inline-flex;padding:3px 6px;border:1px solid #e9e1f2;border-radius:6px;background:#fbf8ff;color:#7042a8;font-size:10px;font-weight:750;text-decoration:none}.purchase-order-links a:hover{background:#f1e8fb}
+    .purchase-select-cell{width:44px;text-align:center}.purchase-select-cell input{width:16px;height:16px;accent-color:#7950a8;cursor:pointer}
+    .purchase-select-all{display:flex;align-items:center;gap:7px;color:#756b82;font-size:10px;font-weight:650}.purchase-select-all input{accent-color:#7950a8}
+    .purchase-selection-count{margin-left:auto;color:#7d718c;font-size:11px}
     .purchase-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
     .purchase-stat{position:relative;overflow:hidden;padding:14px 17px;border:1px solid #ece6f3;border-radius:12px;background:#fff}.purchase-stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#b79bd9}
     .purchase-stat span{display:block;color:#82798c;font-size:11px;font-weight:650}.purchase-stat strong{display:block;margin-top:5px;color:#30283b;font-size:22px;font-variant-numeric:tabular-nums}
@@ -24,7 +41,8 @@
     .purchase-total{text-align:right}.purchase-total span{display:block;color:#837b8d;font-size:11px}.purchase-total strong{font-size:20px;color:#342943}
     .purchase-empty{padding:32px;text-align:center;color:#766d80;border:1px dashed #d9cde7;border-radius:14px;background:#fff}
     @media(max-width:1050px){.purchase-settings{grid-template-columns:minmax(0,1fr) auto}.purchase-schedule-copy{grid-column:1/-1}.purchase-setting-form{grid-column:1}.purchase-next-date{grid-column:2;grid-row:2}}
-    @media(max-width:720px){.purchase-settings{grid-template-columns:minmax(0,1fr);gap:15px;padding:16px}.purchase-schedule-copy,.purchase-setting-form,.purchase-next-date{grid-column:1;grid-row:auto}.purchase-setting-form{flex-wrap:wrap}.purchase-setting-form .planner-work-days{flex-wrap:wrap}.purchase-setting-form .planner-work-day span{width:39px}.purchase-next-date{min-width:0}.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{align-items:stretch}.purchase-total{text-align:left}}
+    @media(max-width:1000px){.purchase-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:720px){.purchase-settings{grid-template-columns:minmax(0,1fr);gap:15px;padding:16px}.purchase-schedule-copy,.purchase-setting-form,.purchase-next-date{grid-column:1;grid-row:auto}.purchase-setting-form{flex-wrap:wrap}.purchase-setting-form .planner-work-days{flex-wrap:wrap}.purchase-setting-form .planner-work-day span{width:39px}.purchase-next-date{min-width:0}.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{align-items:stretch}.purchase-total{text-align:left}.purchase-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.purchase-week-day{min-height:92px}}
   </style>
 </head>
 <body class="dashboard-page">
@@ -41,6 +59,19 @@
       </form>
       <div class="purchase-next-date"><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) %></strong></div>
     </section>
+    <section class="purchase-week">
+      <div class="purchase-week-head"><div><h2>Calendario semanal</h2><p><%= calendario.titulo %> · Los días laborables se toman de la jornada configurada.</p></div></div>
+      <div class="purchase-week-grid">
+        <% calendario.dias.forEach(dia=>{ %>
+          <article class="purchase-week-day <%= dia.esHoy?'is-today':'' %> <%= !dia.laborable?'is-weekend':'' %>">
+            <div class="purchase-week-day-head"><strong><%= dia.nombre %></strong><span><%= dia.fechaCorta %></span></div>
+            <% if(dia.compra){ %><span class="purchase-day-badge">🛒 Compra a proveedores</span><% } %>
+            <span class="purchase-day-status"><%= dia.laborable?'Día laborable':'No laborable' %><%= dia.esHoy?' · Hoy':'' %></span>
+          </article>
+        <% }) %>
+      </div>
+      <div class="purchase-week-legend"><span><i></i> Día de compra programado</span><span><i class="work-dot"></i> Jornada laboral configurada</span></div>
+    </section>
     <div class="purchase-summary">
       <div class="purchase-stat"><span>Proveedores pendientes</span><strong><%= grupos.length %></strong></div>
       <div class="purchase-stat"><span>Materiales necesarios</span><strong><%= grupos.reduce((n,g)=>n+g.materiales.length,0) %></strong></div>
@@ -49,16 +80,16 @@
     <% if (!grupos.length) { %>
       <div class="purchase-empty"><strong>No hay materiales pendientes de compra.</strong><p>Cuando agregues vinilos a nuevos pedidos activos, aparecerán agrupados por proveedor.</p></div>
     <% } else { %>
-      <% grupos.forEach(grupo=>{ %>
+      <% grupos.forEach((grupo,gi)=>{ %>
         <section class="purchase-provider">
           <div class="purchase-provider-head"><div><h2><%= grupo.proveedor %></h2><div class="purchase-provider-meta"><span><%= grupo.cantidadPedidos %> pedidos</span><span>·</span><span>Entrega más próxima: <%= grupo.fechaEntregaMasProxima ? new Date(grupo.fechaEntregaMasProxima+"T12:00:00Z").toLocaleDateString("es-AR",{timeZone:"UTC"}) : "Sin fecha" %></span><% if(grupo.urgente){ %><span class="purchase-urgent">Conviene adelantar la compra</span><% } %></div></div></div>
-          <div class="table-scroll purchase-table"><table class="orders-table"><thead><tr><th>Insumo</th><th>Color</th><th>Cantidad</th><th>Precio / unidad</th><th>Subtotal</th><th>Proveedor</th></tr></thead><tbody>
-            <% grupo.materiales.forEach(item=>{ %><tr><td><strong><%= item.insumo %></strong></td><td><%= item.color %></td><td><%= item.cantidad %> <%= item.unidad %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.precioUnidad) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.cantidad*item.precioUnidad) %></td><td><% if(item.urlProveedor){ %><a href="<%= item.urlProveedor %>" target="_blank" rel="noopener noreferrer">Ver producto ↗</a><% }else{ %>—<% } %></td></tr><% }) %>
+          <div class="table-scroll purchase-table"><table class="orders-table"><thead><tr><th class="purchase-select-cell">Comprar</th><th>Insumo y pedido(s)</th><th>Color</th><th>Cantidad</th><th>Precio / unidad</th><th>Subtotal</th><th>Proveedor</th></tr></thead><tbody>
+            <% grupo.materiales.forEach(item=>{ %><tr><td class="purchase-select-cell"><input type="checkbox" name="materialesSeleccionados" value="<%= item.key %>" form="purchase-form-<%= gi %>" checked aria-label="Incluir <%= item.insumo %> en la compra"></td><td><strong><%= item.insumo %></strong><div class="purchase-order-links"><% item.pedidos.forEach(pedido=>{ %><a href="/pedidos/<%= pedido.pedidoId %>/editar" title="Abrir pedido de <%= pedido.nombre %>">Pedido #<%= String(pedido.numero).padStart(5,"0") %></a><% }) %></div></td><td><%= item.color %></td><td><%= item.cantidad %> <%= item.unidad %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.precioUnidad) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.cantidad*item.precioUnidad) %></td><td><% if(item.urlProveedor){ %><a href="<%= item.urlProveedor %>" target="_blank" rel="noopener noreferrer">Ver producto ↗</a><% }else{ %>—<% } %></td></tr><% }) %>
           </tbody></table></div>
           <div class="purchase-provider-footer">
             <form class="purchase-shipping-form" method="POST" action="/compras/envio"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="field-group"><span>Envío estimado ($)</span><input type="number" name="costoEnvio" min="0" step="0.01" value="<%= grupo.envio %>" required></label><button class="secondary-button" type="submit">Guardar envío</button></form>
-            <div class="purchase-total"><span>Materiales + envío</span><strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(grupo.totalEstimado) %></strong></div>
-            <form method="POST" action="/compras/marcar" data-confirm-delete data-confirm-message="¿Registrar que ya compraste los materiales pendientes de este proveedor?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><button class="primary-button" type="submit">Marcar compra realizada</button></form>
+            <div class="purchase-total"><span>Materiales + envío (estimado total)</span><strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(grupo.totalEstimado) %></strong></div>
+            <form id="purchase-form-<%= gi %>" method="POST" action="/compras/marcar" data-confirm-delete data-confirm-message="¿Registrar la compra de los insumos seleccionados de este proveedor?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="purchase-select-all"><input type="checkbox" checked data-select-all-purchase="<%= gi %>"> Seleccionar todos</label><button class="primary-button" type="submit">Registrar seleccionados</button></form>
           </div>
         </section>
       <% }) %>
@@ -66,5 +97,13 @@
     <p class="field-help">El cálculo actual usa la regla de 1 metro por pedido y combinación de insumo/color. Al registrar una compra, los pedidos incluidos dejan de figurar como faltantes. Si modificás un pedido después, sus materiales vuelven a calcularse.</p>
   </div></div></main>
   <footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
+  <script>
+    document.addEventListener("change",event=>{
+      const all=event.target.closest("[data-select-all-purchase]");
+      if(all){const id=all.dataset.selectAllPurchase;document.querySelectorAll('input[name="materialesSeleccionados"][form="purchase-form-'+id+'"]').forEach(input=>input.checked=all.checked);return;}
+      const item=event.target;
+      if(item.name==="materialesSeleccionados"&&item.form){const id=item.form.id.replace("purchase-form-","");const boxes=[...document.querySelectorAll('input[name="materialesSeleccionados"][form="purchase-form-'+id+'"]')];const master=document.querySelector('[data-select-all-purchase="'+id+'"]');if(master)master.checked=boxes.length>0&&boxes.every(box=>box.checked);}
+    });
+  </script>
   <script src="/js/toast.js" defer></script>
 </body></html>
