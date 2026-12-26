@@ -37,4 +37,47 @@ document.addEventListener("DOMContentLoaded",()=>{
  syncContact();syncPackage();syncDeposit();show(1);
   
 
+  const ticketModal=document.getElementById("order-ticket-modal");
+  const ticketContent=document.getElementById("order-ticket-content");
+  const ticketTitle=document.getElementById("order-ticket-title");
+  function ticketValue(row,key){return row.dataset[key]||"";}
+  function ticketAdd(label,value){
+    if(!value)return;
+    const item=document.createElement("div");item.className="calendar-order-detail";
+    const name=document.createElement("span");name.className="calendar-order-detail-label";name.textContent=label;
+    const content=document.createElement("strong");content.textContent=value;item.append(name,content);ticketContent.appendChild(item);
+  }
+  function openTicket(row){
+    if(!ticketModal||!ticketContent)return;
+    const number=ticketValue(row,"orderNumber"),client=ticketValue(row,"orderClient");
+    ticketTitle.textContent="Pedido #"+number+" · "+client;
+    ticketContent.replaceChildren();
+    ticketAdd("Cliente",client);
+    ticketAdd("Descripción",ticketValue(row,"orderDescription"));
+    ticketAdd("Estado",ticketValue(row,"status"));
+    ticketAdd("Prioridad",ticketValue(row,"priority"));
+    ticketAdd("WhatsApp",ticketValue(row,"orderWhatsapp"));
+    ticketAdd("Instagram",ticketValue(row,"orderInstagramValue"));
+    ticketAdd("Correo",ticketValue(row,"orderEmailValue"));
+    ticketAdd("Otro contacto",ticketValue(row,"orderOtherContact"));
+    ticketAdd("Fecha del pedido",ticketValue(row,"orderDate"));
+    ticketAdd("Entrega estimada",ticketValue(row,"orderDeliveryDate"));
+    ticketAdd("Estado del pago",ticketValue(row,"orderPayment"));
+    ticketAdd("Medio de pago",ticketValue(row,"orderMethod"));
+    ticketAdd("Precio total",window.money?window.money(ticketValue(row,"orderAmountTotal")):ticketValue(row,"orderAmountTotal"));
+    ticketAdd("Monto abonado",window.money?window.money(ticketValue(row,"orderAmount")):ticketValue(row,"orderAmount"));
+    ticketAdd("Información adicional",ticketValue(row,"orderNotes"));
+    try{
+      const vinyls=JSON.parse(row.dataset.orderVinyls||"[]");
+      if(vinyls.length)ticketAdd("Vinilos y colores",vinyls.map(v=>[v.insumoNombre||v.nombre,v.colorNombre].filter(Boolean).join(" · ")).join(" / "));
+    }catch{}
+    ticketModal.hidden=false;document.body.classList.add("calendar-modal-open");
+  }
+  document.addEventListener("click",event=>{
+    const trigger=event.target.closest("[data-open-order-ticket]");
+    if(trigger){event.preventDefault();event.stopPropagation();const row=trigger.closest(".orders-table-row");if(row)openTicket(row);}
+    if(event.target.closest("[data-ticket-close]")){ticketModal.hidden=true;document.body.classList.remove("calendar-modal-open");}
+  });
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&ticketModal&&!ticketModal.hidden){ticketModal.hidden=true;document.body.classList.remove("calendar-modal-open");}});
+
 });
