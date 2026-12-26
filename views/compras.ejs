@@ -124,11 +124,6 @@
       </div>
       <div class="purchase-week-legend"><span><i></i> Día de compra programado</span><span><i class="work-dot"></i> Jornada laboral configurada</span><span><i style="background:#c87568"></i> Feriado o día no laborable</span></div>
     </section>
-    <div class="purchase-summary">
-      <div class="purchase-stat"><span>Proveedores pendientes</span><strong><%= grupos.length %></strong></div>
-      <div class="purchase-stat"><span>Materiales necesarios</span><strong><%= grupos.reduce((n,g)=>n+g.materiales.length,0) %></strong></div>
-      <div class="purchase-stat"><span>Compras urgentes</span><strong><%= grupos.filter(g=>g.urgente).length %></strong></div>
-    </div>
     <% if (!grupos.length) { %>
       <div class="purchase-empty"><strong>No hay materiales pendientes de compra.</strong><p>Cuando agregues vinilos a nuevos pedidos activos, aparecerán agrupados por proveedor.</p></div>
     <% } else { %>
