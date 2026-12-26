@@ -8755,3 +8755,6 @@ input,select,textarea{
 /* Asegura que el atributo hidden prevalezca sobre el display:grid de la pizarra. */
 .orders-card-list[hidden],
 #orders-table-view[hidden]{display:none!important}
+
+/* Indicador discreto de pedidos archivados dentro del listado general. */
+.orders-table-archived-label{display:block;margin-top:3px;color:#8b8797;font-size:.72rem;font-weight:600}
