@@ -335,7 +335,7 @@ router.post("/:id/recepcion", async (req, res, next) => {
     const compra = await CompraRealizada.findOneAndUpdate(
       { _id: req.params.id, userId: req.session.user.id },
       { $set: { recibidoEn: recibido ? new Date() : null } },
-      { new: true }
+      { returnDocument: "after" }
     ).lean();
     if (!compra) return res.status(404).json({ ok: false, message: "No se encontró el registro de compra." });
     const fecha = compra.recibidoEn
