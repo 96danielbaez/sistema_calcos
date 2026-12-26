@@ -70,9 +70,13 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   });
 
-  // Las operaciones de pedidos usan formularios HTML tradicionales.
-  // Así evitamos fallos de red/redirect de fetch y reintentos que puedan
-  // duplicar altas. El servidor responde con su redirección habitual.
+  document.addEventListener("orders:list-updated", () => {
+    allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
+    page = 1;
+    render();
+  });
+
+  // La eliminación conserva su flujo de confirmación independiente.
   document.addEventListener("delete-confirmed", event => {
     const form = event.detail?.form;
     if (!form?.matches(".orders-table-delete-form, #edit-order-delete-form")) return;
