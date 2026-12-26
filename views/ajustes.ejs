@@ -38,15 +38,6 @@
           </form>
           <p class="planner-holiday-note"><span class="planner-holiday-dot"></span> Se contemplan feriados nacionales y días no laborables argentinos. <a href="https://www.argentina.gob.ar/feriados" target="_blank" rel="noopener noreferrer">Consultar calendario oficial</a>.</p>
         </section>
-        <section class="planner-settings-panel ajustes-panel">
-          <div class="planner-panel-heading"><div><p class="eyebrow">AGENDA SEMANAL</p><h2>Días de compra</h2><p>Elegí los días en los que solés comprar a proveedores. Se mostrarán como actividades en la agenda semanal de Pedidos.</p></div></div>
-          <form method="POST" action="/planificador/configuracion" class="ajustes-settings-form">
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="/ajustes">
-            <input type="hidden" name="horariosJson" value="<%= JSON.stringify(horariosLaborales) %>">
-            <div class="field-group planner-purchase-days"><span>Días para mostrar en la agenda</span><div class="planner-work-days"><% const selected = Array.isArray(settings.diasCompra) ? settings.diasCompra : (settings.diaCompra ? [settings.diaCompra] : []); %><% dias.forEach((dia,i) => { %><label class="planner-work-day"><input type="checkbox" name="diasCompra" value="<%= i + 1 %>" <%= selected.includes(i + 1) ? "checked" : "" %>><span><%= dia.slice(0,3) %></span></label><% }) %></div><small class="field-help">Podés elegir uno o varios días. Solo se usarán para marcar las compras en la agenda.</small></div>
-            <button class="primary-button planner-save-button" type="submit">Guardar días de compra</button>
-          </form>
-        </section>
         <section class="planner-settings-panel ajustes-panel ajustes-colors-panel">
           <div class="planner-panel-heading"><div><p class="eyebrow">CATÁLOGO DE VINILOS</p><h2>Colores disponibles</h2><p>Al guardar un insumo con variantes seleccionadas, se crea su grupo con el nombre del insumo. También podés crear grupos manuales y reorganizar las variantes.</p></div></div>
           <form method="POST" action="/ajustes/colores" id="vinyl-colors-form" class="ajustes-colors-form">
