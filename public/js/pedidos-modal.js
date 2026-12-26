@@ -37,7 +37,55 @@ document.addEventListener("DOMContentLoaded",()=>{
  syncContact();syncPackage();syncDeposit();show(1);
   
 
-  const ticketModal=document.getElementById("order-ticket-modal");
+
+ // Edición: reutiliza la estructura visual del alta, dividida en los mismos tres pasos.
+ const editModal=document.getElementById("edit-order-modal");
+ const editForm=document.getElementById("edit-order-quick-form");
+ if(editModal&&editForm){
+   const sourceGrid=editForm.querySelector(".new-order-form-grid");
+   const editDate=editForm.querySelector("#edit-order-date");
+   const editDelete=document.getElementById("edit-order-delete-form");
+   const oldFooter=editForm.querySelector(".new-order-form-footer");
+   if(sourceGrid&&oldFooter&&!editForm.querySelector("[data-edit-step]")){
+     const template=sourceGrid.querySelector("template[data-vinyl-template]");
+     const nodes=[...sourceGrid.children].filter(node=>node!==template);
+     const progress=document.createElement("div");progress.className="new-order-step-progress";progress.innerHTML='<div class="new-order-step-indicator is-active" data-edit-step-indicator="1"><i>1</i><span>Cliente</span></div><b></b><div class="new-order-step-indicator" data-edit-step-indicator="2"><i>2</i><span>Pedido</span></div><b></b><div class="new-order-step-indicator" data-edit-step-indicator="3"><i>3</i><span>Precio y entrega</span></div>';
+     editForm.insertBefore(progress,editDate||sourceGrid);
+     const sections=[1,2,3].map((n)=>{const section=document.createElement("section");section.className="new-order-step edit-order-step";section.dataset.editStep=String(n);if(n!==1)section.hidden=true;const heading=document.createElement("div");heading.className="new-order-step-heading";heading.innerHTML=[["Datos del cliente","Información y medios de contacto."],["Contenido del pedido","Descripción del trabajo y materiales."],["Precio y entrega","Estado, cobro y fecha estimada."]][n-1].map((x,i)=>i===0?"<h3>"+x+"</h3>":"<p>"+x+"</p>").join("");const grid=document.createElement("div");grid.className="new-order-form-grid";section.append(heading,grid);editForm.insertBefore(section,oldFooter);return {section,grid};});
+     if(editDate){const dateField=editDate.closest(".new-order-field");if(dateField)sections[0].grid.appendChild(dateField);}
+     nodes.forEach(node=>{
+       const text=(node.textContent||"").toLowerCase(),id=node.querySelector("[id]")?.id||"",vinyl=node.matches(".new-order-field-wide")&&!!node.querySelector("[data-vinyl-selector]");
+       const step=vinyl||/descripcion|información adicional/.test(text)||id==="edit-order-notes"||id==="edit-order-description"?2:(/nombre del cliente|whatsapp|instagram|correo electrónico|otro contacto/.test(text)?1:3);
+       sections[step-1].grid.appendChild(node);
+     });
+     if(template)editForm.appendChild(template);
+     const nav=document.createElement("div");nav.className="edit-order-step-navigation";nav.innerHTML='<button type="button" class="edit-order-step-arrow" data-edit-back aria-label="Paso anterior">‹</button><div class="edit-order-step-progress" id="edit-order-step-label">Paso 1 de 3 · Datos del cliente</div><button type="button" class="edit-order-step-arrow" data-edit-next aria-label="Paso siguiente">›</button>';
+     oldFooter.replaceChildren();
+     const left=document.createElement("div");left.className="edit-order-footer-left";const del=editForm.querySelector('button[form="edit-order-delete-form"]');if(del)left.appendChild(del);
+     const right=document.createElement("div");right.className="edit-order-footer-right";right.innerHTML='<button type="button" class="secondary-button" data-close-edit-order>Cancelar</button><button type="button" class="primary-button" data-edit-continue>Continuar</button><button type="submit" class="primary-button" data-edit-save hidden>Guardar cambios</button>';
+     oldFooter.append(nav,left,right);
+     const editSections=[...editForm.querySelectorAll("[data-edit-step]")],editIndicators=[...editForm.querySelectorAll("[data-edit-step-indicator]")],editLabel=editForm.querySelector("#edit-order-step-label"),editBack=editForm.querySelector("[data-edit-back]"),editNext=editForm.querySelector("[data-edit-next]"),editContinue=editForm.querySelector("[data-edit-continue]"),editSave=editForm.querySelector("[data-edit-save]");
+     let editStep=1,editFocus=null;
+     const editTitles=["Datos del cliente","Contenido del pedido","Precio y entrega"];
+     function showEditStep(n){editStep=n;editSections.forEach(s=>s.hidden=Number(s.dataset.editStep)!==n);editIndicators.forEach(i=>{const k=Number(i.dataset.editStepIndicator);i.classList.toggle("is-active",k===n);i.classList.toggle("is-complete",k<n)});editLabel.textContent="Paso "+n+" de 3 · "+editTitles[n-1];editBack.disabled=n===1;editNext.disabled=n===3;editContinue.hidden=n===3;editSave.hidden=n!==3;editModal.querySelector(".edit-order-dialog").scrollTop=0;}
+     function closeEdit(){editModal.hidden=true;document.body.classList.remove("new-order-modal-open");editFocus?.focus?.();}
+     function openEdit(row){
+       editFocus=document.activeElement;editForm.action=row.dataset.orderEditUrl||row.dataset.editUrl||"";editDelete.action=(editForm.action||"").replace(/\/editar(?:\?.*)?$/,"/eliminar");
+       const set=(id,value)=>{const el=editForm.querySelector("#"+id);if(el)el.value=value??"";};
+       set("edit-order-date",row.dataset.orderDate);set("edit-order-name",row.dataset.orderClient);set("edit-order-whatsapp",row.dataset.orderWhatsapp);set("edit-order-instagram",row.dataset.orderInstagramValue||row.dataset.orderInstagram);set("edit-order-email",row.dataset.orderEmailValue||row.dataset.orderEmail);set("edit-order-other-contact",row.dataset.orderOtherContact);set("edit-order-description",row.dataset.orderDescription);set("edit-order-notes",row.dataset.orderNotes);set("edit-order-status",row.dataset.orderStatusValue||row.dataset.status);set("edit-order-delivery",row.dataset.orderDeliveryDate||row.dataset.delivery);set("edit-order-priority",row.dataset.orderPriorityValue||row.dataset.priority);set("edit-order-price",row.dataset.orderAmountTotal);set("edit-order-payment",row.dataset.orderPayment);set("edit-order-method",row.dataset.orderMethod);set("edit-order-deposit",row.dataset.orderAmount);
+       const pay=editForm.querySelector("#edit-order-payment"),depositField=editForm.querySelector("#edit-order-deposit-field"),deposit=editForm.querySelector("#edit-order-deposit");if(pay&&depositField&&deposit){const isDeposit=pay.value==="Seña";depositField.hidden=!isDeposit;deposit.disabled=!isDeposit;deposit.required=isDeposit;}
+       try{window.PedidoVinilos?.set(editForm,JSON.parse(row.dataset.orderVinyls||"[]"));}catch{window.PedidoVinilos?.set(editForm,[]);}
+       editModal.hidden=false;document.body.classList.add("new-order-modal-open");showEditStep(1);requestAnimationFrame(()=>editForm.querySelector("#edit-order-name")?.focus());
+     }
+     editBack.addEventListener("click",()=>showEditStep(Math.max(1,editStep-1)));editNext.addEventListener("click",()=>showEditStep(Math.min(3,editStep+1)));editContinue.addEventListener("click",()=>showEditStep(3));
+     editIndicators.forEach(ind=>ind.addEventListener("click",()=>showEditStep(Number(ind.dataset.editStepIndicator))));
+     editModal.querySelectorAll("[data-close-edit-order]").forEach(b=>b.addEventListener("click",closeEdit));
+     editForm.addEventListener("submit",event=>{if(editStep!==3){event.preventDefault();showEditStep(3);return;}const total=Number(editForm.querySelector("#edit-order-price")?.value||0),paid=Number(editForm.querySelector("#edit-order-deposit")?.value||0),status=editForm.querySelector("#edit-order-payment")?.value;if(status==="Seña"&&(!(paid>0)||paid>=total)){event.preventDefault();const field=editForm.querySelector("#edit-order-deposit");field.setCustomValidity("La seña debe ser mayor a cero y menor que el precio total.");field.reportValidity();field.addEventListener("input",()=>field.setCustomValidity(""),{once:true});}});
+     document.addEventListener("click",event=>{const row=event.target.closest(".orders-table-row");if(row&&!event.target.closest("a,button,form,input,select,textarea")){event.preventDefault();openEdit(row);}});
+     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!editModal.hidden)closeEdit();});
+   }
+ }
+ const ticketModal=document.getElementById("order-ticket-modal");
   const ticketContent=document.getElementById("order-ticket-content");
   const ticketTitle=document.getElementById("order-ticket-title");
   function ticketValue(row,key){return row.dataset[key]||"";}
