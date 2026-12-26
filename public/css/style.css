@@ -3817,12 +3817,9 @@ input,select,textarea{
 .calendar-order-modal-heading .eyebrow{margin-bottom:5px;color:#8b70ad;font-size:8px;letter-spacing:1.15px}
 .calendar-order-modal-heading h2{color:#30283e;font-size:20px;line-height:1.3}
 .calendar-order-modal-content{gap:0 22px;padding-top:15px}
-.order-ticket-payment-summary{grid-column:1/-1;margin:0 0 13px;padding:14px;border:1px solid #e9e1f2;border-radius:13px;background:linear-gradient(135deg,#faf7ff,#fff)}
-.order-ticket-payment-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
-.order-ticket-payment-heading>span{color:#82718f;font-size:9px;font-weight:800;letter-spacing:.09em}
-.order-ticket-payment-heading>small{padding:4px 8px;border:1px solid #e7def1;border-radius:20px;background:#fff;color:#76539e;font-size:9px;font-weight:700}
-.order-ticket-payment-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.order-ticket-payment-card{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;min-height:69px;padding:11px 12px;border:1px solid #eee9f3;border-radius:10px;background:#fff}
+.order-ticket-payment-summary{grid-column:1/-1;margin:4px 0 10px;padding:0;border:0;background:transparent}
+.order-ticket-payment-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.order-ticket-payment-card{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;min-height:59px;padding:9px 11px;border:1px solid #eee9f3;border-radius:9px;background:#fff}
 .order-ticket-payment-card span{color:#898294;font-size:9px;font-weight:650}
 .order-ticket-payment-card strong{color:#393047;font-size:15px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .order-ticket-payment-card.is-estimated strong{color:#7046a7}
