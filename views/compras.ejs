@@ -48,6 +48,7 @@
   </style>
 </head>
 <body class="dashboard-page">
+  <%- include("partials/delete-confirm-modal") %>
   <%- include("partials/toast") %>
   <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
   <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "compras" }) %><div class="app-content">
@@ -102,7 +103,7 @@
       <% if (!registrosCompras.length) { %>
         <div class="purchase-history-empty">Todavía no hay compras registradas. Cuando confirmes una compra, va a aparecer acá.</div>
       <% } else { %>
-        <form method="POST" action="/compras/eliminar-registros" data-confirm-message="¿Eliminar los registros seleccionados? Los insumos volverán a aparecer en el abastecimiento si sus pedidos siguen pendientes.">
+        <form method="POST" action="/compras/eliminar-registros" data-confirm-delete data-ajax-delete data-confirm-message="¿Eliminar los registros seleccionados? Los insumos volverán a aparecer en el abastecimiento si sus pedidos siguen pendientes.">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <div class="purchase-history-toolbar">
             <label><input type="checkbox" data-select-all-history> Seleccionar todos los registros</label>
@@ -132,5 +133,6 @@
   </div></div></main>
   <footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
   <script src="/js/toast.js" defer></script>
-  <script src="/js/compras.js" defer></script>
+  <script src="/js/delete-confirm.js?v=20261226-1" defer></script>
+  <script src="/js/compras.js?v=20261226-1" defer></script>
 </body></html>
