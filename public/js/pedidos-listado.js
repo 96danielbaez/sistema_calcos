@@ -70,68 +70,13 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   });
 
-  async function submitOrderWithoutReload(form) {
-    if (!form || form.dataset.ajaxBusy === "true") return;
-    form.dataset.ajaxBusy = "true";
-    const submit = form.querySelector('button[type="submit"]');
-    if (submit) { submit.disabled = true; submit.classList.add("is-loading"); }
-    try {
-      const response = await fetch(form.action || window.location.href, {
-        method: (form.method || "POST").toUpperCase(),
-        body: new URLSearchParams(new FormData(form)),
-        credentials: "same-origin",
-        headers: {
-          "X-Requested-With": "XMLHttpRequest",
-          "Accept": "text/html",
-          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
-        }
-      });
-      const html = await response.text();
-      const parsed = new DOMParser().parseFromString(html, "text/html");
-      if (!response.ok) {
-        const detail = parsed.querySelector(".form-alert, [role='alert'], .alert")?.textContent?.trim()
-          || parsed.querySelector("main")?.textContent?.trim()
-          || parsed.body?.textContent?.trim();
-        const cleanDetail = (detail || "").replace(/\\s+/g, " ").slice(0, 260);
-        throw new Error(cleanDetail || ("La operación fue rechazada (HTTP " + response.status + "). Revisá los datos e intentá nuevamente."));
-      }
-      const updatedBody = parsed.querySelector("#orders-table-body");
-      if (!updatedBody) throw new Error("No se pudo actualizar la lista. Recargá la página para comprobar el cambio.");
-      tableBody.replaceChildren(...Array.from(updatedBody.children));
-      allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
-      page = Math.min(page, Math.max(1, Math.ceil(allRows.length / Math.max(1, Number(pageSize?.value || 30)))));
-      render();
-      const isDelete = /\/eliminar(?:[/?#]|$)/i.test(form.action);
-      const isPriority = form.classList.contains("orders-table-priority-form");
-      const isCreate = form.id === "new-order-quick-form";
-      window.showToast?.(isDelete ? "Pedido eliminado correctamente." : isPriority ? "Prioridad actualizada." : isCreate ? "Pedido agregado correctamente." : "Pedido actualizado correctamente.", "success");
-      window.dispatchEvent(new CustomEvent("orders:updated", { detail: { form } }));
-    } catch (error) {
-      // No reenviar automáticamente si fetch falla: el servidor podría haber
-      // guardado el pedido aunque la respuesta se haya perdido. Reintentar aquí
-      // podría crear un segundo pedido.
-      if (error instanceof TypeError && /fetch/i.test(error.message || "")) {
-        window.showToast?.("No se pudo confirmar la respuesta del servidor. Revisá la lista antes de volver a guardar para evitar duplicar el pedido.", "error");
-        return;
-      }
-      window.showToast?.(error.message || "Ocurrió un error al guardar el pedido.", "error");
-    } finally {
-      delete form.dataset.ajaxBusy;
-      if (submit) { submit.disabled = false; submit.classList.remove("is-loading"); }
-    }
-  }
-
-  document.addEventListener("submit", event => {
-    if (event.defaultPrevented) return;
-    const form = event.target;
-    if (!(form instanceof HTMLFormElement)) return;
-    if (form.id !== "new-order-quick-form" && form.id !== "edit-order-quick-form") return;
-    event.preventDefault();
-    submitOrderWithoutReload(form);
-  });
+  // Las operaciones de pedidos usan formularios HTML tradicionales.
+  // Así evitamos fallos de red/redirect de fetch y reintentos que puedan
+  // duplicar altas. El servidor responde con su redirección habitual.
   document.addEventListener("delete-confirmed", event => {
     const form = event.detail?.form;
-    if (form?.matches(".orders-table-delete-form, #edit-order-delete-form")) submitOrderWithoutReload(form);
+    if (!form?.matches(".orders-table-delete-form, #edit-order-delete-form")) return;
+    HTMLFormElement.prototype.submit.call(form);
   });
   render();
 });
