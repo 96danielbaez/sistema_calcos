@@ -83,8 +83,14 @@ document.addEventListener("DOMContentLoaded", () => {
         headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" }
       });
       const html = await response.text();
-      if (!response.ok) throw new Error("No se pudo completar la operación. Revisá los datos e intentá nuevamente.");
       const parsed = new DOMParser().parseFromString(html, "text/html");
+      if (!response.ok) {
+        const detail = parsed.querySelector(".form-alert, [role='alert'], .alert")?.textContent?.trim()
+          || parsed.querySelector("main")?.textContent?.trim()
+          || parsed.body?.textContent?.trim();
+        const cleanDetail = (detail || "").replace(/\\s+/g, " ").slice(0, 260);
+        throw new Error(cleanDetail || ("La operación fue rechazada (HTTP " + response.status + "). Revisá los datos e intentá nuevamente."));
+      }
       const updatedBody = parsed.querySelector("#orders-table-body");
       if (!updatedBody) throw new Error("No se pudo actualizar la lista. Recargá la página para comprobar el cambio.");
       tableBody.replaceChildren(...Array.from(updatedBody.children));
