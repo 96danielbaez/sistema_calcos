@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.getElementById("order-status-filter");
   const pageSize = document.getElementById("order-page-size");
   const switchButtons = Array.from(document.querySelectorAll("[data-orders-view]"));
-  if (!cardsView || !tableView || !tableBody) return;
+  if (!tableView || !tableBody) return;
 
   let mode = "cards";
   let page = 1;
