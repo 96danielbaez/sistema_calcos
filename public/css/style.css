@@ -3784,3 +3784,8 @@ input,select,textarea{
 .orders-table-detail-link{font:inherit;cursor:pointer;background:#fff}
 .orders-table-detail-link:hover{cursor:pointer}
 .orders-table-row:focus-within{outline:2px solid #b99bdc;outline-offset:-2px}
+
+
+/* El ticket permanece centrado en el viewport, incluso cuando su contenido crece. */
+.calendar-order-modal:not([hidden]){display:grid!important;place-items:center!important;align-items:center!important;justify-items:center!important}
+.calendar-order-dialog{margin:auto;max-height:min(88vh,760px)}
