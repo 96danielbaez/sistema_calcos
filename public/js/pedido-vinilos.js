@@ -17,7 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
           insumoId: material.value,
           colorNombre: option?.dataset.name || color.value,
           colorCategoria: option?.dataset.category || "",
-          colorHex: option?.dataset.hex || ""
+          colorHex: option?.dataset.hex || "",
+          cantidad: Number(row.dataset.quantity || 1)
         };
       }).filter(item => item.insumoId && item.colorNombre && item.colorHex);
       hidden.value = JSON.stringify(values);
@@ -28,6 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const material = row.querySelector("[data-vinyl-material]");
       const color = row.querySelector("[data-vinyl-color]");
       const preview = row.querySelector("[data-vinyl-preview]");
+      const quantity = Number(value.cantidad || 1);
+      row.dataset.quantity = String(quantity);
+      const quantityLabel = row.querySelector("[data-vinyl-quantity]");
+      if (quantityLabel) quantityLabel.textContent = quantity.toLocaleString("es-AR") + " m";
       material.value = value.insumoId || "";
       function filterColors() {
         const selectedMaterial = material.selectedOptions[0];
