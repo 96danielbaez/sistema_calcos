@@ -12,27 +12,37 @@ router.get("/", async (req, res, next) => {
     const pedidosFinanzas = pedidos.filter(pedido => pedido.estado !== "Cancelado");
     const insumos = await Insumo.find().sort({ nombre: 1 }).lean();
     const insumosPorId = new Map(insumos.map(item => [String(item._id), item]));
+    // fechaPedido se guarda como fecha calendario a las 00:00 UTC.
+    // Calcular los períodos con el día de Argentina, no con la zona horaria del servidor.
     const ahora = new Date();
-    const inicioDia = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
-    const inicioSemana = new Date(inicioDia);
-    inicioSemana.setDate(inicioSemana.getDate() - ((inicioSemana.getDay() + 6) % 7));
-    const inicioMes = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
-    const parseFechaLocal = value => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return null;
+    const partesArgentina = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Argentina/Buenos_Aires",
+      year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(ahora);
+    const fechaArgentina = Object.fromEntries(partesArgentina.map(parte => [parte.type, parte.value]));
+    const hoyISO = `${fechaArgentina.year}-${fechaArgentina.month}-${fechaArgentina.day}`;
+    const [anioHoy, mesHoy, diaHoy] = hoyISO.split("-").map(Number);
+    const hoyUTC = new Date(Date.UTC(anioHoy, mesHoy - 1, diaHoy));
+    const inicioSemanaUTC = new Date(hoyUTC);
+    inicioSemanaUTC.setUTCDate(inicioSemanaUTC.getUTCDate() - ((inicioSemanaUTC.getUTCDay() + 6) % 7));
+    const inicioMesUTC = new Date(Date.UTC(anioHoy, mesHoy - 1, 1));
+    const fechaKey = date => date.toISOString().slice(0, 10);
+    const parseFechaISO = value => {
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value || ""))) return null;
       const [year, month, day] = value.split("-").map(Number);
-      const date = new Date(year, month - 1, day);
-      return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
+      const date = new Date(Date.UTC(year, month - 1, day));
+      return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? value : null;
     };
-    const desde = parseFechaLocal(req.query.desde);
-    const hasta = parseFechaLocal(req.query.hasta);
+    const desde = parseFechaISO(req.query.desde);
+    const hasta = parseFechaISO(req.query.hasta);
     const personalizadoActivo = req.query.periodo === "personalizado" && desde && hasta && desde <= hasta;
-    const finPersonalizado = personalizadoActivo ? new Date(hasta.getFullYear(), hasta.getMonth(), hasta.getDate(), 23, 59, 59, 999) : null;
-    const iniciosPeriodo = { dia: inicioDia, semana: inicioSemana, mes: inicioMes };
+    const iniciosPeriodo = { dia: hoyISO, semana: fechaKey(inicioSemanaUTC), mes: fechaKey(inicioMesUTC) };
     const perteneceAlPeriodo = (pedido, periodo) => {
       const fecha = new Date(pedido.fechaPedido);
       if (Number.isNaN(fecha.getTime())) return false;
-      if (periodo === "personalizado") return Boolean(personalizadoActivo && fecha >= desde && fecha <= finPersonalizado);
-      return fecha >= iniciosPeriodo[periodo] && fecha <= ahora;
+      const fechaPedidoISO = fechaKey(fecha);
+      if (periodo === "personalizado") return Boolean(personalizadoActivo && fechaPedidoISO >= desde && fechaPedidoISO <= hasta);
+      return Boolean(iniciosPeriodo[periodo] && fechaPedidoISO >= iniciosPeriodo[periodo] && fechaPedidoISO <= hoyISO);
     };
     const materialesMap = new Map();
     const materialesPorPeriodo = {
@@ -150,7 +160,7 @@ router.get("/", async (req, res, next) => {
       : fechaISO(iniciosPeriodo[periodoSeleccionado]);
     const hastaSeleccionado = personalizadoActivo
       ? req.query.hasta
-      : fechaISO(ahora);
+      : hoyISO;
 
     res.render("finanzas", {
       resumenFinanzas, rentabilidadPorPeriodo, pedidosDetalleFinanzas,
