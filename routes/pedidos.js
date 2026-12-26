@@ -385,11 +385,11 @@ router.post("/", async (req, res, next) => {
   try {
     const datos = datosFormulario(req.body);
     const catalogoVinilos = await catalogosVinilos(req);
-    if (Array.isArray(datos.vinilos)) {
+    if (Array.isArray(datos.vinilos) && !req.body.paqueteId) {
       datos.vinilos = datos.vinilos.map((item) => {
         const insumo = catalogoVinilos.vinilos.find((v) => String(v._id) === item.insumoId);
-        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || "") && (insumo?.coloresPermitidos || []).includes((c.categoria || "") + "|||" + c.nombre));
-        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, cantidad: Number(item.cantidad || 1), colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: color.hex, paqueteItemIndex: item.paqueteItemIndex, paqueteMetroIndex: item.paqueteMetroIndex } : null;
+        const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && String(c.hex || "").toUpperCase() === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || "") && (insumo?.coloresPermitidos || []).includes((c.categoria || "") + "|||" + c.nombre));
+        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, cantidad: Number(item.cantidad || 1), colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: String(color.hex || "").toUpperCase(), paqueteItemIndex: item.paqueteItemIndex, paqueteMetroIndex: item.paqueteMetroIndex } : null;
       });
       if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
     }
@@ -427,7 +427,7 @@ router.post("/", async (req, res, next) => {
           Number(seleccionado.cantidad) === Number(requerido.cantidad) &&
           catalogoVinilos.colores.some(color =>
             color.nombre === seleccionado.colorNombre &&
-            color.hex === seleccionado.colorHex &&
+            String(color.hex || "").toUpperCase() === String(seleccionado.colorHex || "").toUpperCase() &&
             String(color.categoria || "") === String(seleccionado.colorCategoria || "") &&
             (insumo?.coloresPermitidos || []).includes((color.categoria || "") + "|||" + color.nombre)
           );
@@ -455,10 +455,8 @@ router.post("/", async (req, res, next) => {
     }
     const errorValidacion = datos.errorPaqueteVinilos || validar(datos);
     if (errorValidacion) {
-      return res.status(400).render("pedido-form", {
-        titulo: "Nuevo pedido", pedidoId: null, accion: "/pedidos", pedido: valoresVista(datos),
-        error: errorValidacion, estados: ESTADOS, estadosPago: ESTADOS_PAGO, mediosPago: MEDIOS_PAGO, prioridades: PRIORIDADES, catalogoVinilos
-      });
+      req.session.toast = { type: "error", message: errorValidacion };
+      return res.redirect("/pedidos");
     }
 
     const counter = await Counter.findOneAndUpdate(
