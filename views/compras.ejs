@@ -47,7 +47,7 @@
     .purchase-provider-footer form[id^="purchase-form-"]{display:flex;align-items:center;gap:13px;flex-wrap:wrap;justify-content:flex-end;margin:0}
     .purchase-provider-footer .purchase-select-all{padding:0 5px}
     .purchase-provider-footer .primary-button{min-height:40px;padding:0 19px;border-radius:9px;box-shadow:0 3px 9px rgba(105,68,151,.16);font-weight:750;white-space:nowrap}
-    .purchase-date-inline{display:grid;gap:4px;min-width:155px;padding:0 2px}
+    .purchase-date-inline{display:flex;align-items:center;min-width:155px;padding:0 2px}
     .purchase-date-inline label{color:#756b82;font-size:9px;font-weight:750;white-space:nowrap}
     .purchase-date-inline select{width:100%;min-height:38px;padding:0 9px;border:1px solid #dcd0e9;border-radius:8px;background:#fff;color:#59436f;font:inherit;font-size:11px;font-weight:700}
     .purchase-empty{padding:32px;text-align:center;color:#766d80;border:1px dashed #d9cde7;border-radius:14px;background:#fff}
@@ -134,7 +134,7 @@
           </tbody></table></div>
           <div class="purchase-provider-footer">
             <div class="purchase-total"><span>Seleccionados + envío</span><strong data-selected-total data-shipping="<%= grupo.envio %>"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(grupo.totalEstimado) %></strong><span data-selected-count><%= grupo.materiales.length %> insumos seleccionados</span></div>
-            <form id="purchase-form-<%= gi %>" method="POST" action="/compras/marcar"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="purchase-select-all"><input type="checkbox" checked data-select-all-purchase="<%= gi %>"> Seleccionar todos</label><div class="purchase-date-inline"><label for="purchase-date-<%= gi %>">Fecha para todos los proveedores</label><select id="purchase-date-<%= gi %>" name="fechaProgramada"><% proximasCompras.forEach(fecha=>{ %><option value="<%= fecha %>" <%= fecha === fechaProgramada ? "selected" : "" %>><%= new Date(fecha + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}) %></option><% }) %></select></div><button class="primary-button" type="submit">Encargo de insumo</button></form>
+            <form id="purchase-form-<%= gi %>" method="POST" action="/compras/marcar"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="purchase-select-all"><input type="checkbox" checked data-select-all-purchase="<%= gi %>"> Seleccionar todos</label><div class="purchase-date-inline"><select id="purchase-date-<%= gi %>" name="fechaProgramada"><% proximasCompras.forEach(fecha=>{ %><option value="<%= fecha %>" <%= fecha === fechaProgramada ? "selected" : "" %>><%= new Date(fecha + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}) %></option><% }) %></select></div><button class="primary-button" type="submit">Encargo de insumo</button></form>
           </div>
         </section>
       <% }) %>
