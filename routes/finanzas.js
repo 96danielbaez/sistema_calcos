@@ -62,6 +62,7 @@ router.get("/", async (req, res, next) => {
         const precioMetro = Number(insumo?.precio || 0);
         const material = materialesMap.get(clave) || {
           clave, insumoId, insumo: insumo?.nombre || vinilo.insumoNombre || "Insumo eliminado",
+          urlProveedor: insumo?.urlProveedor || "",
           color: vinilo.colorNombre, categoriaColor: vinilo.colorCategoria || "",
           metros: 0, precioMetro, costo: 0,
           sinPrecio: !insumo || precioMetro <= 0
