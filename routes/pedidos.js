@@ -400,6 +400,7 @@ router.post("/", async (req, res, next) => {
       const paquete = await Paquete.findById(req.body.paqueteId).lean();
       if (!paquete) return res.status(400).send("El paquete o servicio seleccionado ya no existe.");
       datos.paqueteNombre = paquete.nombre;
+      datos.insumos = (paquete.insumos || []).map(item => ({ insumoId: item.insumoId, nombre: item.nombre, unidad: item.unidad, cantidad: Number(item.cantidad) }));
       datos.precio = Number(paquete.precio);
       if (!datos.descripcion) datos.descripcion = "Paquete/servicio: " + paquete.nombre;
     }
@@ -469,6 +470,7 @@ router.post("/:id/editar", async (req, res, next) => {
     }
     datos.fechaPedido = pedido.fechaPedido;
     datos.paqueteNombre = pedido.paqueteNombre || "";
+    datos.insumos = Array.isArray(pedido.insumos) ? pedido.insumos.map(item => ({ insumoId: item.insumoId, nombre: item.nombre, unidad: item.unidad, cantidad: item.cantidad })) : [];
     datos.otroContacto = req.body.otroContacto === undefined ? (pedido.otroContacto || "") : datos.otroContacto;
     const errorValidacion = validar(datos);
     if (errorValidacion) {
