@@ -70,7 +70,8 @@ function parsearVinilos(body) {
       insumoId: String(item?.insumoId || ""),
       colorNombre: String(item?.colorNombre || "").trim(),
       colorCategoria: String(item?.colorCategoria || "").trim(),
-      colorHex: String(item?.colorHex || "").toUpperCase()
+      colorHex: String(item?.colorHex || "").toUpperCase(),
+      cantidad: Number(item?.cantidad || 1)
     }));
   } catch { return null; }
 }
@@ -104,7 +105,7 @@ function datosFormulario(body) {
 
 function validar(datos) {
   if (!Array.isArray(datos.vinilos)) return "La selección de vinilos no es válida.";
-  if (datos.vinilos.some((item) => !mongoose.isValidObjectId(item.insumoId) || !item.colorNombre || !/^#[0-9A-F]{6}$/.test(item.colorHex))) return "Elegí un vinilo y un color válido para cada fila.";
+  if (datos.vinilos.some((item) => !mongoose.isValidObjectId(item.insumoId) || !item.colorNombre || !/^#[0-9A-F]{6}$/.test(item.colorHex) || !Number.isFinite(item.cantidad) || item.cantidad <= 0)) return "Elegí un vinilo, un color y una cantidad válida para cada fila.";
   if (!datos.fechaPedido || Number.isNaN(new Date(datos.fechaPedido).getTime())) return "Ingresá una fecha de pedido válida.";
   if (datos.entregaEstimada && Number.isNaN(new Date(datos.entregaEstimada).getTime())) return "Ingresá una fecha de entrega válida.";
   if (datos.entregaEstimada && new Date(datos.entregaEstimada) < new Date(datos.fechaPedido)) return "La entrega estimada no puede ser anterior a la fecha del pedido.";
@@ -143,7 +144,7 @@ function valoresVista(pedido = {}) {
     prioridad: pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Alta" : "Normal",
     precio: pedido.precio ?? "",
     montoAbonado: (pedido.estadoPago === "Abonado" || pedido.estado === "Abonado") ? (pedido.precio ?? 0) : (pedido.montoAbonado ?? 0),
-    vinilos: Array.isArray(pedido.vinilos) ? pedido.vinilos.filter(Boolean).map((item) => ({ insumoId: String(item.insumoId || ""), insumoNombre: item.insumoNombre || "", colorNombre: item.colorNombre || "", colorCategoria: item.colorCategoria || "", colorHex: item.colorHex || "#000000" })) : []
+    vinilos: Array.isArray(pedido.vinilos) ? pedido.vinilos.filter(Boolean).map((item) => ({ insumoId: String(item.insumoId || ""), insumoNombre: item.insumoNombre || "", cantidad: Number(item.cantidad || 1), colorNombre: item.colorNombre || "", colorCategoria: item.colorCategoria || "", colorHex: item.colorHex || "#000000" })) : []
   };
 }
 
@@ -274,6 +275,10 @@ router.get("/", async (req, res, next) => {
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
     pedidos.sort((a, b) => b.numero - a.numero);
     const paquetes = await Paquete.find().sort({ orden: 1, createdAt: 1, _id: 1 }).lean();
+    const idsInsumosPaquetes = [...new Set(paquetes.flatMap(paquete => (paquete.insumos || []).map(item => String(item.insumoId))))];
+    const catalogoInsumosPaquetes = await Insumo.find({ _id: { $in: idsInsumosPaquetes } }).select("categoria").lean();
+    const categoriasInsumos = new Map(catalogoInsumosPaquetes.map(item => [String(item._id), item.categoria]));
+    paquetes.forEach(paquete => { paquete.insumos = (paquete.insumos || []).map(item => ({ ...item, categoria: categoriasInsumos.get(String(item.insumoId)) || "" })); });
     const catalogoVinilos = await catalogosVinilos(req);
     const prioridadPeso = { Alta: 0, Normal: 1 };
     pedidos.sort((a, b) =>
@@ -361,7 +366,7 @@ router.post("/", async (req, res, next) => {
       datos.vinilos = datos.vinilos.map((item) => {
         const insumo = catalogoVinilos.vinilos.find((v) => String(v._id) === item.insumoId);
         const color = catalogoVinilos.colores.find((c) => c.nombre === item.colorNombre && c.hex === item.colorHex && String(c.categoria || "") === String(item.colorCategoria || "") && (insumo?.coloresPermitidos || []).includes((c.categoria || "") + "|||" + c.nombre));
-        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: color.hex } : null;
+        return insumo && color ? { insumoId: insumo._id, insumoNombre: insumo.nombre, cantidad: Number(item.cantidad || 1), colorNombre: color.nombre, colorCategoria: color.categoria || "", colorHex: color.hex } : null;
       });
       if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
     }
@@ -369,12 +374,35 @@ router.post("/", async (req, res, next) => {
       if (!mongoose.isValidObjectId(req.body.paqueteId)) return res.status(400).send("El paquete o servicio seleccionado no es válido.");
       const paquete = await Paquete.findById(req.body.paqueteId).lean();
       if (!paquete) return res.status(400).send("El paquete o servicio seleccionado ya no existe.");
+      datos.paqueteId = paquete._id;
       datos.paqueteNombre = paquete.nombre;
-      datos.insumos = (paquete.insumos || []).map(item => ({ insumoId: item.insumoId, nombre: item.nombre, unidad: item.unidad, cantidad: Number(item.cantidad) }));
+      const itemsPaquete = paquete.insumos || [];
+      const idsInsumosPaquete = [...new Set(itemsPaquete.map(item => String(item.insumoId)))];
+      const catalogoPaquete = await Insumo.find({ _id: { $in: idsInsumosPaquete } }).select("categoria").lean();
+      const categoriasPaquete = new Map(catalogoPaquete.map(item => [String(item._id), item.categoria]));
+      const vinilosPaquete = new Map();
+      for (const item of itemsPaquete) {
+        if (categoriasPaquete.get(String(item.insumoId)) !== "VINILO") continue;
+        const id = String(item.insumoId);
+        const actual = vinilosPaquete.get(id) || { cantidad: 0 };
+        actual.cantidad += Number(item.cantidad || 0);
+        vinilosPaquete.set(id, actual);
+      }
+      const vinilosSeleccionados = Array.isArray(datos.vinilos) ? datos.vinilos : [];
+      let faltanColores = false;
+      for (const [insumoId, requerido] of vinilosPaquete) {
+        const seleccionado = vinilosSeleccionados.find(item => item.insumoId === insumoId && item.colorNombre && item.colorHex);
+        if (!seleccionado) { faltanColores = true; break; }
+        seleccionado.cantidad = requerido.cantidad;
+      }
+      if (faltanColores || [...vinilosPaquete.keys()].some(id => !vinilosSeleccionados.some(item => item.insumoId === id && item.colorNombre && item.colorHex))) {
+        datos.errorPaqueteVinilos = "Este paquete incluye vinilos. Elegí un color para cada tipo de vinilo antes de guardar el pedido.";
+      }
+      datos.insumos = itemsPaquete.filter(item => categoriasPaquete.get(String(item.insumoId)) !== "VINILO").map(item => ({ insumoId: item.insumoId, nombre: item.nombre, unidad: item.unidad, cantidad: Number(item.cantidad) }));
       datos.precio = Number(paquete.precio);
       if (!datos.descripcion) datos.descripcion = "Paquete/servicio: " + paquete.nombre;
     }
-    const errorValidacion = validar(datos);
+    const errorValidacion = datos.errorPaqueteVinilos || validar(datos);
     if (errorValidacion) {
       return res.status(400).render("pedido-form", {
         titulo: "Nuevo pedido", pedidoId: null, accion: "/pedidos", pedido: valoresVista(datos),
