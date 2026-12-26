@@ -3777,6 +3777,11 @@ input,select,textarea{
 .orders-table-archive-form{display:inline-flex;margin:0}
 .orders-table-archive-button{min-height:29px;padding:5px 8px;border:1px solid #e8e1f0;border-radius:7px;background:#fff;color:#777084;font-size:10px;font-weight:650;cursor:pointer}
 .orders-table-archive-button:hover{border-color:#d5c4e9;background:#f8f4fd;color:#7650a9}
+.orders-table-priority-form{display:inline-flex;margin:0}
+.orders-table-priority-toggle{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;padding:0;border:1px solid #e8e1f0;border-radius:7px;background:#fff;color:#b9b2c3;font-size:17px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.orders-table-priority-toggle:hover{border-color:#e8d7a8;background:#fffaf0;color:#c39a42}
+.orders-table-priority-toggle.is-high{border-color:#f0dfb5;background:#fff9ec;color:#c18d2e}
+.orders-table-priority-toggle.is-high:hover{border-color:#e8cf91;background:#fff4dc;color:#a9771e}
 .orders-table-delete-form{display:inline-flex;margin:0}
 .orders-table-delete-button{min-height:29px;padding:5px 8px;border:1px solid #f0dfe2;border-radius:7px;background:#fff;color:#ad5965;font-size:10px;font-weight:650;cursor:pointer}
 .orders-table-delete-button:hover{border-color:#e7c4ca;background:#fff7f8;color:#a33e4c}
