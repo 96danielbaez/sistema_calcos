@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded",()=>{
      const template=sourceGrid.querySelector("template[data-vinyl-template]");
      const nodes=[...sourceGrid.children].filter(node=>node!==template);
      const progress=document.createElement("div");progress.className="new-order-step-progress";progress.innerHTML='<div class="new-order-step-indicator is-active" data-edit-step-indicator="1"><i>1</i><span>Cliente</span></div><b></b><div class="new-order-step-indicator" data-edit-step-indicator="2"><i>2</i><span>Pedido</span></div><b></b><div class="new-order-step-indicator" data-edit-step-indicator="3"><i>3</i><span>Precio y entrega</span></div>';
-     editForm.insertBefore(progress,editDate||sourceGrid);
+     editForm.insertBefore(progress,sourceGrid);
      const sections=[1,2,3].map((n)=>{const section=document.createElement("section");section.className="new-order-step edit-order-step";section.dataset.editStep=String(n);if(n!==1)section.hidden=true;const heading=document.createElement("div");heading.className="new-order-step-heading";heading.innerHTML=[["Datos del cliente","Información y medios de contacto."],["Contenido del pedido","Descripción del trabajo y materiales."],["Precio y entrega","Estado, cobro y fecha estimada."]][n-1].map((x,i)=>i===0?"<h3>"+x+"</h3>":"<p>"+x+"</p>").join("");const grid=document.createElement("div");grid.className="new-order-form-grid";section.append(heading,grid);editForm.insertBefore(section,oldFooter);return {section,grid};});
      if(editDate){const dateField=editDate.closest(".new-order-field");if(dateField)sections[0].grid.appendChild(dateField);}
      nodes.forEach(node=>{
