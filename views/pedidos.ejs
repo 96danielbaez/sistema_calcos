@@ -58,6 +58,8 @@
             <option value="Entregado">Entregado</option>
             <option value="Cancelado">Cancelado</option>
           </select></label>
+          <label><span>Fecha de pedido</span><select id="order-date-sort" aria-label="Ordenar por fecha de pedido"><option value="desc">Más recientes primero</option><option value="asc">Más antiguos primero</option></select></label>
+          <button type="button" id="order-date-reset" class="orders-filter-reset" aria-label="Restablecer orden por fecha" title="Restablecer orden por fecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></button>
         </div>
         <div class="finance-order-results orders-list-results">
           <span id="orders-result-count"><%= pedidos.length %> resultados</span>
