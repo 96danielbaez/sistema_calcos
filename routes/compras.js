@@ -123,7 +123,9 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
     for(const componente of pedido.insumos||[]){
       const insumoId=String(componente.insumoId||""),cantidad=moneda(componente.cantidad);
       if(!insumoId||cantidad<=0) continue;
-      const insumo=insumosPorId.get(insumoId),proveedor=String(insumo?.proveedor||"").trim()||"Sin proveedor",key=claveInsumo(componente);
+      const insumo=insumosPorId.get(insumoId);
+      if(insumo?.categoria==="VINILO") continue;
+      const proveedor=String(insumo?.proveedor||"").trim()||"Sin proveedor",key=claveInsumo(componente);
       const firmaCompleta=firmaMateriales(pedido,proveedor,insumosPorId);
       if(cubiertos.has(proveedor.toLocaleLowerCase("es")+"::"+String(pedido._id)+"::"+firmaCompleta)||cubiertos.has(proveedor.toLocaleLowerCase("es")+"::"+String(pedido._id)+"::"+key)) continue;
       const grupo=grupos.get(proveedor)||{proveedor,materiales:new Map(),pedidos:new Map(),urgente:false,fechaEntregaMasProxima:null,costoMateriales:0};
