@@ -280,15 +280,10 @@ router.get("/", async (req, res, next) => {
     const categoriasInsumos = new Map(catalogoInsumosPaquetes.map(item => [String(item._id), item.categoria]));
     paquetes.forEach(paquete => {
       paquete.insumos = (paquete.insumos || []).map(item => ({ ...item, categoria: categoriasInsumos.get(String(item.insumoId)) || "" }));
-      const vinilos = new Map();
-      for (const item of paquete.insumos) {
-        if (item.categoria !== "VINILO") continue;
-        const id = String(item.insumoId);
-        const actual = vinilos.get(id) || { insumoId: id, cantidad: 0 };
-        actual.cantidad += Number(item.cantidad || 0);
-        vinilos.set(id, actual);
-      }
-      paquete.vinilosRequeridos = [...vinilos.values()];
+      paquete.vinilosRequeridos = paquete.insumos
+        .map((item, index) => ({ ...item, paqueteItemIndex: index }))
+        .filter(item => item.categoria === "VINILO")
+        .map(item => ({ insumoId: String(item.insumoId), insumoNombre: item.nombre, cantidad: Number(item.cantidad || 0), paqueteItemIndex: item.paqueteItemIndex }));
     });
     const catalogoVinilos = await catalogosVinilos(req);
     const prioridadPeso = { Alta: 0, Normal: 1 };
@@ -391,24 +386,41 @@ router.post("/", async (req, res, next) => {
       const idsInsumosPaquete = [...new Set(itemsPaquete.map(item => String(item.insumoId)))];
       const catalogoPaquete = await Insumo.find({ _id: { $in: idsInsumosPaquete } }).select("categoria").lean();
       const categoriasPaquete = new Map(catalogoPaquete.map(item => [String(item._id), item.categoria]));
-      const vinilosPaquete = new Map();
-      for (const item of itemsPaquete) {
-        if (categoriasPaquete.get(String(item.insumoId)) !== "VINILO") continue;
-        const id = String(item.insumoId);
-        const actual = vinilosPaquete.get(id) || { cantidad: 0 };
-        actual.cantidad += Number(item.cantidad || 0);
-        vinilosPaquete.set(id, actual);
-      }
+      const vinilosPaquete = itemsPaquete
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => categoriasPaquete.get(String(item.insumoId)) === "VINILO");
       const vinilosSeleccionados = Array.isArray(datos.vinilos) ? datos.vinilos : [];
-      let faltanColores = false;
-      for (const [insumoId, requerido] of vinilosPaquete) {
-        const seleccionado = vinilosSeleccionados.find(item => item.insumoId === insumoId && item.colorNombre && item.colorHex);
-        if (!seleccionado) { faltanColores = true; break; }
-        seleccionado.cantidad = requerido.cantidad;
+      const seleccionPorIndice = new Map(vinilosSeleccionados.map(item => [item.paqueteItemIndex, item]));
+      const vinilosFinales = [];
+      for (const requerido of vinilosPaquete) {
+        const seleccionado = seleccionPorIndice.get(requerido.index);
+        const insumoId = String(requerido.item.insumoId);
+        const insumo = catalogoVinilos.vinilos.find(v => String(v._id) === insumoId);
+        const colorValido = seleccionado && seleccionado.insumoId === insumoId &&
+          Number(seleccionado.cantidad) === Number(requerido.item.cantidad) &&
+          catalogoVinilos.colores.some(color =>
+            color.nombre === seleccionado.colorNombre &&
+            color.hex === seleccionado.colorHex &&
+            String(color.categoria || "") === String(seleccionado.colorCategoria || "") &&
+            (insumo?.coloresPermitidos || []).includes((color.categoria || "") + "|||" + color.nombre)
+          );
+        if (!colorValido) {
+          datos.errorPaqueteVinilos = "Completá el color de cada vinilo del paquete. Cada renglón debe conservar su insumo y cantidad.";
+          break;
+        }
+        vinilosFinales.push({
+          insumoId: insumo._id, insumoNombre: insumo.nombre,
+          cantidad: Number(requerido.item.cantidad),
+          colorNombre: seleccionado.colorNombre,
+          colorCategoria: seleccionado.colorCategoria,
+          colorHex: seleccionado.colorHex
+        });
       }
-      if (faltanColores || [...vinilosPaquete.keys()].some(id => !vinilosSeleccionados.some(item => item.insumoId === id && item.colorNombre && item.colorHex))) {
-        datos.errorPaqueteVinilos = "Este paquete incluye vinilos. Elegí un color para cada tipo de vinilo antes de guardar el pedido.";
+      if (!datos.errorPaqueteVinilos && (vinilosSeleccionados.length !== vinilosPaquete.length ||
+        vinilosSeleccionados.some(item => item.paqueteItemIndex === null || !vinilosPaquete.some(({ index }) => index === item.paqueteItemIndex)))) {
+        datos.errorPaqueteVinilos = "La selección de vinilos no coincide con los materiales definidos en el paquete.";
       }
+      if (!datos.errorPaqueteVinilos) datos.vinilos = vinilosFinales;
       datos.insumos = itemsPaquete.filter(item => categoriasPaquete.get(String(item.insumoId)) !== "VINILO").map(item => ({ insumoId: item.insumoId, nombre: item.nombre, unidad: item.unidad, cantidad: Number(item.cantidad) }));
       datos.precio = Number(paquete.precio);
       if (!datos.descripcion) datos.descripcion = "Paquete/servicio: " + paquete.nombre;
