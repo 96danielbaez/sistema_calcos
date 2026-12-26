@@ -14,11 +14,20 @@ async function actualizarModuloPedidos(form) {
   if (submitButton) submitButton.disabled = true;
 
   try {
+    // El servidor procesa application/x-www-form-urlencoded; FormData enviaba
+    // multipart/form-data y el middleware CSRF no podía leer req.body._csrf.
+    const payload = new URLSearchParams();
+    for (const [key, value] of new FormData(form).entries()) {
+      if (typeof value === "string") payload.append(key, value);
+    }
     const response = await fetch(form.action || window.location.href, {
       method: "POST",
-      body: new FormData(form),
+      body: payload,
       credentials: "same-origin",
-      headers: { "X-Requested-With": "XMLHttpRequest" }
+      headers: {
+        "X-Requested-With": "XMLHttpRequest",
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+      }
     });
     const html = await response.text();
     const parsed = new DOMParser().parseFromString(html, "text/html");
