@@ -326,6 +326,25 @@ router.post("/marcar", async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+router.post("/:id/recepcion", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ ok: false, message: "Registro de compra inválido." });
+    }
+    const recibido = ["true", "1", "on"].includes(String(req.body.recibido || "").toLowerCase());
+    const compra = await CompraRealizada.findOneAndUpdate(
+      { _id: req.params.id, userId: req.session.user.id },
+      { $set: { recibidoEn: recibido ? new Date() : null } },
+      { new: true }
+    ).lean();
+    if (!compra) return res.status(404).json({ ok: false, message: "No se encontró el registro de compra." });
+    const fecha = compra.recibidoEn
+      ? new Intl.DateTimeFormat("es-AR", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Argentina/Buenos_Aires" }).format(compra.recibidoEn)
+      : "";
+    return res.json({ ok: true, recibido: Boolean(compra.recibidoEn), fecha, message: recibido ? "Recepción confirmada." : "Confirmación de recepción desmarcada." });
+  } catch (error) { next(error); }
+});
+
 router.post("/eliminar-registros", async (req, res, next) => {
   try {
     const raw = req.body.registrosSeleccionados === undefined
