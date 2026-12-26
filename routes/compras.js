@@ -166,8 +166,11 @@ async function obtenerPlan(userId) {
 
 router.get("/", async (req, res, next) => {
   try {
-    const plan = await obtenerPlan(req.session.user.id);
-    res.render("compras", { ...plan, dias: DIAS });
+    const [plan, registrosCompras] = await Promise.all([
+      obtenerPlan(req.session.user.id),
+      CompraRealizada.find({ userId: req.session.user.id }).sort({ fechaCompra: -1, _id: -1 }).limit(100).lean()
+    ]);
+    res.render("compras", { ...plan, dias: DIAS, registrosCompras });
   } catch (error) { next(error); }
 });
 
@@ -226,11 +229,27 @@ router.post("/marcar", async (req, res, next) => {
     }
     const pedidosElegidos = [];
     for (const material of materialesElegidos) for (const pedido of material.pedidos) pedidosElegidos.push({ pedidoId: pedido.pedidoId, materialesFirma: material.key });
+    const materialesRegistro = materialesElegidos.map(material => ({
+      key: material.key,
+      insumo: material.insumo,
+      color: material.color,
+      cantidad: material.cantidad,
+      unidad: material.unidad,
+      precioUnidad: material.precioUnidad,
+      subtotal: material.cantidad * material.precioUnidad,
+      pedidos: material.pedidos.map(pedido => ({ pedidoId: pedido.pedidoId, numero: pedido.numero, nombre: pedido.nombre }))
+    }));
+    const costoMateriales = materialesRegistro.reduce((total, material) => total + material.subtotal, 0);
+    const costoEnvio = moneda(grupo.envio);
     await CompraRealizada.create({
       userId: new mongoose.Types.ObjectId(req.session.user.id),
       proveedor: grupo.proveedor,
       fechaCompra: new Date(),
-      pedidos: pedidosElegidos
+      pedidos: pedidosElegidos,
+      materiales: materialesRegistro,
+      costoMateriales,
+      costoEnvio,
+      total: costoMateriales + costoEnvio
     });
     req.session.toast = { type: "success", message: "Compra registrada para " + materialesElegidos.length + " insumos de " + grupo.proveedor + "." };
     res.redirect("/compras");
