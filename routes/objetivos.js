@@ -89,7 +89,7 @@ router.post("/", async (req, res, next) => {
     const periodo = String(req.body.periodo || "mensual");
     const meta = Number(req.body.meta);
     if (!titulo || titulo.length > 80 || !["ganancia", "facturacion", "pedidos", "ahorro"].includes(tipo) ||
-        !["semanal", "mensual", "anual", "unico"].includes(periodo) || !Number.isFinite(meta) || meta <= 0) {
+        !["semanal", "mensual", "anual", "unico"].includes(periodo) || !Number.isFinite(meta) || meta <= 0 || (tipo === "pedidos" && !Number.isInteger(meta))) {
       req.session.toast = { type: "error", message: "Revisá el nombre, tipo, período y valor de la meta." };
       return res.redirect("/objetivos");
     }
