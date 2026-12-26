@@ -44,35 +44,33 @@
           <h2 id="orders-panel-title">Todos los pedidos</h2>
           <p><span id="visible-count"><%= pedidos.length %></span> pedidos registrados</p>
         </div>
-
-      </div>
-      <div class="finance-order-filters orders-list-filters" role="search" aria-label="Filtros de pedidos">
-        <label class="finance-filter-search"><span>Buscar pedido</span><input id="order-search" type="search" placeholder="Número, ID o cliente…" autocomplete="off"></label>
-        <label><span>Estado</span><select id="order-status-filter">
-          <option value="">Todos los estados</option>
-          <option value="Prioridad">Prioridad</option>
-          <option value="Pendiente">Pendiente</option>
-          <option value="En curso">En curso</option>
-          <option value="Por entregar">Por entregar</option>
-          <option value="Entregado">Entregado</option>
-          <option value="Cancelado">Cancelado</option>
-        </select></label>
-      </div>
-      <div class="finance-order-results orders-list-results">
-        <span id="orders-result-count"><%= pedidos.length %> resultados</span>
-        <div class="finance-order-pagination-tools">
-          <span>Mostrar</span>
-          <select id="order-page-size" aria-label="Pedidos por página">
-            <option value="10">10</option>
-            <option value="20">20</option>
-            <option value="30" selected>30</option>
-          </select>
-          <span>por página</span>
-        </div>
-      </div>
-
-      <div class="orders-board-toolbar-row">
         <button type="button" class="primary-button new-order-button" data-open-new-order>＋ Agregar pedido</button>
+      </div>
+      <div class="orders-list-controls">
+        <div class="finance-order-filters orders-list-filters" role="search" aria-label="Filtros de pedidos">
+          <label class="finance-filter-search"><span>Buscar pedido</span><input id="order-search" type="search" placeholder="Número, ID o cliente…" autocomplete="off"></label>
+          <label><span>Estado</span><select id="order-status-filter">
+            <option value="">Todos los estados</option>
+            <option value="Prioridad">Prioridad</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En curso">En curso</option>
+            <option value="Por entregar">Por entregar</option>
+            <option value="Entregado">Entregado</option>
+            <option value="Cancelado">Cancelado</option>
+          </select></label>
+        </div>
+        <div class="finance-order-results orders-list-results">
+          <span id="orders-result-count"><%= pedidos.length %> resultados</span>
+          <div class="finance-order-pagination-tools">
+            <span>Mostrar</span>
+            <select id="order-page-size" aria-label="Pedidos por página">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30" selected>30</option>
+            </select>
+            <span>por página</span>
+          </div>
+        </div>
       </div>
 
       <div class="orders-board-content orders-table-only" id="orders-board-content">
@@ -82,18 +80,14 @@
               <thead><tr><th>Pedido</th><th>Cliente y detalle</th><th>Estado</th><th>Prioridad</th><th>Entrega</th><th>Acciones</th></tr></thead>
               <tbody id="orders-table-body">
                 <% (pedidos || []).forEach((pedido) => { %>
-                  <tr class="orders-table-row" data-order-number="<%= String(pedido.numero).padStart(5, '0') %>" data-order-id="<%= pedido._id %>" data-order-client="<%= pedido.nombre || '' %>" data-order-description="<%= pedido.descripcion || pedido.paqueteNombre || '' %>" data-order-whatsapp="<%= pedido.whatsapp || pedido.contacto || '' %>" data-order-instagram="<%= pedido.instagram || '' %>" data-order-email="<%= pedido.correo || '' %>" data-status="<%= pedido.estado %>" data-priority="<%= pedido.prioridadCalculada %>" data-archived="<%= pedido.archivadoEn ? 'true' : 'false' %>" data-order-date="<%= pedido.fechaPedido ? new Date(pedido.fechaPedido).toISOString().slice(0, 10) : '' %>" data-delivery="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>" data-edit-url="/pedidos/<%= pedido._id %>/editar" data-order-edit-url="/pedidos/<%= pedido._id %>/editar" data-order-instagram-value="<%= pedido.instagram || '' %>" data-order-email-value="<%= pedido.correo || '' %>" data-order-other-contact="<%= pedido.otroContacto || '' %>" data-order-notes="<%= pedido.informacionAdicional || '' %>" data-order-delivery-date="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>" data-order-status-value="<%= pedido.estado %>" data-order-priority-value="<%= pedido.prioridadCalculada || pedido.prioridad || 'Normal' %>" data-order-amount-total="<%= pedido.precio || 0 %>" data-order-payment="<%= pedido.estadoPago || 'No abonado' %>" data-order-method="<%= pedido.medioPago || 'Efectivo' %>" data-order-amount="<%= pedido.montoAbonado || 0 %>" data-order-vinyls='<%- JSON.stringify(pedido.vinilos || []).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/</g, '&lt;') %>'>
+                  <tr class="orders-table-row" data-order-number="<%= String(pedido.numero).padStart(5, '0') %>" data-order-id="<%= pedido._id %>" data-order-client="<%= pedido.nombre || '' %>" data-order-description="<%= pedido.descripcion || pedido.paqueteNombre || '' %>" data-order-whatsapp="<%= pedido.whatsapp || pedido.contacto || '' %>" data-order-instagram="<%= pedido.instagram || '' %>" data-order-email="<%= pedido.correo || '' %>" data-status="<%= pedido.estado %>" data-priority="<%= pedido.prioridadCalculada %>" data-order-date="<%= pedido.fechaPedido ? new Date(pedido.fechaPedido).toISOString().slice(0, 10) : '' %>" data-delivery="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>" data-edit-url="/pedidos/<%= pedido._id %>/editar" data-order-edit-url="/pedidos/<%= pedido._id %>/editar" data-order-instagram-value="<%= pedido.instagram || '' %>" data-order-email-value="<%= pedido.correo || '' %>" data-order-other-contact="<%= pedido.otroContacto || '' %>" data-order-notes="<%= pedido.informacionAdicional || '' %>" data-order-delivery-date="<%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toISOString().slice(0, 10) : '' %>" data-order-status-value="<%= pedido.estado %>" data-order-priority-value="<%= pedido.prioridadCalculada || pedido.prioridad || 'Normal' %>" data-order-amount-total="<%= pedido.precio || 0 %>" data-order-payment="<%= pedido.estadoPago || 'No abonado' %>" data-order-method="<%= pedido.medioPago || 'Efectivo' %>" data-order-amount="<%= pedido.montoAbonado || 0 %>" data-order-vinyls='<%- JSON.stringify(pedido.vinilos || []).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/</g, '&lt;') %>'>
                     <td class="orders-table-number">#<%= String(pedido.numero).padStart(5, '0') %></td>
                     <td><strong><%= pedido.nombre || 'Sin cliente' %></strong><span class="orders-table-description"><%= pedido.descripcion || pedido.paqueteNombre || 'Sin descripción' %></span></td>
-                    <td class="orders-table-state" data-state="<%= pedido.estado %>"><%= pedido.estado %><% if (pedido.archivadoEn) { %><small class="orders-table-archived-label">Archivado</small><% } %></td>
+                    <td class="orders-table-state" data-state="<%= pedido.estado %>"><%= pedido.estado %></td>
                     <td class="orders-table-priority <%= pedido.prioridadCalculada === 'Alta' ? 'is-high' : '' %>"><%= pedido.prioridadCalculada || 'Normal' %></td>
                     <td class="orders-table-date"><%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : 'Sin fecha' %></td>
                     <td><div class="orders-table-actions">
                       <button type="button" class="orders-table-detail-link" data-open-order-ticket>Ver detalles ↗</button>
-                      <form action="/pedidos/<%= pedido._id %>/<%= pedido.archivadoEn ? 'restaurar' : 'archivar' %>" method="POST" class="orders-table-archive-form">
-                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                        <button type="submit" class="orders-table-archive-button"><%= pedido.archivadoEn ? 'Restaurar' : 'Archivar' %></button>
-                      </form>
                       <form action="/pedidos/<%= pedido._id %>/eliminar" method="POST" class="orders-table-delete-form" data-confirm-delete data-confirm-message="¿Estás seguro de que querés eliminar este pedido? Esta acción no se puede deshacer.">
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                         <button type="submit" class="orders-table-delete-button">Eliminar</button>
