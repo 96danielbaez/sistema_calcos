@@ -119,7 +119,6 @@ document.addEventListener("DOMContentLoaded",()=>{
     const deposit=status==="Seña"?amount:null;
     const paid=status==="Abonado"?(amount||total):null;
     const summary=document.createElement("section");summary.className="order-ticket-payment-summary";
-    summary.innerHTML='<div class="order-ticket-payment-heading"><span>RESUMEN DEL PAGO</span><small>'+String(status||"No abonado").replace(/[&<>"]/g,"")+'</small></div>';
     const cards=document.createElement("div");cards.className="order-ticket-payment-cards";
     [["Precio estimado",ticketMoney(total),"estimated"],["Seña",deposit===null?"—":ticketMoney(deposit),"deposit"],["Precio abonado",paid===null?"—":ticketMoney(paid),"paid"]].forEach(([label,value,kind])=>{
       const card=document.createElement("div");card.className="order-ticket-payment-card is-"+kind;
