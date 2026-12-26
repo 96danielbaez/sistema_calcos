@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     ticketAdd("Información adicional",ticketValue(row,"orderNotes"));
     try{
       const vinyls=JSON.parse(row.dataset.orderVinyls||"[]");
-      if(vinyls.length)ticketAdd("Vinilos y colores",vinyls.map(v=>[v.insumoNombre||v.nombre,v.colorNombre].filter(Boolean).join(" · ")).join(" / "));
+      if(vinyls.length)ticketAdd("Vinilos y colores",vinyls.map(v=>[v.insumoNombre||v.nombre,v.colorNombre,(Number(v.cantidad||1)).toLocaleString("es-AR")+" m"].filter(Boolean).join(" · ")).join(" / "));
     }catch{}
     ticketPaymentSummary(row);
     ticketModal.hidden=false;document.body.classList.add("calendar-modal-open");
