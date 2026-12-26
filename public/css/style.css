@@ -3897,3 +3897,19 @@ input,select,textarea{
   .orders-list-controls .orders-list-filters .finance-filter-search{max-width:none}
   .orders-list-controls .orders-list-filters label:not(.finance-filter-search){flex-basis:auto}
 }
+
+
+/* Asegura que Agregar pedido quede pegado al extremo derecho del encabezado. */
+.orders-panel>.orders-panel-heading.orders-toolbar{
+  display:flex!important;
+  width:100%;
+  box-sizing:border-box;
+  justify-content:flex-start!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar>[data-open-new-order]{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  margin-left:auto!important;
+  align-self:center;
+}
