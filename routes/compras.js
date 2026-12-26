@@ -91,7 +91,7 @@ function claveInsumo(item) {
 }
 function crearCalendarioSemanal(diasCompra, diasLaborables, feriados, semanaSolicitada) {
   const hoy = fechaArgentina();
-  const fechaBase = /^\\d{4}-\\d{2}-\\d{2}$/.test(String(semanaSolicitada || "")) ? semanaSolicitada : hoy;
+  const fechaBase = /^\d{4}-\d{2}-\d{2}$/.test(String(semanaSolicitada || "")) ? semanaSolicitada : hoy;
   const [y,m,d] = fechaBase.split("-").map(Number);
   const lunes = new Date(Date.UTC(y,m-1,d));
   lunes.setUTCDate(lunes.getUTCDate() - ((lunes.getUTCDay() || 7) - 1));
