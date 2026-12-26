@@ -7,6 +7,7 @@ const pedidoSchema = new mongoose.Schema({
   descripcion: { type: String, trim: true, maxlength: 3000, default: "" },
   paqueteNombre: { type: String, trim: true, maxlength: 140, default: "" },
   vinilos: [{ insumoId: { type: mongoose.Schema.Types.ObjectId, ref: "Insumo" }, insumoNombre: { type: String, trim: true, maxlength: 120 }, colorNombre: { type: String, trim: true, maxlength: 40 }, colorCategoria: { type: String, trim: true, maxlength: 40, default: "" }, colorHex: { type: String, match: /^#[0-9A-Fa-f]{6}$/ } }],
+  insumos: [{ insumoId: { type: mongoose.Schema.Types.ObjectId, ref: "Insumo" }, nombre: { type: String, trim: true, maxlength: 120 }, unidad: { type: String, trim: true, maxlength: 30 }, cantidad: { type: Number, min: 0.01 } }],
   nombre: { type: String, required: true, trim: true, maxlength: 120 },
   whatsapp: { type: String, trim: true, maxlength: 40, default: "" },
   instagram: { type: String, trim: true, maxlength: 60, default: "" },
