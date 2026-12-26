@@ -467,6 +467,7 @@ router.post("/:id/editar", async (req, res, next) => {
     if (String(fechaInput(pedido.entregaEstimada)) !== String(fechaInput(datos.entregaEstimada))) cambios.push("Entrega estimada actualizada");
 
     Object.assign(pedido, datos);
+    if (pedido.estado === "Entregado") pedido.prioridad = "Normal";
     const estadosFinales = ["Entregado", "Cancelado"];
     if (estadosFinales.includes(datos.estado)) {
       if (!estadosFinales.includes(estadoAnterior) || !pedido.estadoFinalizadoEn) pedido.estadoFinalizadoEn = new Date();
@@ -491,7 +492,7 @@ router.post("/:id/prioridad", async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send("Pedido no encontrado.");
     const pedido = await Pedido.findById(req.params.id);
     if (!pedido) return res.status(404).send("Pedido no encontrado.");
-    const prioridadSolicitada = PRIORIDADES.includes(req.body.prioridad) ? req.body.prioridad : (pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Normal" : "Alta");
+    const prioridadSolicitada = pedido.estado === "Entregado" ? "Normal" : (PRIORIDADES.includes(req.body.prioridad) ? req.body.prioridad : (pedido.prioridad === "Alta" || pedido.prioridad === "Urgente" ? "Normal" : "Alta"));
     pedido.prioridad = prioridadSolicitada;
     await pedido.save();
     req.session.toast = {
