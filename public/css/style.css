@@ -4190,3 +4190,24 @@ input,select,textarea{
   padding-top:0!important;
   margin-top:18px!important;
 }
+
+
+/* Pedidos: alinear cada encabezado con el contenido de su columna. */
+.orders-compact-table thead th,
+.orders-compact-table tbody td{
+  text-align:center;
+}
+.orders-compact-table thead th:nth-child(2),
+.orders-compact-table tbody td:nth-child(2){
+  text-align:left;
+}
+.orders-compact-table tbody td:nth-child(3) .orders-table-color-swatches{
+  justify-content:center;
+  margin-inline:auto;
+}
+.orders-compact-table tbody td:nth-child(4){
+  text-align:center;
+}
+.orders-compact-table tbody td:nth-child(8) .orders-table-actions{
+  justify-content:center;
+}
