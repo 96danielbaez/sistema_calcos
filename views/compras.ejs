@@ -53,6 +53,7 @@
     .purchase-history-amount{color:#392d47;font-size:13px;font-weight:800;white-space:nowrap}
     .purchase-history-detail{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:0 11px;border:1px solid #e5d9f0;border-radius:8px;background:#faf7fd;color:#7042a8;font-size:10px;font-weight:750;cursor:pointer}
     .purchase-history-detail:hover{background:#f1e8fb;border-color:#cdb7e3}
+    body.purchase-ticket-open{overflow:hidden}
     .purchase-ticket-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px}
     .purchase-ticket-modal[hidden]{display:none}
     .purchase-ticket-backdrop{position:absolute;inset:0;border:0;background:rgba(31,23,40,.48);backdrop-filter:blur(3px);cursor:pointer}
@@ -188,5 +189,5 @@
   <footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
   <script src="/js/toast.js" defer></script>
   <script src="/js/delete-confirm.js?v=20261226-1" defer></script>
-  <script src="/js/compras.js?v=20261226-1" defer></script>
+  <script src="/js/compras.js?v=20261226-2" defer></script>
 </body></html>
