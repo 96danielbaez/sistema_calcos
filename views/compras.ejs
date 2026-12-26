@@ -125,7 +125,7 @@
           <div class="purchase-provider-footer">
             <form class="purchase-shipping-form" method="POST" action="/compras/envio"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="field-group"><span>Envío estimado ($)</span><input type="number" name="costoEnvio" min="0" step="0.01" value="<%= grupo.envio %>" required></label><button class="secondary-button" type="submit">Guardar envío</button></form>
             <div class="purchase-total"><span>Seleccionados + envío</span><strong data-selected-total data-shipping="<%= grupo.envio %>"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(grupo.totalEstimado) %></strong><span data-selected-count><%= grupo.materiales.length %> insumos seleccionados</span></div>
-            <form id="purchase-form-<%= gi %>" method="POST" action="/compras/marcar" ><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="purchase-select-all"><input type="checkbox" checked data-select-all-purchase="<%= gi %>"> Seleccionar todos</label><button class="primary-button" type="submit">Registrar seleccionados</button></form>
+            <form id="purchase-form-<%= gi %>" method="POST" action="/compras/marcar" ><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="purchase-select-all"><input type="checkbox" checked data-select-all-purchase="<%= gi %>"> Seleccionar todos</label><button class="primary-button" type="submit">Comprados</button></form>
           </div>
         </section>
       <% }) %>
