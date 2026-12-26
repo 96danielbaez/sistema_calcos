@@ -4173,7 +4173,13 @@ input,select,textarea{
 #order-ticket-content .calendar-order-detail{
   border-bottom:1px solid #ece8f1;
 }
-#order-ticket-content > .calendar-order-detail:last-child,
-#order-ticket-content > :not(.order-ticket-payment-summary):last-child .calendar-order-detail:last-child{
-  border-bottom:0;
+/* El bloque de datos inmediatamente anterior al resumen no debe dibujar
+   una línea que se confunda con el borde superior de los cuadros de pago. */
+#order-ticket-content > :not(.order-ticket-payment-summary):nth-last-child(2) .calendar-order-detail:last-child{
+  border-bottom:0!important;
+}
+#order-ticket-content > .order-ticket-payment-summary{
+  border-top:0!important;
+  padding-top:0!important;
+  margin-top:0!important;
 }
