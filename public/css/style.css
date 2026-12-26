@@ -3776,3 +3776,11 @@ input,select,textarea{
 .orders-compact-table th:nth-child(6){width:245px;text-align:center}
 .orders-board-content.orders-table-only{min-height:0}
 .orders-table-row[hidden]{display:none!important}
+
+
+/* Listado de pedidos: fila interactiva para edición y acción independiente de ticket. */
+.orders-table-row{cursor:pointer}
+.orders-table-row td:last-child,.orders-table-row td:last-child *{cursor:default}
+.orders-table-detail-link{font:inherit;cursor:pointer;background:#fff}
+.orders-table-detail-link:hover{cursor:pointer}
+.orders-table-row:focus-within{outline:2px solid #b99bdc;outline-offset:-2px}
