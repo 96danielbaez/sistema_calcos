@@ -6,6 +6,48 @@
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
   <link rel="stylesheet" href="/css/style.css?v=20261224-84">
+
+  <style>
+    .orders-finance-section{margin-top:28px;display:grid;gap:15px}
+    .orders-finance-section-heading{display:flex;align-items:flex-end;justify-content:space-between;padding:0 2px}
+    .orders-finance-section-heading h2{margin:2px 0 4px;font-size:21px;color:var(--text,#30283b)}
+    .orders-finance-section-heading p{margin:0;color:var(--muted,#81788b);font-size:12px}
+    .orders-finance-period-control{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px 15px;margin:0;background:var(--surface,#fff);border:1px solid var(--border-color,#e8e5ef);border-radius:13px;box-shadow:0 3px 12px rgba(35,20,65,.035)}
+    .orders-finance-period-control .finance-period-presets{display:flex;align-items:center;gap:5px;padding:4px;background:#f4f1fa;border:1px solid #ece6f5;border-radius:10px}
+    .orders-finance-period-control .finance-period-label{padding:0 8px;color:#777184;font-size:12px;font-weight:700}
+    .orders-finance-period-control .finance-period-option{min-height:32px;padding:0 13px;border:0;border-radius:7px;background:transparent;color:#625b70;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+    .orders-finance-period-control .finance-period-option.is-active{background:#fff;color:#713fc0;box-shadow:0 1px 4px rgba(45,25,75,.12)}
+    .orders-finance-period-control .finance-date-range{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .orders-finance-period-control .finance-date-heading{display:flex;align-items:center;gap:7px;margin-right:2px;color:#51475f;font-size:12px;font-weight:750}
+    .orders-finance-period-control .finance-date-icon{display:grid;place-items:center;width:28px;height:28px;border:1px solid #e7def3;border-radius:8px;background:#f4effa;color:#7444bd}
+    .orders-finance-period-control .finance-date-field{display:flex;flex-direction:column;gap:4px;min-width:130px;padding:6px 8px;border:1px solid #e7e1ee;border-radius:9px;background:#fcfbfe}
+    .orders-finance-period-control .finance-date-field span{color:#81768e;font-size:9px;font-weight:750;letter-spacing:.05em;text-transform:uppercase}
+    .orders-finance-period-control .finance-date-field input{width:100%;border:0;background:transparent;color:#30283b;font:600 12px Manrope,sans-serif;outline:0}
+    .orders-finance-apply{min-height:37px;padding:0 13px;font-size:12px}
+    .orders-finance-section .finance-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+    .orders-finance-section .finance-stat{min-width:0;padding:14px 15px;border:1px solid #eae5f0;border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(35,20,65,.035)}
+    .orders-finance-section .finance-stat>span{display:block;color:#777184;font-size:11px;font-weight:700}
+    .orders-finance-section .finance-stat>strong{display:block;margin:7px 0 4px;color:#332a40;font-size:clamp(15px,1.45vw,21px);line-height:1.2;overflow-wrap:anywhere}
+    .orders-finance-section .finance-stat small{display:block;color:#8a8294;font-size:10px;line-height:1.4}
+    .orders-finance-section .finance-stat .is-positive{color:#21835a}.orders-finance-section .finance-stat .is-negative{color:#bd4b54}.orders-finance-section .finance-stat .is-material-cost{color:#bd5960}
+    .orders-finance-section .profitability-meter{height:5px;margin:9px 0 6px;overflow:hidden;border-radius:99px;background:#eee9f4}
+    .orders-finance-section .profitability-meter-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#9c79cf,#7042b2)}
+    .orders-finance-detail-panel{min-width:0}
+    .orders-finance-filters{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:0 16px 13px}
+    .orders-finance-filters label{display:grid;gap:5px;min-width:145px;color:#777184;font-size:10px;font-weight:750}
+    .orders-finance-filters label input,.orders-finance-filters label select{height:36px;min-width:0;padding:0 10px;border:1px solid #e5dfed;border-radius:8px;background:#fff;color:#383143;font:500 12px Manrope,sans-serif}
+    .orders-finance-filters .finance-filter-search{flex:1;min-width:200px}
+    .orders-finance-detail-panel .finance-order-results{padding:0 16px 10px;color:#81788b;font-size:11px}
+    .orders-finance-detail-panel .table-scroll{max-width:100%;overflow-x:auto}
+    .orders-finance-detail-panel .finance-orders-table{min-width:800px}
+    .orders-finance-detail-panel .finance-orders-table th,.orders-finance-detail-panel .finance-orders-table td{padding:11px 10px}
+    .orders-finance-detail-panel .finance-empty-row{text-align:center;padding:24px;color:#81788b}
+    .orders-finance-section .finance-note{margin:0;padding:0 3px;color:#898194;font-size:11px;line-height:1.5}
+    @media(max-width:1050px){.orders-finance-section .finance-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:650px){.orders-finance-section .finance-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.orders-finance-period-control{align-items:stretch}.orders-finance-period-control .finance-period-presets{width:100%;box-sizing:border-box}.orders-finance-period-control .finance-period-option{flex:1;padding:0 7px}.orders-finance-period-control .finance-date-range{display:grid;grid-template-columns:1fr 1fr}.orders-finance-period-control .finance-date-heading{grid-column:1/-1}.orders-finance-period-control .finance-date-field{min-width:0}.orders-finance-apply{grid-column:1/-1}.orders-finance-filters label,.orders-finance-filters .finance-filter-search{width:100%;min-width:0}}
+    @media(max-width:390px){.orders-finance-section .finance-stats{grid-template-columns:1fr}.orders-finance-section .finance-stat{padding:12px 14px}}
+  </style>
+
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -192,6 +234,63 @@
       <div class="calendar-day-orders"><h3 id="calendar-selected-label">Actividad del día</h3><div id="calendar-orders-list"><p class="calendar-empty">Seleccioná un día para ver la actividad.</p></div></div>
     </aside>
     </div>
+
+    <% if (!vistaArchivados) { %>
+    <section class="orders-finance-section" aria-label="Resumen financiero de pedidos">
+      <div class="orders-finance-section-heading">
+        <div><p class="eyebrow">ANÁLISIS DEL NEGOCIO</p><h2>Resumen financiero</h2><p>Facturación, cobros y ganancia estimada de los pedidos.</p></div>
+      </div>
+      <form class="orders-finance-period-control" id="orders-finance-period-form" action="/pedidos" method="GET">
+        <input type="hidden" name="periodo" id="orders-finance-period" value="<%= filtroFinanzas.periodo %>">
+        <div class="finance-period-presets" role="group" aria-label="Período rápido">
+          <span class="finance-period-label">Período</span>
+          <button type="button" class="finance-period-option <%= filtroFinanzas.periodo === 'dia' ? 'is-active' : '' %>" data-orders-finance-period="dia">Hoy</button>
+          <button type="button" class="finance-period-option <%= filtroFinanzas.periodo === 'semana' ? 'is-active' : '' %>" data-orders-finance-period="semana">Semana</button>
+          <button type="button" class="finance-period-option <%= filtroFinanzas.periodo === 'mes' ? 'is-active' : '' %>" data-orders-finance-period="mes">Mes</button>
+        </div>
+        <div class="finance-date-range">
+          <div class="finance-date-heading"><span class="finance-date-icon" aria-hidden="true">⌁</span><span>Rango de fechas</span></div>
+          <label class="finance-date-field"><span>Desde</span><input type="date" name="desde" id="orders-finance-from" value="<%= filtroFinanzas.periodo === 'personalizado' ? filtroFinanzas.desde : '' %>"></label>
+          <span class="finance-date-separator" aria-hidden="true">—</span>
+          <label class="finance-date-field"><span>Hasta</span><input type="date" name="hasta" id="orders-finance-to" value="<%= filtroFinanzas.periodo === 'personalizado' ? filtroFinanzas.hasta : '' %>"></label>
+          <button class="primary-button orders-finance-apply" type="submit">Aplicar fechas</button>
+        </div>
+      </form>
+      <div class="finance-stats orders-finance-stats">
+        <article class="finance-stat"><span>Facturación estimada</span><strong><%= money(resumenFinanzasPeriodo.facturacion) %></strong><small><%= resumenFinanzasPeriodo.pedidos %> pedidos en el período</small></article>
+        <article class="finance-stat"><span>Dinero cobrado</span><strong><%= money(resumenFinanzasPeriodo.cobrado) %></strong><small>Según señas y pagos registrados</small></article>
+        <article class="finance-stat"><span>Costo de materiales</span><strong class="is-material-cost">− <%= money(resumenFinanzasPeriodo.costo) %></strong><small>Estimación según insumos actuales</small></article>
+        <article class="finance-stat"><span>Ganancia estimada</span><strong class="<%= resumenFinanzasPeriodo.ganancia >= 0 ? 'is-positive' : 'is-negative' %>"><%= resumenFinanzasPeriodo.ganancia >= 0 ? '+ ' : '− ' %><%= money(Math.abs(resumenFinanzasPeriodo.ganancia)) %></strong><small>Facturación menos materiales</small></article>
+        <article class="finance-stat finance-stat-profitability"><span>Rentabilidad estimada</span><strong><%= resumenFinanzasPeriodo.margen.toLocaleString('es-AR', { maximumFractionDigits: 1 }) %>%</strong><div class="profitability-meter"><div class="profitability-meter-fill" style="width:<%= Math.max(0, Math.min(100, resumenFinanzasPeriodo.margen)) %>%"></div></div><small>Ganancia sobre facturación</small></article>
+      </div>
+      <section class="orders-panel finance-panel orders-finance-detail-panel">
+        <div class="orders-panel-heading finance-orders-heading"><div><h2>Detalle financiero de pedidos</h2><p>Compará el precio de venta, el costo de materiales y la ganancia estimada de cada trabajo.</p></div><span class="finance-orders-total"><%= pedidosFinanzasPeriodo.length %> pedidos</span></div>
+        <div class="finance-order-filters orders-finance-filters">
+          <label class="finance-filter-search"><span>Pedido ID o cliente</span><input id="orders-finance-search" type="search" placeholder="Buscar número, ID o cliente…" autocomplete="off"></label>
+          <label><span>Estado</span><select id="orders-finance-status"><option value="">Todos los estados</option><% [...new Set(pedidosFinanzasPeriodo.map(p => p.estado).filter(Boolean))].sort().forEach(estado => { %><option value="<%= estado %>"><%= estado %></option><% }) %></select></label>
+          <label><span>Ordenar por</span><select id="orders-finance-sort"><option value="fecha">Más recientes</option><option value="venta">Venta</option><option value="materiales">Materiales</option><option value="ganancia">Ganancia</option></select></label>
+        </div>
+        <div class="finance-order-results"><span id="orders-finance-count"><%= pedidosFinanzasPeriodo.length %> resultados</span></div>
+        <div class="table-scroll"><table class="orders-table finance-table finance-orders-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete / servicio</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia estimada</th><th>Acceso</th></tr></thead><tbody id="orders-finance-body">
+          <% pedidosFinanzasPeriodo.forEach(p => { %>
+          <tr class="orders-finance-row" data-number="<%= p.numero %>" data-id="<%= p._id %>" data-client="<%= p.nombre || '' %>" data-status="<%= p.estado || '' %>" data-date="<%= p.fechaPedido ? new Date(p.fechaPedido).toISOString().slice(0,10) : '' %>" data-sale="<%= Number(p.precio || 0) %>" data-materials="<%= Number(p.costoMateriales || 0) %>" data-profit="<%= Number(p.ganancia || 0) %>">
+            <td><strong class="finance-order-id">#<%= String(p.numero).padStart(5,'0') %></strong></td>
+            <td><strong class="finance-order-client" title="<%= p.nombre || '' %>"><%= p.nombre || '—' %></strong></td>
+            <td><%= p.paqueteNombre || 'Personalizado' %></td>
+            <td><span class="order-status"><%= p.estado || '—' %></span></td>
+            <td><%= money(p.precio) %></td>
+            <td class="finance-material-value">− <%= money(p.costoMateriales) %></td>
+            <td class="finance-profit-value <%= p.ganancia >= 0 ? 'is-positive' : 'is-negative' %>"><%= p.ganancia >= 0 ? '+ ' : '− ' %><%= money(Math.abs(p.ganancia)) %></td>
+            <td class="finance-order-view-cell"><a class="finance-order-view-button" href="/pedidos/<%= p._id %>/editar">Ver pedido <span aria-hidden="true">↗</span></a></td>
+          </tr>
+          <% }) %>
+          <% if (!pedidosFinanzasPeriodo.length) { %><tr><td colspan="8" class="finance-empty-row">No hay pedidos para este período.</td></tr><% } %>
+          <tr id="orders-finance-no-results" hidden><td colspan="8" class="finance-empty-row">No hay pedidos que coincidan con esos filtros.</td></tr>
+        </tbody></table></div>
+      </section>
+      <p class="finance-note">La ganancia es una estimación antes de mano de obra, envíos, comisiones, impuestos y otros gastos. El costo se calcula con los precios actuales de los insumos; no representa un registro contable definitivo.</p>
+    </section>
+    <% } %>
 
     <div class="new-order-modal" id="new-order-modal" hidden>
       <button type="button" class="new-order-modal-backdrop" data-close-new-order aria-label="Cerrar ventana"></button>
