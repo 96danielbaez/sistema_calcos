@@ -91,6 +91,13 @@
       return;
     }
 
+    // Confirmar antes de interceptar el envío o iniciar cualquier petición.
+    const confirmationMessage = form.getAttribute("data-confirm-message") || "¿Eliminar los registros seleccionados?";
+    if (!window.confirm(confirmationMessage)) {
+      event.preventDefault();
+      return;
+    }
+
     event.preventDefault();
     const button = form.querySelector('button[type="submit"]');
     const originalText = button?.textContent || "Eliminar seleccionados";
