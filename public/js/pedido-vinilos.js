@@ -18,22 +18,28 @@ document.addEventListener("DOMContentLoaded", () => {
           colorNombre: option?.dataset.name || color.value,
           colorCategoria: option?.dataset.category || "",
           colorHex: option?.dataset.hex || "",
-          cantidad: Number(row.dataset.quantity || 1)
+          cantidad: Number(row.dataset.quantity || 1),
+          paqueteItemIndex: row.dataset.packageItemIndex === undefined ? null : Number(row.dataset.packageItemIndex)
         };
       }).filter(item => item.insumoId && item.colorNombre && item.colorHex);
       hidden.value = JSON.stringify(values);
     }
 
-    function addRow(value = {}) {
+    function addRow(value = {}, locked = false) {
       const row = template.content.firstElementChild.cloneNode(true);
       const material = row.querySelector("[data-vinyl-material]");
       const color = row.querySelector("[data-vinyl-color]");
       const preview = row.querySelector("[data-vinyl-preview]");
       const quantity = Number(value.cantidad || 1);
       row.dataset.quantity = String(quantity);
+      if (value.paqueteItemIndex !== undefined && value.paqueteItemIndex !== null) row.dataset.packageItemIndex = String(value.paqueteItemIndex);
+      else delete row.dataset.packageItemIndex;
       const quantityLabel = row.querySelector("[data-vinyl-quantity]");
       if (quantityLabel) quantityLabel.textContent = quantity.toLocaleString("es-AR") + " m";
       material.value = value.insumoId || "";
+      material.disabled = locked;
+      const removeButton = row.querySelector("[data-vinyl-remove]");
+      if (removeButton) removeButton.hidden = locked;
       function filterColors() {
         const selectedMaterial = material.selectedOptions[0];
         let allowed = [];
@@ -70,9 +76,11 @@ document.addEventListener("DOMContentLoaded", () => {
       paint();
     }
 
-    function set(values) {
+    function set(values, options = {}) {
       list.replaceChildren();
-      (Array.isArray(values) ? values : []).forEach(addRow);
+      const locked = options.locked === true;
+      selector.querySelector("[data-vinyl-add]")?.toggleAttribute("hidden", locked);
+      (Array.isArray(values) ? values : []).forEach(value => addRow(value, locked));
       sync();
     }
     selector.addEventListener("click", event => {
