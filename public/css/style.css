@@ -8695,3 +8695,20 @@ input,select,textarea{
 .insumos-group-table thead th:last-child{text-align:center!important}
 .insumos-group-table tbody td:last-child{ text-align:center!important }
 .insumos-group-table tbody td:last-child .order-actions{width:100%;box-sizing:border-box;display:flex;justify-content:center!important;align-items:center;gap:4px;margin:0 auto}
+
+
+/* Finanzas: alinear cada encabezado con el contenido de su columna. */
+.finance-orders-panel .finance-orders-table thead th:nth-child(-n+3),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(-n+3){text-align:left!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(4),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(4){text-align:center!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(5),
+.finance-orders-panel .finance-orders-table thead th:nth-child(6),
+.finance-orders-panel .finance-orders-table thead th:nth-child(7),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(5),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(6),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(7){text-align:right!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(8),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(8){text-align:center!important}
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(8){padding-left:8px!important;padding-right:8px!important}
+.finance-orders-panel .finance-orders-table .finance-order-view-button{margin-inline:auto}
