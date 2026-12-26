@@ -13,76 +13,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let mode = "cards";
   let page = 1;
-  const moneySafeDate = card => {
-    const value = card.dataset.orderEstimatedDelivery || "";
-    return value || "Sin fecha";
-  };
-  const makeCell = (row, value, className) => {
-    const cell = document.createElement("td");
-    if (className) cell.className = className;
-    cell.textContent = value || "—";
-    row.appendChild(cell);
-    return cell;
-  };
+  const allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
+  const resultCount = document.getElementById("orders-result-count");
   const render = () => {
     const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
     const selected = status?.value || "";
-    const all = Array.from(cardsView.querySelectorAll(".order-card-wrapper > .order-card"));
-    const matches = all.filter(card => {
-      const searchable = [card.dataset.orderNumber, card.dataset.orderId, card.dataset.orderClient,
-        card.dataset.orderDescription, card.dataset.orderWhatsapp, card.dataset.orderInstagram,
-        card.dataset.orderEmail].join(" ").toLocaleLowerCase("es");
+    const matches = allRows.filter(row => {
+      const searchable = [row.dataset.orderNumber, row.dataset.orderId, row.dataset.orderClient,
+        row.dataset.orderDescription, row.dataset.orderWhatsapp, row.dataset.orderInstagram,
+        row.dataset.orderEmail].join(" ").toLocaleLowerCase("es");
       const matchSearch = !query || searchable.includes(query);
       const matchStatus = !selected || (selected === "Prioridad"
-        ? card.dataset.priority === "Alta" : card.dataset.status === selected);
+        ? row.dataset.priority === "Alta" : row.dataset.status === selected);
       return matchSearch && matchStatus;
     });
     const size = Math.max(1, Number(pageSize?.value || 30));
     const pages = Math.max(1, Math.ceil(matches.length / size));
     page = Math.min(page, pages);
     const start = (page - 1) * size;
-    tableBody.replaceChildren();
-
-    matches.slice(start, start + size).forEach(card => {
-      const row = document.createElement("tr");
-      row.className = "orders-table-row";
-      makeCell(row, "#" + (card.dataset.orderNumber || ""), "orders-table-number");
-
-      const client = document.createElement("td");
-      const name = document.createElement("strong");
-      name.textContent = card.dataset.orderClient || "Sin cliente";
-      const description = document.createElement("span");
-      description.className = "orders-table-description";
-      description.textContent = card.dataset.orderDescription || "Sin descripción";
-      client.append(name, description);
-      row.appendChild(client);
-
-      const state = makeCell(row, card.dataset.status || "Pendiente", "orders-table-state");
-      state.dataset.state = card.dataset.status || "Pendiente";
-      const priority = makeCell(row, card.dataset.priority || "Normal", "orders-table-priority");
-      if (card.dataset.priority === "Alta") priority.classList.add("is-high");
-      makeCell(row, moneySafeDate(card), "orders-table-date");
-
-      const action = document.createElement("td");
-      const link = document.createElement("a");
-      link.className = "orders-table-detail-link";
-      link.href = card.dataset.orderEditUrl || "#";
-      link.textContent = "Ver detalles ↗";
-      action.appendChild(link);
-      row.appendChild(action);
-      tableBody.appendChild(row);
-    });
-
+    const visibleRows = new Set(matches.slice(start, start + size));
+    allRows.forEach(row => { row.hidden = !visibleRows.has(row); });
     tableEmpty.hidden = matches.length > 0;
     pageControls.hidden = matches.length <= size;
     pageLabel.textContent = "Página " + page + " de " + pages + " · " + matches.length + " pedidos";
+    if (resultCount) resultCount.textContent = matches.length + " pedidos en total";
     pageControls.querySelector('[data-table-page="-1"]').disabled = page <= 1;
     pageControls.querySelector('[data-table-page="1"]').disabled = page >= pages;
   };
 
   const setMode = next => {
     mode = next;
-    cardsView.closest(".orders-card-list")?.toggleAttribute("data-view-hidden", mode !== "cards");
+    document.querySelectorAll("[data-cards-only]").forEach(element => { element.hidden = mode !== "cards"; });
     cardsView.hidden = mode !== "cards";
     tableView.hidden = mode !== "list";
     switchButtons.forEach(button => {
