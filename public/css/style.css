@@ -4227,3 +4227,28 @@ input,select,textarea{
 .orders-compact-table tbody td:nth-child(9) .orders-table-actions{
   justify-content:center;
 }
+
+
+/* Pedidos: centrar verticalmente búsqueda, filtros, reset y selector por página. */
+.orders-list-controls{
+  align-items:center!important;
+}
+.orders-list-controls .orders-list-filters{
+  align-items:center!important;
+}
+.orders-list-controls .orders-list-filters label{
+  justify-content:center!important;
+  align-self:center!important;
+}
+.orders-list-controls .orders-list-filters .orders-filter-reset{
+  align-self:center!important;
+  margin-top:0!important;
+}
+.orders-list-controls .orders-list-results{
+  align-self:center!important;
+  min-height:52px;
+  align-items:center!important;
+}
+.orders-list-controls .finance-order-pagination-tools{
+  align-items:center!important;
+}
