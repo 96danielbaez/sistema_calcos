@@ -3,9 +3,29 @@
 <body class="dashboard-page"><%- include("partials/toast") %><header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "paquetes" }) %><div class="app-content">
 <div class="page-heading"><div><p class="eyebrow">CATÁLOGO COMERCIAL</p><h1>Paquetes y servicios</h1><p class="muted">Definí manualmente lo que vendés y el precio que querés cobrar.</p></div><button class="primary-button new-order-button" type="button" id="open-paquete-modal">＋ Nuevo paquete</button></div>
+<style>
+.paquete-insumos-section{padding:14px 15px;margin:15px 0;border:1px solid #e9e2f1;border-radius:12px;background:#fcfaff}
+.paquete-insumos-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.paquete-insumos-heading label{font-size:13px;font-weight:750;color:#3d334b}
+.paquete-insumos-heading p{margin:3px 0 0;color:#898092;font-size:11px}
+.paquete-insumos-list{display:grid;gap:8px}
+.paquete-insumo-row{display:grid;grid-template-columns:minmax(0,1fr) 125px 32px;align-items:end;gap:8px}
+.paquete-insumo-row select,.paquete-insumo-row input{width:100%;min-width:0;height:39px;padding:0 10px;border:1px solid #e6dfed;border-radius:8px;background:#fff;color:#3c3447;font:inherit;font-size:12px}
+.paquete-insumo-quantity{display:grid;gap:4px;color:#81768d;font-size:10px;font-weight:700}
+.paquete-insumo-remove{width:32px;height:32px;border:1px solid #eee4e8;border-radius:8px;background:#fff;color:#b45b70;font-size:20px;cursor:pointer}
+.paquete-insumos-empty{margin:9px 0 0;color:#8a8292;font-size:11px}.paquete-insumos-empty a{color:#7044ae;font-weight:700}
+@media(max-width:520px){.paquete-insumo-row{grid-template-columns:minmax(0,1fr) 92px 30px;gap:6px}.paquete-insumos-heading{align-items:flex-start;flex-direction:column}}
+</style>
 <div class="paquete-modal" id="paquete-modal" <%= mostrarFormulario ? "" : "hidden" %>><button class="paquete-modal-backdrop" type="button" data-close-paquete-modal aria-label="Cerrar ventana"></button><section class="paquete-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="paquete-modal-title"><div class="paquete-modal-heading"><div><p class="eyebrow">CATÁLOGO COMERCIAL</p><h2 id="paquete-modal-title"><%= paquete._id ? "Editar paquete o servicio" : "Nuevo paquete o servicio" %></h2><p>Este precio es manual y no cambia al actualizar los insumos.</p></div><button class="paquete-modal-close" type="button" data-close-paquete-modal aria-label="Cerrar">×</button></div><% if (error) { %><div class="alert form-alert"><%= error %></div><% } %>
 <form class="order-form" method="POST" action="<%= paquete._id ? '/paquetes/' + paquete._id + '/editar' : '/paquetes' %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
 <div class="form-grid form-grid-three"><div class="field-group"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" maxlength="140" required value="<%= paquete.nombre || '' %>" placeholder="Calcos x 100 unidades · 1 color"></div><div class="field-group"><label for="unidades">Cantidad de unidades</label><input id="unidades" name="unidades" type="number" min="1" step="1" value="<%= paquete.unidades ?? '' %>" placeholder="100"></div><div class="field-group"><label for="precio">Precio de venta (ARS) *</label><input id="precio" name="precio" type="number" min="0" step="0.01" required value="<%= paquete.precio ?? '' %>"></div></div>
+<div class="paquete-insumos-section">
+<div class="paquete-insumos-heading"><div><label>Insumos incluidos</label><p>Elegí materiales del catálogo y definí cuánto lleva este paquete.</p></div><button type="button" class="secondary-button" id="add-paquete-insumo">＋ Añadir insumo</button></div>
+<div class="paquete-insumos-list" id="paquete-insumos-list">
+<% (paquete.insumos || []).forEach(item => { %><div class="paquete-insumo-row"><select class="paquete-insumo-select" aria-label="Insumo"><option value="">Seleccionar insumo</option><% insumos.forEach(i => { %><option value="<%= i._id %>" <%= String(item.insumoId) === String(i._id) ? "selected" : "" %>><%= i.nombre %> · <%= i.unidad %></option><% }) %></select><label class="paquete-insumo-quantity"><span>Cantidad</span><input class="paquete-insumo-qty" type="number" min="0.01" step="any" value="<%= item.cantidad %>" placeholder="Cantidad"></label><button type="button" class="paquete-insumo-remove" aria-label="Quitar insumo" title="Quitar">×</button></div><% }) %>
+</div><input type="hidden" name="insumosJson" id="paquete-insumos-json" value="[]">
+<% if (!insumos.length) { %><p class="paquete-insumos-empty">Todavía no hay insumos cargados. <a href="/insumos">Agregar insumos al catálogo</a>.</p><% } %>
+</div>
 <div class="field-group"><label for="caracteristicas">Características</label><input id="caracteristicas" name="caracteristicas" maxlength="1000" value="<%= paquete.caracteristicas || '' %>" placeholder="1 color, 3 colores, holográfico..."></div><div class="field-group"><label for="descripcion">Descripción</label><textarea id="descripcion" name="descripcion" maxlength="2000" rows="3"><%= paquete.descripcion || '' %></textarea></div>
 <div class="form-footer"><div class="form-footer-actions"><button class="secondary-button" type="button" data-close-paquete-modal>Cancelar</button><button class="primary-button save-order-button" type="submit">Guardar paquete</button></div></div></form></section></div>
 <section class="orders-panel"><div class="orders-panel-heading"><h2>Catálogo de paquetes y servicios</h2><p><%= paquetes.length %> opciones cargadas · Los precios son independientes de los costos de insumos.</p></div>
@@ -19,4 +39,4 @@
     <span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span>
     <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
   </div>
-</footer><script src="/js/paquetes-organize.js" defer></script><script src="/js/paquetes-modal.js" defer></script><script src="/js/toast.js" defer></script></body></html>
+</footer><script src="/js/paquetes-organize.js" defer></script><script type="application/json" id="paquete-insumo-options"><%- JSON.stringify(insumos.map(i => ({ id: String(i._id), nombre: i.nombre, unidad: i.unidad }))).replace(/</g, "\\u003c") %></script><script src="/js/paquetes-modal.js?v=20261225-1" defer></script><script src="/js/toast.js" defer></script></body></html>
