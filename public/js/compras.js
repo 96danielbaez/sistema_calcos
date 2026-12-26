@@ -119,6 +119,35 @@
     }
   }, true);
 
+  document.addEventListener("change", async event => {
+    const checkbox = event.target;
+    if (!(checkbox instanceof HTMLInputElement) || !checkbox.matches("[data-received-toggle]")) return;
+    const control = checkbox.closest(".purchase-received-control");
+    const label = control?.querySelector("span");
+    const date = checkbox.closest(".purchase-history-item")?.querySelector("[data-received-date]");
+    const previous = !checkbox.checked;
+    checkbox.disabled = true;
+    try {
+      const response = await fetch(checkbox.dataset.url, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" },
+        body: new URLSearchParams({ recibido: checkbox.checked ? "true" : "false" })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || "No se pudo actualizar la recepción.");
+      control?.classList.toggle("is-received", result.recibido);
+      if (label) label.textContent = result.recibido ? "Recibido" : "Marcar como recibido";
+      if (date) date.textContent = result.recibido ? "Llegó: " + result.fecha : "Pendiente de recepción";
+      window.showToast?.(result.message, "success");
+    } catch (error) {
+      checkbox.checked = previous;
+      window.showToast?.(error.message || "No se pudo actualizar la recepción.", "error");
+    } finally {
+      checkbox.disabled = false;
+    }
+  });
+
   // El modal visual global confirma primero y luego emite este evento.
   // La petición AJAX sólo se ejecuta después de aceptar en ese modal.
   document.addEventListener("delete-confirmed", async event => {
