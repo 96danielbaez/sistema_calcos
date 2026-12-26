@@ -56,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     control.addEventListener(control === search ? "input" : "change", () => { page = 1; render(); });
   });
   dateReset?.addEventListener("click", () => {
+    if (status) status.value = "";
     if (dateSort) dateSort.value = "desc";
     page = 1;
     render();
