@@ -1,0 +1,125 @@
+(() => {
+  "use strict";
+
+  const money = value => new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 2
+  }).format(value);
+
+  function getSection(element) {
+    return element && element.closest(".purchase-provider");
+  }
+
+  function refresh(section) {
+    if (!section) return;
+
+    const rows = Array.from(section.querySelectorAll("tr[data-purchase-row]"));
+    const boxes = rows.map(row => row.querySelector('input[name="materialesSeleccionados"]')).filter(Boolean);
+    const selected = boxes.filter(box => box.checked);
+    const shippingOutput = section.querySelector("[data-selected-total]");
+    const shipping = Number(shippingOutput?.getAttribute("data-shipping") || 0);
+
+    const materialsTotal = selected.reduce((total, box) => {
+      const row = box.closest("tr");
+      const subtotal = Number(row?.getAttribute("data-subtotal") || 0);
+      return total + (Number.isFinite(subtotal) ? subtotal : 0);
+    }, 0);
+
+    if (shippingOutput) shippingOutput.textContent = money(materialsTotal + shipping);
+
+    const count = section.querySelector("[data-selected-count]");
+    if (count) count.textContent = selected.length + " de " + boxes.length + " insumos seleccionados";
+
+    const master = section.querySelector("[data-select-all-purchase]");
+    if (master) {
+      master.checked = boxes.length > 0 && selected.length === boxes.length;
+      master.indeterminate = selected.length > 0 && selected.length < boxes.length;
+    }
+  }
+
+  // Delegación global: también funciona si la tabla o sus filas se vuelven a renderizar.
+  document.addEventListener("change", event => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+
+    if (target.matches('input[name="materialesSeleccionados"]')) {
+      refresh(getSection(target));
+      return;
+    }
+
+    if (target.matches("[data-select-all-purchase]")) {
+      const section = getSection(target);
+      if (!section) return;
+      section.querySelectorAll('tr[data-purchase-row] input[name="materialesSeleccionados"]').forEach(box => {
+        box.checked = target.checked;
+      });
+      refresh(section);
+    }
+  }, true);
+
+  document.querySelectorAll(".purchase-provider").forEach(refresh);
+
+  document.addEventListener("submit", async event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.matches(".purchase-shipping-form")) return;
+
+    event.preventDefault();
+    const section = getSection(form);
+    const button = form.querySelector('button[type="submit"]');
+    const input = form.querySelector('[name="costoEnvio"]');
+    const amount = Number(input?.value);
+
+    if (!Number.isFinite(amount) || amount < 0) {
+      window.showToast?.("Ingresá un costo de envío válido.", "error");
+      return;
+    }
+
+    const originalText = button?.textContent || "Guardar envío";
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Guardando...";
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        credentials: "same-origin",
+        body: new URLSearchParams(new FormData(form)),
+        headers: {
+          "Accept": "application/json",
+          "X-Requested-With": "XMLHttpRequest"
+        }
+      });
+
+      const type = response.headers.get("content-type") || "";
+      if (!type.includes("application/json")) {
+        throw new Error("El servidor no confirmó el guardado. Actualizá la página e intentá nuevamente.");
+      }
+
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || "No se pudo guardar el costo de envío.");
+
+      const output = section?.querySelector("[data-selected-total]");
+      if (output) output.setAttribute("data-shipping", String(result.costo));
+      refresh(section);
+      window.showToast?.(result.message || "Costo de envío guardado.", "success");
+    } catch (error) {
+      window.showToast?.(error.message || "No se pudo guardar el costo de envío.", "error");
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+  }, true);
+
+  document.addEventListener("submit", event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.matches('form[id^="purchase-form-"]')) return;
+    if (form.querySelector('input[name="materialesSeleccionados"]:checked')) return;
+
+    event.preventDefault();
+    window.showToast?.("Seleccioná al menos un insumo para registrar la compra.", "warning");
+  }, true);
+})();
