@@ -292,13 +292,16 @@ router.get("/", async (req, res, next) => {
       return res.redirect(302, "/pedidos");
     }
 
-    const [registros, cantidadActivos] = await Promise.all([
+    const [registros, cantidadActivos, registrosListado] = await Promise.all([
       Pedido.find(vistaArchivados ? { archivadoEn: { $ne: null } } : { archivadoEn: null }).lean(),
-      Pedido.countDocuments({ archivadoEn: null })
+      Pedido.countDocuments({ archivadoEn: null }),
+      Pedido.find({}).lean()
     ]);
     const hoy = hoyArgentina();
 
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
+    const pedidosListado = registrosListado.map((pedido) => prepararPedido(pedido, hoy));
+    pedidosListado.sort((a, b) => b.numero - a.numero);
     const paquetes = await Paquete.find().sort({ orden: 1, createdAt: 1, _id: 1 }).lean();
     const catalogoVinilos = await catalogosVinilos(req);
     const prioridadPeso = { Alta: 0, Normal: 1 };
@@ -358,7 +361,7 @@ router.get("/", async (req, res, next) => {
     };
 
     res.render("pedidos", {
-      pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
+      pedidos, pedidosListado, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
       configuracionFechaEntrega, calendarioConfig, vistaArchivados, cantidadActivos, cantidadArchivados,
     });
   } catch (error) {
