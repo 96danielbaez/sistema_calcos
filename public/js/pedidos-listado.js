@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const pageSize = document.getElementById("order-page-size");
   if (!tableBody || !tableEmpty || !pageControls || !pageLabel) return;
 
-  const allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
+  let allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
   const resultCount = document.getElementById("orders-result-count");
   const visibleCount = document.getElementById("visible-count");
   let page = 1;
@@ -68,6 +68,52 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button) return;
     page = Math.max(1, page + Number(button.dataset.tablePage));
     render();
+  });
+
+  async function submitOrderWithoutReload(form) {
+    if (!form || form.dataset.ajaxBusy === "true") return;
+    form.dataset.ajaxBusy = "true";
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit) { submit.disabled = true; submit.classList.add("is-loading"); }
+    try {
+      const response = await fetch(form.action || window.location.href, {
+        method: (form.method || "POST").toUpperCase(),
+        body: new FormData(form),
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "text/html" }
+      });
+      const html = await response.text();
+      if (!response.ok) throw new Error("No se pudo completar la operación. Revisá los datos e intentá nuevamente.");
+      const parsed = new DOMParser().parseFromString(html, "text/html");
+      const updatedBody = parsed.querySelector("#orders-table-body");
+      if (!updatedBody) throw new Error("No se pudo actualizar la lista. Recargá la página para comprobar el cambio.");
+      tableBody.replaceChildren(...Array.from(updatedBody.children));
+      allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
+      page = Math.min(page, Math.max(1, Math.ceil(allRows.length / Math.max(1, Number(pageSize?.value || 30)))));
+      render();
+      const isDelete = /\/eliminar(?:[/?#]|$)/i.test(form.action);
+      const isPriority = form.classList.contains("orders-table-priority-form");
+      const isCreate = form.id === "new-order-quick-form";
+      window.showToast?.(isDelete ? "Pedido eliminado correctamente." : isPriority ? "Prioridad actualizada." : isCreate ? "Pedido agregado correctamente." : "Pedido actualizado correctamente.", "success");
+      window.dispatchEvent(new CustomEvent("orders:updated", { detail: { form } }));
+    } catch (error) {
+      window.showToast?.(error.message || "Ocurrió un error al guardar el pedido.", "error");
+    } finally {
+      delete form.dataset.ajaxBusy;
+      if (submit) { submit.disabled = false; submit.classList.remove("is-loading"); }
+    }
+  }
+
+  document.addEventListener("submit", event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    if (form.id !== "new-order-quick-form" && form.id !== "edit-order-quick-form" && !form.classList.contains("orders-table-priority-form")) return;
+    event.preventDefault();
+    submitOrderWithoutReload(form);
+  });
+  document.addEventListener("delete-confirmed", event => {
+    const form = event.detail?.form;
+    if (form?.matches(".orders-table-delete-form, #edit-order-delete-form")) submitOrderWithoutReload(form);
   });
   render();
 });
