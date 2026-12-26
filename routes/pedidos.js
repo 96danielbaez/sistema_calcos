@@ -278,7 +278,18 @@ router.get("/", async (req, res, next) => {
     const idsInsumosPaquetes = [...new Set(paquetes.flatMap(paquete => (paquete.insumos || []).map(item => String(item.insumoId))))];
     const catalogoInsumosPaquetes = await Insumo.find({ _id: { $in: idsInsumosPaquetes } }).select("categoria").lean();
     const categoriasInsumos = new Map(catalogoInsumosPaquetes.map(item => [String(item._id), item.categoria]));
-    paquetes.forEach(paquete => { paquete.insumos = (paquete.insumos || []).map(item => ({ ...item, categoria: categoriasInsumos.get(String(item.insumoId)) || "" })); });
+    paquetes.forEach(paquete => {
+      paquete.insumos = (paquete.insumos || []).map(item => ({ ...item, categoria: categoriasInsumos.get(String(item.insumoId)) || "" }));
+      const vinilos = new Map();
+      for (const item of paquete.insumos) {
+        if (item.categoria !== "VINILO") continue;
+        const id = String(item.insumoId);
+        const actual = vinilos.get(id) || { insumoId: id, cantidad: 0 };
+        actual.cantidad += Number(item.cantidad || 0);
+        vinilos.set(id, actual);
+      }
+      paquete.vinilosRequeridos = [...vinilos.values()];
+    });
     const catalogoVinilos = await catalogosVinilos(req);
     const prioridadPeso = { Alta: 0, Normal: 1 };
     pedidos.sort((a, b) =>
