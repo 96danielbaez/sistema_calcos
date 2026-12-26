@@ -4168,3 +4168,12 @@ input,select,textarea{
   .calendar-order-detail-pair{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
   .calendar-order-detail-pair .calendar-order-detail strong{font-size:10px}
 }
+
+/* Ticket: divisores consistentes entre los datos y sin línea bajo la última fila. */
+#order-ticket-content .calendar-order-detail{
+  border-bottom:1px solid #ece8f1;
+}
+#order-ticket-content > .calendar-order-detail:last-child,
+#order-ticket-content > :not(.order-ticket-payment-summary):last-child .calendar-order-detail:last-child{
+  border-bottom:0;
+}
