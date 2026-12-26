@@ -107,11 +107,11 @@ document.addEventListener("DOMContentLoaded", () => {
       window.showToast?.(isDelete ? "Pedido eliminado correctamente." : isPriority ? "Prioridad actualizada." : isCreate ? "Pedido agregado correctamente." : "Pedido actualizado correctamente.", "success");
       window.dispatchEvent(new CustomEvent("orders:updated", { detail: { form } }));
     } catch (error) {
-      // Si el navegador no puede completar fetch (fallo de red, proxy o conexión
-      // interrumpida), usar el envío HTML tradicional como respaldo. Las rutas
-      // de prioridad reciben el valor explícito y la eliminación es idempotente.
+      // No reenviar automáticamente si fetch falla: el servidor podría haber
+      // guardado el pedido aunque la respuesta se haya perdido. Reintentar aquí
+      // podría crear un segundo pedido.
       if (error instanceof TypeError && /fetch/i.test(error.message || "")) {
-        HTMLFormElement.prototype.submit.call(form);
+        window.showToast?.("No se pudo confirmar la respuesta del servidor. Revisá la lista antes de volver a guardar para evitar duplicar el pedido.", "error");
         return;
       }
       window.showToast?.(error.message || "Ocurrió un error al guardar el pedido.", "error");
