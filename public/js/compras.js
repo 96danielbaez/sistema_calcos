@@ -132,9 +132,12 @@
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" },
-        body: new URLSearchParams({ recibido: checkbox.checked ? "true" : "false" })
+        body: new URLSearchParams({ _csrf: checkbox.dataset.csrf || "", recibido: checkbox.checked ? "true" : "false" })
       });
-      const result = await response.json();
+      const responseText = await response.text();
+      let result;
+      try { result = JSON.parse(responseText); }
+      catch { throw new Error(responseText.trim() || "El servidor devolvió una respuesta inesperada."); }
       if (!response.ok || !result.ok) throw new Error(result.message || "No se pudo actualizar la recepción.");
       control?.classList.toggle("is-received", result.recibido);
       if (label) label.textContent = result.recibido ? "Recibido" : "Marcar como recibido";
