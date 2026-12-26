@@ -32,11 +32,15 @@ function proximaCompraISO(diaCompra) {
   return fecha.toISOString().slice(0, 10);
 }
 
-function firmaMateriales(pedido) {
-  const vinilos = (pedido.vinilos || []).map(item =>
+function firmaMateriales(pedido, proveedor, insumosPorId) {
+  const coincideProveedor = id => {
+    const nombre = String(insumosPorId.get(String(id))?.proveedor || "").trim() || "Sin proveedor";
+    return nombre.toLocaleLowerCase("es") === proveedor.toLocaleLowerCase("es");
+  };
+  const vinilos = (pedido.vinilos || []).filter(item => coincideProveedor(item.insumoId)).map(item =>
     [String(item.insumoId || ""), String(item.colorCategoria || ""), String(item.colorNombre || "")].join("|")
   ).sort();
-  const insumos = (pedido.insumos || []).map(item =>
+  const insumos = (pedido.insumos || []).filter(item => coincideProveedor(item.insumoId)).map(item =>
     [String(item.insumoId || ""), String(Number(item.cantidad || 0)), String(item.unidad || "")].join("|")
   ).sort();
   return JSON.stringify({ vinilos, insumos });
@@ -53,10 +57,10 @@ function crearGrupos(pedidos, insumos, comprasRealizadas) {
 
   const grupos = new Map();
   for (const pedido of pedidos) {
-    const materialesFirma = firmaMateriales(pedido);
-    const pedidoKey = (proveedor) => `${proveedor.toLocaleLowerCase("es")}::${String(pedido._id)}::${materialesFirma}`;
     const ensureGroup = proveedor => {
-      if (comprasCubiertas.has(pedidoKey(proveedor))) return null;
+      const materialesFirma = firmaMateriales(pedido, proveedor, insumosPorId);
+      const pedidoKey = `${proveedor.toLocaleLowerCase("es")}::${String(pedido._id)}::${materialesFirma}`;
+      if (comprasCubiertas.has(pedidoKey)) return null;
       const grupo = grupos.get(proveedor) || {
         proveedor, materiales: new Map(), pedidos: new Map(), urgente: false,
         fechaEntregaMasProxima: null, costoMateriales: 0
