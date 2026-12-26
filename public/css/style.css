@@ -4318,3 +4318,22 @@ input,select,textarea{
   align-self:flex-end!important;
   margin:0!important;
 }
+
+
+/* Pedidos: centrar los textos "Mostrar" y "por página" respecto del desplegable. */
+.orders-list-controls .finance-order-pagination-tools{
+  height:36px!important;
+  min-height:36px!important;
+  align-items:center!important;
+}
+.orders-list-controls .finance-order-pagination-tools>span{
+  display:flex!important;
+  align-items:center!important;
+  height:36px!important;
+  line-height:1!important;
+}
+.orders-list-controls .finance-order-pagination-tools select{
+  height:36px!important;
+  min-height:36px!important;
+  align-self:center!important;
+}
