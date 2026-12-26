@@ -332,7 +332,8 @@ router.get("/", async (req, res, next) => {
     const pedidosDetalleFinanzas = todosLosPedidosFinanzas
       .filter(pedido => pedido.estado !== "Cancelado")
       .map(pedido => {
-        const fechaPedidoFinanzas = pedido.fechaPedido || pedido.createdAt;\n        const orderDate = fechaPedidoFinanzas && !Number.isNaN(new Date(fechaPedidoFinanzas).getTime()) ? new Date(fechaPedidoFinanzas).toISOString().slice(0, 10) : "";
+        const fechaPedidoFinanzas = pedido.fechaPedido || pedido.createdAt;
+        const orderDate = fechaPedidoFinanzas && !Number.isNaN(new Date(fechaPedidoFinanzas).getTime()) ? new Date(fechaPedidoFinanzas).toISOString().slice(0, 10) : "";
         const vinylKeys = new Set();
         let materialCost = 0;
         for (const vinyl of (pedido.vinilos || [])) {
