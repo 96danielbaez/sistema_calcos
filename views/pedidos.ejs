@@ -73,7 +73,7 @@
         <div class="orders-table-view" id="orders-table-view">
           <div class="orders-table-scroll">
             <table class="orders-compact-table">
-              <thead><tr><th>Pedido</th><th>Cliente y detalle</th><th>Colores</th><th>Precio</th><th>Estado</th><th>Prioridad</th><th>Cargado</th><th>Entrega</th><th>Acciones</th></tr></thead>
+              <thead><tr><th>Pedido</th><th>Cliente y detalle</th><th>Colores</th><th>Precio</th><th>Estado</th><th>Prioridad</th><th>Pedido tomado</th><th>Entrega</th><th>Acciones</th></tr></thead>
               <tbody id="orders-table-body">
                 <% (pedidos || []).forEach((pedido) => { 
                   const coloresPedido = [...new Map((pedido.vinilos || []).map((vinilo) => {
