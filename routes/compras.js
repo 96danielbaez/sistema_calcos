@@ -216,7 +216,11 @@ router.post("/fecha-programada", async (req, res, next) => {
   try {
     const fecha = String(req.body.fechaProgramada || "").trim();
     const hoy = fechaArgentina();
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(fecha) || fecha < hoy || new Date(fecha + "T12:00:00Z").toISOString().slice(0, 10) !== fecha) {
+    const partes = fecha.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const fechaNormalizada = partes
+      ? new Date(Date.UTC(Number(partes[1]), Number(partes[2]) - 1, Number(partes[3]))).toISOString().slice(0, 10)
+      : "";
+    if (!partes || fechaNormalizada !== fecha || fecha < hoy) {
       req.session.toast = { type: "error", message: "Seleccioná una fecha válida, desde hoy en adelante." };
       return res.redirect("/compras");
     }
@@ -279,8 +283,7 @@ router.post("/marcar", async (req, res, next) => {
     }));
     const costoMateriales = materialesRegistro.reduce((total, material) => total + material.subtotal, 0);
     const costoEnvio = moneda(grupo.envio);
-    const preferenciasCompra = await PreferenciasCompras.findOne({ userId: req.session.user.id }).lean();
-    const fechaProgramada = preferenciasCompra?.fechaCompraProgramada || plan.siguienteCompra;
+    const fechaProgramada = plan.fechaProgramada;
     await CompraRealizada.create({
       userId: new mongoose.Types.ObjectId(req.session.user.id),
       proveedor: grupo.proveedor,
