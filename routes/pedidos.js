@@ -283,25 +283,11 @@ router.get("/", async (req, res, next) => {
     res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
     res.set("Pragma", "no-cache");
     await archivarFinalizadosVencidos();
-    const vistaArchivados = req.query.vista === "archivados";
-    const cantidadArchivados = await Pedido.countDocuments({ archivadoEn: { $ne: null } });
-
-    // Si se está viendo Archivados y ya no queda ninguno, volver a Pizarra.
-    // Esto también cubre restaurar el último pedido desde esa pestaña.
-    if (vistaArchivados && cantidadArchivados === 0) {
-      return res.redirect(302, "/pedidos");
-    }
-
-    const [registros, cantidadActivos, registrosListado] = await Promise.all([
-      Pedido.find(vistaArchivados ? { archivadoEn: { $ne: null } } : { archivadoEn: null }).lean(),
-      Pedido.countDocuments({ archivadoEn: null }),
-      Pedido.find({}).lean()
-    ]);
+    const registros = await Pedido.find({}).lean();
     const hoy = hoyArgentina();
 
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
-    const pedidosListado = registrosListado.map((pedido) => prepararPedido(pedido, hoy));
-    pedidosListado.sort((a, b) => b.numero - a.numero);
+    pedidos.sort((a, b) => b.numero - a.numero);
     const paquetes = await Paquete.find().sort({ orden: 1, createdAt: 1, _id: 1 }).lean();
     const catalogoVinilos = await catalogosVinilos(req);
     const prioridadPeso = { Alta: 0, Normal: 1 };
@@ -313,7 +299,7 @@ router.get("/", async (req, res, next) => {
       b.numero - a.numero
     );
 
-    const activos = pedidos.filter((pedido) => !["Entregado", "Cancelado"].includes(pedido.estado));
+    const activos = pedidos.filter((pedido) => !["Entregado", "Cancelado"].includes(pedido.estado) && !pedido.archivadoEn);
     const pedidosDeHoy = pedidos.filter((pedido) => {
       if (pedido.estado === "Cancelado") return false;
       const fecha = pedido.entregaEstimada;
@@ -361,8 +347,8 @@ router.get("/", async (req, res, next) => {
     };
 
     res.render("pedidos", {
-      pedidos, pedidosListado, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
-      configuracionFechaEntrega, calendarioConfig, vistaArchivados, cantidadActivos, cantidadArchivados,
+      pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
+      configuracionFechaEntrega, calendarioConfig,
     });
   } catch (error) {
     next(error);
