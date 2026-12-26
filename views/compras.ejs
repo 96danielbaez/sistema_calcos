@@ -41,6 +41,7 @@
     .purchase-shipping-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.purchase-shipping-form .field-group{width:150px}
     .purchase-total{text-align:right}.purchase-total span{display:block;color:#837b8d;font-size:11px}.purchase-total strong{font-size:20px;color:#342943}
     .purchase-empty{padding:32px;text-align:center;color:#766d80;border:1px dashed #d9cde7;border-radius:14px;background:#fff}
+    .purchase-history{margin:24px 0;padding:18px;border:1px solid #e9e2f0;border-radius:15px;background:#fff}.purchase-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.purchase-history-head h2{margin:0;color:#352b43;font-size:17px}.purchase-history-head p{margin:4px 0 0;color:#82798c;font-size:11px}.purchase-history-list{display:grid;gap:12px}.purchase-history-item{padding:14px;border:1px solid #eee9f3;border-radius:11px;background:#fdfcff}.purchase-history-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}.purchase-history-item-head strong{color:#453653;font-size:13px}.purchase-history-item-head span{color:#82798c;font-size:11px}.purchase-history-table{width:100%;border-collapse:collapse;font-size:11px}.purchase-history-table th,.purchase-history-table td{padding:8px 9px;border-bottom:1px solid #eee9f3;text-align:left;vertical-align:middle}.purchase-history-table th{color:#81788c;font-size:10px;font-weight:750}.purchase-history-table td:last-child,.purchase-history-table th:last-child{text-align:right;white-space:nowrap}.purchase-history-total{display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;margin-top:10px;color:#81788c;font-size:11px}.purchase-history-total strong{color:#382c46;font-size:13px}.purchase-history-empty{padding:18px;text-align:center;color:#81788c;font-size:12px;border:1px dashed #e3dbea;border-radius:10px}
     @media(max-width:1050px){.purchase-settings{grid-template-columns:minmax(0,1fr) auto}.purchase-schedule-copy{grid-column:1/-1}.purchase-setting-form{grid-column:1}.purchase-next-date{grid-column:2;grid-row:2}}
     @media(max-width:1000px){.purchase-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
     @media(max-width:720px){.purchase-settings{grid-template-columns:minmax(0,1fr);gap:15px;padding:16px}.purchase-schedule-copy,.purchase-setting-form,.purchase-next-date{grid-column:1;grid-row:auto}.purchase-setting-form{flex-wrap:wrap}.purchase-setting-form .planner-work-days{flex-wrap:wrap}.purchase-setting-form .planner-work-day span{width:39px}.purchase-next-date{min-width:0}.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{align-items:stretch}.purchase-total{text-align:left}.purchase-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.purchase-week-day{min-height:92px}}
@@ -96,6 +97,30 @@
       <% }) %>
     <% } %>
     <p class="field-help">El cálculo actual usa la regla de 1 metro por pedido y combinación de insumo/color. Al registrar una compra, los pedidos incluidos dejan de figurar como faltantes. Si modificás un pedido después, sus materiales vuelven a calcularse.</p>
+    <section class="purchase-history">
+      <div class="purchase-history-head"><div><h2>Registro de compras</h2><p>Historial de los insumos que ya registraste como comprados.</p></div><span class="purchase-provider-meta"><%= registrosCompras.length %> registros recientes</span></div>
+      <% if (!registrosCompras.length) { %>
+        <div class="purchase-history-empty">Todavía no hay compras registradas. Cuando confirmes una compra, va a aparecer acá.</div>
+      <% } else { %>
+        <div class="purchase-history-list">
+          <% registrosCompras.forEach(registro=>{ %>
+            <article class="purchase-history-item">
+              <div class="purchase-history-item-head"><div><strong><%= registro.proveedor %></strong><div class="purchase-provider-meta"><span><%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %></span><span>·</span><span><%= (registro.materiales || []).length || registro.pedidos.length %> materiales / referencias</span></div></div><span>Compra registrada</span></div>
+              <% if (registro.materiales && registro.materiales.length) { %>
+                <div class="table-scroll"><table class="purchase-history-table"><thead><tr><th>Insumo</th><th>Color</th><th>Cantidad</th><th>Precio / unidad</th><th>Subtotal</th><th>Pedido(s)</th></tr></thead><tbody>
+                  <% registro.materiales.forEach(material=>{ %>
+                    <tr><td><strong><%= material.insumo %></strong></td><td><%= material.color || "—" %></td><td><%= material.cantidad %> <%= material.unidad %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(material.precioUnidad || 0) %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(material.subtotal || 0) %></td><td><div class="purchase-order-links"><% (material.pedidos || []).forEach(pedido=>{ %><a href="/pedidos/<%= pedido.pedidoId %>/editar">Pedido #<%= String(pedido.numero || "").padStart(5,"0") %></a><% }) %></div></td></tr>
+                  <% }) %>
+                </tbody></table></div>
+                <div class="purchase-history-total"><span>Materiales: <strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.costoMateriales || 0) %></strong></span><span>Envío: <strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.costoEnvio || 0) %></strong></span><span>Total: <strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.total || 0) %></strong></span></div>
+              <% } else { %>
+                <div class="purchase-history-empty">Este registro es anterior al historial detallado. Se conserva la fecha, el proveedor y las referencias de pedidos, pero en ese momento no se guardaban los nombres ni los importes de los materiales.</div>
+              <% } %>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
   </div></div></main>
   <footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
   <script src="/js/toast.js" defer></script>
