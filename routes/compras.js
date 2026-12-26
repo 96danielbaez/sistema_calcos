@@ -5,6 +5,7 @@ const Insumo = require("../models/Insumo");
 const PreferenciasPlanificador = require("../models/PreferenciasPlanificador");
 const PreferenciasCompras = require("../models/PreferenciasCompras");
 const CompraRealizada = require("../models/CompraRealizada");
+const feriadosArgentina = require("../utils/feriadosArgentina");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -22,19 +23,34 @@ function fechaArgentina() {
   return `${data.year}-${data.month}-${data.day}`;
 }
 
-function proximaCompraISO(diasCompra) {
-  const hoy = fechaArgentina();
-  const [y, m, d] = hoy.split("-").map(Number);
-  const fechaBase = new Date(Date.UTC(y, m - 1, d));
-  const dias = [...new Set((diasCompra || []).map(Number).filter(d => Number.isInteger(d) && d >= 1 && d <= 7))];
+function obtenerFeriadosEntre(anioInicio, anioFin) {
+  const feriados = new Map();
+  for (let anio = anioInicio; anio <= anioFin; anio++) {
+    for (const item of feriadosArgentina(anio, "Buenos Aires")) feriados.set(item.fecha, item);
+  }
+  return feriados;
+}
+
+function esDiaLaborable(fecha, diasLaborables, feriados) {
+  const [y, m, d] = fecha.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  const diaSemana = date.getUTCDay() || 7;
+  return diasLaborables.includes(diaSemana) && !feriados.has(fecha);
+}
+
+function proximaCompraISO(diasCompra, diasLaborables, feriados) {
+  const [y, m, d] = fechaArgentina().split("-").map(Number);
+  const fecha = new Date(Date.UTC(y, m - 1, d));
+  const dias = [...new Set((diasCompra || []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 7))];
   if (!dias.length) dias.push(3);
-  const opciones = dias.map(dia => {
-    const fecha = new Date(fechaBase);
-    const diaActual = fecha.getUTCDay() || 7;
-    fecha.setUTCDate(fecha.getUTCDate() + ((dia - diaActual + 7) % 7));
-    return fecha.toISOString().slice(0, 10);
-  });
-  return opciones.sort()[0];
+  for (let offset = 0; offset <= 370; offset++) {
+    const candidato = new Date(fecha);
+    candidato.setUTCDate(fecha.getUTCDate() + offset);
+    const iso = candidato.toISOString().slice(0, 10);
+    const diaSemana = candidato.getUTCDay() || 7;
+    if (dias.includes(diaSemana) && esDiaLaborable(iso, diasLaborables, feriados)) return iso;
+  }
+  return fecha.toISOString().slice(0, 10);
 }
 
 function firmaMateriales(pedido, proveedor, insumosPorId) {
@@ -57,7 +73,7 @@ function claveVinilo(item) {
 function claveInsumo(item) {
   return "insumo::" + String(item.insumoId || "") + "::" + String(item.unidad || "");
 }
-function crearCalendarioSemanal(diasCompra, diasLaborables) {
+function crearCalendarioSemanal(diasCompra, diasLaborables, feriados) {
   const hoy = fechaArgentina();
   const [y,m,d] = hoy.split("-").map(Number);
   const lunes = new Date(Date.UTC(y,m-1,d));
@@ -65,7 +81,18 @@ function crearCalendarioSemanal(diasCompra, diasLaborables) {
   const dias = Array.from({length:7},(_,i)=>{
     const fecha = new Date(lunes); fecha.setUTCDate(lunes.getUTCDate()+i);
     const iso = fecha.toISOString().slice(0,10);
-    return { fecha:iso, nombre:DIAS[i], fechaCorta:new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(iso+"T12:00:00Z")), esHoy:iso===hoy, laborable:diasLaborables.includes(i+1), compra:diasCompra.includes(i+1) };
+    const feriado = feriados.get(iso) || null;
+    const laborable = diasLaborables.includes(i+1) && !feriado;
+    return {
+      fecha:iso,
+      nombre:DIAS[i],
+      fechaCorta:new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(iso+"T12:00:00Z")),
+      esHoy:iso===hoy,
+      laborable,
+      compra:diasCompra.includes(i+1) && laborable,
+      feriado:feriado?.nombre || "",
+      tipoFeriado:feriado?.tipo || ""
+    };
   });
   return { dias, titulo:new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(dias[0].fecha+"T12:00:00Z"))+" – "+new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(dias[6].fecha+"T12:00:00Z")) };
 }
@@ -124,8 +151,10 @@ async function obtenerPlan(userId) {
   const diasCompra = Array.isArray(planificador?.diasCompra) && planificador.diasCompra.length
     ? planificador.diasCompra.map(Number) : [Number(planificador?.diaCompra || 3)];
   const diasLaborables = Array.isArray(planificador?.diasLaborables) && planificador.diasLaborables.length ? planificador.diasLaborables.map(Number) : [1,2,3,4,5];
-  const siguienteCompra = proximaCompraISO(diasCompra);
-  const calendario = crearCalendarioSemanal(diasCompra, diasLaborables);
+  const [anioActual] = fechaArgentina().split("-").map(Number);
+  const feriados = obtenerFeriadosEntre(anioActual, anioActual + 2);
+  const siguienteCompra = proximaCompraISO(diasCompra, diasLaborables, feriados);
+  const calendario = crearCalendarioSemanal(diasCompra, diasLaborables, feriados);
   const grupos = crearGrupos(pedidos, insumos, comprasRealizadas);
   for (const grupo of grupos) {
     if (grupo.fechaEntregaMasProxima && grupo.fechaEntregaMasProxima <= siguienteCompra) grupo.urgente = true;
