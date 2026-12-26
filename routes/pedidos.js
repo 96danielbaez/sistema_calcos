@@ -298,92 +298,6 @@ router.get("/", async (req, res, next) => {
     ]);
     const hoy = hoyArgentina();
 
-    // Resumen financiero integrado debajo de la pizarra de pedidos.
-    // Se calcula sobre todos los pedidos no cancelados, incluidos los archivados.
-    const todosLosPedidosFinanzas = await Pedido.find().lean();
-    const insumosFinanzas = await Insumo.find().lean();
-    const insumosFinanzasPorId = new Map(insumosFinanzas.map(item => [String(item._id), item]));
-    const fechaKeyFinanzas = date => date.toISOString().slice(0, 10);
-    const parseFechaFinanzas = value => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return null;
-      const [year, month, day] = value.split("-").map(Number);
-      const date = new Date(Date.UTC(year, month - 1, day));
-      return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? value : null;
-    };
-    const [yearToday, monthToday, dayToday] = hoy.split("-").map(Number);
-    const todayUTC = new Date(Date.UTC(yearToday, monthToday - 1, dayToday));
-    const weekStartUTC = new Date(todayUTC);
-    weekStartUTC.setUTCDate(weekStartUTC.getUTCDate() - ((weekStartUTC.getUTCDay() + 6) % 7));
-    const monthStartUTC = new Date(Date.UTC(yearToday, monthToday - 1, 1));
-    const financeStarts = {
-      dia: hoy,
-      semana: fechaKeyFinanzas(weekStartUTC),
-      mes: fechaKeyFinanzas(monthStartUTC)
-    };
-    const financeFrom = parseFechaFinanzas(req.query.desde);
-    const financeTo = parseFechaFinanzas(req.query.hasta);
-    const financeCustom = req.query.periodo === "personalizado" && financeFrom && financeTo && financeFrom <= financeTo;
-    const financePeriod = financeCustom ? "personalizado" : (["dia", "semana", "mes"].includes(req.query.periodo) ? req.query.periodo : "dia");
-    const financeContainsDate = (dateKey, period) => {
-      if (!dateKey) return false;
-      if (period === "personalizado") return Boolean(financeCustom && dateKey >= financeFrom && dateKey <= financeTo);
-      return Boolean(financeStarts[period] && dateKey >= financeStarts[period] && dateKey <= hoy);
-    };
-    const pedidosDetalleFinanzas = todosLosPedidosFinanzas
-      .filter(pedido => pedido.estado !== "Cancelado")
-      .map(pedido => {
-        const fechaPedidoFinanzas = pedido.fechaPedido || pedido.createdAt;
-        const orderDate = fechaPedidoFinanzas && !Number.isNaN(new Date(fechaPedidoFinanzas).getTime()) ? new Date(fechaPedidoFinanzas).toISOString().slice(0, 10) : "";
-        const vinylKeys = new Set();
-        let materialCost = 0;
-        for (const vinyl of (pedido.vinilos || [])) {
-          const materialId = String(vinyl.insumoId || "");
-          const colorKey = String(vinyl.colorCategoria || "") + "|||" + String(vinyl.colorNombre || "");
-          const key = materialId + "::" + colorKey;
-          if (!materialId || !vinyl.colorNombre || vinylKeys.has(key)) continue;
-          vinylKeys.add(key);
-          materialCost += Number(insumosFinanzasPorId.get(materialId)?.precio || 0);
-        }
-        for (const component of (pedido.insumos || [])) {
-          const materialId = String(component.insumoId || "");
-          const quantity = Number(component.cantidad || 0);
-          if (!materialId || !Number.isFinite(quantity) || quantity <= 0) continue;
-          materialCost += quantity * Number(insumosFinanzasPorId.get(materialId)?.precio || 0);
-        }
-        const price = Number(pedido.precio || 0);
-        const paid = pedido.estadoPago === "Abonado" || pedido.estado === "Abonado"
-          ? price : Number(pedido.montoAbonado || 0);
-        return {
-          ...pedido,
-          costoMateriales: materialCost,
-          ganancia: price - materialCost,
-          montoAbonado: paid,
-          periodoDia: financeContainsDate(orderDate, "dia"),
-          periodoSemana: financeContainsDate(orderDate, "semana"),
-          periodoMes: financeContainsDate(orderDate, "mes"),
-          periodoPersonalizado: financeContainsDate(orderDate, "personalizado")
-        };
-      });
-    const pedidosFinanzasPeriodo = pedidosDetalleFinanzas.filter(pedido =>
-      financePeriod === "dia" ? pedido.periodoDia :
-      financePeriod === "semana" ? pedido.periodoSemana :
-      financePeriod === "personalizado" ? pedido.periodoPersonalizado : pedido.periodoMes
-    );
-    const resumenFinanzasPeriodo = pedidosFinanzasPeriodo.reduce((summary, pedido) => {
-      summary.facturacion += Number(pedido.precio || 0);
-      summary.cobrado += Math.min(Number(pedido.precio || 0), Number(pedido.montoAbonado || 0));
-      summary.costo += Number(pedido.costoMateriales || 0);
-      summary.ganancia += Number(pedido.ganancia || 0);
-      summary.pedidos += 1;
-      return summary;
-    }, { facturacion: 0, cobrado: 0, costo: 0, ganancia: 0, pedidos: 0 });
-    resumenFinanzasPeriodo.margen = resumenFinanzasPeriodo.facturacion > 0
-      ? resumenFinanzasPeriodo.ganancia / resumenFinanzasPeriodo.facturacion * 100 : 0;
-    const filtroFinanzas = {
-      periodo: financePeriod,
-      desde: financeCustom ? financeFrom : financeStarts[financePeriod] || financeStarts.dia,
-      hasta: financeCustom ? financeTo : hoy
-    };
     const pedidos = registros.map((pedido) => prepararPedido(pedido, hoy));
     const paquetes = await Paquete.find().sort({ orden: 1, createdAt: 1, _id: 1 }).lean();
     const catalogoVinilos = await catalogosVinilos(req);
@@ -446,8 +360,6 @@ router.get("/", async (req, res, next) => {
     res.render("pedidos", {
       pedidos, resumen, resumenHoy, estados: ESTADOS, estadosPago: ESTADOS_PAGO, paquetes, catalogoVinilos,
       configuracionFechaEntrega, calendarioConfig, vistaArchivados, cantidadActivos, cantidadArchivados,
-      pedidosFinanzasPeriodo, resumenFinanzasPeriodo, filtroFinanzas,
-      money: value => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(Number(value) || 0)
     });
   } catch (error) {
     next(error);
