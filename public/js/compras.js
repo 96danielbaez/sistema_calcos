@@ -146,7 +146,10 @@
   document.addEventListener("submit", event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.matches('form[id^="purchase-form-"]')) return;
-    if (form.querySelector('input[name="materialesSeleccionados"]:checked')) return;
+    // Los checkboxes están en la tabla, fuera del formulario, y se asocian mediante el atributo HTML form.
+    const seleccionados = Array.from(document.querySelectorAll('input[name="materialesSeleccionados"]:checked'))
+      .some(input => input.form === form);
+    if (seleccionados) return;
 
     event.preventDefault();
     window.showToast?.("Seleccioná al menos un insumo para registrar la compra.", "warning");
