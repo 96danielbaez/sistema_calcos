@@ -266,8 +266,10 @@ router.post("/marcar", async (req, res, next) => {
       costoEnvio,
       total: costoMateriales + costoEnvio
     });
-    req.session.toast = { type: "success", message: "Compra registrada para " + materialesElegidos.length + " insumos de " + grupo.proveedor + "." };
-    res.redirect("/compras");
+    const message = "Compra registrada para " + materialesElegidos.length + " insumos de " + grupo.proveedor + ".";
+    if (req.get("X-Requested-With") === "XMLHttpRequest") return res.json({ ok: true, message });
+    req.session.toast = { type: "success", message };
+    return res.redirect("/compras");
   } catch (error) { next(error); }
 });
 
