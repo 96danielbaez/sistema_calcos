@@ -39,8 +39,14 @@
     .purchase-urgent{display:inline-flex;padding:4px 8px;border-radius:20px;background:#fff2e8;color:#a34c14;font-size:11px;font-weight:750}
     .purchase-table{margin-top:14px}.purchase-table td,.purchase-table th{vertical-align:middle}
     .purchase-table a{color:#7042a8;font-weight:700;text-decoration:none}.purchase-table a:hover{text-decoration:underline}
-    .purchase-provider-footer{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #f0ebf4}
-    .purchase-total{text-align:right}.purchase-total span{display:block;color:#837b8d;font-size:11px}.purchase-total strong{font-size:20px;color:#342943}
+    .purchase-provider-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:14px;padding:13px 14px;border:1px solid #eee7f5;border-radius:12px;background:linear-gradient(110deg,#fcfaff,#f8f4fc)}
+    .purchase-total{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:start;column-gap:12px;row-gap:3px;text-align:left;min-width:0}.purchase-total span:first-child{color:#655873;font-size:11px;font-weight:750}.purchase-total strong{grid-column:2;grid-row:1 / span 2;color:#392b49;font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap}.purchase-total span:last-child{grid-column:1;color:#91869d;font-size:10px}
+    .purchase-provider-footer form[id^="purchase-form-"]{display:flex;align-items:center;gap:13px;flex-wrap:wrap;justify-content:flex-end;margin:0}
+    .purchase-provider-footer .purchase-select-all{padding:0 5px}
+    .purchase-provider-footer .primary-button{min-height:40px;padding:0 19px;border-radius:9px;box-shadow:0 3px 9px rgba(105,68,151,.16);font-weight:750;white-space:nowrap}
+    .purchase-date-planner{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:14px 18px;border:1px solid #e8def3;border-radius:13px;background:#fff}
+    .purchase-date-planner-copy{min-width:0}.purchase-date-planner-copy strong{display:block;color:#3c3049;font-size:13px}.purchase-date-planner-copy span{display:block;margin-top:3px;color:#82798c;font-size:10px}
+    .purchase-date-form{display:flex;align-items:flex-end;gap:9px;margin:0}.purchase-date-form label{display:grid;gap:5px;color:#756b82;font-size:10px;font-weight:750}.purchase-date-form input{min-height:37px;padding:0 10px;border:1px solid #ded3e9;border-radius:8px;background:#fcfaff;color:#453653;font:inherit;font-size:12px}.purchase-date-form .primary-button{min-height:37px;padding:0 14px;font-size:10px;white-space:nowrap}
     .purchase-empty{padding:32px;text-align:center;color:#766d80;border:1px dashed #d9cde7;border-radius:14px;background:#fff}
     .purchase-history{margin:24px 0;padding:18px;border:1px solid #e9e2f0;border-radius:15px;background:#fff}.purchase-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.purchase-history-head h2{margin:0;color:#352b43;font-size:17px}.purchase-history-head p{margin:4px 0 0;color:#82798c;font-size:11px}.purchase-history-list{display:grid;gap:12px}.purchase-history-item{padding:14px;border:1px solid #eee9f3;border-radius:11px;background:#fdfcff}.purchase-history-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}.purchase-history-item-head strong{color:#453653;font-size:13px}.purchase-history-item-head span{color:#82798c;font-size:11px}.purchase-history-table{width:100%;border-collapse:collapse;font-size:11px}.purchase-history-table th,.purchase-history-table td{padding:8px 9px;border-bottom:1px solid #eee9f3;text-align:left;vertical-align:middle}.purchase-history-table th{color:#81788c;font-size:10px;font-weight:750}.purchase-history-table td:last-child,.purchase-history-table th:last-child{text-align:right;white-space:nowrap}.purchase-history-total{display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;margin-top:10px;color:#81788c;font-size:11px}.purchase-history-total strong{color:#382c46;font-size:13px}.purchase-history-empty{padding:18px;text-align:center;color:#81788c;font-size:12px;border:1px dashed #e3dbea;border-radius:10px}.purchase-history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;border:1px solid #eee8f4;border-radius:9px;background:#faf8fc}.purchase-history-toolbar label{display:flex;align-items:center;gap:8px;color:#756b82;font-size:11px;font-weight:650}.purchase-history-toolbar input,.purchase-history-item-select input{width:16px;height:16px;accent-color:#7950a8;cursor:pointer}.purchase-history-item-select{display:inline-flex;align-items:center;gap:8px;color:#81788c;font-size:10px;font-weight:650}.purchase-history-delete{min-height:34px;padding:0 12px;border:1px solid #edcece;border-radius:8px;background:#fff7f7;color:#a34d4d;font-size:11px;font-weight:750;cursor:pointer}.purchase-history-delete:hover{background:#ffeded;border-color:#dfaead}
     .purchase-history-list{gap:7px}
@@ -78,7 +84,7 @@
     @media(max-width:600px){.purchase-history-item{grid-template-columns:1fr auto;gap:8px}.purchase-history-item-select{grid-column:1/-1}.purchase-history-item-head{grid-column:1}.purchase-history-actions{grid-column:2;grid-row:2;gap:8px}.purchase-history-amount{font-size:12px}.purchase-ticket-dialog{padding:17px}}
     @media(max-width:1050px){.purchase-settings{grid-template-columns:minmax(0,1fr) auto}.purchase-schedule-copy{grid-column:1/-1}.purchase-setting-form{grid-column:1}.purchase-next-date{grid-column:2;grid-row:2}}
     @media(max-width:1000px){.purchase-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    @media(max-width:720px){.purchase-settings{grid-template-columns:minmax(0,1fr);gap:15px;padding:16px}.purchase-schedule-copy,.purchase-setting-form,.purchase-next-date{grid-column:1;grid-row:auto}.purchase-setting-form{flex-wrap:wrap}.purchase-setting-form .planner-work-days{flex-wrap:wrap}.purchase-setting-form .planner-work-day span{width:39px}.purchase-next-date{min-width:0}.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{align-items:stretch}.purchase-total{text-align:left}.purchase-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.purchase-week-day{min-height:92px}}
+    @media(max-width:720px){.purchase-settings{grid-template-columns:minmax(0,1fr);gap:15px;padding:16px}.purchase-schedule-copy,.purchase-setting-form,.purchase-next-date{grid-column:1;grid-row:auto}.purchase-setting-form{flex-wrap:wrap}.purchase-setting-form .planner-work-days{flex-wrap:wrap}.purchase-setting-form .planner-work-day span{width:39px}.purchase-next-date{min-width:0}.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{grid-template-columns:1fr;gap:12px}.purchase-total{justify-content:space-between}.purchase-provider-footer form[id^="purchase-form-"]{justify-content:space-between}.purchase-provider-footer .primary-button{flex:1}.purchase-date-planner{align-items:stretch;flex-direction:column}.purchase-date-form{width:100%;flex-wrap:wrap}.purchase-date-form label{flex:1}.purchase-date-form input{width:100%}.purchase-date-form .primary-button{flex:1}.purchase-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.purchase-week-day{min-height:92px}}
   </style>
 </head>
 <body class="dashboard-page">
@@ -95,6 +101,14 @@
         <button class="primary-button" type="submit">Guardar días</button>
       </form>
       <div class="purchase-next-date"><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) %></strong></div>
+    </section>
+    <section class="purchase-date-planner">
+      <div class="purchase-date-planner-copy"><strong>Fecha de compra para todos los proveedores</strong><span>La fecha elegida se aplicará a cada proveedor y quedará guardada en el historial al registrar la compra.</span></div>
+      <form class="purchase-date-form" method="POST" action="/compras/fecha-programada">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label>Próxima fecha de compra<input type="date" name="fechaProgramada" min="<%= hoy %>" value="<%= fechaProgramada %>" required></label>
+        <button class="primary-button" type="submit">Guardar fecha</button>
+      </form>
     </section>
     <section class="purchase-week">
       <div class="purchase-week-head"><div><h2>Calendario semanal</h2><p><%= calendario.titulo %> · Se respetan la jornada de Ajustes y los feriados y días no laborables de Argentina.</p></div></div>
@@ -147,14 +161,14 @@
             <article class="purchase-history-item">
               <label class="purchase-history-item-select"><input type="checkbox" name="registrosSeleccionados" value="<%= registro._id %>"> Seleccionar</label>
               <div class="purchase-history-item-head">
-                <div><strong><%= registro.proveedor %></strong><div class="purchase-provider-meta"><span><%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %></span><span>·</span><span><%= (registro.materiales || []).length || registro.pedidos.length %> materiales</span></div></div>
+                <div><strong><%= registro.proveedor %></strong><div class="purchase-provider-meta"><span><%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %></span><% if(registro.fechaProgramada){ %><span>·</span><span>Prevista: <%= new Date(registro.fechaProgramada+"T12:00:00Z").toLocaleDateString("es-AR",{dateStyle:"medium",timeZone:"UTC"}) %></span><% } %><span>·</span><span><%= (registro.materiales || []).length || registro.pedidos.length %> materiales</span></div></div>
               </div>
               <div class="purchase-history-actions">
                 <strong class="purchase-history-amount"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(registro.total || 0) %></strong>
                 <button class="purchase-history-detail" type="button" data-open-ticket="<%= ticketId %>">▤ Ver ticket</button>
               </div>
               <template id="<%= ticketId %>">
-                <div class="purchase-ticket-head"><div><h3><%= registro.proveedor %></h3><p>Compra · <%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %></p></div><button type="button" class="purchase-ticket-close" data-close-ticket aria-label="Cerrar">×</button></div>
+                <div class="purchase-ticket-head"><div><h3><%= registro.proveedor %></h3><p>Compra registrada · <%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %><% if(registro.fechaProgramada){ %> · Fecha prevista: <%= new Date(registro.fechaProgramada+"T12:00:00Z").toLocaleDateString("es-AR",{dateStyle:"medium",timeZone:"UTC"}) %><% } %></p></div><button type="button" class="purchase-ticket-close" data-close-ticket aria-label="Cerrar">×</button></div>
                 <div class="purchase-ticket-body">
                   <% if (registro.materiales && registro.materiales.length) { %>
                     <table class="purchase-ticket-table"><thead><tr><th>Insumo</th><th>Cant.</th><th>Subtotal</th></tr></thead><tbody>
@@ -189,5 +203,5 @@
   <footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
   <script src="/js/toast.js" defer></script>
   <script src="/js/delete-confirm.js?v=20261226-1" defer></script>
-  <script src="/js/compras.js?v=20261226-2" defer></script>
+  <script src="/js/compras.js?v=20261226-3" defer></script>
 </body></html>
