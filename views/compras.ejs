@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa"><title>Compras | Sistema Calcos</title>
+  <link rel="stylesheet" href="/css/style.css?v=20261225-1">
+  <style>
+    .purchase-settings{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .purchase-setting-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+    .purchase-setting-form .field-group{min-width:180px}
+    .purchase-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+    .purchase-stat{padding:17px;border:1px solid #ece6f3;border-radius:13px;background:#fff}
+    .purchase-stat span{display:block;color:#82798c;font-size:12px;font-weight:650}.purchase-stat strong{display:block;margin-top:6px;color:#30283b;font-size:24px}
+    .purchase-provider{margin:16px 0;padding:18px;border:1px solid #e9e2f0;border-radius:15px;background:#fff}
+    .purchase-provider-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .purchase-provider-head h2{margin:0;font-size:17px}.purchase-provider-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#81788b;font-size:12px;margin-top:5px}
+    .purchase-urgent{display:inline-flex;padding:4px 8px;border-radius:20px;background:#fff2e8;color:#a34c14;font-size:11px;font-weight:750}
+    .purchase-table{margin-top:14px}.purchase-table td,.purchase-table th{vertical-align:middle}
+    .purchase-table a{color:#7042a8;font-weight:700;text-decoration:none}.purchase-table a:hover{text-decoration:underline}
+    .purchase-provider-footer{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #f0ebf4}
+    .purchase-shipping-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.purchase-shipping-form .field-group{width:150px}
+    .purchase-total{text-align:right}.purchase-total span{display:block;color:#837b8d;font-size:11px}.purchase-total strong{font-size:20px;color:#342943}
+    .purchase-empty{padding:32px;text-align:center;color:#766d80;border:1px dashed #d9cde7;border-radius:14px;background:#fff}
+    @media(max-width:720px){.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{align-items:stretch}.purchase-total{text-align:left}}
+  </style>
+</head>
+<body class="dashboard-page">
+  <%- include("partials/toast") %>
+  <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
+  <main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "compras" }) %><div class="app-content">
+    <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Planificador de compras</h1><p class="muted">Agrupá los materiales de los pedidos pendientes y evitá pagar varios envíos innecesarios.</p></div></div>
+    <section class="orders-panel purchase-settings">
+      <form class="purchase-setting-form" method="POST" action="/compras/configuracion"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><label class="field-group"><span>Día habitual de compra</span><select name="diaCompra"><% dias.forEach((dia,i)=>{ %><option value="<%= i+1 %>" <%= diaCompra===i+1?"selected":"" %>><%= dia %></option><% }) %></select></label><button class="primary-button" type="submit">Guardar día</button></form>
+      <div><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= dias[new Date(siguienteCompra + "T12:00:00Z").getUTCDay()===0?6:new Date(siguienteCompra + "T12:00:00Z").getUTCDay()-1] %>, <%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{timeZone:"UTC"}) %></strong></div>
+    </section>
+    <div class="purchase-summary">
+      <div class="purchase-stat"><span>Proveedores pendientes</span><strong><%= grupos.length %></strong></div>
+      <div class="purchase-stat"><span>Materiales necesarios</span><strong><%= grupos.reduce((n,g)=>n+g.materiales.length,0) %></strong></div>
+      <div class="purchase-stat"><span>Compras urgentes</span><strong><%= grupos.filter(g=>g.urgente).length %></strong></div>
+    </div>
+    <% if (!grupos.length) { %>
+      <div class="purchase-empty"><strong>No hay materiales pendientes de compra.</strong><p>Cuando agregues vinilos a nuevos pedidos activos, aparecerán agrupados por proveedor.</p></div>
+    <% } else { %>
+      <% grupos.forEach(grupo=>{ %>
+        <section class="purchase-provider">
+          <div class="purchase-provider-head"><div><h2><%= grupo.proveedor %></h2><div class="purchase-provider-meta"><span><%= grupo.cantidadPedidos %> pedidos</span><span>·</span><span>Entrega más próxima: <%= grupo.fechaEntregaMasProxima ? new Date(grupo.fechaEntregaMasProxima+"T12:00:00Z").toLocaleDateString("es-AR",{timeZone:"UTC"}) : "Sin fecha" %></span><% if(grupo.urgente){ %><span class="purchase-urgent">Conviene adelantar la compra</span><% } %></div></div></div>
+          <div class="table-scroll purchase-table"><table class="orders-table"><thead><tr><th>Insumo</th><th>Color</th><th>Metros</th><th>Precio / metro</th><th>Subtotal</th><th>Proveedor</th></tr></thead><tbody>
+            <% grupo.materiales.forEach(item=>{ %><tr><td><strong><%= item.insumo %></strong></td><td><%= item.color %></td><td><%= item.metros %> m</td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.precioMetro) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.metros*item.precioMetro) %></td><td><% if(item.urlProveedor){ %><a href="<%= item.urlProveedor %>" target="_blank" rel="noopener noreferrer">Ver producto ↗</a><% }else{ %>—<% } %></td></tr><% }) %>
+          </tbody></table></div>
+          <div class="purchase-provider-footer">
+            <form class="purchase-shipping-form" method="POST" action="/compras/envio"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="field-group"><span>Envío estimado ($)</span><input type="number" name="costoEnvio" min="0" step="0.01" value="<%= grupo.envio %>" required></label><button class="secondary-button" type="submit">Guardar envío</button></form>
+            <div class="purchase-total"><span>Materiales + envío</span><strong><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(grupo.totalEstimado) %></strong></div>
+            <form method="POST" action="/compras/marcar" data-confirm-delete data-confirm-message="¿Registrar que ya compraste los materiales pendientes de este proveedor?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><button class="primary-button" type="submit">Marcar compra realizada</button></form>
+          </div>
+        </section>
+      <% }) %>
+    <% } %>
+    <p class="field-help">El cálculo actual usa la regla de 1 metro por pedido y combinación de insumo/color. Al registrar una compra, los pedidos incluidos dejan de figurar como faltantes. Si modificás un pedido después, sus materiales vuelven a calcularse.</p>
+  </div></div></main>
+  <footer class="dashboard-footer"><div class="dashboard-footer-inner"><span class="dashboard-footer-brand"><span class="brand-mark footer-brand-mark">SC</span> Sistema Calcos</span><span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span></div></footer>
+  <script src="/js/toast.js" defer></script>
+</body></html>
