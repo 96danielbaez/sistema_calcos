@@ -52,6 +52,7 @@
         </form>
         <style>
 
+          .finance-order-view-cell{text-align:center;white-space:nowrap}.finance-order-view-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:0 10px;border:1px solid #e4d9f1;border-radius:8px;background:#f8f5fc;color:#7042ae;font:700 11px Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}.finance-order-view-button:hover{background:#eee6f8;border-color:#cbb6e3;color:#59318f}.finance-order-view-button span{font-size:13px}
           .finance-order-results{display:flex;align-items:center;justify-content:space-between;gap:12px}
           .finance-order-results-right{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin-left:auto}
           .finance-order-sort-hint{color:#81788b;font-size:12px;text-align:right}
@@ -126,7 +127,7 @@
             <button type="button" class="finance-sort-direction" id="finance-order-direction" aria-label="Cambiar orden" title="Cambiar entre mayor y menor"><span aria-hidden="true">↓</span><span>Mayor a menor</span></button>
           </div>
           <div class="finance-order-results"><span id="finance-order-result-count"><%= pedidosDetalleFinanzas.length %> resultados</span><div class="finance-order-results-right"><span class="finance-order-sort-hint">Seleccioná una columna para ordenar los importes.</span><div class="finance-order-pagination-tools"><span>Mostrar</span><select id="finance-order-page-size" aria-label="Pedidos por página"><option value="10">10</option><option value="20">20</option><option value="30" selected>30</option><option value="50">50</option><option value="100">100</option></select><span>por página</span></div></div></div>
-          <div class="table-scroll"><table class="orders-table finance-table finance-orders-table"><colgroup><col style="width:10%"><col style="width:16%"><col style="width:14%"><col style="width:12%"><col style="width:16%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia</th></tr></thead><tbody id="finance-orders-body">
+          <div class="table-scroll"><table class="orders-table finance-table finance-orders-table"><colgroup><col style="width:9%"><col style="width:15%"><col style="width:13%"><col style="width:11%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:10%"></colgroup><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Estado</th><th>Venta</th><th>Materiales</th><th>Ganancia</th><th>Ver pedido</th></tr></thead><tbody id="finance-orders-body">
             <% pedidosDetalleFinanzas.forEach((p, index) => { %><tr class="finance-order-row" data-order-number="<%= p.numero %>" data-order-id="<%= p._id %>" data-order-status="<%= p.estado || '' %>" data-order-sale="<%= Number(p.precio || 0) %>" data-order-materials="<%= Number(p.costoMateriales || 0) %>" data-order-profit="<%= Number(p.ganancia || 0) %>" data-order-index="<%= index %>"
               data-ticket-client="<%= p.nombre || '' %>"
               data-ticket-status="<%= p.estado || '' %>"
@@ -145,15 +146,16 @@
               data-ticket-paid="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(p.montoAbonado || 0) %>"
               data-ticket-balance="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(Math.max(0, Number(p.precio || 0) - Number(p.montoAbonado || 0))) %>"
               data-ticket-vinyls="<%- JSON.stringify(p.vinilos || []).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" data-period-day="<%= p.periodoDia ? '1' : '0' %>" data-period-week="<%= p.periodoSemana ? '1' : '0' %>" data-period-month="<%= p.periodoMes ? '1' : '0' %>" data-period-custom="<%= p.periodoPersonalizado ? '1' : '0' %>">
-              <td><button type="button" class="finance-order-id" data-show-finance-ticket>#<%= String(p.numero).padStart(5,"0") %><span>Ver pedido ↗</span></button></td>
+              <td><strong class="finance-order-id">#<%= String(p.numero).padStart(5,"0") %></strong></td>
               <td><strong class="finance-order-client" title="<%= p.nombre %>"><%= p.nombre %></strong></td><td><%= p.paqueteNombre %></td>
               <td><span class="order-status <%= p.estado === 'Pendiente' ? 'status-pendiente' : p.estado === 'En curso' ? 'status-en-curso' : p.estado === 'Terminado' ? 'status-terminado' : p.estado === 'Entregado' ? 'status-entregado' : p.estado === 'Cancelado' ? 'status-cancelado' : '' %>"><%= p.estado %></span></td>
               <td class="finance-sale-value"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(p.precio || 0) %></td>
               <td class="finance-material-value">− <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(p.costoMateriales || 0) %></td>
               <td class="finance-profit-value <%= p.ganancia >= 0 ? 'is-positive' : 'is-negative' %>"><%= p.ganancia >= 0 ? '+ ' : '− ' %><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(Math.abs(p.ganancia || 0)) %></td>
+              <td class="finance-order-view-cell"><button type="button" class="finance-order-view-button" data-show-finance-ticket>Ver pedido <span aria-hidden="true">↗</span></button></td>
             </tr><% }) %>
             <% if (!pedidosDetalleFinanzas.length) { %><tr class="finance-orders-empty"><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
-            <tr class="finance-orders-no-results" id="finance-orders-no-results" hidden><td colspan="7">No hay pedidos que coincidan con esos filtros.</td></tr>
+            <tr class="finance-orders-no-results" id="finance-orders-no-results" hidden><td colspan="8">No hay pedidos que coincidan con esos filtros.</td></tr>
           </tbody></table></div><div class="finance-pagination" id="finance-order-pagination" aria-label="Paginación de pedidos"><button type="button" class="finance-page-button" id="finance-page-prev" disabled>Anterior</button><span id="finance-page-indicator">Página 1 de 1</span><button type="button" class="finance-page-button" id="finance-page-next" disabled>Siguiente</button></div>
         </section>
 
