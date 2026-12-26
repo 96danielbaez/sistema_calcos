@@ -4169,17 +4169,17 @@ input,select,textarea{
   .calendar-order-detail-pair .calendar-order-detail strong{font-size:10px}
 }
 
-/* Ticket: divisores consistentes entre los datos y sin línea bajo la última fila. */
+/* Ticket: separación del resumen de pago y última fila sin divisores. */
 #order-ticket-content .calendar-order-detail{
   border-bottom:1px solid #ece8f1;
 }
-/* El bloque de datos inmediatamente anterior al resumen no debe dibujar
-   una línea que se confunda con el borde superior de los cuadros de pago. */
-#order-ticket-content > :not(.order-ticket-payment-summary):nth-last-child(2) .calendar-order-detail:last-child{
+/* Quitar el borde inferior de todos los datos que integran la última fila,
+   tanto si es una fila simple como si contiene dos columnas. */
+#order-ticket-content > :nth-last-child(2) .calendar-order-detail{
   border-bottom:0!important;
 }
 #order-ticket-content > .order-ticket-payment-summary{
   border-top:0!important;
   padding-top:0!important;
-  margin-top:0!important;
+  margin-top:18px!important;
 }
