@@ -80,12 +80,57 @@
     }
   }, true);
 
-  document.addEventListener("submit", event => {
+  document.addEventListener("submit", async event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || form.action.indexOf("/compras/eliminar-registros") === -1) return;
-    if (form.querySelector('input[name="registrosSeleccionados"]:checked')) return;
+    if (event.defaultPrevented) return;
+
+    if (!form.querySelector('input[name="registrosSeleccionados"]:checked')) {
+      event.preventDefault();
+      window.showToast?.("Seleccioná al menos un registro para eliminar.", "warning");
+      return;
+    }
+
     event.preventDefault();
-    window.showToast?.("Seleccioná al menos un registro para eliminar.", "warning");
+    const button = form.querySelector('button[type="submit"]');
+    const originalText = button?.textContent || "Eliminar seleccionados";
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Eliminando...";
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        credentials: "same-origin",
+        body: new URLSearchParams(new FormData(form)),
+        headers: { "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" }
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || "No se pudieron eliminar los registros.");
+
+      const pageResponse = await fetch("/compras", {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest" }
+      });
+      if (!pageResponse.ok) throw new Error("Los registros se eliminaron, pero no se pudo actualizar la vista.");
+      const html = await pageResponse.text();
+      const parsed = new DOMParser().parseFromString(html, "text/html");
+      const currentContent = document.querySelector(".app-content");
+      const updatedContent = parsed.querySelector(".app-content");
+      if (!currentContent || !updatedContent) throw new Error("Los registros se eliminaron, pero no se pudo actualizar la vista.");
+
+      currentContent.innerHTML = updatedContent.innerHTML;
+      document.querySelectorAll(".purchase-provider").forEach(refresh);
+      window.showToast?.(result.message || "Registros eliminados.", "success");
+    } catch (error) {
+      window.showToast?.(error.message || "No se pudieron eliminar los registros.", "error");
+    } finally {
+      if (button && button.isConnected) {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
   }, true);
 
 
