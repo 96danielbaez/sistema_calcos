@@ -23,8 +23,11 @@
     .purchase-planning-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,.9fr);align-items:stretch;gap:16px;margin:18px 0}
     .purchase-planning-layout>.purchase-week,.purchase-planning-layout>.purchase-settings{min-width:0;height:100%;margin:0;box-sizing:border-box}
     .purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr);align-content:start;gap:15px;padding:18px}
-    .purchase-planning-layout .purchase-setting-form{flex-direction:column;align-items:stretch;gap:12px}
-    .purchase-planning-layout .purchase-setting-form .planner-work-days{flex-wrap:wrap}
+    .purchase-planning-layout .purchase-setting-form{flex-direction:row;align-items:flex-end;flex-wrap:nowrap;gap:8px}
+    .purchase-planning-layout .purchase-setting-form .planner-purchase-days{flex:1;min-width:0}
+    .purchase-planning-layout .purchase-setting-form .planner-work-days{flex-wrap:nowrap;gap:3px}
+    .purchase-planning-layout .purchase-setting-form .planner-work-day span{width:30px;height:34px}
+    .purchase-planning-layout .purchase-setting-form .primary-button{padding:0 9px;font-size:9px}
     .purchase-planning-layout .purchase-next-date{min-width:0}
     @media(max-width:1050px){.purchase-planning-layout{grid-template-columns:minmax(0,1fr)}.purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr) minmax(155px,auto)}.purchase-planning-layout>.purchase-settings .purchase-schedule-copy{grid-column:1/-1}.purchase-planning-layout>.purchase-settings .purchase-setting-form{grid-column:1;flex-direction:row;align-items:flex-end;flex-wrap:wrap}.purchase-planning-layout>.purchase-settings .purchase-next-date{grid-column:2;grid-row:2}}
     @media(max-width:720px){.purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr)}.purchase-planning-layout>.purchase-settings .purchase-schedule-copy,.purchase-planning-layout>.purchase-settings .purchase-setting-form,.purchase-planning-layout>.purchase-settings .purchase-next-date{grid-column:1;grid-row:auto}.purchase-planning-layout>.purchase-settings .purchase-setting-form{flex-direction:column;align-items:stretch}}
