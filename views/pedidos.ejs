@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261227-1">
+  <link rel="stylesheet" href="/css/style.css?v=20261227-2">
+  <link rel="stylesheet" href="/css/propuesta-gestion.css?v=20261227-4">
 
 
 
@@ -131,6 +132,34 @@
         </div>
       </div>
     </section>
+    <aside class="orders-side-column">
+      <section class="pg-section pg-attention-section">
+        <div class="pg-section-heading"><div><p class="pg-section-kicker">PARA REVISAR</p><h2>Atención</h2></div><span class="pg-attention-count"><%= resumen.vencidos + resumen.esperandoInsumo %></span></div>
+        <% if (resumen.vencidos > 0) { %>
+          <a class="pg-attention-row attention-danger" href="/pedidos"><span class="pg-attention-symbol">!</span><span><strong><%= resumen.vencidos %> <%= resumen.vencidos === 1 ? "entrega atrasada" : "entregas atrasadas" %></strong><small>Revisá las fechas de estos pedidos.</small></span><b>→</b></a>
+        <% } %>
+        <% if (resumen.esperandoInsumo > 0) { %>
+          <a class="pg-attention-row attention-warning" href="/compras"><span class="pg-attention-symbol">◇</span><span><strong><%= resumen.esperandoInsumo %> <%= resumen.esperandoInsumo === 1 ? "pedido espera material" : "pedidos esperan materiales" %></strong><small>Revisá qué necesitás comprar.</small></span><b>→</b></a>
+        <% } %>
+        <% if (!resumen.vencidos && !resumen.esperandoInsumo) { %>
+          <div class="pg-all-clear"><span>✓</span><div><strong>Todo en orden</strong><small>No hay entregas atrasadas ni pedidos esperando insumos.</small></div></div>
+        <% } %>
+        <div class="pg-balance-line"><span>Saldo pendiente de cobro</span><strong><%= resumen.saldoPendiente.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }) %></strong></div>
+      </section>
+
+      <section class="pg-section pg-deliveries-section">
+        <div class="pg-section-heading"><div><p class="pg-section-kicker">ORGANIZÁ TUS TIEMPOS</p><h2>Próximas entregas</h2></div><a href="/pedidos" class="pg-icon-link" aria-label="Ver pedidos">↗</a></div>
+        <% if (resumen.proximasEntregas.length) { %>
+          <div class="pg-delivery-list">
+            <% resumen.proximasEntregas.forEach((pedido) => { %>
+              <a class="pg-delivery-row" href="/pedidos"><span class="pg-delivery-date"><strong><%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { day: "2-digit", timeZone: "UTC" }) %></strong><small><%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { month: "short", timeZone: "UTC" }) %></small></span><span class="pg-delivery-info"><strong><%= pedido.nombre || "Sin cliente" %></strong><small>#<%= String(pedido.numero).padStart(5, "0") %> · <%= pedido.descripcion || pedido.paqueteNombre || "Pedido" %></small></span><span class="pg-delivery-state"></span></a>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p class="pg-empty-note">No hay entregas futuras con fecha asignada.</p>
+        <% } %>
+      </section>
+    </aside>
     </div>
 
 
