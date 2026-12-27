@@ -108,11 +108,11 @@ router.post("/", async (req, res, next) => {
     if (!titulo || titulo.length > 80 || !["ganancia", "facturacion", "pedidos", "ahorro"].includes(tipo) ||
         !["semanal", "mensual", "anual", "unico"].includes(periodo) || !Number.isFinite(meta) || meta <= 0 || (tipo === "pedidos" && !Number.isInteger(meta))) {
       req.session.toast = { type: "error", message: "Revisá el nombre, tipo, período y valor de la meta." };
-      return res.redirect("/objetivos");
+      return res.redirect("/finanzas/objetivos");
     }
     await Objetivo.create({ userId: req.session.user.id, titulo, tipo, periodo: tipo === "ahorro" ? "unico" : periodo, meta });
     req.session.toast = { type: "success", message: "Objetivo creado correctamente." };
-    res.redirect("/objetivos");
+    res.redirect("/finanzas/objetivos");
   } catch (error) { next(error); }
 });
 
@@ -126,14 +126,14 @@ router.post("/:id/pedidos/:pedidoId", async (req, res, next) => {
     const pedido = await Pedido.findById(req.params.pedidoId).select("_id estado fechaPedido");
     if (!pedido || pedido.estado === "Cancelado" || !dentroDelPeriodo(pedido.fechaPedido, objetivo.periodo, hoyArgentinaUTC())) {
       req.session.toast = { type: "error", message: "Ese pedido no pertenece al período del objetivo." };
-      return res.redirect("/objetivos");
+      return res.redirect("/finanzas/objetivos");
     }
     const excluido = (objetivo.pedidosExcluidos || []).some(id => String(id) === String(pedido._id));
     if (excluido) objetivo.pedidosExcluidos.pull(pedido._id);
     else objetivo.pedidosExcluidos.addToSet(pedido._id);
     await objetivo.save();
     req.session.toast = { type: "success", message: excluido ? "Pedido incluido en el objetivo." : "Pedido excluido del objetivo." };
-    res.redirect("/objetivos");
+    res.redirect("/finanzas/objetivos");
   } catch (error) { next(error); }
 });
 
@@ -143,7 +143,7 @@ router.post("/:id/avance", async (req, res, next) => {
     const avance = Number(req.body.avanceManual);
     if (!Number.isFinite(avance) || avance < 0 || avance > 1000000000) {
       req.session.toast = { type: "error", message: "Ingresá un avance válido." };
-      return res.redirect("/objetivos");
+      return res.redirect("/finanzas/objetivos");
     }
     const objetivo = await Objetivo.findOneAndUpdate(
       { _id: req.params.id, userId: req.session.user.id, tipo: "ahorro" },
@@ -151,7 +151,7 @@ router.post("/:id/avance", async (req, res, next) => {
     );
     if (!objetivo) return res.status(404).send("Objetivo no encontrado.");
     req.session.toast = { type: "success", message: "Avance del ahorro actualizado." };
-    res.redirect("/objetivos");
+    res.redirect("/finanzas/objetivos");
   } catch (error) { next(error); }
 });
 
@@ -161,7 +161,7 @@ router.post("/:id/eliminar", async (req, res, next) => {
     const objetivo = await Objetivo.findOneAndDelete({ _id: req.params.id, userId: req.session.user.id });
     if (!objetivo) return res.status(404).send("Objetivo no encontrado.");
     req.session.toast = { type: "success", message: "Objetivo eliminado." };
-    res.redirect("/objetivos");
+    res.redirect("/finanzas/objetivos");
   } catch (error) { next(error); }
 });
 
