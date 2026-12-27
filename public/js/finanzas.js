@@ -542,6 +542,7 @@ document.addEventListener("keydown", event => {
     const freshPanel = parsed.querySelector(panelSelector);
     if (!freshPanel) throw new Error("La respuesta no contiene Mis objetivos.");
     currentPanel.replaceWith(freshPanel);
+    document.dispatchEvent(new Event("goal-orders:refresh"));
   }
 
   async function sendGoalForm(form) {
@@ -581,4 +582,47 @@ document.addEventListener("keydown", event => {
     const form = event.detail?.form;
     if (form instanceof HTMLFormElement && form.hasAttribute("data-ajax-delete")) sendGoalForm(form);
   });
+})();
+
+/* Paginación local del detalle de pedidos incluidos en cada objetivo. */
+(() => {
+  const pageSize = 10;
+
+  function renderGoalOrderPages() {
+    document.querySelectorAll("[data-goal-page-list]").forEach(list => {
+      const rows = Array.from(list.querySelectorAll(".goal-detail-row"));
+      const pagination = list.parentElement.querySelector("[data-goal-pagination]");
+      if (!pagination) return;
+      const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
+      const page = Math.min(pageCount, Math.max(1, Number(list.dataset.page || 1)));
+      list.dataset.page = String(page);
+      rows.forEach((row, index) => {
+        row.hidden = index < (page - 1) * pageSize || index >= page * pageSize;
+      });
+      const label = pagination.querySelector("[data-goal-page-label]");
+      const previous = pagination.querySelector("[data-goal-page-prev]");
+      const next = pagination.querySelector("[data-goal-page-next]");
+      if (label) label.textContent = `Página ${page} de ${pageCount} · ${rows.length} pedidos`;
+      if (previous) previous.disabled = page <= 1;
+      if (next) next.disabled = page >= pageCount;
+    });
+  }
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-goal-page-prev], [data-goal-page-next]");
+    if (!button) return;
+    const pagination = button.closest("[data-goal-pagination]");
+    const list = pagination?.previousElementSibling;
+    if (!list?.matches("[data-goal-page-list]")) return;
+    const current = Number(list.dataset.page || 1);
+    list.dataset.page = String(Math.max(1, current + (button.hasAttribute("data-goal-page-next") ? 1 : -1)));
+    renderGoalOrderPages();
+  });
+
+  document.addEventListener("goal-orders:refresh", renderGoalOrderPages);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderGoalOrderPages, { once: true });
+  } else {
+    renderGoalOrderPages();
+  }
 })();
