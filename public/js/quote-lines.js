@@ -222,7 +222,35 @@
     document.getElementById("summary-total").textContent = money(total);
     save();
   }
-  function generateOrderFromPriceRow(row) {
+  function loadCalculatorOrderScript(src, id) {
+    if (document.getElementById(id)) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.id = id;
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("No se pudo cargar " + src));
+      document.body.appendChild(script);
+    });
+  }
+
+  async function openCalculatorOrderModal(payload) {
+    let modal = document.getElementById("new-order-modal");
+    if (!modal) {
+      const response = await fetch("/pedidos", { credentials: "same-origin", headers: { "X-Requested-With": "XMLHttpRequest" } });
+      if (!response.ok) throw new Error("No se pudo obtener el formulario de pedidos.");
+      const html = await response.text();
+      const parsed = new DOMParser().parseFromString(html, "text/html");
+      modal = parsed.getElementById("new-order-modal");
+      if (!modal) throw new Error("No se encontró el formulario de nuevo pedido.");
+      document.body.appendChild(document.importNode(modal, true));
+    }
+    await loadCalculatorOrderScript("/js/pedido-vinilos.js?v=20261226-4", "calculator-pedido-vinilos-script");
+    await loadCalculatorOrderScript("/js/pedidos-modal.js?v=20261227-5", "calculator-pedidos-modal-script");
+    window.dispatchEvent(new CustomEvent("calculator:open-order", { detail: payload }));
+  }
+
+  async function generateOrderFromPriceRow(row) {
     const quantity = Number(row.querySelector(".cut-price-quantity").value);
     const profit = numeric(row.querySelector(".cut-price-profit").value);
     if (!Number.isInteger(quantity) || quantity < 1) {
@@ -230,56 +258,38 @@
       row.querySelector(".cut-price-quantity").focus();
       return;
     }
-    const materialsForOrder = (type) => {
-      const result = [];
-      const container = document.getElementById(type === "vinyl" ? "vinyl-rows" : "transfer-rows");
-      for (const materialRow of container.querySelectorAll(".cut-material-row")) {
-        const materialId = materialRow.querySelector(".cut-row-material").value;
-        if (!materialId) continue;
-        const item = materials.find(material => material.id === materialId);
-        const width = numeric(materialRow.querySelector(".cut-row-width").value);
-        const height = numeric(materialRow.querySelector(".cut-row-height").value);
-        if (!item || !(Number(item.ancho) > 0) || !width || !height) {
-          notify("Completá el insumo, el ancho y el alto de cada fila que quieras incluir.", "error");
-          materialRow.querySelector(!materialId ? ".cut-row-material" : (!width ? ".cut-row-width" : ".cut-row-height")).focus();
-          return null;
-        }
-        const meters = (width * height / (Number(item.ancho) * 100)) * quantity;
-        result.push({ insumoId: materialId, cantidad: Math.round(meters * 10000) / 10000 });
+    const vinyls = [];
+    const container = document.getElementById("vinyl-rows");
+    for (const materialRow of container.querySelectorAll(".cut-material-row")) {
+      const materialId = materialRow.querySelector(".cut-row-material").value;
+      if (!materialId) continue;
+      const item = materials.find(material => material.id === materialId);
+      const width = numeric(materialRow.querySelector(".cut-row-width").value);
+      const height = numeric(materialRow.querySelector(".cut-row-height").value);
+      if (!item || !(Number(item.ancho) > 0) || !width || !height) {
+        notify("Completá el insumo, el ancho y el alto de cada fila de vinilo que quieras incluir.", "error");
+        materialRow.querySelector(!materialId ? ".cut-row-material" : (!width ? ".cut-row-width" : ".cut-row-height")).focus();
+        return;
       }
-      return result;
-    };
-    const vinyl = materialsForOrder("vinyl");
-    if (vinyl === null) return;
-    const transfer = materialsForOrder("transfer");
-    if (transfer === null) return;
-    const vinyls = vinyl.filter(item => item.cantidad > 0);
-    const otherMaterials = new Map();
-    for (const item of transfer) {
-      const material = materials.find(entry => entry.id === item.insumoId);
-      otherMaterials.set(item.insumoId, (otherMaterials.get(item.insumoId) || 0) + item.cantidad);
+      const meters = (width * height / (Number(item.ancho) * 100)) * quantity;
+      vinyls.push({ insumoId: materialId, cantidad: Math.round(meters * 10000) / 10000 });
     }
-    if (!vinyls.length && !otherMaterials.size) {
-      notify("Seleccioná al menos un material antes de generar el pedido.", "error");
+    if (!vinyls.length) {
+      notify("Seleccioná al menos un vinilo en la calculadora.", "error");
       return;
     }
-    const cost = calculatedTotalCost;
-    const unitPrice = cost * (1 + profit / 100);
+    const unitPrice = calculatedTotalCost * (1 + profit / 100);
     const finalPrice = Math.round(unitPrice * quantity * 100) / 100;
-    const description = "Trabajo personalizado · " + quantity + " unidades · Generado desde la calculadora de corte.";
     const payload = {
-      paqueteNombre: "Paquete personalizado",
-      descripcion: description,
       precio: finalPrice,
-      cantidad: quantity,
-      vinilos: vinyls,
-      insumos: [...otherMaterials.entries()].map(([insumoId, cantidad]) => ({ insumoId, cantidad: Math.round(cantidad * 10000) / 10000 }))
+      descripcion: "Trabajo personalizado · " + quantity + " unidades · Generado desde la calculadora de corte.",
+      vinilos
     };
     try {
-      sessionStorage.setItem("sistema-calcos-calculadora-pedido", JSON.stringify(payload));
-      window.location.href = "/pedidos?nuevo=1&desdeCalculadora=1";
-    } catch {
-      notify("No se pudo preparar el pedido en este navegador.", "error");
+      await openCalculatorOrderModal(payload);
+    } catch (error) {
+      console.error("Error al abrir el pedido desde la calculadora:", error);
+      notify("No se pudo abrir el formulario de pedido. Revisá la consola para más detalles.", "error");
     }
   }
 
