@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title><%= titulo %> | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261224-82">
+  <link rel="stylesheet" href="/css/style.css?v=20261227-1">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
   <header class="topbar">
     <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
-    <div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a>
-      <a class="back-link" href="/pedidos">Pedidos</a>
+    <%- include("partials/sidebar", { activeSection: "pedidos" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a>
+      
       <span class="user-label"><%= currentUser.name %></span>
       <form action="/logout" method="POST">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -23,7 +23,7 @@
 
   <main class="dashboard-main order-form-main">
     <div class="app-shell">
-      <%- include("partials/sidebar", { activeSection: "pedidos" }) %>
+      
       <div class="app-content">
     <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
     <h1><%= titulo %></h1>
