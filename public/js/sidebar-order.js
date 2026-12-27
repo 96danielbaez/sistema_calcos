@@ -82,9 +82,10 @@
       const target = event.target.closest("[data-menu-id]");
       if (!target || target === dragging.item) return;
       const rect = target.getBoundingClientRect();
-      const after = event.clientY > rect.top + rect.height / 2 ||
-        (Math.abs(event.clientY - (rect.top + rect.height / 2)) < rect.height * .2 &&
-         event.clientX > rect.left + rect.width / 2);
+      const horizontal = getComputedStyle(list).flexDirection !== "column";
+      const after = horizontal
+        ? event.clientX > rect.left + rect.width / 2
+        : event.clientY > rect.top + rect.height / 2;
       list.insertBefore(dragging.item, after ? target.nextSibling : target);
     });
     list.addEventListener("dragend", () => {
