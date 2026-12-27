@@ -248,7 +248,57 @@
     await loadCalculatorOrderScript("/js/fecha-entrega.js", "calculator-fecha-entrega-script");
     await loadCalculatorOrderScript("/js/pedido-vinilos.js?v=20261226-4", "calculator-pedido-vinilos-script");
     await loadCalculatorOrderScript("/js/pedidos-modal.js?v=20261227-5", "calculator-pedidos-modal-script");
-    window.dispatchEvent(new CustomEvent("calculator:open-order", { detail: payload }));
+
+    const liveModal = document.getElementById("new-order-modal");
+    const form = document.getElementById("new-order-quick-form");
+    if (!liveModal || !form) throw new Error("El formulario de nuevo pedido no quedó inicializado.");
+
+    form.reset();
+    const packageSelect = form.querySelector("#quick-order-package");
+    const packageName = form.querySelector("#quick-order-package-name");
+    const customMaterials = form.querySelector("#quick-order-custom-materials");
+    const description = form.querySelector("#quick-order-description");
+    const price = form.querySelector("#quick-order-price");
+    if (packageSelect) packageSelect.value = "";
+    if (packageName) packageName.value = "";
+    if (customMaterials) customMaterials.value = "[]";
+    if (description) description.value = payload.descripcion || "Trabajo personalizado generado desde la calculadora de corte.";
+    if (price) {
+      price.value = Number(payload.precio || 0).toFixed(2);
+      price.dataset.package = "false";
+    }
+    form.querySelectorAll("[data-contact-value]").forEach(input => { input.value = ""; });
+    window.PedidoVinilos?.set(form, payload.vinilos, { locked: true });
+
+    const payment = form.querySelector("#quick-order-payment");
+    const deposit = form.querySelector("#quick-order-deposit");
+    const depositField = form.querySelector("#quick-order-deposit-field");
+    if (payment && deposit && depositField) {
+      const isDeposit = payment.value === "Seña";
+      depositField.hidden = !isDeposit;
+      deposit.disabled = !isDeposit;
+      deposit.required = isDeposit;
+      deposit.value = payment.value === "No abonado" ? "0" : payment.value === "Abonado" ? price.value : "";
+    }
+
+    form.querySelectorAll("[data-step]").forEach(step => { step.hidden = step.dataset.step !== "1"; });
+    form.querySelectorAll("[data-step-indicator]").forEach(indicator => {
+      const active = indicator.dataset.stepIndicator === "1";
+      indicator.classList.toggle("is-active", active);
+      indicator.classList.toggle("is-complete", false);
+    });
+    const caption = form.querySelector("#new-order-step-caption");
+    if (caption) caption.textContent = "Paso 1 de 3 · Datos del cliente";
+    const back = form.querySelector("#new-order-step-back");
+    const next = form.querySelector("#new-order-step-next");
+    const save = form.querySelector("#new-order-submit");
+    if (back) back.hidden = true;
+    if (next) next.hidden = false;
+    if (save) save.hidden = true;
+
+    liveModal.hidden = false;
+    document.body.classList.add("new-order-modal-open");
+    requestAnimationFrame(() => form.querySelector('[name="nombre"]')?.focus({ preventScroll: true }));
   }
 
   async function generateOrderFromPriceRow(row) {
