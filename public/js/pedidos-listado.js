@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   const tableBody = document.getElementById("orders-table-body");
   const tableEmpty = document.getElementById("orders-table-empty");
   const pageLabel = document.getElementById("orders-table-page-label");
@@ -106,4 +106,4 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.visibilityState === "visible") refreshWorkflow();
   });
   document.addEventListener("orders:list-updated", refreshWorkflow);
-});
+})();
