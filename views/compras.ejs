@@ -137,7 +137,7 @@
       </div>
       <div class="purchase-week-legend"><span><i></i> Día de compra programado</span><span><i class="work-dot"></i> Jornada laboral configurada</span><span><i style="background:#c87568"></i> Feriado o día no laborable</span></div>
     </section>
-    <div class="purchase-provider-head purchase-supply-head"><div><h2>Abastecimiento de insumos</h2><div class="purchase-provider-meta"><span>Materiales pendientes de pedidos activos</span></div></div><button class="secondary-button purchase-reload-button" type="button" data-reload-purchases data-url="/compras/recargar" data-csrf="<%= csrfToken %>"><span aria-hidden="true">↻</span> Recargar insumos pendientes</button></div>
+    <div class="purchase-provider-head purchase-supply-head"><button class="secondary-button purchase-reload-button" type="button" data-reload-purchases data-url="/compras/recargar" data-csrf="<%= csrfToken %>"><span aria-hidden="true">↻</span> Recargar insumos pendientes</button></div>
     <% if (!grupos.length) { %>
       <div class="purchase-supply-empty"><strong>No hay insumos pendientes para comprar.</strong>Cuando un pedido activo quede en «Esperando Insumo», sus materiales aparecerán aquí agrupados por proveedor.</div>
     <% } else { %>
