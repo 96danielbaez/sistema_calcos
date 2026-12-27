@@ -467,7 +467,7 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
     ticketTitle.replaceChildren();
     const ticketNumber = document.createElement("span");
     ticketNumber.className = "calendar-order-ticket-number";
-    ticketNumber.textContent = "#" + number;
+    ticketNumber.textContent = "#" + String(number).padStart(5, "0");
     const ticketClient = document.createElement("span");
     ticketClient.className = "calendar-order-ticket-client-name";
     ticketClient.textContent = client || "Sin cliente";
