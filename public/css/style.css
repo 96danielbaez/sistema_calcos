@@ -5989,3 +5989,15 @@ input,select,textarea{
 .orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="total"]{color:#51317f!important}
 
 
+
+
+/* Topbar principal: vidrio esmerilado que desenfoca el contenido al pasar por detrás. */
+.topbar{
+  background:rgba(255,255,255,.76)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(150%)!important;
+  backdrop-filter:blur(16px) saturate(150%)!important;
+  border-bottom-color:rgba(139,99,204,.32)!important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .topbar{background:rgba(255,255,255,.96)!important}
+}
