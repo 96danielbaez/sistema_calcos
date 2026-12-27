@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f7fb">
+  <meta name="theme-color" content="#f7f6fb">
   <title>Panel | Sistema Calcos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/propuesta-gestion.css?v=20261227-2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/propuesta-gestion.css?v=20261227-3">
 </head>
 <body class="proposal-page">
   <header class="pg-topbar">
     <a class="pg-brand" href="/panel"><span class="pg-brand-mark">SC</span><span>Sistema Calcos</span></a>
-    <nav class="pg-nav" aria-label="Módulos principales">
-      <a class="is-active" href="/panel">Panel</a>
+    <nav class="pg-nav" aria-label="Módulos">
+      <a class="is-active" href="/panel" aria-current="page">Inicio</a>
       <a href="/pedidos">Pedidos</a>
       <a href="/insumos">Insumos</a>
       <a href="/compras">Compras</a>
       <a href="/proveedores">Proveedores</a>
-      <a href="/calculadora">Corte</a>
+      <a href="/calculadora">Calculadora</a>
       <a href="/paquetes">Paquetes</a>
       <a href="/objetivos">Objetivos</a>
       <a href="/ajustes">Ajustes</a>
@@ -31,79 +34,92 @@
   </header>
 
   <main class="pg-wrap">
-    <section class="pg-heading">
+    <section class="pg-welcome">
       <div>
-        <p class="pg-eyebrow">PANEL PRINCIPAL</p>
-        <h1>Tu negocio, de un vistazo.</h1>
-        <p>Lo importante de tus pedidos y tu trabajo diario en un solo lugar.</p>
+        <p class="pg-eyebrow">CENTRO DE TRABAJO</p>
+        <h1>Hola, <%= user.name %>.</h1>
+        <p>Esto es lo que necesita tu atención para seguir avanzando.</p>
       </div>
-      <a class="pg-primary" href="/pedidos">＋ Nuevo pedido</a>
+      <a class="pg-create-order" href="/pedidos?nuevo=1"><span>＋</span><span><strong>Cargar pedido</strong><small>Registrar un nuevo trabajo</small></span></a>
     </section>
 
-    <section class="pg-stats">
-      <article class="pg-stat"><div class="pg-stat-top"><span>Pedidos activos</span><span class="pg-stat-icon">▤</span></div><strong><%= resumen.activos %></strong><small>Trabajos sin finalizar</small></article>
-      <article class="pg-stat"><div class="pg-stat-top"><span>Por entregar</span><span class="pg-stat-icon">◷</span></div><strong><%= resumen.porEntregar %></strong><small>Pedidos listos para entregar</small></article>
-      <article class="pg-stat"><div class="pg-stat-top"><span>Saldo por cobrar</span><span class="pg-stat-icon">$</span></div><strong><%= resumen.saldoPendiente.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }) %></strong><small>De pedidos no cancelados</small></article>
-      <article class="pg-stat"><div class="pg-stat-top"><span>Entregas vencidas</span><span class="pg-stat-icon">!</span></div><strong><%= resumen.vencidos %></strong><small>Requieren seguimiento</small></article>
+    <section class="pg-workflow" aria-label="Estado de los pedidos">
+      <a class="pg-workflow-item" href="/pedidos?estado=Pendiente"><span class="pg-workflow-dot dot-pending"></span><span>Pendientes</span><strong><%= resumen.pendientes %></strong></a>
+      <span class="pg-workflow-arrow">›</span>
+      <a class="pg-workflow-item" href="/pedidos?estado=Esperando%20Insumo"><span class="pg-workflow-dot dot-waiting"></span><span>Esperando insumos</span><strong><%= resumen.esperandoInsumo %></strong></a>
+      <span class="pg-workflow-arrow">›</span>
+      <a class="pg-workflow-item" href="/pedidos?estado=En%20curso"><span class="pg-workflow-dot dot-progress"></span><span>En producción</span><strong><%= resumen.enCurso %></strong></a>
+      <span class="pg-workflow-arrow">›</span>
+      <a class="pg-workflow-item" href="/pedidos?estado=Por%20entregar"><span class="pg-workflow-dot dot-ready"></span><span>Listos para entregar</span><strong><%= resumen.porEntregar %></strong></a>
+      <div class="pg-workflow-total"><strong><%= resumen.activos %></strong><span>pedidos activos</span></div>
     </section>
 
-    <div class="pg-main-grid">
-      <div class="pg-stack">
-        <section class="pg-panel">
-          <div class="pg-panel-head"><h2>Seguimiento de pedidos</h2><a href="/pedidos">Ver todos →</a></div>
-          <div class="pg-pipeline">
-            <div class="pg-stage"><span>Pendientes</span><strong><%= resumen.pendientes %></strong></div>
-            <div class="pg-stage"><span>Esperando insumo</span><strong><%= resumen.esperandoInsumo %></strong></div>
-            <div class="pg-stage"><span>En curso</span><strong><%= resumen.enCurso %></strong></div>
-            <div class="pg-stage"><span>Por entregar</span><strong><%= resumen.porEntregar %></strong></div>
-          </div>
-          <% if (resumen.pedidosRecientes.length) { %>
+    <div class="pg-dashboard-grid">
+      <section class="pg-section pg-orders-section">
+        <div class="pg-section-heading">
+          <div><p class="pg-section-kicker">TRABAJO EN MARCHA</p><h2>Pedidos recientes</h2></div>
+          <a href="/pedidos" class="pg-text-link">Ver todos los pedidos <span>→</span></a>
+        </div>
+        <% if (resumen.pedidosRecientes.length) { %>
+          <div class="pg-order-list">
             <% resumen.pedidosRecientes.forEach((pedido) => { %>
-              <a class="pg-order pg-order-link" href="/pedidos">
-                <div><div class="pg-order-title">#<%= pedido.numero %> · <%= pedido.descripcion || pedido.paqueteNombre || "Pedido" %></div><div class="pg-order-meta"><%= pedido.nombre %><% if (pedido.entregaEstimada) { %> · Entrega <%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { day: "2-digit", month: "short" }) %><% } %></div></div>
-                <div class="pg-order-right"><span class="pg-pill <%= pedido.estado === "En curso" ? "green" : pedido.estado === "Esperando Insumo" ? "orange" : "" %>"><%= pedido.estado %></span><span class="pg-amount"><%= Number(pedido.precio || 0).toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }) %></span></div>
+              <a class="pg-order-row" href="/pedidos">
+                <span class="pg-order-number">#<%= String(pedido.numero).padStart(5, "0") %></span>
+                <span class="pg-order-main"><strong><%= pedido.nombre || "Sin cliente" %></strong><small><%= pedido.descripcion || pedido.paqueteNombre || "Pedido personalizado" %></small></span>
+                <span class="pg-order-date"><%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { day: "2-digit", month: "short", timeZone: "UTC" }) : "Sin fecha" %></span>
+                <span class="pg-status <%= pedido.estado === "En curso" ? "status-progress" : pedido.estado === "Esperando Insumo" ? "status-waiting" : pedido.estado === "Por entregar" ? "status-ready" : "status-pending" %>"><%= pedido.estado %></span>
+                <span class="pg-row-arrow">↗</span>
               </a>
-            <% }); %>
-          <% } else { %>
-            <p class="pg-empty">Todavía no hay pedidos activos. Cuando cargues uno, aparecerá acá.</p>
-          <% } %>
-        </section>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="pg-empty-orders"><span class="pg-empty-icon">＋</span><strong>Todavía no hay pedidos</strong><p>Empezá cargando el primer trabajo para organizarlo desde acá.</p><a href="/pedidos?nuevo=1">Cargar primer pedido</a></div>
+        <% } %>
+        <div class="pg-orders-footer"><span><strong><%= resumen.activos %></strong> trabajos activos en total</span><a href="/pedidos">Abrir gestión de pedidos →</a></div>
+      </section>
 
-      </div>
-
-      <aside class="pg-stack">
-        <section class="pg-panel">
-          <div class="pg-panel-head"><h2>Atención necesaria</h2><a href="/pedidos">Revisar →</a></div>
+      <aside class="pg-side-column">
+        <section class="pg-section pg-attention-section">
+          <div class="pg-section-heading"><div><p class="pg-section-kicker">PARA REVISAR</p><h2>Atención</h2></div><span class="pg-attention-count"><%= resumen.vencidos + resumen.esperandoInsumo %></span></div>
           <% if (resumen.vencidos > 0) { %>
-            <div class="pg-alert"><span class="pg-alert-icon">!</span><div><strong><%= resumen.vencidos %> <%= resumen.vencidos === 1 ? "pedido vencido" : "pedidos vencidos" %></strong><p>Hay pedidos activos cuya fecha estimada de entrega ya pasó.</p></div></div>
+            <a class="pg-attention-row attention-danger" href="/pedidos"><span class="pg-attention-symbol">!</span><span><strong><%= resumen.vencidos %> <%= resumen.vencidos === 1 ? "entrega atrasada" : "entregas atrasadas" %></strong><small>Revisá las fechas de estos pedidos.</small></span><b>→</b></a>
           <% } %>
           <% if (resumen.esperandoInsumo > 0) { %>
-            <div class="pg-alert"><span class="pg-alert-icon">◇</span><div><strong><%= resumen.esperandoInsumo %> <%= resumen.esperandoInsumo === 1 ? "pedido espera insumo" : "pedidos esperan insumos" %></strong><p>Revisá los materiales pendientes en el módulo de compras.</p></div></div>
+            <a class="pg-attention-row attention-warning" href="/compras"><span class="pg-attention-symbol">◇</span><span><strong><%= resumen.esperandoInsumo %> <%= resumen.esperandoInsumo === 1 ? "pedido espera material" : "pedidos esperan materiales" %></strong><small>Revisá qué necesitás comprar.</small></span><b>→</b></a>
           <% } %>
-          <% if (resumen.saldoPendiente > 0) { %>
-            <div class="pg-alert"><span class="pg-alert-icon">$</span><div><strong>Hay saldos por cobrar</strong><p>El total pendiente es <%= resumen.saldoPendiente.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }) %>.</p></div></div>
+          <% if (!resumen.vencidos && !resumen.esperandoInsumo) { %>
+            <div class="pg-all-clear"><span>✓</span><div><strong>Todo en orden</strong><small>No hay entregas atrasadas ni pedidos esperando insumos.</small></div></div>
           <% } %>
-          <% if (!resumen.vencidos && !resumen.esperandoInsumo && !resumen.saldoPendiente) { %>
-            <p class="pg-empty">No hay alertas pendientes. ¡Todo al día!</p>
-          <% } %>
+          <div class="pg-balance-line"><span>Saldo pendiente de cobro</span><strong><%= resumen.saldoPendiente.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }) %></strong></div>
         </section>
 
-        <section class="pg-panel">
-          <div class="pg-panel-head"><h2>Próximas entregas</h2><a href="/pedidos">Calendario →</a></div>
+        <section class="pg-section pg-deliveries-section">
+          <div class="pg-section-heading"><div><p class="pg-section-kicker">ORGANIZÁ TUS TIEMPOS</p><h2>Próximas entregas</h2></div><a href="/pedidos" class="pg-icon-link" aria-label="Ver pedidos">↗</a></div>
           <% if (resumen.proximasEntregas.length) { %>
-            <% resumen.proximasEntregas.forEach((pedido) => { %>
-              <a class="pg-order pg-order-link" href="/pedidos">
-                <div><div class="pg-order-title"><%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { weekday: "short", day: "2-digit", month: "short" }) %> · #<%= pedido.numero %></div><div class="pg-order-meta"><%= pedido.nombre %> · <%= pedido.descripcion || pedido.paqueteNombre || "Pedido" %></div></div>
-                <span class="pg-pill <%= pedido.estado === "En curso" ? "green" : pedido.estado === "Esperando Insumo" ? "orange" : "" %>"><%= pedido.estado %></span>
-              </a>
-            <% }); %>
+            <div class="pg-delivery-list">
+              <% resumen.proximasEntregas.forEach((pedido) => { %>
+                <a class="pg-delivery-row" href="/pedidos"><span class="pg-delivery-date"><strong><%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { day: "2-digit", timeZone: "UTC" }) %></strong><small><%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { month: "short", timeZone: "UTC" }) %></small></span><span class="pg-delivery-info"><strong><%= pedido.nombre || "Sin cliente" %></strong><small>#<%= String(pedido.numero).padStart(5, "0") %> · <%= pedido.descripcion || pedido.paqueteNombre || "Pedido" %></small></span><span class="pg-delivery-state"></span></a>
+              <% }) %>
+            </div>
           <% } else { %>
-            <p class="pg-empty">No hay entregas futuras programadas.</p>
+            <p class="pg-empty-note">No hay entregas futuras con fecha asignada.</p>
           <% } %>
         </section>
       </aside>
     </div>
 
+    <section class="pg-tools">
+      <div class="pg-tools-heading"><div><p class="pg-section-kicker">TUS HERRAMIENTAS</p><h2>Accesos a tus módulos</h2></div><span>Todo tu negocio, conectado.</span></div>
+      <div class="pg-tools-grid">
+        <a href="/pedidos" class="pg-tool-link"><span class="pg-tool-icon">▤</span><span><strong>Pedidos</strong><small>Clientes, trabajos y entregas</small></span><b>↗</b></a>
+        <a href="/insumos" class="pg-tool-link"><span class="pg-tool-icon">◇</span><span><strong>Insumos y materiales</strong><small>Stock, colores y costos</small></span><b>↗</b></a>
+        <a href="/compras" class="pg-tool-link"><span class="pg-tool-icon">▧</span><span><strong>Compras</strong><small>Materiales que necesitás reponer</small></span><b>↗</b></a>
+        <a href="/proveedores" class="pg-tool-link"><span class="pg-tool-icon">⇄</span><span><strong>Proveedores</strong><small>Contactos y precios</small></span><b>↗</b></a>
+        <a href="/calculadora" class="pg-tool-link"><span class="pg-tool-icon">⌁</span><span><strong>Calculadora de corte</strong><small>Costos y precios de trabajos</small></span><b>↗</b></a>
+        <a href="/paquetes" class="pg-tool-link"><span class="pg-tool-icon">▱</span><span><strong>Paquetes y servicios</strong><small>Trabajos frecuentes</small></span><b>↗</b></a>
+        <a href="/objetivos" class="pg-tool-link"><span class="pg-tool-icon">◎</span><span><strong>Objetivos</strong><small>Seguimiento de metas</small></span><b>↗</b></a>
+      </div>
+    </section>
   </main>
   <script src="/js/toast.js" defer></script>
 </body>
