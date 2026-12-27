@@ -6292,16 +6292,16 @@ input,select,textarea{
 }
 
 
-/* Topbar sticky: alinear su ancho con el contenedor principal del sitio. */
+/* Topbar sticky: mismo ancho que el contenedor principal de los módulos. */
 .dashboard-page > .topbar{
-  width:min(1100px,90%);
-  max-width:1100px;
+  width:min(1440px,96%);
+  max-width:1440px;
   margin-left:auto;
   margin-right:auto;
 }
 @media(max-width:600px){
   .dashboard-page > .topbar{
-    width:90%;
+    width:96%;
     margin-left:auto;
     margin-right:auto;
   }
