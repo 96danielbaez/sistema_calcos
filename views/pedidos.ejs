@@ -130,24 +130,6 @@
         </section>
       </section>
 
-      <section class="pg-section pg-attention-section" data-attention-panel>
-        <div class="pg-section-heading">
-          <div><p class="pg-section-kicker">SEGUIMIENTO DE PEDIDOS</p><h2>Atención</h2></div>
-          <span class="pg-attention-count" data-attention-total>0</span>
-        </div>
-        <div class="pg-attention-list" aria-live="polite">
-          <a class="pg-attention-row attention-danger" href="/pedidos" data-attention-row="atrasados" hidden><span class="pg-attention-symbol">!</span><span><strong><span data-attention-value>0</span> atrasados</strong><small>Ya pasó la fecha estimada de entrega.</small></span><b>→</b></a>
-          <a class="pg-attention-row attention-warning" href="/pedidos" data-attention-row="esperandoInsumo" hidden><span class="pg-attention-symbol">◇</span><span><strong><span data-attention-value>0</span> esperando insumo</strong><small>Falta registrar o recibir material.</small></span><b>→</b></a>
-          <a class="pg-attention-row attention-info" href="/pedidos" data-attention-row="insumoRegistrado" hidden><span class="pg-attention-symbol">✓</span><span><strong><span data-attention-value>0</span> con insumo registrado</strong><small>Material disponible; pueden avanzar.</small></span><b>→</b></a>
-          <a class="pg-attention-row attention-warning" href="/pedidos" data-attention-row="faltaAbonar" hidden><span class="pg-attention-symbol">$</span><span><strong><span data-attention-value>0</span> sin abonar</strong><small>Está pendiente el pago completo.</small></span><b>→</b></a>
-          <a class="pg-attention-row attention-warning" href="/pedidos" data-attention-row="seniaPendiente" hidden><span class="pg-attention-symbol">½</span><span><strong><span data-attention-value>0</span> con seña pendiente</strong><small>Falta cobrar el saldo restante.</small></span><b>→</b></a>
-          <a class="pg-attention-row attention-priority" href="/pedidos" data-attention-row="prioridadAlta" hidden><span class="pg-attention-symbol">★</span><span><strong><span data-attention-value>0</span> con prioridad alta</strong><small>Requieren atención preferencial.</small></span><b>→</b></a>
-          <a class="pg-attention-row attention-ready" href="/pedidos" data-attention-row="paraEntregar" hidden><span class="pg-attention-symbol">↗</span><span><strong><span data-attention-value>0</span> para entregar</strong><small>Trabajo terminado, pendiente de entrega.</small></span><b>→</b></a>
-        </div>
-        <div class="pg-all-clear" data-attention-clear hidden><span>✓</span><div><strong>Todo en orden</strong><small>No hay pedidos que requieran atención.</small></div></div>
-        <div class="pg-balance-line"><span>Saldo pendiente de cobro</span><strong data-attention-balance><%= resumen.saldoPendiente.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }) %></strong></div>
-      </section>
-
       <section class="pg-section pg-deliveries-section">
         <div class="pg-section-heading"><div><p class="pg-section-kicker">ORGANIZÁ TUS TIEMPOS</p><h2>Próximas entregas</h2></div><a href="/pedidos" class="pg-icon-link" aria-label="Ver pedidos">↗</a></div>
         <div class="pg-delivery-list" data-deliveries-list aria-live="polite"></div>
