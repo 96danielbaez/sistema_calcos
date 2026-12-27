@@ -312,6 +312,16 @@ document.addEventListener("finance:refresh", () => {
     style: "currency", currency: "ARS", maximumFractionDigits: 2
   });
   const pageSizeSelect = document.getElementById("finance-order-page-size");
+  const pageSizeStorageKey = "sistema-calcos-finance-order-page-size";
+  if (pageSizeSelect) {
+    try {
+      const savedPageSize = localStorage.getItem(pageSizeStorageKey);
+      const validPageSizes = Array.from(pageSizeSelect.options, option => option.value);
+      if (savedPageSize && validPageSizes.includes(savedPageSize)) {
+        pageSizeSelect.value = savedPageSize;
+      }
+    } catch (_) {}
+  }
   const pagination = document.getElementById("finance-order-pagination");
   const pagePrev = document.getElementById("finance-page-prev");
   const pageNext = document.getElementById("finance-page-next");
@@ -394,7 +404,11 @@ document.addEventListener("finance:refresh", () => {
   };
 
   periodSelector?.addEventListener("change", () => { currentPage = 1; render(); });
-  pageSizeSelect?.addEventListener("change", () => { currentPage = 1; render(); });
+  pageSizeSelect?.addEventListener("change", () => {
+    currentPage = 1;
+    try { localStorage.setItem(pageSizeStorageKey, pageSizeSelect.value); } catch (_) {}
+    render();
+  });
   pagePrev?.addEventListener("click", () => { currentPage = Math.max(1, currentPage - 1); render(); });
   pageNext?.addEventListener("click", () => { currentPage += 1; render(); });
   search?.addEventListener("input", () => { currentPage = 1; render(); });
