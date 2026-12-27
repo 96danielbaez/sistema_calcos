@@ -269,7 +269,7 @@
     const description = "Trabajo personalizado · " + quantity + " unidades · Generado desde la calculadora de corte.";
     const payload = {
       paqueteNombre: "Paquete personalizado",
-      descripcion,
+      descripcion: description,
       precio: finalPrice,
       cantidad: quantity,
       vinilos: vinyls,
