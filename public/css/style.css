@@ -5979,3 +5979,11 @@ input,select,textarea{
 .orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-total:hover{
   font-size:11px!important;
 }
+
+
+/* Más contraste para las cifras de los contadores, manteniendo sus fondos suaves. */
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="pendientes"]{color:#315f91!important}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="insumos"]{color:#85551e!important}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="produccion"]{color:#59408e!important}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="entrega"]{color:#246b4d!important}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="total"]{color:#51317f!important}
