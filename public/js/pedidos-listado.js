@@ -1,82 +1,99 @@
 (() => {
-  const tableBody = document.getElementById("orders-table-body");
-  const tableEmpty = document.getElementById("orders-table-empty");
-  const pageLabel = document.getElementById("orders-table-page-label");
-  const pageControls = document.getElementById("orders-table-pagination");
-  const search = document.getElementById("order-search");
-  const status = document.getElementById("order-status-filter");
-  const dateSort = document.getElementById("order-date-sort");
-  const dateReset = document.getElementById("order-date-reset");
-  const pageSize = document.getElementById("order-page-size");
-  if (!tableBody || !tableEmpty || !pageControls || !pageLabel) return;
+  function initOrderFilters() {
+    const tableBody = document.getElementById("orders-table-body");
+    const tableEmpty = document.getElementById("orders-table-empty");
+    const pageLabel = document.getElementById("orders-table-page-label");
+    const pageControls = document.getElementById("orders-table-pagination");
+    const search = document.getElementById("order-search");
+    const status = document.getElementById("order-status-filter");
+    const dateSort = document.getElementById("order-date-sort");
+    const dateReset = document.getElementById("order-date-reset");
+    const pageSize = document.getElementById("order-page-size");
+    if (!tableBody || !tableEmpty || !pageControls || !pageLabel) return;
 
-  let allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
-  const resultCount = document.getElementById("orders-result-count");
-  const visibleCount = document.getElementById("visible-count");
-  let page = 1;
-
-  const render = () => {
-    const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
-    const selected = status?.value || "";
-    const matches = allRows.filter(row => {
-      const searchable = [row.dataset.orderNumber, row.dataset.orderId, row.dataset.orderClient,
-        row.dataset.orderDescription, row.dataset.orderWhatsapp, row.dataset.orderInstagram,
-        row.dataset.orderEmail].join(" ").toLocaleLowerCase("es");
-      const matchSearch = !query || searchable.includes(query);
-      const matchStatus = !selected || (selected === "Prioridad"
-        ? row.dataset.priority === "Alta" : row.dataset.status === selected);
-      return matchSearch && matchStatus;
-    });
-    const direction = dateSort?.value === "asc" ? 1 : -1;
-    matches.sort((a, b) => {
-      const dateA = a.dataset.orderDate ? Date.parse(a.dataset.orderDate) : NaN;
-      const dateB = b.dataset.orderDate ? Date.parse(b.dataset.orderDate) : NaN;
-      if (Number.isNaN(dateA) && Number.isNaN(dateB)) return 0;
-      if (Number.isNaN(dateA)) return 1;
-      if (Number.isNaN(dateB)) return -1;
-      return (dateA - dateB) * direction;
-    });
-    const size = Math.max(1, Number(pageSize?.value || 30));
-    const pages = Math.max(1, Math.ceil(matches.length / size));
-    page = Math.min(page, pages);
-    const start = (page - 1) * size;
-    const visibleRows = new Set(matches.slice(start, start + size));
-    allRows.forEach(row => { row.hidden = !visibleRows.has(row); });
-    tableEmpty.hidden = matches.length > 0;
-    if (!matches.length && allRows.length) tableEmpty.textContent = "No hay pedidos que coincidan con esos filtros.";
-    pageControls.hidden = false;
-    pageLabel.textContent = "Página " + page + "-" + pages + " · " + matches.length + " pedidos";
-    if (resultCount) resultCount.textContent = matches.length + " resultados";
-    if (visibleCount) visibleCount.textContent = String(matches.length);
-    pageControls.querySelector('[data-table-page="-1"]').disabled = page <= 1;
-    pageControls.querySelector('[data-table-page="1"]').disabled = page >= pages;
-  };
-
-  [search, status, dateSort, pageSize].filter(Boolean).forEach(control => {
-    control.addEventListener(control === search ? "input" : "change", () => { page = 1; render(); });
-  });
-  dateReset?.addEventListener("click", () => {
-    if (search) search.value = "";
-    if (status) status.value = "";
-    if (dateSort) dateSort.value = "desc";
-    if (pageSize) pageSize.value = "30";
-    page = 1;
+    window.__pedidosFilterCleanup?.();
+    let allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
+    const resultCount = document.getElementById("orders-result-count");
+    const visibleCount = document.getElementById("visible-count");
+    let page = 1;
+    const render = () => {
+      const query = (search?.value || "").trim().replace(/^#/, "").toLocaleLowerCase("es");
+      const selected = status?.value || "";
+      const matches = allRows.filter(row => {
+        const searchable = [row.dataset.orderNumber, row.dataset.orderId, row.dataset.orderClient,
+          row.dataset.orderDescription, row.dataset.orderWhatsapp, row.dataset.orderInstagram,
+          row.dataset.orderEmail].join(" ").toLocaleLowerCase("es");
+        const matchSearch = !query || searchable.includes(query);
+        const matchStatus = !selected || (selected === "Prioridad"
+          ? row.dataset.priority === "Alta" : row.dataset.status === selected);
+        return matchSearch && matchStatus;
+      });
+      const direction = dateSort?.value === "asc" ? 1 : -1;
+      matches.sort((a, b) => {
+        const dateA = a.dataset.orderDate ? Date.parse(a.dataset.orderDate + "T12:00:00") : NaN;
+        const dateB = b.dataset.orderDate ? Date.parse(b.dataset.orderDate + "T12:00:00") : NaN;
+        if (Number.isNaN(dateA) && Number.isNaN(dateB)) return 0;
+        if (Number.isNaN(dateA)) return 1;
+        if (Number.isNaN(dateB)) return -1;
+        return (dateA - dateB) * direction;
+      });
+      const size = Math.max(1, Number(pageSize?.value || 30));
+      const pages = Math.max(1, Math.ceil(matches.length / size));
+      page = Math.min(page, pages);
+      const visibleRows = new Set(matches.slice((page - 1) * size, page * size));
+      allRows.forEach(row => { row.hidden = !visibleRows.has(row); });
+      tableEmpty.hidden = matches.length > 0;
+      if (!matches.length && allRows.length) tableEmpty.textContent = "No hay pedidos que coincidan con esos filtros.";
+      pageControls.hidden = false;
+      pageLabel.textContent = "Página " + page + "-" + pages + " · " + matches.length + " pedidos";
+      if (resultCount) resultCount.textContent = matches.length + " resultados";
+      if (visibleCount) visibleCount.textContent = String(matches.length);
+      const previous = pageControls.querySelector('[data-table-page="-1"]');
+      const next = pageControls.querySelector('[data-table-page="1"]');
+      if (previous) previous.disabled = page <= 1;
+      if (next) next.disabled = page >= pages;
+    };
+    const onSearch = () => { page = 1; render(); };
+    const onChange = () => { page = 1; render(); };
+    const onReset = () => {
+      if (search) search.value = "";
+      if (status) status.value = "";
+      if (dateSort) dateSort.value = "desc";
+      if (pageSize) pageSize.value = "30";
+      page = 1;
+      render();
+    };
+    const onPageClick = event => {
+      const button = event.target.closest("[data-table-page]");
+      if (!button || !pageControls.contains(button)) return;
+      page = Math.max(1, page + Number(button.dataset.tablePage));
+      render();
+    };
+    const onListUpdated = () => {
+      allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
+      page = 1;
+      render();
+    };
+    search?.addEventListener("input", onSearch);
+    status?.addEventListener("change", onChange);
+    dateSort?.addEventListener("change", onChange);
+    pageSize?.addEventListener("change", onChange);
+    dateReset?.addEventListener("click", onReset);
+    pageControls.addEventListener("click", onPageClick);
+    document.addEventListener("orders:list-updated", onListUpdated);
+    window.__pedidosFilterCleanup = () => {
+      search?.removeEventListener("input", onSearch);
+      status?.removeEventListener("change", onChange);
+      dateSort?.removeEventListener("change", onChange);
+      pageSize?.removeEventListener("change", onChange);
+      dateReset?.removeEventListener("click", onReset);
+      pageControls.removeEventListener("click", onPageClick);
+      document.removeEventListener("orders:list-updated", onListUpdated);
+    };
     render();
-  });
-  pageControls.addEventListener("click", event => {
-    const button = event.target.closest("[data-table-page]");
-    if (!button) return;
-    page = Math.max(1, page + Number(button.dataset.tablePage));
-    render();
-  });
-
-  document.addEventListener("orders:list-updated", () => {
-    allRows = Array.from(tableBody.querySelectorAll(".orders-table-row"));
-    page = 1;
-    render();
-  });
-
-  render();
+  }
+  document.addEventListener("section:shown", initOrderFilters);
+  initOrderFilters();
 
   const workflowCounts = document.querySelectorAll("[data-workflow-count]");
   let workflowRequestActive = false;
