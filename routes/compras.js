@@ -344,16 +344,42 @@ router.post("/:id/recepcion", async (req, res, next) => {
       return res.status(400).json({ ok: false, message: "Registro de compra inválido." });
     }
     const recibido = ["true", "1", "on"].includes(String(req.body.recibido || "").toLowerCase());
+    const compraAnterior = await CompraRealizada.findOne({
+      _id: req.params.id,
+      userId: req.session.user.id
+    }).lean();
+    if (!compraAnterior) return res.status(404).json({ ok: false, message: "No se encontró el registro de compra." });
+
     const compra = await CompraRealizada.findOneAndUpdate(
       { _id: req.params.id, userId: req.session.user.id },
       { $set: { recibidoEn: recibido ? new Date() : null } },
       { returnDocument: "after" }
     ).lean();
     if (!compra) return res.status(404).json({ ok: false, message: "No se encontró el registro de compra." });
+
+    let pedidosActualizados = 0;
+    // Al confirmar la recepción, liberar únicamente los pedidos vinculados que
+    // todavía esperan insumos. Desmarcar la recepción no revierte su producción.
+    if (recibido && !compraAnterior.recibidoEn) {
+      const pedidoIds = [...new Set((compra.pedidos || []).map(item => String(item.pedidoId)).filter(mongoose.isValidObjectId))];
+      if (pedidoIds.length) {
+        const resultado = await Pedido.updateMany(
+          { _id: { $in: pedidoIds }, archivadoEn: null, estado: "Esperando Insumo" },
+          { $set: { estado: "En curso", estadoFinalizadoEn: null } }
+        );
+        pedidosActualizados = resultado.modifiedCount || resultado.nModified || 0;
+      }
+    }
+
     const fecha = compra.recibidoEn
       ? new Intl.DateTimeFormat("es-AR", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Argentina/Buenos_Aires" }).format(compra.recibidoEn)
       : "";
-    return res.json({ ok: true, recibido: Boolean(compra.recibidoEn), fecha, message: recibido ? "Recepción confirmada." : "Confirmación de recepción desmarcada." });
+    const message = recibido
+      ? (pedidosActualizados
+        ? "Recepción confirmada. " + pedidosActualizados + " pedidos pasaron a En curso."
+        : "Recepción confirmada. No había pedidos vinculados esperando insumos.")
+      : "Confirmación de recepción desmarcada.";
+    return res.json({ ok: true, recibido: Boolean(compra.recibidoEn), fecha, pedidosActualizados, message });
   } catch (error) { next(error); }
 });
 
