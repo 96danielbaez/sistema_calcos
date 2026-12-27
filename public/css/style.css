@@ -4779,3 +4779,21 @@ input,select,textarea{
   .topbar-module-nav{justify-content:flex-start;overflow-x:auto}
   .topbar-module-link{min-height:35px;padding:6px 8px;font-size:10px}
 }
+
+
+/* Paneles laterales trasladados desde Inicio a Pedidos */
+.orders-workspace{grid-template-columns:minmax(0,1fr) 310px;align-items:start;gap:18px}
+.orders-side-column{display:grid;gap:15px;min-width:0;position:sticky;top:88px}
+.orders-side-column .pg-section{padding:17px}
+.orders-side-column .pg-section-heading h2{font-size:15px}
+@media(max-width:1100px){
+  .orders-workspace{grid-template-columns:minmax(0,1fr) 275px;gap:13px}
+  .orders-side-column .pg-section{padding:14px}
+}
+@media(max-width:850px){
+  .orders-workspace{grid-template-columns:minmax(0,1fr)}
+  .orders-side-column{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .orders-side-column{grid-template-columns:minmax(0,1fr)}
+}
