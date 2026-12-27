@@ -5,13 +5,15 @@
   <meta name="theme-color" content="#f5f6fa"><title>Compras | Sistema Calcos</title>
   <link rel="stylesheet" href="/css/style.css?v=20261227-1">
   <style>
-    .purchase-page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .purchase-reload-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid #dfd2ed;border-radius:9px;background:#faf7fd;color:#7042a8;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+    .purchase-reload-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid #dfd2ed;border-radius:8px;background:#faf7fd;color:#7042a8;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
     .purchase-reload-button:hover{background:#f1e8fb;border-color:#c8b2df}
     .purchase-reload-button:active{transform:translateY(1px)}
     .purchase-reload-button:disabled{opacity:.65;cursor:wait}
-    .purchase-reload-button span{font-size:17px;line-height:1}
-    @media(max-width:680px){.purchase-page-heading{align-items:flex-start;flex-direction:column}.purchase-reload-button{width:100%}}
+    .purchase-reload-button span{font-size:16px;line-height:1}
+    .purchase-supply-head{margin:16px 0 10px;padding:0 2px}
+    .purchase-supply-empty{margin:0 0 16px;padding:17px 20px;border:1px dashed #ded3e9;border-radius:12px;background:#fcfaff;color:#766d80;font-size:12px}
+    .purchase-supply-empty strong{display:block;margin-bottom:3px;color:#59436f;font-size:13px}
+    @media(max-width:680px){.purchase-supply-head{align-items:flex-start}.purchase-supply-head .purchase-reload-button{width:100%}}
     .purchase-settings{display:grid;grid-template-columns:minmax(190px,.9fr) minmax(300px,1.35fr) auto;align-items:center;gap:22px;margin-bottom:18px;padding:20px 22px;border:1px solid #e9e2f1;border-radius:15px;background:linear-gradient(115deg,#fff 0%,#fdfbff 100%);box-shadow:0 4px 16px rgba(47,31,70,.035)}
     .purchase-schedule-copy{min-width:0}.purchase-schedule-copy .eyebrow{margin:0 0 7px;font-size:9px;letter-spacing:1.35px}.purchase-schedule-copy h2{margin:0 0 6px;color:#352b43;font-size:17px;line-height:1.25}.purchase-schedule-copy p:last-child{margin:0;color:#81788d;font-size:11px;line-height:1.55}
     .purchase-setting-form{display:flex;align-items:flex-end;gap:12px;min-width:0;margin:0}.purchase-setting-form .planner-purchase-days{display:grid;gap:8px;min-width:0;margin:0}.purchase-setting-form .planner-purchase-days>span{color:#5f566d;font-size:10px;font-weight:750}.purchase-setting-form .planner-work-days{display:flex;flex-wrap:nowrap;gap:5px}.purchase-setting-form .planner-work-day{flex:0 0 auto}.purchase-setting-form .planner-work-day span{width:37px;height:36px;border-radius:8px;font-size:9px}
@@ -112,7 +114,7 @@
   <%- include("partials/toast") %>
   <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "compras" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
   <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
-    <div class="page-heading purchase-page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Planificador de compras</h1><p class="muted">Se incluyen pedidos activos de cualquier semana; los entregados, terminados, cancelados o archivados quedan fuera.</p></div><button class="secondary-button purchase-reload-button" type="button" data-reload-purchases data-url="/compras/recargar" data-csrf="<%= csrfToken %>"><span aria-hidden="true">↻</span> Recargar insumos pendientes</button></div>
+    <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Planificador de compras</h1><p class="muted">Se incluyen pedidos activos de cualquier semana; los entregados, terminados, cancelados o archivados quedan fuera.</p></div></div>
     <section class="orders-panel purchase-settings">
       <div class="purchase-schedule-copy"><p class="eyebrow">PLANIFICACIÓN SEMANAL</p><h2>Días habituales de compra</h2><p class="muted">Elegí uno o varios días fijos para organizar los pedidos a proveedores. Si un pedido vence antes de la próxima fecha programada o tiene prioridad alta, aparecerá como urgente para adelantar la compra.</p></div>
       <form class="purchase-setting-form" method="POST" action="/compras/configuracion">
@@ -135,8 +137,9 @@
       </div>
       <div class="purchase-week-legend"><span><i></i> Día de compra programado</span><span><i class="work-dot"></i> Jornada laboral configurada</span><span><i style="background:#c87568"></i> Feriado o día no laborable</span></div>
     </section>
+    <div class="purchase-provider-head purchase-supply-head"><div><h2>Abastecimiento de insumos</h2><div class="purchase-provider-meta"><span>Materiales pendientes de pedidos activos</span></div></div><button class="secondary-button purchase-reload-button" type="button" data-reload-purchases data-url="/compras/recargar" data-csrf="<%= csrfToken %>"><span aria-hidden="true">↻</span> Recargar insumos pendientes</button></div>
     <% if (!grupos.length) { %>
-      <div class="purchase-empty"><strong>No hay materiales pendientes de compra.</strong><p>Cuando agregues vinilos a nuevos pedidos activos, aparecerán agrupados por proveedor.</p></div>
+      <div class="purchase-supply-empty"><strong>No hay insumos pendientes para comprar.</strong>Cuando un pedido activo quede en «Esperando Insumo», sus materiales aparecerán aquí agrupados por proveedor.</div>
     <% } else { %>
       <% grupos.forEach((grupo,gi)=>{ %>
         <section class="purchase-provider">
