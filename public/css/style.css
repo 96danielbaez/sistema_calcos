@@ -5621,3 +5621,37 @@ input,select,textarea{
   .orders-workflow-inline .pg-workflow-item,.orders-workflow-inline .pg-workflow-item strong,.orders-workflow-inline .pg-workflow-total span{font-size:9px!important}
   .orders-workflow-inline .pg-workflow-total{padding-left:7px!important}
 }
+
+
+/* Flujo de pedidos: contadores con el mismo formato de visible-count y tonos por estado. */
+.orders-workflow-inline .pg-workflow-item strong,
+.orders-workflow-inline .pg-workflow-total strong{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:22px!important;
+  height:20px!important;
+  padding:0 7px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:7px!important;
+  font-size:10px!important;
+  line-height:1!important;
+  font-weight:800!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.orders-workflow-inline [data-workflow-count="pendientes"]{
+  background:#eaf2fb!important;color:#477eae!important;
+}
+.orders-workflow-inline [data-workflow-count="insumos"]{
+  background:#fbf2e5!important;color:#ae7937!important;
+}
+.orders-workflow-inline [data-workflow-count="produccion"]{
+  background:#f0ebfa!important;color:#7958b2!important;
+}
+.orders-workflow-inline [data-workflow-count="entrega"]{
+  background:#e8f5ef!important;color:#398b68!important;
+}
+.orders-workflow-inline [data-workflow-count="total"]{
+  background:#f1eafa!important;color:#7045ad!important;
+}
