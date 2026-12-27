@@ -50,6 +50,31 @@
           </div>
         </form>
         <style>
+          .finance-main-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.85fr);align-items:start;gap:18px;margin-bottom:22px}
+          .finance-main-grid>.finance-orders-panel{min-width:0;margin:0}
+          .finance-goals-panel{display:grid;gap:14px;min-width:0;padding:16px;background:#fbfaff;border:1px solid #e9e1f2;border-radius:15px}
+          .finance-goals-heading,.finance-goals-list-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+          .finance-goals-heading h2{margin:0;font-size:17px;color:#3e344b}.finance-goals-heading p{margin:4px 0 0;color:#82798c;font-size:11px}
+          .finance-goals-heading>a{flex:0 0 auto;color:#7043ad;font-size:11px;font-weight:750;text-decoration:none}.finance-goals-heading>a:hover{text-decoration:underline}
+          .finance-goal-create{padding:13px;background:#fff;border:1px solid #ebe5f1;border-radius:12px}
+          .finance-goal-create h3,.finance-goals-list-heading h3{margin:0;font-size:13px;color:#473b54}.finance-goal-create>p{margin:4px 0 0;color:#82798c;font-size:10px;line-height:1.45}
+          .finance-goal-create .goal-form{gap:9px;margin-top:12px}.finance-goal-create .goal-form .field-group{display:grid;gap:5px}.finance-goal-create .goal-form label,.finance-goal-create .goal-form span{font-size:11px}
+          .finance-goal-create .goal-form input,.finance-goal-create .goal-form select{width:100%;min-width:0;box-sizing:border-box}
+          .finance-goal-create .goal-form .primary-button{width:100%;justify-content:center}
+          .finance-goals-list{display:grid;gap:10px}.finance-goals-list-heading span{display:grid;place-items:center;min-width:23px;height:22px;padding:0 6px;border-radius:7px;background:#eee7f7;color:#6840a4;font-size:10px;font-weight:800}
+          .finance-goals-list .goal-list{gap:9px}.finance-goals-list .goal-card{padding:12px;border-radius:11px}
+          .finance-goals-list .goal-card h4{margin:0;font-size:13px;color:#40364b}
+          .finance-goals-list .goal-value{font-size:15px}.finance-goals-list .goal-meta{font-size:10px}
+          .finance-goals-list .goal-progress{height:7px;margin:10px 0 6px}
+          .finance-goals-list .goal-progress-caption{font-size:10px;gap:8px}
+          .finance-goals-list .goal-card-footer{align-items:center;flex-wrap:wrap;margin-top:9px}
+          .finance-goals-list .goal-manual-form{flex-wrap:wrap;align-items:end}.finance-goals-list .goal-manual-form .field-group{width:min(145px,100%)}
+          .finance-goals-list .goal-detail{margin-top:10px;padding-top:9px}.finance-goals-list .goal-detail-row{grid-template-columns:minmax(0,1fr) auto;padding:7px}
+          .finance-goals-list .goal-detail-info strong{font-size:10px}.finance-goals-list .goal-detail-info small{font-size:9px}
+          .finance-goals-list .goal-detail-values strong{font-size:10px}
+          .finance-goals-list .goal-empty{padding:16px;font-size:11px}.finance-goals-list .goal-empty p{margin:5px 0 0}
+          @media(max-width:1100px){.finance-main-grid{grid-template-columns:minmax(0,1.2fr) minmax(290px,.8fr);gap:13px}}
+          @media(max-width:850px){.finance-main-grid{grid-template-columns:1fr}.finance-goals-panel{grid-row:2}}
           .finance-section-nav{display:flex;align-items:center;gap:7px;margin:0 0 18px;padding:5px;background:#fff;border:1px solid #ebe5f1;border-radius:12px;width:max-content;max-width:100%}.finance-section-nav a{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:8px;color:#766c82;text-decoration:none;font-size:12px;font-weight:700;transition:background .15s,color .15s}.finance-section-nav a:hover{background:#f6f2fb;color:#68409e}.finance-section-nav a.is-active{background:#eee7f7;color:#6940a5}
           .finance-order-view-cell{text-align:center;white-space:nowrap}.finance-order-view-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:0 10px;border:1px solid #e4d9f1;border-radius:8px;background:#f8f5fc;color:#7042ae;font:700 11px Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}.finance-order-view-button:hover{background:#eee6f8;border-color:#cbb6e3;color:#59318f}.finance-order-view-button span{font-size:13px}
           .finance-order-results{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -114,6 +139,7 @@
           <div class="finance-warning"><strong>Hay materiales que necesitan revisión</strong><span><%= faltantesFinanzas.length %> combinación(es) no tienen un precio de compra válido. Su costo se muestra como $0 hasta cargarlo.</span><a href="/insumos">Revisar insumos →</a></div>
         <% } %>
 
+        <div class="finance-main-grid">
         <section class="orders-panel finance-panel finance-orders-panel">
           <div class="orders-panel-heading finance-orders-heading">
             <div><h2>Detalle de pedidos</h2><p>Consultá cada operación y compará venta, materiales y ganancia estimada.</p></div>
@@ -127,34 +153,41 @@
           <div class="finance-order-results"><span id="finance-order-result-count"><%= pedidosDetalleFinanzas.length %> resultados</span><div class="finance-order-results-right"><span class="finance-order-sort-hint">Seleccioná una columna para ordenar los importes.</span><div class="finance-order-pagination-tools"><span>Mostrar</span><select id="finance-order-page-size" aria-label="Pedidos por página"><option value="10">10</option><option value="20">20</option><option value="30" selected>30</option><option value="50">50</option><option value="100">100</option></select><span>por página</span></div></div></div>
           <div class="table-scroll"><table class="orders-table finance-table finance-orders-table"><colgroup><col style="width:11%"><col style="width:18%"><col style="width:16%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:10%"></colgroup><thead><tr><th>Pedido</th><th>Cliente</th><th>Paquete</th><th>Venta</th><th>Materiales</th><th>Ganancia</th><th>Ver pedido</th></tr></thead><tbody id="finance-orders-body">
             <% pedidosDetalleFinanzas.forEach((p, index) => { %><tr class="finance-order-row" data-order-number="<%= p.numero %>" data-order-id="<%= p._id %>" data-order-status="<%= p.estado || '' %>" data-order-sale="<%= Number(p.precio || 0) %>" data-order-materials="<%= Number(p.costoMateriales || 0) %>" data-order-profit="<%= Number(p.ganancia || 0) %>" data-order-index="<%= index %>"
-              data-ticket-client="<%= p.nombre || '' %>"
-              data-ticket-status="<%= p.estado || '' %>"
-              data-ticket-priority="<%= p.prioridadCalculada || p.prioridad || 'Normal' %>"
-              data-ticket-description="<%= p.descripcion || '' %>"
-              data-ticket-notes="<%= p.informacionAdicional || '' %>"
-              data-ticket-whatsapp="<%= p.whatsapp || p.contacto || '' %>"
-              data-ticket-instagram="<%= p.instagram || '' %>"
-              data-ticket-email="<%= p.correo || '' %>"
-              data-ticket-other-contact="<%= p.otroContacto || '' %>"
-              data-ticket-created="<%= p.fechaPedido ? new Date(p.fechaPedido).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : '' %>"
-              data-ticket-delivery="<%= p.entregaEstimada ? new Date(p.entregaEstimada).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : '' %>"
-              data-ticket-payment="<%= p.estadoPago || '' %>"
-              data-ticket-method="<%= p.medioPago || '' %>"
-              data-ticket-price="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(p.precio || 0) %>"
-              data-ticket-paid="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(p.montoAbonado || 0) %>"
-              data-ticket-balance="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(Math.max(0, Number(p.precio || 0) - Number(p.montoAbonado || 0))) %>"
-              data-ticket-vinyls="<%- JSON.stringify(p.vinilos || []).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" data-period-day="<%= p.periodoDia ? '1' : '0' %>" data-period-week="<%= p.periodoSemana ? '1' : '0' %>" data-period-month="<%= p.periodoMes ? '1' : '0' %>" data-period-custom="<%= p.periodoPersonalizado ? '1' : '0' %>">
-              <td><strong class="finance-order-id">#<%= String(p.numero).padStart(5,"0") %></strong></td>
-              <td><strong class="finance-order-client" title="<%= p.nombre %>"><%= p.nombre %></strong></td><td><%= p.paqueteNombre %></td>
-              <td class="finance-sale-value"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(p.precio || 0) %></td>
-              <td class="finance-material-value">− <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(p.costoMateriales || 0) %></td>
-              <td class="finance-profit-value <%= p.ganancia >= 0 ? 'is-positive' : 'is-negative' %>"><%= p.ganancia >= 0 ? '+ ' : '− ' %><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(Math.abs(p.ganancia || 0)) %></td>
-              <td class="finance-order-view-cell"><button type="button" class="finance-order-view-button" data-show-finance-ticket>Ver pedido <span aria-hidden="true">↗</span></button></td>
+              data-ticket-client="<%= p.nombre || '' %>" data-ticket-status="<%= p.estado || '' %>" data-ticket-priority="<%= p.prioridadCalculada || p.prioridad || 'Normal' %>" data-ticket-description="<%= p.descripcion || '' %>" data-ticket-notes="<%= p.informacionAdicional || '' %>" data-ticket-whatsapp="<%= p.whatsapp || p.contacto || '' %>" data-ticket-instagram="<%= p.instagram || '' %>" data-ticket-email="<%= p.correo || '' %>" data-ticket-other-contact="<%= p.otroContacto || '' %>" data-ticket-created="<%= p.fechaPedido ? new Date(p.fechaPedido).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : '' %>" data-ticket-delivery="<%= p.entregaEstimada ? new Date(p.entregaEstimada).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : '' %>" data-ticket-payment="<%= p.estadoPago || '' %>" data-ticket-method="<%= p.medioPago || '' %>" data-ticket-price="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(p.precio || 0) %>" data-ticket-paid="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(p.montoAbonado || 0) %>" data-ticket-balance="<%= new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(Math.max(0, Number(p.precio || 0) - Number(p.montoAbonado || 0))) %>" data-ticket-vinyls="<%- JSON.stringify(p.vinilos || []).replace(/&/g, '&amp;').replace(/"/g, '&quot;') %>" data-period-day="<%= p.periodoDia ? '1' : '0' %>" data-period-week="<%= p.periodoSemana ? '1' : '0' %>" data-period-month="<%= p.periodoMes ? '1' : '0' %>" data-period-custom="<%= p.periodoPersonalizado ? '1' : '0' %>">
+              <td><strong class="finance-order-id">#<%= String(p.numero).padStart(5,"0") %></strong></td><td><strong class="finance-order-client" title="<%= p.nombre %>"><%= p.nombre %></strong></td><td><%= p.paqueteNombre %></td>
+              <td class="finance-sale-value"><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(p.precio || 0) %></td><td class="finance-material-value">− <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(p.costoMateriales || 0) %></td><td class="finance-profit-value <%= p.ganancia >= 0 ? 'is-positive' : 'is-negative' %>"><%= p.ganancia >= 0 ? '+ ' : '− ' %><%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(Math.abs(p.ganancia || 0)) %></td><td class="finance-order-view-cell"><button type="button" class="finance-order-view-button" data-show-finance-ticket>Ver pedido <span aria-hidden="true">↗</span></button></td>
             </tr><% }) %>
             <% if (!pedidosDetalleFinanzas.length) { %><tr class="finance-orders-empty"><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
             <tr class="finance-orders-no-results" id="finance-orders-no-results" hidden><td colspan="7">No hay pedidos que coincidan con esos filtros.</td></tr>
           </tbody></table></div><div class="finance-pagination" id="finance-order-pagination" aria-label="Paginación de pedidos"><button type="button" class="finance-page-button" id="finance-page-prev" disabled>Anterior</button><span id="finance-page-indicator">Página 1 de 1</span><button type="button" class="finance-page-button" id="finance-page-next" disabled>Siguiente</button></div>
         </section>
+
+        <aside class="finance-goals-panel">
+          <div class="finance-goals-heading"><div><h2>Objetivos</h2><p>Seguimiento de metas y progreso del negocio.</p></div><a href="/finanzas/objetivos" title="Abrir objetivos completos">Ver más ↗</a></div>
+          <section class="finance-goal-create"><h3>Crear objetivo</h3><p>Las metas de ventas, pedidos y ganancia se actualizan automáticamente. El ahorro se actualiza manualmente.</p>
+            <form class="goal-form" method="POST" action="/finanzas/objetivos"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="finanzas">
+              <label class="field-group"><span>Nombre del objetivo</span><input name="titulo" maxlength="80" required placeholder="Ej. Ahorrar para una plotter"></label>
+              <label class="field-group"><span>Tipo de objetivo</span><select name="tipo" id="goal-type"><option value="ganancia">Ganancia estimada</option><option value="facturacion">Facturación</option><option value="pedidos">Cantidad de pedidos</option><option value="ahorro">Ahorro manual</option></select></label>
+              <label class="field-group" id="goal-period-field"><span>Período</span><select name="periodo"><option value="semanal">Semanal</option><option value="mensual" selected>Mensual</option><option value="anual">Anual</option></select></label>
+              <label class="field-group"><span id="goal-target-label">Meta ($)</span><input name="meta" type="number" min="0.01" step="0.01" required placeholder="250000"></label>
+              <button class="primary-button" type="submit">＋ Crear objetivo</button>
+            </form>
+          </section>
+          <section class="finance-goals-list"><div class="finance-goals-list-heading"><h3>Mis objetivos</h3><span><%= objetivos.length %></span></div>
+            <% if(!objetivos.length){ %><div class="goal-empty">Todavía no creaste objetivos.<p>Creá tu primera meta para empezar a medir el crecimiento del negocio.</p></div><% } else { %>
+              <div class="goal-list"><% objetivos.forEach(obj=>{ const dinero=obj.tipo!=="pedidos"; %><article class="goal-card">
+                <div class="goal-card-head"><div><h4><%= obj.titulo %></h4><div class="goal-meta"><%= ({ganancia:"Ganancia estimada",facturacion:"Facturación",pedidos:"Pedidos",ahorro:"Ahorro"})[obj.tipo] %> · <%= ({semanal:"Esta semana",mensual:"Este mes",anual:"Este año",unico:"Objetivo único"})[obj.periodo] %></div></div><div class="goal-value"><%= dinero?new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(obj.actual):Math.round(obj.actual)+" pedidos" %></div></div>
+                <div class="goal-progress"><span style="width:<%= obj.porcentaje %>%"></span></div><div class="goal-progress-caption"><span><%= obj.porcentaje.toFixed(0) %>% completado</span><span>Meta: <%= dinero?new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(obj.meta):obj.meta+" pedidos" %></span></div>
+                <% if(obj.tipo!== "ahorro"){ %><details class="goal-detail"><summary>Ver detalle · <%= obj.pedidosIncluidos %> de <%= obj.pedidosDetalle.length %> pedidos incluidos</summary><div class="goal-detail-list"><% if(!obj.pedidosDetalle.length){ %><div class="goal-detail-empty">No hay pedidos en este período.</div><% } else { obj.pedidosDetalle.forEach(p=>{ const aporte=obj.tipo==="pedidos"?1:p[obj.tipo]; %><div class="goal-detail-row <%= p.incluido?"":"is-excluded" %>"><div class="goal-detail-info"><strong>#<%= String(p.numero).padStart(5,"0") %> · <%= p.nombre %></strong><small><%= p.descripcion %> · <%= p.fechaPedido ? new Date(p.fechaPedido).toLocaleDateString("es-AR",{timeZone:"UTC"}) : "Sin fecha" %> · <%= p.estado %></small></div><div class="goal-detail-values"><strong><%= obj.tipo==="pedidos"?"1 pedido":new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(aporte) %></strong><form method="POST" action="/finanzas/objetivos/<%= obj._id %>/pedidos/<%= p._id %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="finanzas"><button class="goal-detail-toggle" type="submit"><%= p.incluido?"Excluir":"Incluir" %></button></form></div></div><% }) } %></div></details><% } %>
+                <div class="goal-card-footer">
+                  <% if(obj.tipo==="ahorro"){ %><form class="goal-manual-form" method="POST" action="/finanzas/objetivos/<%= obj._id %>/avance"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="finanzas"><label class="field-group"><span>Ahorro acumulado ($)</span><input name="avanceManual" type="number" min="0" step="0.01" value="<%= obj.avanceManual %>" required></label><button class="secondary-button" type="submit">Actualizar</button></form><% } else { %><span class="field-help">Se actualiza automáticamente con tus pedidos.</span><% } %>
+                  <form method="POST" action="/finanzas/objetivos/<%= obj._id %>/eliminar" data-confirm-delete data-confirm-message="¿Eliminar este objetivo?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="finanzas"><button class="goal-delete" type="submit">Eliminar</button></form>
+                </div>
+              </article><% }) %></div>
+            <% } %>
+          </section>
+        </aside>
+        </div>
 
         <section class="orders-panel finance-panel">
           <div class="orders-panel-heading"><h2>Rentabilidad por paquete o servicio</h2><p>Se agrupan los pedidos por el nombre del paquete guardado en cada pedido.</p></div>
@@ -184,6 +217,9 @@
     <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
   </div>
 </footer>
+  <script>
+  (()=>{const type=document.getElementById("goal-type"),period=document.getElementById("goal-period-field"),label=document.getElementById("goal-target-label");if(!type)return;const sync=()=>{const saving=type.value==="ahorro";period.hidden=saving;period.querySelector("select").disabled=saving;label.textContent=type.value==="pedidos"?"Cantidad de pedidos":"Meta ($)";};type.addEventListener("change",sync);sync();})();
+  </script>
   <script src="/js/finanzas.js?v=20261225-1" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
