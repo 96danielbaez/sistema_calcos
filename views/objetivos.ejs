@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f6fa">
-  <title>Objetivos | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261227-24">
+  <title>Objetivos | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261227-25">
   <style>
     .goals-layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.5fr);gap:18px;align-items:start}
     .goal-create-panel,.goal-card{background:#fff;border:1px solid #ebe5f1;border-radius:14px;padding:18px}
@@ -19,7 +19,7 @@
 <body class="dashboard-page"><%- include("partials/toast") %>
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "objetivos" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
-  <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Objetivos</h1><p class="muted">Definí metas y seguí cuánto falta para alcanzarlas.</p></div></div>
+  
   <div class="goals-layout">
     <section class="goal-create-panel"><h2>Crear objetivo</h2><p>Las metas de ventas, pedidos y ganancia se actualizan automáticamente. El ahorro se actualiza manualmente.</p>
       <form class="goal-form" method="POST" action="/objetivos"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
