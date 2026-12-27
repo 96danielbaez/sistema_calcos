@@ -283,41 +283,55 @@
   <script>
   (() => {
     const modal = document.getElementById("finance-goal-modal");
-    const openButton = document.getElementById("finance-goal-open");
-    const closeButtons = modal?.querySelectorAll("[data-goal-modal-close]");
-    const type = document.getElementById("goal-type");
-    const period = document.getElementById("goal-period-field");
-    const label = document.getElementById("goal-target-label");
+    if (!modal) return;
+    // Mantener el popup directamente en body evita que contenedores con transform
+    // alteren su posicionamiento fixed o su capa de superposición.
+    document.body.appendChild(modal);
     let previousFocus = null;
     const close = () => {
-      if (!modal || modal.hidden) return;
       modal.hidden = true;
       document.body.classList.remove("modal-open");
-      previousFocus?.focus();
+      if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
     };
     const open = () => {
-      if (!modal) return;
       previousFocus = document.activeElement;
       modal.hidden = false;
       document.body.classList.add("modal-open");
-      modal.querySelector('input[name="titulo"]')?.focus();
+      const titleInput = modal.querySelector('input[name="titulo"]');
+      if (titleInput) titleInput.focus();
     };
     const sync = () => {
+      const type = modal.querySelector("#goal-type");
+      const period = modal.querySelector("#goal-period-field");
+      const label = modal.querySelector("#goal-target-label");
       if (!type || !period || !label) return;
       const saving = type.value === "ahorro";
       period.hidden = saving;
-      period.querySelector("select").disabled = saving;
+      const periodSelect = period.querySelector("select");
+      if (periodSelect) periodSelect.disabled = saving;
       label.textContent = type.value === "pedidos" ? "Cantidad de pedidos" : "Meta ($)";
     };
-    openButton?.addEventListener("click", open);
-    closeButtons?.forEach(button => button.addEventListener("click", close));
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") close();
+    document.addEventListener("click", event => {
+      const opener = event.target.closest("#finance-goal-open");
+      if (opener) {
+        event.preventDefault();
+        open();
+        return;
+      }
+      if (event.target.closest("[data-goal-modal-close]")) {
+        event.preventDefault();
+        close();
+      }
     });
-    type?.addEventListener("change", sync);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !modal.hidden) close();
+    });
+    modal.addEventListener("change", event => {
+      if (event.target.matches("#goal-type")) sync();
+    });
     sync();
   })();
-  </script>
+  </script>t>
   <script src="/js/finanzas.js?v=20261225-1" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
