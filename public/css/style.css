@@ -4781,10 +4781,10 @@ input,select,textarea{
 }
 
 
-/* Pedidos: dos contenedores independientes, listado a la izquierda y resumen a la derecha. */
+/* Pedidos: listado principal más compacto y panel lateral con mayor espacio. */
 .orders-workspace{
   display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(275px,310px);
+  grid-template-columns:minmax(0,1fr) minmax(330px,360px);
   align-items:start!important;
   gap:18px;
   width:100%;
@@ -4809,7 +4809,7 @@ input,select,textarea{
 .orders-side-column .pg-section{padding:17px}
 .orders-side-column .pg-section-heading h2{font-size:15px}
 @media(max-width:1100px){
-  .orders-workspace{grid-template-columns:minmax(0,1fr) minmax(255px,275px);gap:13px}
+  .orders-workspace{grid-template-columns:minmax(0,1fr) minmax(300px,320px);gap:13px}
   .orders-side-column .pg-section{padding:14px}
 }
 @media(max-width:850px){
