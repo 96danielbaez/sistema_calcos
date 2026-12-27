@@ -98,13 +98,11 @@
        // La columna pulsada determina el paso inicial del popup.
        const targetByColumn={
          0:{step:1,selector:"#edit-order-name"},
-         1:{step:1,selector:"#edit-order-name"},
-         2:{step:2,selector:"[data-vinyl-color]"},
-         3:{step:3,selector:"#edit-order-price"},
-         4:{step:3,selector:"#edit-order-status"},
-         5:{step:3,selector:"#edit-order-priority"},
-         6:{step:1,selector:"#edit-order-date"},
-         7:{step:3,selector:"#edit-order-delivery"}
+         1:{step:3,selector:"#edit-order-status"},
+         2:{step:1,selector:"#edit-order-name"},
+         3:{step:3,selector:"#edit-order-priority"},
+         4:{step:3,selector:"#edit-order-delivery"},
+         5:{step:1,selector:"#edit-order-name"}
        };
        const target=targetByColumn[cell.cellIndex]||targetByColumn[1];
        event.preventDefault();
