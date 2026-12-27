@@ -143,7 +143,7 @@ app.use(async (req, res, next) => {
 });
 
 app.get("/", (req, res) => {
-  if (req.session.user) return res.redirect("/panel");
+  if (req.session.user) return res.redirect("/pedidos");
   res.redirect("/login");
 });
 
@@ -359,41 +359,10 @@ app.get("/ajustes", requireAuth, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
-app.get("/panel", requireAuth, async (req, res, next) => {
-  try {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const estadosActivos = ["Pendiente", "Esperando Insumo", "En curso", "Por entregar"];
-    const filtroActivos = { archivadoEn: null, estado: { $in: estadosActivos } };
-    const [activos, pendientes, esperandoInsumo, enCurso, porEntregar, pedidosRecientes, proximasEntregas, vencidos] = await Promise.all([
-      Pedido.countDocuments(filtroActivos),
-      Pedido.countDocuments({ ...filtroActivos, estado: "Pendiente" }),
-      Pedido.countDocuments({ ...filtroActivos, estado: "Esperando Insumo" }),
-      Pedido.countDocuments({ ...filtroActivos, estado: "En curso" }),
-      Pedido.countDocuments({ ...filtroActivos, estado: "Por entregar" }),
-      Pedido.find(filtroActivos).sort({ fechaPedido: -1, numero: -1 }).limit(5).lean(),
-      Pedido.find({ ...filtroActivos, entregaEstimada: { $gte: hoy } }).sort({ entregaEstimada: 1, numero: 1 }).limit(5).lean(),
-      Pedido.countDocuments({ ...filtroActivos, entregaEstimada: { $lt: hoy, $ne: null } })
-    ]);
-    const saldoPendiente = await Pedido.aggregate([
-      { $match: { archivadoEn: null, estado: { $ne: "Cancelado" } } },
-      { $project: { saldo: { $max: [0, { $subtract: ["$precio", { $ifNull: ["$montoAbonado", 0] }] }] } } },
-      { $group: { _id: null, total: { $sum: "$saldo" } } }
-    ]);
-    res.render("dashboard", {
-      user: req.session.user,
-      resumen: {
-        activos, pendientes, esperandoInsumo, enCurso, porEntregar,
-        saldoPendiente: saldoPendiente[0]?.total || 0,
-        pedidosRecientes, proximasEntregas, vencidos
-      }
-    });
-  } catch (error) {
-    next(error);
-  }
-});
+// Compatibilidad: las URLs antiguas de Inicio llevan directamente a Pedidos.
+app.use("/panel", requireAuth, (req, res) => res.redirect(301, "/pedidos"));
+app.get("/propuesta-gestion", requireAuth, (req, res) => res.redirect("/pedidos"));
 
-app.get("/propuesta-gestion", requireAuth, (req, res) => res.redirect("/panel"));
 
 app.use("/pedidos", pedidosRoutes);
 app.use("/detalles", (req, res) => res.redirect(301, "/pedidos"));
