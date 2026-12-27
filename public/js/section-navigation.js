@@ -99,6 +99,7 @@
     document.title = page.title || document.title;
     currentKey = pageKey(url);
     updateNavigation(url);
+    document.dispatchEvent(new CustomEvent("section:shown", { detail: { url: url.href } }));
     page.main.classList.add("spa-section-enter");
     requestAnimationFrame(() => page.main.classList.remove("spa-section-enter"));
     window.scrollTo({ top: 0, behavior: "auto" });
