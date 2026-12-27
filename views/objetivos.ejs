@@ -4,7 +4,6 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f6fa">
   <title>Objetivos | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261227-37">
   <style>
-    .finance-section-nav{display:flex;align-items:center;gap:7px;margin:0 0 18px;padding:5px;background:#fff;border:1px solid #ebe5f1;border-radius:12px;width:max-content;max-width:100%}.finance-section-nav a{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:8px;color:#766c82;text-decoration:none;font-size:12px;font-weight:700;transition:background .15s,color .15s}.finance-section-nav a:hover{background:#f6f2fb;color:#68409e}.finance-section-nav a.is-active{background:#eee7f7;color:#6940a5}
     .goals-layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.5fr);gap:18px;align-items:start}
     .goal-create-panel,.goal-card{background:#fff;border:1px solid #ebe5f1;border-radius:14px;padding:18px}
     .goal-create-panel h2,.goal-list-heading h2{margin:0 0 6px;font-size:17px}.goal-create-panel p,.goal-list-heading p{margin:0;color:#82798c;font-size:12px}
@@ -21,7 +20,6 @@
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "finanzas" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
   
-  <nav class="finance-section-nav" aria-label="Secciones de Finanzas"><a href="/finanzas">Resumen financiero</a><a href="/finanzas/objetivos" class="is-active" aria-current="page">Objetivos</a></nav>
   <div class="goals-layout">
     <section class="goal-create-panel"><h2>Crear objetivo</h2><p>Las metas de ventas, pedidos y ganancia se actualizan automáticamente. El ahorro se actualiza manualmente.</p>
       <form class="goal-form" method="POST" action="/finanzas/objetivos"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
