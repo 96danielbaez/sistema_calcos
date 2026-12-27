@@ -142,7 +142,7 @@
           <button type="button" class="new-order-modal-close" data-close-new-order aria-label="Cerrar">×</button>
         </div>
         <form action="/pedidos" method="POST" class="new-order-quick-form" id="new-order-quick-form">
-          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="fechaPedido" value="<%= new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) %>"><input type="hidden" name="estado" value="Pendiente"><input type="hidden" name="prioridad" value="Normal">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="paqueteNombre" id="quick-order-package-name"><input type="hidden" name="insumosPersonalizadosJson" id="quick-order-custom-materials" value="[]"><input type="hidden" name="fechaPedido" value="<%= new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) %>"><input type="hidden" name="estado" value="Pendiente"><input type="hidden" name="prioridad" value="Normal">
           <div class="new-order-step-progress" aria-label="Progreso del formulario"><div class="new-order-step-indicator is-active" data-step-indicator="1"><i>1</i><span>Cliente</span></div><b></b><div class="new-order-step-indicator" data-step-indicator="2"><i>2</i><span>Pedido</span></div><b></b><div class="new-order-step-indicator" data-step-indicator="3"><i>3</i><span>Precio y entrega</span></div></div>
           <section class="new-order-step" data-step="1"><div class="new-order-step-heading"><h3>Datos del cliente</h3><p>¿Quién realiza el pedido y cómo podemos contactarlo?</p></div><div class="new-order-form-grid">
             <label class="new-order-field new-order-field-wide"><span>Nombre del cliente <b>*</b></span><input name="nombre" type="text" maxlength="120" placeholder="Nombre y apellido" autocomplete="name" required></label>
@@ -267,7 +267,7 @@
   <script src="/js/pedidos.js?v=20261226-9" defer></script>
   <script src="/js/pedidos-listado.js?v=20261227-2" defer></script>
   <script src="/js/pedido-vinilos.js?v=20261226-4" defer></script>
-  <script src="/js/pedidos-modal.js?v=20261227-3" defer></script>
+  <script src="/js/pedidos-modal.js?v=20261227-4" defer></script>
   <script src="/js/delete-confirm.js?v=20261224-3" defer></script>
 <script src="/js/toast.js" defer></script>
 </body>
