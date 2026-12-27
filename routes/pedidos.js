@@ -491,7 +491,7 @@ router.post("/", async (req, res, next) => {
       });
       if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
     }
-    if (!req.body.paqueteId && req.body.insumosPersonalizadosJson !== undefined) {
+    if (!req.body.paqueteId && req.body.paqueteNombre === "Paquete personalizado" && req.body.insumosPersonalizadosJson !== undefined) {
       const insumosPersonalizados = parsearInsumosPersonalizados(req.body);
       if (!Array.isArray(insumosPersonalizados) ||
         insumosPersonalizados.some(item => !mongoose.isValidObjectId(item.insumoId) || !Number.isFinite(item.cantidad) || item.cantidad <= 0)) {
