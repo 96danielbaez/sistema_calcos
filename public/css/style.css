@@ -5543,3 +5543,12 @@ input,select,textarea{
   .orders-workflow-right .pg-workflow-item>span:nth-child(2){font-size:12px!important}
 }
 
+
+
+/* Pedidos: conservar la altura natural del listado; el fondo blanco no debe estirar el panel. */
+.orders-workspace>.orders-panel{
+  min-height:0!important;
+  height:auto!important;
+  align-self:start!important;
+  background:#fff!important;
+}
