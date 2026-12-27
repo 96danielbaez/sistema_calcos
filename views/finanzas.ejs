@@ -83,8 +83,8 @@
           .finance-goals-list .goal-empty:before{content:"✦";display:grid;place-items:center;width:38px;height:38px;margin:0 auto 10px;border-radius:12px;background:#f0e9f8;color:#8054b7;font-size:18px}
           .finance-goals-list .goal-empty p{color:#8a8094;line-height:1.5}
           body.modal-open{overflow:hidden!important}
-          .finance-goal-modal[hidden]{display:none!important}
-          .finance-goal-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px}
+          .finance-goal-modal{display:none;position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px}
+          .finance-goal-modal:target{display:grid}
           .finance-goal-modal-backdrop{position:absolute;inset:0;border:0;background:rgba(27,19,38,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);cursor:default}
           .finance-goal-dialog{position:relative;z-index:1;width:min(100%,480px);max-height:min(90vh,760px);overflow:auto;padding:23px;border:1px solid #e8def2;border-radius:19px;background:#fff;box-shadow:0 24px 70px rgba(25,15,40,.25);animation:financeGoalModalIn .2s ease-out}
           @keyframes financeGoalModalIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -220,8 +220,8 @@
           </tbody></table></div><div class="finance-pagination" id="finance-order-pagination" aria-label="Paginación de pedidos"><button type="button" class="finance-page-button" id="finance-page-prev" disabled>Anterior</button><span id="finance-page-indicator">Página 1 de 1</span><button type="button" class="finance-page-button" id="finance-page-next" disabled>Siguiente</button></div>
         </section>
 
-        <aside class="finance-goals-panel">
-          <div class="finance-goals-heading"><div><h2>Mis objetivos</h2><p>Seguimiento de metas y progreso del negocio.</p></div><button class="finance-goal-open" type="button" id="finance-goal-open" aria-haspopup="dialog" aria-controls="finance-goal-modal">＋ Crear objetivo</button></div>
+        <aside class="finance-goals-panel" id="finance-goals-panel">
+          <div class="finance-goals-heading"><div><h2>Mis objetivos</h2><p>Seguimiento de metas y progreso del negocio.</p></div><a class="finance-goal-open" href="#finance-goal-modal" aria-haspopup="dialog">＋ Crear objetivo</a></div>
           <section class="finance-goals-list"><div class="finance-goals-list-heading"><h3>Objetivos activos</h3><span><%= objetivos.length %></span></div>
             <% if(!objetivos.length){ %><div class="goal-empty">Todavía no creaste objetivos.<p>Creá tu primera meta para empezar a medir el crecimiento del negocio.</p></div><% } else { %>
               <div class="goal-list"><% objetivos.forEach(obj=>{ const dinero=obj.tipo!=="pedidos"; %><article class="goal-card">
@@ -255,17 +255,17 @@
             <div class="order-details-content" id="finance-order-details-content"></div>
           </section>
         </div>
-        <div class="finance-goal-modal" id="finance-goal-modal" hidden>
-          <button class="finance-goal-modal-backdrop" type="button" data-goal-modal-close aria-label="Cerrar ventana"></button>
+        <div class="finance-goal-modal" id="finance-goal-modal">
+          <a class="finance-goal-modal-backdrop" href="#finance-goals-panel" aria-label="Cerrar ventana"></a>
           <section class="finance-goal-dialog" role="dialog" aria-modal="true" aria-labelledby="finance-goal-modal-title">
-            <div class="finance-goal-dialog-heading"><div><span class="finance-goal-dialog-icon" aria-hidden="true">✦</span><div><h2 id="finance-goal-modal-title">Crear objetivo</h2><p>Definí una meta para seguir el crecimiento de tu negocio.</p></div></div><button type="button" class="finance-goal-modal-close" data-goal-modal-close aria-label="Cerrar">×</button></div>
+            <div class="finance-goal-dialog-heading"><div><span class="finance-goal-dialog-icon" aria-hidden="true">✦</span><div><h2 id="finance-goal-modal-title">Crear objetivo</h2><p>Definí una meta para seguir el crecimiento de tu negocio.</p></div></div><a href="#finance-goals-panel" class="finance-goal-modal-close" aria-label="Cerrar">×</a></div>
             <form class="goal-form finance-goal-modal-form" method="POST" action="/finanzas/objetivos">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="finanzas">
               <label class="field-group"><span>Nombre del objetivo</span><input name="titulo" maxlength="80" required placeholder="Ej. Ahorrar para una plotter"></label>
               <label class="field-group"><span>Tipo de objetivo</span><select name="tipo" id="goal-type"><option value="ganancia">Ganancia estimada</option><option value="facturacion">Facturación</option><option value="pedidos">Cantidad de pedidos</option><option value="ahorro">Ahorro manual</option></select></label>
               <label class="field-group" id="goal-period-field"><span>Período</span><select name="periodo"><option value="semanal">Semanal</option><option value="mensual" selected>Mensual</option><option value="anual">Anual</option></select></label>
               <label class="field-group"><span id="goal-target-label">Meta ($)</span><input name="meta" type="number" min="0.01" step="0.01" required placeholder="250000"></label>
-              <div class="finance-goal-dialog-actions"><button class="secondary-button" type="button" data-goal-modal-close>Cancelar</button><button class="primary-button" type="submit">Crear objetivo</button></div>
+              <div class="finance-goal-dialog-actions"><a class="secondary-button" href="#finance-goals-panel">Cancelar</a><button class="primary-button" type="submit">Crear objetivo</button></div>
             </form>
           </section>
         </div>
@@ -280,60 +280,6 @@
     <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
   </div>
 </footer>
-  <script>
-  (() => {
-    const modal = document.getElementById("finance-goal-modal");
-    if (!modal) return;
-    // Mantener el popup directamente en body evita que contenedores con transform
-    // alteren su posicionamiento fixed o su capa de superposición.
-    document.body.appendChild(modal);
-    let previousFocus = null;
-    const close = () => {
-      modal.hidden = true;
-      document.body.classList.remove("modal-open");
-      if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
-    };
-    const open = () => {
-      previousFocus = document.activeElement;
-      modal.hidden = false;
-      document.body.classList.add("modal-open");
-      const titleInput = modal.querySelector('input[name="titulo"]');
-      if (titleInput) titleInput.focus();
-    };
-    const sync = () => {
-      const type = modal.querySelector("#goal-type");
-      const period = modal.querySelector("#goal-period-field");
-      const label = modal.querySelector("#goal-target-label");
-      if (!type || !period || !label) return;
-      const saving = type.value === "ahorro";
-      period.hidden = saving;
-      const periodSelect = period.querySelector("select");
-      if (periodSelect) periodSelect.disabled = saving;
-      label.textContent = type.value === "pedidos" ? "Cantidad de pedidos" : "Meta ($)";
-    };
-    document.addEventListener("click", event => {
-      const target = event.target instanceof Element ? event.target : event.target.parentElement;
-      if (!target) return;
-      const opener = target.closest("#finance-goal-open");
-      if (opener) {
-        event.preventDefault();
-        open();
-        return;
-      }
-      if (target.closest("[data-goal-modal-close]")) {
-        event.preventDefault();
-        close();
-      }
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !modal.hidden) close();
-    });
-    modal.addEventListener("change", event => {
-      if (event.target.matches("#goal-type")) sync();
-    });
-    sync();
-  })();
-  </script>
   <script src="/js/finanzas.js?v=20261225-1" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
