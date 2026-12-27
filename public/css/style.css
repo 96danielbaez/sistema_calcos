@@ -6169,3 +6169,21 @@ input,select,textarea{
   .module-panel-heading{align-items:flex-start!important;flex-wrap:wrap}
   .module-panel-heading-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}
 }
+
+
+/* Finanzas: tabla sin paquete y acceso al ticket con el mismo icono que /pedidos. */
+.finance-orders-panel .finance-orders-table{min-width:900px!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(1),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(1),
+.finance-orders-panel .finance-orders-table thead th:nth-child(2),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(2){text-align:left!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(3),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(3),
+.finance-orders-panel .finance-orders-table thead th:nth-child(4),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(4),
+.finance-orders-panel .finance-orders-table thead th:nth-child(5),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(5){text-align:right!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(6),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(6){text-align:center!important;padding-left:8px!important;padding-right:8px!important}
+.finance-orders-panel .finance-order-ticket-button{width:32px;min-width:32px;height:30px;margin:0 auto;padding:5px}
+.finance-orders-panel .finance-order-ticket-button svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
