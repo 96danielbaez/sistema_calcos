@@ -105,3 +105,27 @@
 .pg-delivery-row{cursor:pointer}
 .pg-delivery-row:focus-visible{outline:2px solid var(--pg-purple);outline-offset:2px;border-radius:6px}
 .pg-empty-note[hidden]{display:none!important}
+
+
+/* Atención: reutiliza los colores del flujo para las mismas etapas. */
+.pg-attention-section .pg-attention-row[data-attention-row="esperandoInsumo"] .pg-attention-symbol{
+  background:#fbf1e7!important;color:var(--order-status-waiting)!important;
+}
+.pg-attention-section .pg-attention-row[data-attention-row="insumoRegistrado"] .pg-attention-symbol{
+  background:#edf4fb!important;color:var(--order-status-progress)!important;
+}
+.pg-attention-section .pg-attention-row[data-attention-row="paraEntregar"] .pg-attention-symbol{
+  background:#eaf5ef!important;color:var(--order-status-ready)!important;
+}
+.pg-attention-section .pg-attention-row[data-attention-row="paraEntregar"] strong{
+  color:var(--order-status-ready)!important;
+}
+.pg-attention-section .pg-attention-row[data-attention-row="atrasados"] .pg-attention-symbol{
+  background:#fbefef!important;color:var(--order-status-alert)!important;
+}
+.pg-attention-section .pg-attention-row[data-attention-row="prioridadAlta"] .pg-attention-symbol{
+  background:#f3effa!important;color:var(--order-status-priority)!important;
+}
+.pg-attention-section .pg-attention-row[data-attention-row="prioridadAlta"] strong{
+  color:var(--order-status-priority)!important;
+}
