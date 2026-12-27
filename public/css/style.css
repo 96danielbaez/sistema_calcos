@@ -5991,7 +5991,7 @@ input,select,textarea{
 
 
 
-/* Degradado de desenfoque inferior: el blur se aplica solo a la franja que sobresale. */
+/* Halo de desenfoque oscuro alrededor del topbar, siguiendo sus bordes redondeados. */
 .topbar{
   position:sticky!important;
   top:0!important;
@@ -6003,32 +6003,21 @@ input,select,textarea{
   backdrop-filter:none!important;
   border-bottom-color:rgba(139,99,204,.32)!important;
 }
-.topbar::before,
-.topbar::after{
+.topbar::before{
   content:"";
   position:absolute;
-  left:0;
-  width:100%;
-  height:30px;
+  inset:-80px;
+  border-radius:96px;
   z-index:0;
   pointer-events:none;
-  -webkit-backdrop-filter:blur(13px) saturate(150%);
-  backdrop-filter:blur(13px) saturate(150%);
-}
-.topbar::before{
-  top:-30px;
-  background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.12));
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 100%);
-  mask-image:linear-gradient(to bottom,transparent 0%,#000 100%);
-}
-.topbar::after{
-  height:80px;
-  bottom:-80px;
   -webkit-backdrop-filter:blur(24px) saturate(180%);
   backdrop-filter:blur(24px) saturate(180%);
-  background:linear-gradient(to top,rgba(35,24,52,0),rgba(35,24,52,.38));
-  -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 100%);
-  mask-image:linear-gradient(to top,transparent 0%,#000 100%);
+  background:rgba(35,24,52,.38);
+  -webkit-mask-image:radial-gradient(ellipse at center,transparent 54%,#000 100%);
+  mask-image:radial-gradient(ellipse at center,transparent 54%,#000 100%);
+}
+.topbar::after{
+  content:none!important;
 }
 .topbar>*{
   position:relative;
