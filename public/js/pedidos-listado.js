@@ -77,4 +77,33 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   render();
+
+  const workflowCounts = document.querySelectorAll("[data-workflow-count]");
+  let workflowRequestActive = false;
+  const refreshWorkflow = async () => {
+    if (workflowRequestActive || document.visibilityState === "hidden" || !workflowCounts.length) return;
+    workflowRequestActive = true;
+    try {
+      const response = await fetch("/pedidos/workflow", {
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "X-Requested-With": "XMLHttpRequest", "Cache-Control": "no-cache" }
+      });
+      if (!response.ok) return;
+      const counts = await response.json();
+      for (const element of workflowCounts) {
+        const key = element.dataset.workflowCount;
+        if (Object.prototype.hasOwnProperty.call(counts, key)) element.textContent = String(counts[key]);
+      }
+    } catch (_) {
+      // Si falla la consulta, se conservan los últimos valores visibles.
+    } finally {
+      workflowRequestActive = false;
+    }
+  };
+  const workflowTimer = window.setInterval(refreshWorkflow, 15000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshWorkflow();
+  });
+  document.addEventListener("orders:list-updated", refreshWorkflow);
 });
