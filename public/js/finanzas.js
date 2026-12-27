@@ -369,7 +369,7 @@ document.addEventListener("finance:refresh", () => {
     });
 
     if (noResults) noResults.hidden = visible.length > 0;
-    if (pagination) pagination.hidden = visible.length <= pageSize;
+    if (pagination) pagination.hidden = visible.length === 0;
     if (pageIndicator) pageIndicator.textContent = "Página " + currentPage + " de " + pageCount;
     if (pagePrev) pagePrev.disabled = currentPage <= 1;
     if (pageNext) pageNext.disabled = currentPage >= pageCount;
