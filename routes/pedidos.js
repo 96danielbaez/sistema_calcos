@@ -78,6 +78,17 @@ function parsearVinilos(body) {
   } catch { return null; }
 }
 
+function parsearInsumosPersonalizados(body) {
+  try {
+    const value = JSON.parse(String(body.insumosPersonalizadosJson || "[]"));
+    if (!Array.isArray(value) || value.length > 100) return null;
+    return value.map(item => ({
+      insumoId: String(item?.insumoId || ""),
+      cantidad: Number(item?.cantidad)
+    }));
+  } catch { return null; }
+}
+
 function datosFormulario(body) {
   const montoAbonadoIngresado = body.montoAbonado === undefined || body.montoAbonado === "" ? 0 : Number(body.montoAbonado);
   const estado = body.estado;
@@ -480,6 +491,31 @@ router.post("/", async (req, res, next) => {
       });
       if (datos.vinilos.some((item) => !item)) datos.vinilos = null;
     }
+    if (!req.body.paqueteId && req.body.insumosPersonalizadosJson !== undefined) {
+      const insumosPersonalizados = parsearInsumosPersonalizados(req.body);
+      if (!Array.isArray(insumosPersonalizados) ||
+        insumosPersonalizados.some(item => !mongoose.isValidObjectId(item.insumoId) || !Number.isFinite(item.cantidad) || item.cantidad <= 0)) {
+        datos.errorPaquetePersonalizado = "Los materiales de la calculadora no son válidos.";
+      } else {
+        const idsPersonalizados = [...new Set(insumosPersonalizados.map(item => item.insumoId))];
+        const catalogoPersonalizado = await Insumo.find({ _id: { $in: idsPersonalizados } }).lean();
+        if (catalogoPersonalizado.length !== idsPersonalizados.length ||
+          catalogoPersonalizado.some(item => item.categoria === "VINILO")) {
+          datos.errorPaquetePersonalizado = "Uno o más materiales personalizados ya no existen o no corresponden a Transfer.";
+        } else {
+          const porIdPersonalizado = new Map(catalogoPersonalizado.map(item => [String(item._id), item]));
+          const acumulados = new Map();
+          insumosPersonalizados.forEach(item => {
+            acumulados.set(item.insumoId, (acumulados.get(item.insumoId) || 0) + item.cantidad);
+          });
+          datos.insumos = [...acumulados.entries()].map(([insumoId, cantidad]) => {
+            const item = porIdPersonalizado.get(insumoId);
+            return { insumoId: item._id, nombre: item.nombre, unidad: item.unidad, cantidad: Math.round(cantidad * 10000) / 10000 };
+          });
+          datos.paqueteNombre = "Paquete personalizado";
+        }
+      }
+    }
     if (req.body.paqueteId) {
       if (!mongoose.isValidObjectId(req.body.paqueteId)) return res.status(400).send("El paquete o servicio seleccionado no es válido.");
       const paquete = await Paquete.findById(req.body.paqueteId).lean();
@@ -540,7 +576,7 @@ router.post("/", async (req, res, next) => {
       datos.precio = Number(paquete.precio);
       if (!datos.descripcion) datos.descripcion = "Paquete/servicio: " + paquete.nombre;
     }
-    const errorValidacion = datos.errorPaqueteVinilos || validar(datos);
+    const errorValidacion = datos.errorPaqueteVinilos || datos.errorPaquetePersonalizado || validar(datos);
     if (errorValidacion) {
       req.session.toast = { type: "error", message: errorValidacion };
       return res.redirect("/pedidos");
