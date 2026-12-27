@@ -6128,3 +6128,13 @@ input,select,textarea{
   .topbar-menu-edit-actions button{transition:none!important}
 }
 
+
+
+/* Topbar sin borde visible: conservar únicamente la sombra ambiental. */
+.topbar{
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:
+    0 10px 30px rgba(65,43,94,.085),
+    0 2px 7px rgba(35,22,57,.045)!important;
+}
