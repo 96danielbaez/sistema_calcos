@@ -6003,27 +6003,40 @@ input,select,textarea{
 }
 
 
-/* Vidrio esmerilado real: capa independiente para desenfocar lo que pasa detrás del menú. */
+/* Desenfoque progresivo en los dos bordes del menú al pasar el contenido por detrás. */
 .topbar{
   position:sticky!important;
   isolation:isolate!important;
-  background:transparent!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
+  background:rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(8px) saturate(145%)!important;
+  backdrop-filter:blur(8px) saturate(145%)!important;
+  border-bottom-color:rgba(139,99,204,.32)!important;
 }
-.topbar::before{
+.topbar::before,
+.topbar::after{
   content:"";
   position:absolute;
-  inset:0;
-  z-index:-1;
-  border:1px solid rgba(139,99,204,.18);
-  border-bottom:2px solid rgba(139,99,204,.42);
-  border-radius:inherit;
-  background:rgba(255,255,255,.58);
-  -webkit-backdrop-filter:blur(22px) saturate(165%);
-  backdrop-filter:blur(22px) saturate(165%);
+  left:0;
+  right:0;
+  height:26px;
+  z-index:0;
   pointer-events:none;
+  -webkit-backdrop-filter:blur(16px) saturate(155%);
+  backdrop-filter:blur(16px) saturate(155%);
 }
+.topbar::before{
+  top:-26px;
+  background:linear-gradient(to top,rgba(255,255,255,.28),transparent);
+  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 100%);
+  mask-image:linear-gradient(to top,#000 0%,transparent 100%);
+}
+.topbar::after{
+  bottom:-26px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.28),transparent);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,transparent 100%);
+}
+.topbar>*{position:relative;z-index:1}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .topbar::before{background:rgba(255,255,255,.94)}
+  .topbar{background:rgba(255,255,255,.96)!important}
 }
