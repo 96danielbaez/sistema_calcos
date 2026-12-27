@@ -5991,7 +5991,7 @@ input,select,textarea{
 
 
 
-/* Topbar original: sombra envolvente y blur en toda el área visible debajo del menú. */
+/* Topbar: borde inferior con desenfoque degradado del contenido que pasa por debajo. */
 .topbar{
   position:sticky!important;
   top:12px!important;
@@ -6005,63 +6005,37 @@ input,select,textarea{
   background:rgba(255,255,255,.94)!important;
   isolation:isolate!important;
   overflow:visible!important;
-  -webkit-backdrop-filter:blur(14px)!important;
-  backdrop-filter:blur(14px)!important;
+  /* Importante: no aplicar backdrop-filter al menú.
+     Crearía un límite que impediría al pseudo-elemento desenfocar lo que queda fuera. */
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
   box-shadow:0 0 26px rgba(0,0,0,.16),0 4px 12px rgba(0,0,0,.10)!important;
 }
-.topbar::before{
-  content:none!important;
-}
+.topbar::before{content:none!important}
 .topbar::after{
-  content:"";
-  position:absolute;
-  top:calc(100% - 1px);
-  left:0;
-  width:100%;
-  height:38px;
-  z-index:0;
-  pointer-events:none;
-  border-radius:0 0 16px 16px;
-  -webkit-backdrop-filter:blur(16px) saturate(135%);
-  backdrop-filter:blur(16px) saturate(135%);
-  background:linear-gradient(to bottom,rgba(255,255,255,.12),rgba(255,255,255,0));
-}
-.topbar>*{
-  position:relative;
-  z-index:1;
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .topbar{background:rgba(255,255,255,.96)!important}
-}
-
-
-/* Desenfoque del contenido que pasa por debajo de la sombra del menú.
-   Es global: style.css se carga en todas las secciones del sistema. */
-.topbar{
-  position:sticky;
-  isolation:isolate;
-}
-.topbar::after{
-  content:"";
-  position:absolute;
-  top:calc(100% - 1px);
-  left:-10px;
-  right:-10px;
-  height:34px;
-  z-index:0;
-  pointer-events:none;
+  content:""!important;
+  position:absolute!important;
+  top:calc(100% - 1px)!important;
+  left:-8px!important;
+  right:-8px!important;
+  height:42px!important;
+  z-index:0!important;
+  display:block!important;
+  pointer-events:none!important;
+  border:0!important;
+  border-radius:0 0 18px 18px!important;
+  /* El gradiente define la intensidad del borde difuminado, no tapa el contenido. */
   background:linear-gradient(
     to bottom,
-    rgba(255,255,255,.22) 0%,
-    rgba(255,255,255,.10) 42%,
+    rgba(255,255,255,.16) 0%,
+    rgba(255,255,255,.09) 24%,
+    rgba(255,255,255,.025) 62%,
     rgba(255,255,255,0) 100%
-  );
-  -webkit-backdrop-filter:blur(11px) saturate(125%);
-  backdrop-filter:blur(11px) saturate(125%);
-  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.78),transparent);
-  mask-image:linear-gradient(to bottom,rgba(0,0,0,.78),transparent);
-  box-shadow:0 13px 18px rgba(35,22,57,.075);
+  )!important;
+  -webkit-backdrop-filter:blur(13px) saturate(140%)!important;
+  backdrop-filter:blur(13px) saturate(140%)!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.82) 38%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.82) 38%,transparent 100%)!important;
+  box-shadow:0 12px 17px rgba(35,22,57,.10)!important;
 }
-@media(prefers-reduced-motion:reduce){
-  .topbar::after{ -webkit-backdrop-filter:none; backdrop-filter:none; }
-}
+.topbar>*{position:relative;z-index:1}
