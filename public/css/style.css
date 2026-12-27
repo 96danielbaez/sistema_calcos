@@ -6026,7 +6026,7 @@ input,select,textarea{
   bottom:-80px;
   -webkit-backdrop-filter:blur(24px) saturate(180%);
   backdrop-filter:blur(24px) saturate(180%);
-  background:linear-gradient(to top,rgba(255,255,255,0),rgba(255,255,255,.35));
+  background:linear-gradient(to top,rgba(35,24,52,0),rgba(35,24,52,.38));
   -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 100%);
   mask-image:linear-gradient(to top,transparent 0%,#000 100%);
 }
