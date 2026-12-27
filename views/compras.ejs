@@ -20,6 +20,14 @@
     .purchase-setting-form .primary-button{min-height:36px;padding:0 13px;white-space:nowrap;font-size:10px}
     .purchase-next-date{min-width:155px;padding:11px 13px;border:1px solid #e8def4;border-radius:11px;background:#f7f2fc}.purchase-next-date .eyebrow{margin:0 0 6px;font-size:8px;letter-spacing:1px}.purchase-next-date strong{display:block;color:#68439b;font-size:12px;font-weight:750;text-transform:capitalize;line-height:1.35}
     .purchase-week{margin:18px 0;padding:18px;border:1px solid #e9e2f0;border-radius:15px;background:#fff}
+    .purchase-planning-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,.9fr);align-items:stretch;gap:16px;margin:18px 0}
+    .purchase-planning-layout>.purchase-week,.purchase-planning-layout>.purchase-settings{min-width:0;height:100%;margin:0;box-sizing:border-box}
+    .purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr);align-content:start;gap:15px;padding:18px}
+    .purchase-planning-layout .purchase-setting-form{flex-direction:column;align-items:stretch;gap:12px}
+    .purchase-planning-layout .purchase-setting-form .planner-work-days{flex-wrap:wrap}
+    .purchase-planning-layout .purchase-next-date{min-width:0}
+    @media(max-width:1050px){.purchase-planning-layout{grid-template-columns:minmax(0,1fr)}.purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr) minmax(155px,auto)}.purchase-planning-layout>.purchase-settings .purchase-schedule-copy{grid-column:1/-1}.purchase-planning-layout>.purchase-settings .purchase-setting-form{grid-column:1;flex-direction:row;align-items:flex-end;flex-wrap:wrap}.purchase-planning-layout>.purchase-settings .purchase-next-date{grid-column:2;grid-row:2}}
+    @media(max-width:720px){.purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr)}.purchase-planning-layout>.purchase-settings .purchase-schedule-copy,.purchase-planning-layout>.purchase-settings .purchase-setting-form,.purchase-planning-layout>.purchase-settings .purchase-next-date{grid-column:1;grid-row:auto}.purchase-planning-layout>.purchase-settings .purchase-setting-form{flex-direction:column;align-items:stretch}}
     .purchase-week-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
     .purchase-week-head h2{margin:0;color:#352b43;font-size:16px}.purchase-week-head p{margin:4px 0 0;color:#82798c;font-size:11px}
     .purchase-week-nav{display:flex;align-items:center;gap:6px}
@@ -115,28 +123,30 @@
   <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "compras" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
   <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
     <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Planificador de compras</h1><p class="muted">Se incluyen pedidos activos de cualquier semana; los entregados, terminados, cancelados o archivados quedan fuera.</p></div></div>
-    <section class="orders-panel purchase-settings">
-      <div class="purchase-schedule-copy"><p class="eyebrow">PLANIFICACIÓN SEMANAL</p><h2>Días habituales de compra</h2><p class="muted">Elegí uno o varios días fijos para organizar los pedidos a proveedores. Si un pedido vence antes de la próxima fecha programada o tiene prioridad alta, aparecerá como urgente para adelantar la compra.</p></div>
-      <form class="purchase-setting-form" method="POST" action="/compras/configuracion">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <div class="field-group planner-purchase-days"><span>Días de compra</span><div class="planner-work-days"><% dias.forEach((dia,i)=>{ %><label class="planner-work-day"><input type="checkbox" name="diasCompra" value="<%= i+1 %>" <%= diasCompra.includes(i+1)?"checked":"" %>><span><%= dia.slice(0,3) %></span></label><% }) %></div></div>
-        <button class="primary-button" type="submit">Guardar días</button>
-      </form>
-      <div class="purchase-next-date"><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) %></strong></div>
-    </section>
-    <section class="purchase-week">
-      <div class="purchase-week-head"><div><h2>Calendario semanal</h2><p><%= calendario.titulo %> · Se respetan la jornada de Ajustes y los feriados y días no laborables de Argentina.</p></div><nav class="purchase-week-nav" aria-label="Navegar semanas"><a href="/compras?semana=<%= calendario.anterior %>" aria-label="Semana anterior" title="Semana anterior">‹</a><% if(!calendario.esSemanaActual){ %><a class="week-reset" href="/compras" title="Volver a la semana actual">Hoy</a><% } %><a href="/compras?semana=<%= calendario.siguiente %>" aria-label="Semana siguiente" title="Semana siguiente">›</a></nav></div>
-      <div class="purchase-week-grid">
-        <% calendario.dias.forEach(dia=>{ %>
-          <article class="purchase-week-day <%= dia.esHoy?'is-today':'' %> <%= !dia.laborable?'is-weekend':'' %> <%= dia.feriado?'is-holiday':'' %>">
-            <div class="purchase-week-day-head"><strong><%= dia.nombre %></strong><span><%= dia.fechaCorta %></span></div>
-            <% if(dia.feriado){ %><span class="purchase-day-badge holiday"><%= dia.tipoFeriado === "feriado" ? "Feriado" : "Día no laborable" %></span><span class="purchase-day-status"><%= dia.feriado %></span><% } else if(dia.compra){ %><span class="purchase-day-badge">🛒 Compra a proveedores</span><% } %>
-            <% if(!dia.feriado){ %><span class="purchase-day-status"><%= dia.laborable?'Día laborable':'No laborable' %></span><% } %><% if(dia.esHoy){ %><span class="purchase-day-status">Hoy</span><% } %>
-          </article>
-        <% }) %>
-      </div>
-      <div class="purchase-week-legend"><span><i></i> Día de compra programado</span><span><i class="work-dot"></i> Jornada laboral configurada</span><span><i style="background:#c87568"></i> Feriado o día no laborable</span></div>
-    </section>
+        <div class="purchase-planning-layout">
+      <section class="purchase-week">
+            <div class="purchase-week-head"><div><h2>Calendario de compras</h2><p><%= calendario.titulo %> · Se respetan la jornada de Ajustes y los feriados y días no laborables de Argentina.</p></div><nav class="purchase-week-nav" aria-label="Navegar semanas"><a href="/compras?semana=<%= calendario.anterior %>" aria-label="Semana anterior" title="Semana anterior">‹</a><% if(!calendario.esSemanaActual){ %><a class="week-reset" href="/compras" title="Volver a la semana actual">Hoy</a><% } %><a href="/compras?semana=<%= calendario.siguiente %>" aria-label="Semana siguiente" title="Semana siguiente">›</a></nav></div>
+            <div class="purchase-week-grid">
+              <% calendario.dias.forEach(dia=>{ %>
+                <article class="purchase-week-day <%= dia.esHoy?'is-today':'' %> <%= !dia.laborable?'is-weekend':'' %> <%= dia.feriado?'is-holiday':'' %>">
+                  <div class="purchase-week-day-head"><strong><%= dia.nombre %></strong><span><%= dia.fechaCorta %></span></div>
+                  <% if(dia.feriado){ %><span class="purchase-day-badge holiday"><%= dia.tipoFeriado === "feriado" ? "Feriado" : "Día no laborable" %></span><span class="purchase-day-status"><%= dia.feriado %></span><% } else if(dia.compra){ %><span class="purchase-day-badge">🛒 Compra a proveedores</span><% } %>
+                  <% if(!dia.feriado){ %><span class="purchase-day-status"><%= dia.laborable?'Día laborable':'No laborable' %></span><% } %><% if(dia.esHoy){ %><span class="purchase-day-status">Hoy</span><% } %>
+                </article>
+              <% }) %>
+            </div>
+            <div class="purchase-week-legend"><span><i></i> Día de compra programado</span><span><i class="work-dot"></i> Jornada laboral configurada</span><span><i style="background:#c87568"></i> Feriado o día no laborable</span></div>
+          </section>
+      <section class="orders-panel purchase-settings">
+            <div class="purchase-schedule-copy"><p class="eyebrow">PLANIFICACIÓN SEMANAL</p><h2>Planificador semanal</h2><p class="muted">Elegí uno o varios días fijos para organizar los pedidos a proveedores. Si un pedido vence antes de la próxima fecha programada o tiene prioridad alta, aparecerá como urgente para adelantar la compra.</p></div>
+            <form class="purchase-setting-form" method="POST" action="/compras/configuracion">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <div class="field-group planner-purchase-days"><span>Días de compra</span><div class="planner-work-days"><% dias.forEach((dia,i)=>{ %><label class="planner-work-day"><input type="checkbox" name="diasCompra" value="<%= i+1 %>" <%= diasCompra.includes(i+1)?"checked":"" %>><span><%= dia.slice(0,3) %></span></label><% }) %></div></div>
+              <button class="primary-button" type="submit">Guardar días</button>
+            </form>
+            <div class="purchase-next-date"><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) %></strong></div>
+          </section>
+    </div>
     <% if (!grupos.length) { %>
       <section class="purchase-provider purchase-provider-empty">
         <div class="purchase-provider-head">
