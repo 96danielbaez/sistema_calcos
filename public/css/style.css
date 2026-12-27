@@ -6145,3 +6145,27 @@ input,select,textarea{
   position:static!important;
   top:auto!important;
 }
+
+
+/* Paquetes e insumos: acciones integradas a la derecha del encabezado del panel. */
+.module-panel-heading{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:18px!important;
+}
+.module-panel-heading-copy{min-width:0;flex:1 1 auto}
+.module-panel-heading-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+  flex:0 0 auto;
+}
+.module-panel-heading-actions form{margin:0}
+.module-panel-heading-actions .primary-button,
+.module-panel-heading-actions .secondary-button{white-space:nowrap}
+@media(max-width:620px){
+  .module-panel-heading{align-items:flex-start!important;flex-wrap:wrap}
+  .module-panel-heading-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}
+}
