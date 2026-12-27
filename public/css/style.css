@@ -6003,40 +6003,34 @@ input,select,textarea{
 }
 
 
-/* Desenfoque progresivo en los dos bordes del menú al pasar el contenido por detrás. */
+/* Halo real de desenfoque: las franjas se posicionan por JS fuera de la barra. */
 .topbar{
   position:sticky!important;
-  isolation:isolate!important;
+  z-index:1000!important;
   background:rgba(255,255,255,.78)!important;
   -webkit-backdrop-filter:blur(8px) saturate(145%)!important;
   backdrop-filter:blur(8px) saturate(145%)!important;
   border-bottom-color:rgba(139,99,204,.32)!important;
 }
-.topbar::before,
-.topbar::after{
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  height:26px;
-  z-index:0;
+.topbar-blur-halo{
+  position:fixed;
+  z-index:999;
+  height:24px;
   pointer-events:none;
-  -webkit-backdrop-filter:blur(16px) saturate(155%);
-  backdrop-filter:blur(16px) saturate(155%);
+  -webkit-backdrop-filter:blur(15px) saturate(160%);
+  backdrop-filter:blur(15px) saturate(160%);
+  will-change:top,left,width;
 }
-.topbar::before{
-  top:-26px;
-  background:linear-gradient(to top,rgba(255,255,255,.28),transparent);
-  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 100%);
-  mask-image:linear-gradient(to top,#000 0%,transparent 100%);
+.topbar-blur-halo--top{
+  background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.16));
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 100%);
 }
-.topbar::after{
-  bottom:-26px;
-  background:linear-gradient(to bottom,rgba(255,255,255,.28),transparent);
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,transparent 100%);
+.topbar-blur-halo--bottom{
+  background:linear-gradient(to top,rgba(255,255,255,0),rgba(255,255,255,.16));
+  -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 100%);
+  mask-image:linear-gradient(to top,transparent 0%,#000 100%);
 }
-.topbar>*{position:relative;z-index:1}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .topbar{background:rgba(255,255,255,.96)!important}
 }
