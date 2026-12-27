@@ -21,9 +21,10 @@
     <div class="app-shell">
       <%- include("partials/sidebar", { activeSection: "finanzas" }) %>
       <div class="app-content">
+        <nav class="finance-section-nav" aria-label="Secciones de Finanzas"><a href="/finanzas" class="is-active" aria-current="page">Resumen financiero</a><a href="/finanzas/objetivos">Objetivos</a></nav>
         
 
-        <form class="orders-finance-period-control" id="finance-period-form" action="/detalles" method="GET">
+        <form class="orders-finance-period-control" id="finance-period-form" action="/finanzas" method="GET">
           <input type="hidden" id="finance-period" name="periodo" value="<%= filtroFinanzas.periodo %>">
           <div class="finance-period-presets" role="group" aria-label="Período rápido">
             <span class="finance-period-label">Período</span>
@@ -49,7 +50,7 @@
           </div>
         </form>
         <style>
-
+          .finance-section-nav{display:flex;align-items:center;gap:7px;margin:0 0 18px;padding:5px;background:#fff;border:1px solid #ebe5f1;border-radius:12px;width:max-content;max-width:100%}.finance-section-nav a{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:8px;color:#766c82;text-decoration:none;font-size:12px;font-weight:700;transition:background .15s,color .15s}.finance-section-nav a:hover{background:#f6f2fb;color:#68409e}.finance-section-nav a.is-active{background:#eee7f7;color:#6940a5}
           .finance-order-view-cell{text-align:center;white-space:nowrap}.finance-order-view-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:0 10px;border:1px solid #e4d9f1;border-radius:8px;background:#f8f5fc;color:#7042ae;font:700 11px Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}.finance-order-view-button:hover{background:#eee6f8;border-color:#cbb6e3;color:#59318f}.finance-order-view-button span{font-size:13px}
           .finance-order-results{display:flex;align-items:center;justify-content:space-between;gap:12px}
           .finance-order-results-right{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin-left:auto}
