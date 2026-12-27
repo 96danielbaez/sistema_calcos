@@ -56,7 +56,7 @@
       });
     });
 
-    input.addEventListener("change", () => {
+    function syncQuickOptions() {
       if (input.value) {
         buttons.forEach((button) => button.classList.remove("is-active"));
         noDateButton?.classList.remove("is-active");
@@ -64,6 +64,9 @@
         buttons.forEach((button) => button.classList.remove("is-active"));
         noDateButton?.classList.add("is-active");
       }
-    });
+    }
+    input.addEventListener("change", syncQuickOptions);
+    picker.closest("form")?.addEventListener("reset", () => requestAnimationFrame(syncQuickOptions));
+    syncQuickOptions();
   });
 })();
