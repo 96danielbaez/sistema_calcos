@@ -361,7 +361,7 @@ app.get("/ajustes", requireAuth, async (req, res, next) => {
 
 // Compatibilidad: las URLs antiguas de Inicio llevan directamente a Pedidos.
 app.use("/panel", requireAuth, (req, res) => res.redirect(301, "/pedidos"));
-// La antigua ruta /propuesta-gestion fue retirada.
+
 
 
 app.use("/pedidos", pedidosRoutes);
