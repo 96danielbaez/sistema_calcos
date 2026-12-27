@@ -6316,3 +6316,38 @@ body.dashboard-page > header.topbar{
   margin-right:auto;
   align-self:center;
 }
+
+
+/* Finanzas: separar resultados y tabla del borde del panel, como las tarjetas de objetivos. */
+.finance-orders-panel .finance-order-results{
+  box-sizing:border-box;
+  width:calc(100% - 24px);
+  margin:0 12px 10px;
+  padding:10px 13px;
+  border:1px solid #e9e2ef;
+  border-radius:11px;
+  background:#fff;
+  box-shadow:0 2px 7px rgba(54,37,72,.035);
+}
+.finance-orders-panel .table-scroll{
+  box-sizing:border-box;
+  width:calc(100% - 24px);
+  max-width:calc(100% - 24px);
+  margin:0 12px 14px;
+  border:1px solid #e9e2ef;
+  border-radius:11px;
+  background:#fff;
+  box-shadow:0 2px 7px rgba(54,37,72,.035);
+}
+@media(max-width:700px){
+  .finance-orders-panel .finance-order-results{
+    width:calc(100% - 16px);
+    margin:0 8px 9px;
+    padding:9px 10px;
+  }
+  .finance-orders-panel .table-scroll{
+    width:calc(100% - 16px);
+    max-width:calc(100% - 16px);
+    margin:0 8px 10px;
+  }
+}
