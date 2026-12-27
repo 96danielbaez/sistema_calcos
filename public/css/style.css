@@ -5961,3 +5961,21 @@ input,select,textarea{
   text-decoration:none!important;
   cursor:default!important;
 }
+
+
+/* El flujo no debe animarse ni cambiar de escala al pasar el cursor. */
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item,
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item:hover,
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-total,
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-total:hover{
+  transform:none!important;
+  scale:1!important;
+  zoom:1!important;
+  transition:none!important;
+  animation:none!important;
+  font-size:11px!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item:hover>span:not([data-workflow-count]),
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-total:hover{
+  font-size:11px!important;
+}
