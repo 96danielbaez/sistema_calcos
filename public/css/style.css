@@ -6322,7 +6322,7 @@ body.dashboard-page > header.topbar{
 .finance-orders-panel .finance-order-results{
   box-sizing:border-box;
   width:calc(100% - 24px);
-  margin:0 12px 10px;
+  margin:4px 12px 10px;
   padding:10px 13px;
   border:1px solid #e9e2ef;
   border-radius:11px;
