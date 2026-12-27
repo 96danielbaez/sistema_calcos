@@ -131,7 +131,7 @@ app.use(async (req, res, next) => {
   }
   try {
     const preferencias = await PreferenciasMenu.findOne({ userId: req.session.user.id }).lean();
-    const orden = preferencias?.orden || [];
+    const orden = (preferencias?.orden || []).map((id) => id === "objetivos" ? "finanzas" : id);
     const porId = new Map(MENU_ITEMS.map((item) => [item.id, item]));
     res.locals.menuItems = [
       ...orden.map((id) => porId.get(id)).filter(Boolean),
