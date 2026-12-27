@@ -1,6 +1,9 @@
 (() => {
   const modal = document.getElementById("delete-confirm-modal");
   if (!modal) return;
+  // El modal se declara desde el parcial del menú, pero debe vivir directamente en body.
+  // Así position:fixed se calcula respecto de la ventana y no del topbar sticky con backdrop-filter.
+  if (modal.parentElement !== document.body) document.body.appendChild(modal);
   const message = modal.querySelector("#delete-confirm-message");
   const cancelButtons = modal.querySelectorAll("[data-delete-cancel]");
   const acceptButton = modal.querySelector("[data-delete-accept]");
