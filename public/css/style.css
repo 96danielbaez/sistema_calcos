@@ -5157,3 +5157,8 @@ input,select,textarea{
   .orders-compact-table .orders-table-icon-button,
   .orders-compact-table .orders-table-priority-toggle{width:24px!important;min-width:24px!important;height:24px!important;min-height:24px!important;flex-basis:24px!important}
 }
+
+
+/* Pedidos: alinear a la izquierda la columna Cliente y detalle. */
+.orders-compact-table th:nth-child(3),
+.orders-compact-table td:nth-child(3){text-align:left!important}
