@@ -32,30 +32,23 @@
  for(const el of [...section.querySelectorAll("input,select,textarea")].filter(x=>!x.disabled&&x.type!=="hidden"&&x.offsetParent!==null)){if(!el.checkValidity()){el.reportValidity();return false;}}return true;}
  function open(){focus=document.activeElement;modal.hidden=false;document.body.classList.add("new-order-modal-open");show(1);requestAnimationFrame(()=>name.focus());}function close(){modal.hidden=true;document.body.classList.remove("new-order-modal-open");focus?.focus?.();}
  document.querySelectorAll("[data-open-new-order]").forEach(b=>b.addEventListener("click",open));
- function applyCalculatorOrder() {
-   let payload=null;
-   try { payload=JSON.parse(sessionStorage.getItem("sistema-calcos-calculadora-pedido")||"null"); } catch {}
-   sessionStorage.removeItem("sistema-calcos-calculadora-pedido");
-   if(!payload||!Array.isArray(payload.vinilos)||!Array.isArray(payload.insumos))return;
+ window.addEventListener("calculator:open-order", event => {
+   const payload=event.detail||{};
+   if(!Array.isArray(payload.vinilos))return;
+   form.reset();
    pkg.value="";
-   syncPackage();
-   customPackageName.value="Paquete personalizado";
-   customMaterials.value=JSON.stringify(payload.insumos);
+   customPackageName.value="";
+   customMaterials.value="[]";
    desc.value=payload.descripcion||"Trabajo personalizado generado desde la calculadora de corte.";
    price.value=Number(payload.precio||0).toFixed(2);
-   window.PedidoVinilos?.set(form,payload.vinilos,{locked:true});
    price.dataset.package="false";
+   contactList.querySelectorAll("[data-contact-value]").forEach(input=>input.value="");
+   syncContact();
+   window.PedidoVinilos?.set(form,payload.vinilos,{locked:true});
    syncDeposit();
- }
- const query=new URLSearchParams(window.location.search);
- if(query.get("nuevo")==="1"){
-   if(query.get("desdeCalculadora")==="1")applyCalculatorOrder();
    open();
-   const cleanUrl=new URL(window.location.href);
-   cleanUrl.searchParams.delete("nuevo");
-   cleanUrl.searchParams.delete("desdeCalculadora");
-   window.history.replaceState({}, "", cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
- }modal.querySelectorAll("[data-close-new-order]").forEach(b=>b.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close()});
+ });
+ modal.querySelectorAll("[data-close-new-order]").forEach(b=>b.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close()});
  next.addEventListener("click",()=>{if(valid())show(Math.min(3,current+1))});back.addEventListener("click",()=>show(Math.max(1,current-1)));contactList.querySelectorAll("[data-contact-row]").forEach(configureContactRow);addContact.addEventListener("click",addContactRow);pkg.addEventListener("change",()=>{customPackageName.value="";customMaterials.value="[]";syncPackage();});clear.addEventListener("click",()=>{pkg.value="";syncPackage()});price.addEventListener("input",()=>{if(pkg.value){const entered=price.value;pkg.value="";syncPackage();price.value=entered;}if(payment.value==="Abonado")deposit.value=price.value});payment.addEventListener("change",syncDeposit);
  form.addEventListener("submit",e=>{syncContact();if(current!==3||!valid()){e.preventDefault();return;}let total=Number(price.value),paid=payment.value==="Abonado"?total:payment.value==="No abonado"?0:Number(deposit.value);if(payment.value==="Seña"&&(!(paid>0)||paid>=total)){e.preventDefault();deposit.setCustomValidity("La seña debe ser mayor a cero y menor que el precio total.");deposit.reportValidity();deposit.addEventListener("input",()=>deposit.setCustomValidity(""),{once:true});return;}if(form.dataset.nativeSubmitting==="true"){e.preventDefault();return;}form.dataset.nativeSubmitting="true";save.disabled=true;save.textContent="Guardando...";});
   window.addEventListener("orders:updated",event=>{if(event.detail?.form===form){close();form.reset();syncContact();syncPackage();syncDeposit();show(1);save.disabled=false;save.textContent="Guardar pedido";}});
