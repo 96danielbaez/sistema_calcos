@@ -15,7 +15,10 @@
     document.body.classList.remove("delete-confirm-open");
     pendingForm = null;
     pendingAction = null;
-    if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      try { previousFocus.focus({ preventScroll: true }); }
+      catch { previousFocus.focus(); }
+    }
   }
   function openModal(form) {
     pendingForm = form;
