@@ -38,6 +38,51 @@
     }
   }
 
+  document.addEventListener("click", async event => {
+    const button = event.target.closest("[data-reload-purchases]");
+    if (!button || button.disabled) return;
+
+    const originalText = button.innerHTML;
+    button.disabled = true;
+    button.innerHTML = '<span aria-hidden="true">↻</span> Recalculando...';
+    try {
+      const response = await fetch(button.dataset.url || "/compras/recargar", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          "Accept": "application/json",
+          "X-Requested-With": "XMLHttpRequest"
+        },
+        body: new URLSearchParams({ _csrf: button.dataset.csrf || "" })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || "No se pudo recalcular el abastecimiento.");
+
+      const pageResponse = await fetch("/compras", {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest" }
+      });
+      if (!pageResponse.ok) throw new Error("El abastecimiento se recalculó, pero no se pudo actualizar la vista.");
+      const html = await pageResponse.text();
+      const parsed = new DOMParser().parseFromString(html, "text/html");
+      const currentContent = document.querySelector(".app-content");
+      const updatedContent = parsed.querySelector(".app-content");
+      if (!currentContent || !updatedContent) throw new Error("No se pudo actualizar la vista de compras.");
+
+      currentContent.innerHTML = updatedContent.innerHTML;
+      document.querySelectorAll(".purchase-provider").forEach(refresh);
+      document.dispatchEvent(new CustomEvent("orders:list-updated", {
+        detail: { source: "purchase-reloaded", count: result.pedidosPendientes || 0 }
+      }));
+      window.showToast?.(result.message || "Abastecimiento actualizado.", "success");
+    } catch (error) {
+      window.showToast?.(error.message || "No se pudo recargar el abastecimiento.", "error");
+      button.innerHTML = originalText;
+      button.disabled = false;
+    }
+  });
+
   // Delegación global: también funciona si la tabla o sus filas se vuelven a renderizar.
   document.addEventListener("change", event => {
     const target = event.target;
