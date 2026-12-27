@@ -231,7 +231,7 @@
         const item = materials.find(material => material.id === materialId);
         const width = numeric(materialRow.querySelector(".cut-row-width").value);
         const height = numeric(materialRow.querySelector(".cut-row-height").value);
-        if (!item || !(Number(item.ancho) > 0) || !width || !height) {
+        if (!item || (type === "vinyl" ? item.categoria !== "VINILO" : item.categoria === "VINILO") || !(Number(item.ancho) > 0) || !width || !height) {
           notify("Completá el insumo, el ancho y el alto de cada fila que quieras incluir.", "error");
           materialRow.querySelector(!materialId ? ".cut-row-material" : (!width ? ".cut-row-width" : ".cut-row-height")).focus();
           return null;
