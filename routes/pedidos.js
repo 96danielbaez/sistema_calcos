@@ -389,6 +389,41 @@ router.get("/workflow", async (req, res, next) => {
   }
 });
 
+router.get("/attention", async (req, res, next) => {
+  try {
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    const hoy = hoyArgentina();
+    const registros = await Pedido.find({}).select("estado entregaEstimada prioridad estadoPago precio montoAbonado").lean();
+    const activos = registros.map(pedido => prepararPedido(pedido, hoy))
+      .filter(pedido => !["Entregado", "Cancelado"].includes(pedido.estado));
+    const counts = {
+      atrasados: activos.filter(pedido => pedido.atrasado).length,
+      esperandoInsumo: activos.filter(pedido => pedido.estado === "Esperando Insumo").length,
+      insumoRegistrado: activos.filter(pedido => pedido.estado === "En curso").length,
+      faltaAbonar: registros.filter(pedido => pedido.estado !== "Cancelado" &&
+        (pedido.estadoPago || "No abonado") === "No abonado" &&
+        Number(pedido.precio || 0) > Number(pedido.montoAbonado || 0)).length,
+      seniaPendiente: registros.filter(pedido => pedido.estado !== "Cancelado" &&
+        (pedido.estadoPago || "") === "Seña" &&
+        Number(pedido.precio || 0) > Number(pedido.montoAbonado || 0)).length,
+      prioridadAlta: activos.filter(pedido => pedido.prioridadCalculada === "Alta").length,
+      paraEntregar: activos.filter(pedido => pedido.estado === "Por entregar").length
+    };
+    const ids = new Set();
+    for (const pedido of activos) {
+      if (pedido.atrasado || pedido.estado === "Esperando Insumo" || pedido.estado === "En curso" ||
+          pedido.prioridadCalculada === "Alta" || pedido.estado === "Por entregar") ids.add(String(pedido._id));
+    }
+    for (const pedido of registros) {
+      if (pedido.estado !== "Cancelado" && Number(pedido.precio || 0) > Number(pedido.montoAbonado || 0) &&
+          ["No abonado", "Seña"].includes(pedido.estadoPago || "No abonado")) ids.add(String(pedido._id));
+    }
+    res.json({ ...counts, total: ids.size });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/nuevo", async (req, res, next) => {
   try {
   const catalogoVinilos = await catalogosVinilos(req);
