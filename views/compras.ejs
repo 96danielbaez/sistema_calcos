@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa"><title>Compras | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261227-24">
+  <link rel="stylesheet" href="/css/style.css?v=20261227-25">
   <style>
     .purchase-reload-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid #dfd2ed;border-radius:8px;background:#faf7fd;color:#7042a8;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
     .purchase-reload-button:hover{background:#f1e8fb;border-color:#c8b2df}
@@ -137,7 +137,7 @@
   <%- include("partials/toast") %>
   <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "compras" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
   <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
-    <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Planificador de compras</h1><p class="muted">Se incluyen pedidos activos de cualquier semana; los entregados, terminados, cancelados o archivados quedan fuera.</p></div></div>
+    
         <div class="purchase-planning-layout">
       <section class="purchase-week">
             <div class="purchase-week-head"><div><h2>Calendario de compras</h2><p><%= calendario.titulo %> · Se respetan la jornada de Ajustes y los feriados y días no laborables de Argentina.</p></div><nav class="purchase-week-nav" aria-label="Navegar semanas"><a href="/compras?semana=<%= calendario.anterior %>" aria-label="Semana anterior" title="Semana anterior">‹</a><% if(!calendario.esSemanaActual){ %><a class="week-reset" href="/compras" title="Volver a la semana actual">Hoy</a><% } %><a href="/compras?semana=<%= calendario.siguiente %>" aria-label="Semana siguiente" title="Semana siguiente">›</a></nav></div>
