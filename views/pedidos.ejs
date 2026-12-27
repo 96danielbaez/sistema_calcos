@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261227-5">
+  <link rel="stylesheet" href="/css/style.css?v=20261227-6">
   <style>@import url("/css/propuesta-gestion.css?v=20261227-6");</style>
 
 
@@ -93,7 +93,7 @@
         <div class="orders-table-view" id="orders-table-view">
           <div class="orders-table-scroll">
             <table class="orders-compact-table">
-              <thead><tr><th>Pedido</th><th>Estado</th><th>Cliente y detalle</th><th>Prioridad</th><th>Entrega</th><th>Acciones</th></tr></thead>
+              <thead><tr><th>Pedido</th><th>Estado</th><th>Cliente y detalle</th><th>Colores de vinilo</th><th>Entrega</th><th>Acciones</th></tr></thead>
               <tbody id="orders-table-body">
                 <% (pedidos || []).forEach((pedido) => { 
                   %>
@@ -101,7 +101,7 @@
                     <td class="orders-table-number">#<%= String(pedido.numero).padStart(5, '0') %></td>
                     <td class="orders-table-state" data-state="<%= pedido.estado %>"><%= pedido.estado %></td>
                     <td><strong><%= pedido.nombre || 'Sin cliente' %></strong><span class="orders-table-description"><%= pedido.descripcion || pedido.paqueteNombre || 'Sin descripción' %></span></td>
-                    <td class="orders-table-priority <%= pedido.prioridadCalculada === 'Alta' ? 'is-high' : '' %>"><%= pedido.prioridadCalculada || 'Normal' %></td>
+                    <td class="orders-table-vinyl-colors"><% const coloresPedido = (pedido.vinilos || []).filter(v => v && (v.colorHex || v.colorNombre)); %><% if (coloresPedido.length) { %><div class="orders-table-color-swatches"><% coloresPedido.forEach(vinilo => { %><span class="orders-table-color-item" title="<%= [vinilo.colorNombre || 'Color', vinilo.insumoNombre || 'Vinilo', Number(vinilo.cantidad || 1) > 1 ? '×' + Number(vinilo.cantidad || 1) : ''].filter(Boolean).join(' · ') %>"><i class="orders-table-color-swatch" style="--order-vinyl-color:<%= /^#[0-9A-F]{6}$/i.test(vinilo.colorHex || '') ? vinilo.colorHex : '#b9a8d5' %>"></i><span><%= vinilo.colorNombre || 'Color' %></span></span><% }) %></div><% } else { %><span class="orders-table-no-colors">—</span><% } %></td>
                     <td class="orders-table-date"><%= pedido.entregaEstimada ? new Date(pedido.entregaEstimada).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : 'Sin fecha' %></td>
                     <td><div class="orders-table-actions">
                       <button type="button" class="orders-table-detail-link orders-table-icon-button" data-open-order-ticket aria-label="Ver detalles del pedido" title="Ver detalles del pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
@@ -291,7 +291,7 @@
   <script src="/js/pedidos.js?v=20261226-9" defer></script>
   <script src="/js/pedidos-listado.js?v=20261227-2" defer></script>
   <script src="/js/pedido-vinilos.js?v=20261226-4" defer></script>
-  <script src="/js/pedidos-modal.js?v=20261227-2" defer></script>
+  <script src="/js/pedidos-modal.js?v=20261227-3" defer></script>
   <script src="/js/delete-confirm.js?v=20261224-3" defer></script>
 <script src="/js/toast.js" defer></script>
 </body>
