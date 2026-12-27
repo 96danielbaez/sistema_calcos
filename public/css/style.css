@@ -5827,3 +5827,27 @@ input,select,textarea{
 .orders-panel-meta-line [data-workflow-count="produccion"]{background:#f0ebfa!important;border-color:#e8e0f5!important;color:#8062b8!important}
 .orders-panel-meta-line [data-workflow-count="entrega"]{background:#e8f5ef!important;border-color:#dcefe5!important;color:#41936f!important}
 .orders-panel-meta-line [data-workflow-count="total"]{background:#f1eafa!important;border-color:#e8def4!important;color:#7045ad!important}
+
+
+/* Igualar exactamente las cifras del flujo al span #visible-count. */
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item strong,
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-total strong{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:22px!important;
+  height:20px!important;
+  padding:0 7px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:7px!important;
+  font-size:10px!important;
+  line-height:1!important;
+  font-weight:800!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="pendientes"]{background:#eaf2fb!important;color:#477eae!important}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="insumos"]{background:#fbf2e5!important;color:#ae7937!important}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="produccion"]{background:#f0ebfa!important;color:#7958b2!important}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="entrega"]{background:#e8f5ef!important;color:#398b68!important}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="total"]{background:#f1eafa!important;color:#7045ad!important}
