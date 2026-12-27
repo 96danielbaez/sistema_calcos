@@ -138,7 +138,27 @@
       <div class="purchase-week-legend"><span><i></i> Día de compra programado</span><span><i class="work-dot"></i> Jornada laboral configurada</span><span><i style="background:#c87568"></i> Feriado o día no laborable</span></div>
     </section>
     <% if (!grupos.length) { %>
-      <div class="purchase-supply-empty"><strong>No hay insumos pendientes para comprar.</strong>Cuando un pedido activo quede en «Esperando Insumo», sus materiales aparecerán aquí agrupados por proveedor.</div>
+      <section class="purchase-provider purchase-provider-empty">
+        <div class="purchase-provider-head">
+          <div><h2>Abastecimiento de insumos</h2><div class="purchase-provider-meta">No hay pedidos esperando insumos</div></div>
+          <div class="purchase-header-actions">
+            <button class="secondary-button purchase-reload-button" type="button" data-reload-purchases data-url="/compras/recargar" data-csrf="<%= csrfToken %>"><span aria-hidden="true">↻</span> Recargar insumos pendientes</button>
+            <form class="purchase-shipping-form" aria-label="Costo de envío">
+              <label class="field-group"><span>Envío estimado ($)</span><input type="number" value="0" disabled aria-label="Envío estimado desactivado"></label>
+              <button class="secondary-button" type="button" disabled>Guardar envío</button>
+            </form>
+          </div>
+        </div>
+        <div class="purchase-supply-empty"><strong>No hay insumos pendientes para comprar.</strong>Cuando un pedido activo quede en «Esperando Insumo», sus materiales aparecerán aquí agrupados por proveedor.</div>
+        <div class="purchase-provider-footer">
+          <div class="purchase-total"><span>Seleccionados + envío</span><strong>$ 0,00</strong><span>0 insumos seleccionados</span></div>
+          <form aria-label="Encargo de insumos">
+            <label class="purchase-select-all"><input type="checkbox" disabled> Seleccionar todos</label>
+            <div class="purchase-date-inline"><select disabled aria-label="Fecha programada desactivada"><option>Sin fecha disponible</option></select></div>
+            <button class="primary-button" type="button" disabled>Encargo de insumo</button>
+          </form>
+        </div>
+      </section>
     <% } else { %>
       <% grupos.forEach((grupo,gi)=>{ %>
         <section class="purchase-provider">
