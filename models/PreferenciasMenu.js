@@ -4,7 +4,7 @@ const preferenciasMenuSchema = new mongoose.Schema({
   userId: { type: String, required: true, unique: true, index: true },
   orden: {
     type: [String],
-    default: ["pedidos", "insumos", "proveedores", "paquetes", "cotizar"]
+    default: ["pedidos", "insumos", "proveedores", "compras", "finanzas", "paquetes", "cotizar"]
   }
 }, { timestamps: true });
 
