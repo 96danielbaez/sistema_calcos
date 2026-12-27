@@ -487,13 +487,16 @@ document.addEventListener("keydown", event => {
 });
 
 
-/* Mis objetivos: crear/eliminar sin recargar Finanzas ni alterar el scroll. */
+/* Mis objetivos: operaciones AJAX y actualización exclusiva del panel. */
 (() => {
   const modal = document.getElementById("finance-goal-modal");
   const panelSelector = "#finance-goals-panel";
   if (!modal) return;
+  let opener = null;
+  let updating = false;
 
-  const openModal = () => {
+  const openModal = trigger => {
+    opener = trigger || document.activeElement;
     modal.classList.add("is-open");
     document.body.classList.add("modal-open");
     modal.querySelector('input[name="titulo"]')?.focus({ preventScroll: true });
@@ -501,13 +504,17 @@ document.addEventListener("keydown", event => {
   const closeModal = () => {
     modal.classList.remove("is-open");
     document.body.classList.remove("modal-open");
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+    opener = null;
   };
 
   document.addEventListener("click", event => {
-    if (event.target.closest("[data-goal-modal-open]")) {
+    const openButton = event.target.closest("[data-goal-modal-open]");
+    const closeButton = event.target.closest("[data-goal-modal-close]");
+    if (openButton) {
       event.preventDefault();
-      openModal();
-    } else if (event.target.closest("[data-goal-modal-close]")) {
+      openModal(openButton);
+    } else if (closeButton) {
       event.preventDefault();
       closeModal();
     }
@@ -519,18 +526,21 @@ document.addEventListener("keydown", event => {
     }
   });
 
-  let updating = false;
   async function refreshGoalsPanel() {
-    const response = await fetch(window.location.href, {
+    const currentPanel = document.querySelector(panelSelector);
+    if (!currentPanel) throw new Error("No se encontró el panel Mis objetivos.");
+    const url = new URL(window.location.href);
+    url.hash = "";
+    url.searchParams.set("_goals_refresh", Date.now().toString());
+    const response = await fetch(url.pathname + url.search, {
+      method: "GET", cache: "no-store",
       headers: { "X-Requested-With": "XMLHttpRequest" },
       credentials: "same-origin"
     });
-    if (!response.ok) throw new Error("No se pudo actualizar Mis objetivos.");
-    const html = await response.text();
-    const parsed = new DOMParser().parseFromString(html, "text/html");
+    if (!response.ok) throw new Error("No se pudo consultar el panel actualizado.");
+    const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
     const freshPanel = parsed.querySelector(panelSelector);
-    const currentPanel = document.querySelector(panelSelector);
-    if (!freshPanel || !currentPanel) throw new Error("No se encontró el panel actualizado.");
+    if (!freshPanel) throw new Error("La respuesta no contiene Mis objetivos.");
     currentPanel.replaceWith(freshPanel);
   }
 
@@ -541,43 +551,34 @@ document.addEventListener("keydown", event => {
     if (submit) submit.disabled = true;
     try {
       const response = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
+        method: "POST", body: new FormData(form), cache: "no-store",
         credentials: "same-origin",
-        headers: { "X-Requested-With": "XMLHttpRequest" }
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json" }
       });
-      if (!response.ok) throw new Error("No se pudo guardar el cambio.");
-      closeModal();
-      try {
-        await refreshGoalsPanel();
-      } catch (refreshError) {
-        console.error(refreshError);
-        window.location.reload();
-      }
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.ok) throw new Error(result?.message || "No se pudo guardar el cambio.");
+      if (form.matches(".finance-goal-modal-form")) closeModal();
+      await refreshGoalsPanel();
     } catch (error) {
-      console.error(error);
-      // Si el envío falla, se usa el envío nativo; nunca se repite un POST ya aceptado.
-      if (form.isConnected) HTMLFormElement.prototype.submit.call(form);
-      else window.location.reload();
+      console.error("Error al actualizar Mis objetivos:", error);
+      if (typeof window.showToast === "function") window.showToast(error.message || "No se pudo actualizar Mis objetivos.", "error");
     } finally {
       updating = false;
       if (submit?.isConnected) submit.disabled = false;
     }
   }
 
+  // Captura el submit antes que otros manejadores globales para impedir navegación nativa.
   document.addEventListener("submit", event => {
     const form = event.target;
-    if (!(form instanceof HTMLFormElement)) return;
-    if (form.matches(".finance-goal-modal-form")) {
-      event.preventDefault();
-      sendGoalForm(form);
-    }
-  });
+    if (!(form instanceof HTMLFormElement) || !form.matches(".finance-goal-modal-form")) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    sendGoalForm(form);
+  }, true);
 
   document.addEventListener("delete-confirmed", event => {
     const form = event.detail?.form;
-    if (form instanceof HTMLFormElement && form.hasAttribute("data-ajax-delete")) {
-      sendGoalForm(form);
-    }
+    if (form instanceof HTMLFormElement && form.hasAttribute("data-ajax-delete")) sendGoalForm(form);
   });
 })();
