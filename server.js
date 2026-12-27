@@ -381,7 +381,7 @@ app.use("/planificador", planificadorRoutes);
 app.use("/compras", comprasRoutes);
 app.use("/finanzas/objetivos", objetivosRoutes);
 app.use("/finanzas", finanzasRoutes);
-app.use("/objetivos", (req, res) => res.redirect(301, "/finanzas/objetivos" + req.url));
+// Objetivos existe únicamente dentro de Finanzas: /finanzas/objetivos.
 
 app.use((req, res) => {
   res.status(404).send("Página no encontrada.");
