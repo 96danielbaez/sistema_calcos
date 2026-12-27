@@ -427,6 +427,29 @@ router.get("/attention", async (req, res, next) => {
   }
 });
 
+router.get("/deliveries", async (req, res, next) => {
+  try {
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    const hoy = hoyArgentina();
+    const registros = await Pedido.find({}).select("numero nombre descripcion paqueteNombre estado entregaEstimada").lean();
+    const deliveries = registros.map(pedido => prepararPedido(pedido, hoy))
+      .filter(pedido => !["Entregado", "Cancelado"].includes(pedido.estado) &&
+        pedido.entregaEstimada && !pedido.atrasado)
+      .sort((a, b) => new Date(a.entregaEstimada) - new Date(b.entregaEstimada))
+      .slice(0, 5)
+      .map(pedido => ({
+        id: String(pedido._id),
+        numero: String(pedido.numero).padStart(5, "0"),
+        nombre: pedido.nombre || "Sin cliente",
+        descripcion: pedido.descripcion || pedido.paqueteNombre || "Pedido",
+        fecha: fechaInput(pedido.entregaEstimada)
+      }));
+    res.json({ deliveries });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/nuevo", async (req, res, next) => {
   try {
   const catalogoVinilos = await catalogosVinilos(req);
