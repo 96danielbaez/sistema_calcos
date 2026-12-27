@@ -5688,3 +5688,82 @@ input,select,textarea{
   .orders-panel-meta-line .orders-workflow-inline{gap:5px!important}
   .orders-workflow-inline .pg-workflow-item{padding:4px 6px!important}
 }
+
+
+/* Flujo en la misma línea del resumen: texto sencillo y contador tipo visible-count. */
+.orders-panel-meta-line{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:12px!important;
+  white-space:nowrap!important;
+}
+.orders-panel-meta-line>p{
+  display:inline-flex!important;
+  align-items:center!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+.orders-panel-meta-line .orders-workflow-inline{
+  display:inline-flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:10px!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+.orders-panel-meta-line .pg-workflow-item{
+  display:inline-flex!important;
+  align-items:center!important;
+  flex:0 0 auto!important;
+  gap:4px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#898196!important;
+  font-size:11px!important;
+  font-weight:500!important;
+  line-height:1.4!important;
+}
+.orders-panel-meta-line .pg-workflow-item:hover{
+  background:transparent!important;
+  color:#6846a5!important;
+}
+.orders-panel-meta-line .pg-workflow-dot,
+.orders-panel-meta-line .pg-workflow-arrow{display:none!important}
+.orders-panel-meta-line .pg-workflow-item strong,
+.orders-panel-meta-line .pg-workflow-total strong{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:21px!important;
+  height:19px!important;
+  padding:0 6px!important;
+  border:0!important;
+  border-radius:6px!important;
+  font-size:10px!important;
+  line-height:1!important;
+  font-weight:800!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.orders-panel-meta-line .pg-workflow-total{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+.orders-panel-meta-line .pg-workflow-total span{
+  color:#898196!important;
+  font-size:11px!important;
+  white-space:nowrap!important;
+}
+@media(max-width:900px){
+  .orders-panel-meta-line{flex-wrap:wrap!important;white-space:normal!important;gap:7px 10px!important}
+  .orders-panel-meta-line .orders-workflow-inline{flex-wrap:wrap!important;white-space:normal!important;gap:7px 10px!important}
+}
