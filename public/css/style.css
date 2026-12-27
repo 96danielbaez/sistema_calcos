@@ -6306,3 +6306,13 @@ input,select,textarea{
     margin-right:auto;
   }
 }
+
+
+/* Igualar exactamente el ancho exterior del topbar al de .dashboard-main.orders-main. */
+body.dashboard-page > header.topbar{
+  width:min(1440px,96%);
+  max-width:none;
+  margin-left:auto;
+  margin-right:auto;
+  align-self:center;
+}
