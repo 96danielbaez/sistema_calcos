@@ -151,11 +151,13 @@
         </div>
         <div class="purchase-supply-empty"><strong>No hay insumos pendientes para comprar.</strong>Cuando un pedido activo quede en «Esperando Insumo», sus materiales aparecerán aquí agrupados por proveedor.</div>
         <div class="purchase-provider-footer">
-          <div class="purchase-total"><span>Seleccionados + envío</span><strong>$ 0,00</strong><span>0 insumos seleccionados</span></div>
-          <form aria-label="Encargo de insumos">
-            <label class="purchase-select-all"><input type="checkbox" disabled> Seleccionar todos</label>
-            <div class="purchase-date-inline"><select disabled aria-label="Fecha programada desactivada"><option>Sin fecha disponible</option></select></div>
-            <button class="primary-button" type="button" disabled>Encargo de insumo</button>
+          <div class="purchase-total"><span>Seleccionados + envío</span><strong data-selected-total data-shipping="0">$ 0,00</strong><span data-selected-count>0 insumos seleccionados</span></div>
+          <form id="purchase-form-0" method="POST" action="/compras/marcar" aria-label="Encargo de insumos">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="proveedor" value="">
+            <label class="purchase-select-all"><input type="checkbox" checked data-select-all-purchase="0" disabled> Seleccionar todos</label>
+            <div class="purchase-date-inline"><select id="purchase-date-0" name="fechaProgramada" disabled><% proximasCompras.forEach(fecha=>{ %><option value="<%= fecha %>" <%= fecha === fechaProgramada ? "selected" : "" %>><%= new Date(fecha + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}) %></option><% }) %></select></div>
+            <button class="primary-button" type="submit" disabled>Encargo de insumo</button>
           </form>
         </div>
       </section>
