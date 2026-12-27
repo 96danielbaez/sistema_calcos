@@ -178,12 +178,14 @@
     document.getElementById(type === "vinyl" ? "vinyl-subtotal" : "transfer-subtotal").textContent = money(subtotal);
     return subtotal;
   }
+  let calculatedTotalCost = 0;
   function calculate() {
     const vinyl = calculateGroup("vinyl");
     const transfer = calculateGroup("transfer");
     const materialsTotal = vinyl + transfer;
     const labor = materialsTotal * numeric(document.getElementById("cut-labor").value) / 100;
     const total = materialsTotal + labor;
+    calculatedTotalCost = total;
     const firstVinylRow = [...document.querySelectorAll("#vinyl-rows .cut-material-row")].find(row =>
       row.querySelector(".cut-row-material").value &&
       numeric(row.querySelector(".cut-row-width").value) &&
@@ -257,7 +259,7 @@
       notify("Seleccioná al menos un material antes de generar el pedido.", "error");
       return;
     }
-    const cost = Number(document.getElementById("summary-total").textContent.replace(/[^0-9,.-]/g, "").replace(/\./g, "").replace(",", ".")) || 0;
+    const cost = calculatedTotalCost;
     const unitPrice = cost * (1 + profit / 100);
     const finalPrice = Math.round(unitPrice * quantity * 100) / 100;
     const description = "Trabajo personalizado · " + quantity + " unidades · Generado desde la calculadora de corte.";
