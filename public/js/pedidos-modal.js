@@ -167,8 +167,34 @@
     ticketAdd("Información adicional",ticketValue(row,"orderNotes"));
     try{
       const vinyls=JSON.parse(row.dataset.orderVinyls||"[]");
-      if(vinyls.length)ticketAdd("Vinilos y colores",vinyls.map(v=>[v.insumoNombre||v.nombre,v.colorNombre,(Number(v.cantidad||1)).toLocaleString("es-AR")+" m"].filter(Boolean).join(" · ")).join(" / "));
-    }catch{}
+      const insumos=JSON.parse(row.dataset.orderInsumos||"[]");
+      const materials=[
+        ...vinyls.map(v=>({
+          nombre:v.insumoNombre||v.nombre||"Vinilo",
+          detalle:[v.colorNombre,(Number(v.cantidad||1)).toLocaleString("es-AR")+" m"].filter(Boolean).join(" · "),
+          color:/^#[0-9A-F]{6}$/i.test(String(v.colorHex||""))?v.colorHex:"#e8e3ed"
+        })),
+        ...insumos.map(item=>({
+          nombre:item.nombre||"Insumo",
+          detalle:[Number(item.cantidad||0).toLocaleString("es-AR"),item.unidad||"unidad"].filter(Boolean).join(" "),
+          color:"#b9a8d5"
+        }))
+      ];
+      if(materials.length){
+        const section=document.createElement("section");section.className="order-ticket-materials";
+        const heading=document.createElement("h3");heading.className="order-ticket-materials-heading";heading.textContent="Insumos del pedido";
+        const list=document.createElement("ul");list.className="order-ticket-materials-list";
+        materials.forEach(material=>{
+          const item=document.createElement("li");item.className="order-ticket-material";
+          const swatch=document.createElement("span");swatch.className="order-ticket-material-swatch";swatch.style.setProperty("--ticket-material-color",material.color);
+          const text=document.createElement("span");text.className="order-ticket-material-text";
+          const name=document.createElement("strong");name.textContent=material.nombre;
+          const detail=document.createElement("small");detail.textContent=material.detalle;
+          text.append(name);if(material.detalle)text.append(detail);item.append(swatch,text);list.appendChild(item);
+        });
+        section.append(heading,list);ticketContent.appendChild(section);
+      }
+    }catch(error){console.warn("No se pudieron mostrar los insumos del ticket:",error);}
     ticketPaymentSummary(row);
     ticketModal.hidden=false;document.body.classList.add("calendar-modal-open");
   }
