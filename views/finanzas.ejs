@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Finanzas | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261227-42">
+  <link rel="stylesheet" href="/css/style.css?v=20261227-42-1">
 </head>
 <body class="dashboard-page">
   <%- include("partials/toast") %>
@@ -236,7 +236,7 @@
             </tr><% }) %>
             <% if (!pedidosDetalleFinanzas.length) { %><tr class="finance-orders-empty"><td colspan="7">No hay pedidos para mostrar.</td></tr><% } %>
             <tr class="finance-orders-no-results" id="finance-orders-no-results" hidden><td colspan="7">No hay pedidos que coincidan con esos filtros.</td></tr>
-          </tbody></table></div><div class="finance-pagination" id="finance-order-pagination" aria-label="Paginación de pedidos"><button type="button" class="finance-page-button" id="finance-page-prev" disabled>Anterior</button><span id="finance-page-indicator">Página 1 de 1</span><button type="button" class="finance-page-button" id="finance-page-next" disabled>Siguiente</button></div>
+          </tbody></table></div><div class="orders-table-pagination" id="finance-order-pagination" aria-label="Paginación de pedidos"><button type="button" class="finance-page-button" id="finance-page-prev" disabled>Anterior</button><span id="finance-page-indicator">Página 1 de 1</span><button type="button" class="finance-page-button" id="finance-page-next" disabled>Siguiente</button></div>
         </section>
 
         <aside class="finance-goals-panel" id="finance-goals-panel">
