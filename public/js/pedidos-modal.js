@@ -173,6 +173,16 @@
     ticketModal.hidden=false;document.body.classList.add("calendar-modal-open");
   }
   document.addEventListener("click",event=>{
+    const deliveryTrigger=event.target.closest("[data-open-delivery-ticket]");
+    if(deliveryTrigger){
+      event.preventDefault();
+      event.stopPropagation();
+      const orderId=deliveryTrigger.dataset.orderId;
+      const row=Array.from(document.querySelectorAll(".orders-table-row"))
+        .find(item=>item.dataset.orderId===orderId);
+      if(row)openTicket(row);
+      return;
+    }
     const trigger=event.target.closest("[data-open-order-ticket]");
     if(trigger){event.preventDefault();event.stopPropagation();const row=trigger.closest(".orders-table-row");if(row)openTicket(row);}
     if(event.target.closest("[data-ticket-close]")){ticketModal.hidden=true;document.body.classList.remove("calendar-modal-open");}
