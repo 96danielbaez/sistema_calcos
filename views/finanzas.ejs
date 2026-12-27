@@ -82,6 +82,7 @@
           .finance-goals-list .goal-empty{padding:24px 16px;border:1px dashed #d9cce8;border-radius:12px;background:rgba(255,255,255,.75);color:#625570;text-align:center}
           .finance-goals-list .goal-empty:before{content:"✦";display:grid;place-items:center;width:38px;height:38px;margin:0 auto 10px;border-radius:12px;background:#f0e9f8;color:#8054b7;font-size:18px}
           .finance-goals-list .goal-empty p{color:#8a8094;line-height:1.5}
+          body.modal-open{overflow:hidden!important}
           .finance-goal-modal[hidden]{display:none!important}
           .finance-goal-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px}
           .finance-goal-modal-backdrop{position:absolute;inset:0;border:0;background:rgba(27,19,38,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);cursor:default}
@@ -316,7 +317,7 @@
     type?.addEventListener("change", sync);
     sync();
   })();
-  </script>t>
+  </script>
   <script src="/js/finanzas.js?v=20261225-1" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
