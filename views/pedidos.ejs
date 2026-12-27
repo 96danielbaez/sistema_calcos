@@ -52,8 +52,9 @@
       <div class="orders-panel-heading orders-toolbar">
         <div class="orders-panel-title-block">
           <h2 id="orders-panel-title">Todos los pedidos</h2>
-          <p><span id="visible-count"><%= pedidos.length %></span> pedidos registrados</p>
-          <section class="pg-workflow orders-workflow orders-workflow-inline" aria-label="Flujo de pedidos">
+          <div class="orders-panel-meta-line">
+            <p><span id="visible-count"><%= pedidos.length %></span> pedidos registrados</p>
+            <section class="pg-workflow orders-workflow orders-workflow-inline" aria-label="Flujo de pedidos">
             <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-pending"></span><span>Pendientes</span><strong data-workflow-count="pendientes"><%= workflowPendientes %></strong></a>
             <span class="pg-workflow-arrow">›</span>
             <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-waiting"></span><span>Esperando insumos</span><strong data-workflow-count="insumos"><%= workflowInsumos %></strong></a>
@@ -62,7 +63,8 @@
             <span class="pg-workflow-arrow">›</span>
             <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-ready"></span><span>Listos para entregar</span><strong data-workflow-count="entrega"><%= workflowEntrega %></strong></a>
             <div class="pg-workflow-total"><strong data-workflow-count="total"><%= pedidosActivosWorkflow.length %></strong><span>pedidos activos</span></div>
-          </section>
+            </section>
+          </div>
         </div>
 
         <button type="button" class="pg-create-order orders-create-order" data-open-new-order><span class="orders-create-order-icon">＋</span><span><strong>Cargar pedido</strong><small>Registrar un nuevo trabajo</small></span></button>
