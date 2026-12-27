@@ -223,13 +223,21 @@
     save();
   }
   function loadCalculatorOrderScript(src, id) {
-    if (document.getElementById(id)) return Promise.resolve();
+    const existing = document.getElementById(id);
+    if (existing?.dataset.loaded === "true") return Promise.resolve();
+    if (existing) existing.remove();
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.id = id;
       script.src = src;
-      script.onload = resolve;
-      script.onerror = () => reject(new Error("No se pudo cargar " + src));
+      script.onload = () => {
+        script.dataset.loaded = "true";
+        resolve();
+      };
+      script.onerror = () => {
+        script.remove();
+        reject(new Error("No se pudo cargar " + src));
+      };
       document.body.appendChild(script);
     });
   }
@@ -257,48 +265,17 @@
     const packageSelect = form.querySelector("#quick-order-package");
     const packageName = form.querySelector("#quick-order-package-name");
     const customMaterials = form.querySelector("#quick-order-custom-materials");
-    const description = form.querySelector("#quick-order-description");
-    const price = form.querySelector("#quick-order-price");
     if (packageSelect) packageSelect.value = "";
     if (packageName) packageName.value = "";
     if (customMaterials) customMaterials.value = "[]";
-    if (description) description.value = payload.descripcion || "Trabajo personalizado generado desde la calculadora de corte.";
-    if (price) {
-      price.value = Number(payload.precio || 0).toFixed(2);
-      price.dataset.package = "false";
-    }
-    form.querySelectorAll("[data-contact-value]").forEach(input => { input.value = ""; });
-    window.PedidoVinilos?.set(form, payload.vinilos, { locked: true });
 
-    const payment = form.querySelector("#quick-order-payment");
-    const deposit = form.querySelector("#quick-order-deposit");
-    const depositField = form.querySelector("#quick-order-deposit-field");
-    if (payment && deposit && depositField) {
-      const isDeposit = payment.value === "Seña";
-      depositField.hidden = !isDeposit;
-      deposit.disabled = !isDeposit;
-      deposit.required = isDeposit;
-      deposit.value = payment.value === "No abonado" ? "0" : payment.value === "Abonado" ? price.value : "";
-    }
-
-    form.querySelectorAll("[data-step]").forEach(step => { step.hidden = step.dataset.step !== "1"; });
-    form.querySelectorAll("[data-step-indicator]").forEach(indicator => {
-      const active = indicator.dataset.stepIndicator === "1";
-      indicator.classList.toggle("is-active", active);
-      indicator.classList.toggle("is-complete", false);
-    });
-    const caption = form.querySelector("#new-order-step-caption");
-    if (caption) caption.textContent = "Paso 1 de 3 · Datos del cliente";
-    const back = form.querySelector("#new-order-step-back");
-    const next = form.querySelector("#new-order-step-next");
-    const save = form.querySelector("#new-order-submit");
-    if (back) back.hidden = true;
-    if (next) next.hidden = false;
-    if (save) save.hidden = true;
-
-    liveModal.hidden = false;
-    document.body.classList.add("new-order-modal-open");
-    requestAnimationFrame(() => form.querySelector('[name="nombre"]')?.focus({ preventScroll: true }));
+    window.dispatchEvent(new CustomEvent("calculator:open-order", {
+      detail: {
+        precio: payload.precio,
+        descripcion: payload.descripcion,
+        vinilos: payload.vinilos
+      }
+    }));
   }
 
   async function generateOrderFromPriceRow(row) {
