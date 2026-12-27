@@ -5877,3 +5877,24 @@ input,select,textarea{
   flex:0 0 auto!important;
   order:-1!important;
 }
+
+
+/* Las etiquetas del flujo no llevan estilos propios; solo se estiliza el contador. */
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item,
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item:hover{
+  color:inherit!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  font:inherit!important;
+  line-height:inherit!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+}
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item>span:not(.pg-workflow-dot),
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-total>span{
+  color:inherit!important;
+  font:inherit!important;
+  line-height:inherit!important;
+}
