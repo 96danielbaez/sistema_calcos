@@ -11,6 +11,7 @@
   <%- include("partials/toast") %>
   <header class="topbar">
     <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
+    <%- include("partials/sidebar", { activeSection: "finanzas" }) %>
     <div class="topbar-right">
       <a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a>
       <span class="user-label"><%= currentUser.name %></span>
@@ -19,7 +20,6 @@
   </header>
   <main class="dashboard-main orders-main">
     <div class="app-shell">
-      <%- include("partials/sidebar", { activeSection: "finanzas" }) %>
       <div class="app-content">
         <nav class="finance-section-nav" aria-label="Secciones de Finanzas"><a href="/finanzas" class="is-active" aria-current="page">Resumen financiero</a><a href="/finanzas/objetivos">Objetivos</a></nav>
         
