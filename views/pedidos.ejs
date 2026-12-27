@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
   <link rel="stylesheet" href="/css/style.css?v=20261227-2">
-  <style>@import url("/css/propuesta-gestion.css?v=20261227-4");</style>
+  <style>@import url("/css/propuesta-gestion.css?v=20261227-5");</style>
 
 
 
@@ -148,7 +148,7 @@
           <a class="pg-attention-row attention-ready" href="/pedidos" data-attention-row="paraEntregar" hidden><span class="pg-attention-symbol">↗</span><span><strong><span data-attention-value>0</span> para entregar</strong><small>Trabajo terminado, pendiente de entrega.</small></span><b>→</b></a>
         </div>
         <div class="pg-all-clear" data-attention-clear hidden><span>✓</span><div><strong>Todo en orden</strong><small>No hay pedidos que requieran atención.</small></div></div>
-        <div class="pg-balance-line"><span>Saldo pendiente de cobro</span><strong><%= resumen.saldoPendiente.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }) %></strong></div>
+        <div class="pg-balance-line"><span>Saldo pendiente de cobro</span><strong data-attention-balance><%= resumen.saldoPendiente.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }) %></strong></div>
       </section>
 
       <section class="pg-section pg-deliveries-section">
@@ -304,7 +304,7 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script src="/js/fecha-entrega.js" defer></script>
   <script src="/js/pedidos.js?v=20261226-9" defer></script>
-  <script src="/js/pedidos-listado.js?v=20261226-12" defer></script>
+  <script src="/js/pedidos-listado.js?v=20261227-1" defer></script>
   <script src="/js/pedido-vinilos.js?v=20261226-4" defer></script>
   <script src="/js/pedidos-modal.js?v=20261226-10" defer></script>
   <script src="/js/delete-confirm.js?v=20261224-3" defer></script>
