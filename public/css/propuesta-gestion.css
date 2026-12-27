@@ -87,3 +87,17 @@
 @media(max-width:820px){.pg-topbar{height:auto;min-height:60px;flex-wrap:wrap;padding:9px 15px 0}.pg-top-actions{margin-left:auto}.pg-nav{order:3;flex-basis:100%;padding:7px 0 9px}.pg-dashboard-grid{grid-template-columns:1fr}.pg-workflow{flex-wrap:wrap}.pg-workflow-total{margin-left:auto}.pg-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pg-wrap{padding:23px 13px 35px}.pg-welcome{align-items:flex-start;flex-direction:column}.pg-welcome h1{font-size:24px}.pg-create-order{width:100%}.pg-workflow{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px}.pg-workflow-arrow{display:none}.pg-workflow-item{display:grid;grid-template-columns:9px 1fr auto;gap:6px}.pg-workflow-item strong{font-size:15px}.pg-workflow-total{grid-column:1/-1;margin:0;padding:10px 0 0;border-left:0;border-top:1px solid var(--pg-line)}.pg-section{padding:14px}.pg-order-row{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:8px 0}.pg-order-date{display:none}.pg-status{justify-self:end}.pg-row-arrow{display:none}.pg-orders-footer{align-items:flex-start;flex-direction:column}.pg-tools{padding:14px}.pg-tools-heading{align-items:flex-start;flex-direction:column}.pg-tools-grid{grid-template-columns:1fr}.pg-tool-link{padding:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+/* Panel de atención: indicadores compactos, agrupados por tipo de acción. */
+.pg-attention-list{border-top:1px solid #f0eef4}
+.pg-attention-row[hidden]{display:none!important}
+.pg-attention-row{padding:9px 0}
+.pg-attention-row .pg-attention-symbol{font-size:11px}
+.pg-attention-row.attention-info .pg-attention-symbol{background:#edf2fb;color:#5575ae}
+.pg-attention-row.attention-priority .pg-attention-symbol{background:#f5f0ff;color:#7653bf}
+.pg-attention-row.attention-ready .pg-attention-symbol{background:#eaf6f0;color:#267d5b}
+.pg-attention-row.attention-ready strong{color:#267d5b}
+.pg-attention-row.attention-priority strong{color:#7653bf}
+.pg-attention-row.attention-info strong{color:#5575ae}
+.pg-attention-section .pg-all-clear[hidden]{display:none!important}
