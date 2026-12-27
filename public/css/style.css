@@ -4828,3 +4828,22 @@ input,select,textarea{
 @media(max-width:560px){
   .orders-side-column{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Pedidos: acciones compactas con iconos para evitar scroll horizontal innecesario. */
+.orders-compact-table th:nth-child(9){width:126px!important;min-width:126px;text-align:center}
+.orders-table-actions{gap:5px!important;flex-wrap:nowrap}
+.orders-table-icon-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:29px;min-width:29px;height:29px;min-height:29px;
+  padding:0!important;border-radius:7px;flex:0 0 29px;
+}
+.orders-table-icon-button svg{
+  display:block;width:15px;height:15px;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+.orders-table-detail-link.orders-table-icon-button{color:#7650a9}
+.orders-table-detail-link.orders-table-icon-button:hover{color:#684095}
+.orders-table-delete-button.orders-table-icon-button{color:#ad5965}
+.orders-table-delete-button.orders-table-icon-button:hover{color:#a33e4c}
+.orders-table-priority-toggle{width:29px;height:29px;flex:0 0 29px}
