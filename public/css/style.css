@@ -6351,3 +6351,23 @@ body.dashboard-page > header.topbar{
     margin:0 8px 10px;
   }
 }
+
+
+/* Pedidos: separar la tabla del borde del panel, con el mismo tratamiento visual de Finanzas. */
+.orders-panel .orders-table-scroll{
+  box-sizing:border-box;
+  width:calc(100% - 24px);
+  max-width:calc(100% - 24px);
+  margin:0 12px 10px;
+  border:1px solid #e9e2ef;
+  border-radius:11px;
+  background:#fff;
+  box-shadow:0 2px 7px rgba(54,37,72,.035);
+}
+@media(max-width:700px){
+  .orders-panel .orders-table-scroll{
+    width:calc(100% - 16px);
+    max-width:calc(100% - 16px);
+    margin:0 8px 10px;
+  }
+}
