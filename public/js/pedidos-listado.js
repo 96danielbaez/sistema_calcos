@@ -107,6 +107,70 @@
   });
   document.addEventListener("orders:list-updated", refreshWorkflow);
 
+  const deliveriesPanel = document.querySelector(".pg-deliveries-section");
+  if (deliveriesPanel) {
+    const deliveriesList = deliveriesPanel.querySelector("[data-deliveries-list]");
+    const deliveriesEmpty = deliveriesPanel.querySelector("[data-deliveries-empty]");
+    let deliveriesRequestActive = false;
+    const refreshDeliveries = async () => {
+      if (deliveriesRequestActive || document.visibilityState === "hidden" || !deliveriesList) return;
+      deliveriesRequestActive = true;
+      try {
+        const response = await fetch("/pedidos/deliveries", {
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "X-Requested-With": "XMLHttpRequest", "Cache-Control": "no-cache" }
+        });
+        if (!response.ok) return;
+        const payload = await response.json();
+        const fragment = document.createDocumentFragment();
+        for (const item of payload.deliveries || []) {
+          const date = new Date(item.fecha + "T12:00:00Z");
+          const day = date.toLocaleDateString("es-AR", { day: "2-digit", timeZone: "UTC" });
+          const month = date.toLocaleDateString("es-AR", { month: "short", timeZone: "UTC" });
+          const row = document.createElement("a");
+          row.className = "pg-delivery-row";
+          row.href = "/pedidos";
+          row.dataset.openDeliveryTicket = "";
+          row.dataset.orderId = item.id;
+
+          const dateNode = document.createElement("span");
+          dateNode.className = "pg-delivery-date";
+          const dayNode = document.createElement("strong");
+          dayNode.textContent = day;
+          const monthNode = document.createElement("small");
+          monthNode.textContent = month;
+          dateNode.append(dayNode, monthNode);
+
+          const info = document.createElement("span");
+          info.className = "pg-delivery-info";
+          const client = document.createElement("strong");
+          client.textContent = item.nombre || "Sin cliente";
+          const detail = document.createElement("small");
+          detail.textContent = "#" + item.numero + " · " + (item.descripcion || "Pedido");
+          info.append(client, detail);
+
+          const state = document.createElement("span");
+          state.className = "pg-delivery-state";
+          row.append(dateNode, info, state);
+          fragment.appendChild(row);
+        }
+        deliveriesList.replaceChildren(fragment);
+        if (deliveriesEmpty) deliveriesEmpty.hidden = (payload.deliveries || []).length > 0;
+      } catch (_) {
+        // Si falla la consulta, se conserva la última lista visible.
+      } finally {
+        deliveriesRequestActive = false;
+      }
+    };
+    refreshDeliveries();
+    window.setInterval(refreshDeliveries, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") refreshDeliveries();
+    });
+    document.addEventListener("orders:list-updated", refreshDeliveries);
+  }
+
   const attentionPanel = document.querySelector("[data-attention-panel]");
   if (attentionPanel) {
     let attentionRequestActive = false;
