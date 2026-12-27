@@ -5059,3 +5059,70 @@ input,select,textarea{
 .orders-compact-table .orders-table-state[data-state="En curso"]:before{
   background:var(--order-status-progress)!important;
 }
+
+
+/* Ticket de pedido: insumos en lista con indicador de color a la izquierda. */
+.order-ticket-materials{
+  grid-column:1/-1;
+  min-width:0;
+  padding:13px 0 10px;
+  border-bottom:1px solid #f0edf4;
+}
+.order-ticket-materials-heading{
+  margin:0 0 9px;
+  color:#81788f;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.025em;
+}
+.order-ticket-materials-list{
+  display:grid;
+  gap:6px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.order-ticket-material{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  padding:7px 9px;
+  border:1px solid #f0edf4;
+  border-radius:8px;
+  background:#fff;
+}
+.order-ticket-material-swatch{
+  display:block;
+  width:4px;
+  min-width:4px;
+  align-self:stretch;
+  min-height:25px;
+  border-radius:5px;
+  background:var(--ticket-material-color,#b9a8d5);
+}
+.order-ticket-material-text{
+  display:flex;
+  flex:1;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+}
+.order-ticket-material-text strong{
+  color:#393345;
+  font-size:11px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+.order-ticket-material-text small{
+  flex:0 0 auto;
+  color:#898294;
+  font-size:10px;
+  text-align:right;
+}
+@media(max-width:560px){
+  .order-ticket-materials{grid-column:1}
+  .order-ticket-material-text{align-items:flex-start;flex-direction:column;gap:2px}
+  .order-ticket-material-text small{text-align:left}
+}
