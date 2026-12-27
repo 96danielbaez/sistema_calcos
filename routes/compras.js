@@ -208,6 +208,26 @@ router.get("/", async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+router.post("/recargar", async (req, res, next) => {
+  try {
+    // Recalcular desde cero el abastecimiento usando únicamente pedidos activos
+    // que continúan en Esperando Insumo y las compras que siguen registradas.
+    const { grupos } = await obtenerPlan(req.session.user.id);
+    const pedidosPendientes = new Set(
+      grupos.flatMap(grupo => grupo.materiales.flatMap(material => material.pedidos.map(pedido => String(pedido.pedidoId))))
+    ).size;
+    const materialesPendientes = grupos.reduce((total, grupo) => total + grupo.materiales.length, 0);
+    return res.json({
+      ok: true,
+      pedidosPendientes,
+      materialesPendientes,
+      message: materialesPendientes
+        ? "Abastecimiento reconstruido: " + materialesPendientes + " materiales de " + pedidosPendientes + " pedidos pendientes."
+        : "Abastecimiento revisado. No hay materiales pendientes para comprar."
+    });
+  } catch (error) { next(error); }
+});
+
 router.post("/actualizar", async (req, res, next) => {
   try {
     const { grupos } = await obtenerPlan(req.session.user.id);
