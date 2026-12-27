@@ -5898,3 +5898,16 @@ input,select,textarea{
   font:inherit!important;
   line-height:inherit!important;
 }
+
+
+/* Tipografía uniforme en toda la leyenda del flujo, igual a “pedidos registrados”. */
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item,
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item>span:not(.pg-workflow-dot),
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-total>span{
+  font-family:inherit!important;
+  font-size:11px!important;
+  font-weight:400!important;
+  color:#898196!important;
+  letter-spacing:normal!important;
+  text-transform:none!important;
+}
