@@ -9,7 +9,7 @@
   <%- include("partials/toast") %>
   <header class="topbar">
     <a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a>
-    <div class="topbar-right">
+    <%- include("partials/sidebar", { activeSection: "ajustes" }) %><div class="topbar-right">
       <a class="back-link topbar-settings-link is-current" href="/ajustes">Ajustes</a>
       <span class="user-label"><%= currentUser.name %></span>
       <form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form>
@@ -17,7 +17,7 @@
   </header>
   <main class="dashboard-main orders-main planner-main">
     <div class="app-shell">
-      <%- include("partials/sidebar", { activeSection: "ajustes" }) %>
+      
       <div class="app-content ajustes-content">
       <div class="page-heading"><div><p class="eyebrow">CONFIGURACIÓN GENERAL</p><h1>Ajustes</h1><p class="muted">Configurá los horarios y las preferencias generales del negocio.</p></div></div>
       <div class="ajustes-grid">
