@@ -16,7 +16,7 @@
   function captureCurrentPage() {
     const main = document.querySelector("main.dashboard-main");
     if (!main) return null;
-    const styles = [...document.head.querySelectorAll("style[data-spa-page-style]")];
+    const styles = [...document.head.querySelectorAll("style:not([data-spa-navigation-style])")];
     styles.forEach(style => style.dataset.spaPageStyle = currentKey);
     return {
       main,
@@ -170,6 +170,7 @@
   window.addEventListener("popstate", () => navigate(new URL(location.href), { push: false }));
 
   const transitionStyle = document.createElement("style");
+  transitionStyle.dataset.spaNavigationStyle = "true";
   transitionStyle.textContent = ".spa-section-enter{animation:spaSectionEnter .16s ease-out}@keyframes spaSectionEnter{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.spa-section-enter{animation:none}}";
   document.head.appendChild(transitionStyle);
 })();
