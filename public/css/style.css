@@ -5014,7 +5014,7 @@ input,select,textarea{
 /* Paleta unificada de estados: workflow, alertas y filas de pedidos. */
 :root{
   --order-status-pending:#d6a34b;
-  --order-status-waiting:#d18b43;
+  --order-status-waiting:#d6a34b;
   --order-status-progress:#548fc9;
   --order-status-ready:#58a77b;
   --order-status-alert:#c86e78;
