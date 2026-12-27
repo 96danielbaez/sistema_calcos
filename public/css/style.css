@@ -5949,3 +5949,15 @@ input,select,textarea{
   line-height:1!important;
   font-variant-numeric:tabular-nums!important;
 }
+
+
+/* El flujo es texto informativo, sin interacción ni efecto hover. */
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-item:hover,
+.orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line .pg-workflow-total:hover{
+  color:#898196!important;
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  cursor:default!important;
+}
