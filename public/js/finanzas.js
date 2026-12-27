@@ -551,12 +551,12 @@ document.addEventListener("keydown", event => {
     if (submit) submit.disabled = true;
     try {
       const response = await fetch(form.action, {
-        method: "POST", body: new FormData(form), cache: "no-store",
+        method: "POST", body: new URLSearchParams(new FormData(form)), cache: "no-store",
         credentials: "same-origin",
         headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json" }
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok || !result?.ok) throw new Error(result?.message || "No se pudo guardar el cambio.");
+      if (!response.ok || !result?.ok) throw new Error(result?.message || `No se pudo guardar el cambio (HTTP ${response.status}).`);
       if (form.matches(".finance-goal-modal-form")) closeModal();
       await refreshGoalsPanel();
     } catch (error) {
