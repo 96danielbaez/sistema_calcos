@@ -5186,3 +5186,50 @@ input,select,textarea{
   .orders-compact-table th:nth-child(6){width:12%!important}
   .orders-table-color-item{width:24px;height:15px;flex-basis:24px}
 }
+
+/* Pedidos: flujo de estados ubicado en el panel lateral derecho. */
+.orders-workflow-right-panel{
+  padding:16px!important;
+}
+.orders-workflow-right-panel>.pg-section-heading{
+  margin-bottom:12px!important;
+}
+.orders-workflow-right{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:6px!important;
+  width:100%;
+  min-width:0;
+}
+.orders-workflow-right .pg-workflow-arrow{
+  display:none!important;
+}
+.orders-workflow-right .pg-workflow-item{
+  display:grid!important;
+  grid-template-columns:9px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0;
+  box-sizing:border-box;
+  padding:9px 10px!important;
+  border-radius:9px;
+}
+.orders-workflow-right .pg-workflow-item>span:nth-child(2){
+  min-width:0;
+  white-space:normal;
+  line-height:1.25;
+}
+.orders-workflow-right .pg-workflow-total{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  margin-top:4px!important;
+  padding:10px 11px!important;
+  border-top:1px solid #eeeaf3;
+}
+@media(max-width:900px){
+  .orders-workflow-right-panel{padding:14px!important}
+}
