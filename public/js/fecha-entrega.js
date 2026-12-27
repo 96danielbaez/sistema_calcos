@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   document.querySelectorAll("[data-delivery-date-picker]").forEach((picker) => {
     const input = picker.querySelector("[data-delivery-date-input]");
     if (!input) return;
@@ -66,4 +66,4 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
-});
+})();
