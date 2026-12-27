@@ -5552,3 +5552,72 @@ input,select,textarea{
   align-self:start!important;
   background:#fff!important;
 }
+
+
+/* Pedidos: flujo integrado bajo el título del listado, con jerarquía de leyenda. */
+.orders-panel-title-block{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.orders-panel-title-block>p{margin:0!important}
+.orders-workflow-inline{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:6px 9px!important;
+  margin:3px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.orders-workflow-inline .pg-workflow-item{
+  display:inline-flex!important;
+  align-items:center!important;
+  flex:0 0 auto!important;
+  gap:5px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#898196!important;
+  font-size:10px!important;
+  font-weight:600!important;
+  line-height:1.35;
+  text-decoration:none!important;
+}
+.orders-workflow-inline .pg-workflow-item:hover{color:#6846a5!important;background:transparent!important;transform:none!important;box-shadow:none!important}
+.orders-workflow-inline .pg-workflow-dot{width:6px!important;height:6px!important;flex:0 0 6px!important;box-shadow:none!important}
+.orders-workflow-inline .dot-pending{background:#548fc9!important}
+.orders-workflow-inline .dot-waiting{background:#d39a51!important}
+.orders-workflow-inline .dot-progress{background:#8b70c8!important}
+.orders-workflow-inline .dot-ready{background:#4caa82!important}
+.orders-workflow-inline .pg-workflow-item strong{
+  display:inline!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#6e4ba9!important;
+  font-size:10px!important;
+  font-weight:800!important;
+}
+.orders-workflow-inline .pg-workflow-arrow{display:inline!important;color:#c0b8ca!important;font-size:11px!important;line-height:1}
+.orders-workflow-inline .pg-workflow-total{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  margin:0 0 0 2px!important;
+  padding:0 0 0 9px!important;
+  border:0!important;
+  border-left:1px solid #e8e2ef!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.orders-workflow-inline .pg-workflow-total strong{color:#6e4ba9!important;font-size:11px!important;font-weight:800!important}
+.orders-workflow-inline .pg-workflow-total span{color:#898196!important;font-size:10px!important;font-weight:600!important}
+@media(max-width:560px){
+  .orders-workflow-inline{gap:5px 7px!important}
+  .orders-workflow-inline .pg-workflow-item,.orders-workflow-inline .pg-workflow-item strong,.orders-workflow-inline .pg-workflow-total span{font-size:9px!important}
+  .orders-workflow-inline .pg-workflow-total{padding-left:7px!important}
+}
