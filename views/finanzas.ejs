@@ -145,6 +145,21 @@
           .finance-goals-list .goal-empty p{margin:5px 0 0}
           @media(max-width:1100px){.finance-main-grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:13px}}
           @media(max-width:850px){.finance-main-grid{grid-template-columns:1fr}.finance-goals-panel{grid-row:2}}
+          /* Detalle de pedidos: filas simples, compactas y con separación clara. */
+          .finance-goals-list .goal-detail{margin-top:9px;padding-top:8px;border-top:1px solid #eee8f3}
+          .finance-goals-list .goal-detail>summary{display:flex;align-items:center;gap:5px;padding:3px 0;color:#70509a;font-size:11px;line-height:1.35;cursor:pointer}
+          .finance-goals-list .goal-detail-list{display:grid;gap:0;margin-top:6px;border-top:1px solid #f0ecf4}
+          .finance-goals-list .goal-detail-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;padding:7px 2px;border-bottom:1px solid #f0ecf4}
+          .finance-goals-list .goal-detail-info{display:grid;gap:2px;min-width:0}
+          .finance-goals-list .goal-detail-info strong{display:block;min-width:0;overflow:hidden;color:#51465f;font-size:10px;font-weight:700;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+          .finance-goals-list .goal-detail-info small{display:block;overflow:hidden;color:#958c9e;font-size:9px;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+          .finance-goals-list .goal-detail-values{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+          .finance-goals-list .goal-detail-values strong{color:#66517f;font-size:10px;font-weight:750;white-space:nowrap}
+          .finance-goals-list .goal-detail-toggle{min-height:25px;padding:0 7px;border:1px solid #e8def2;border-radius:6px;background:#faf7fd;color:#7043ad;font-size:9px;font-weight:700;line-height:1;cursor:pointer}
+          .finance-goals-list .goal-detail-toggle:hover{background:#f0e9f8;border-color:#d9c9eb}
+          .finance-goals-list .goal-detail-row.is-excluded{opacity:.62}
+          .finance-goals-list .goal-detail-empty{padding:9px 2px;color:#93899e;font-size:10px}
+          @media(max-width:420px){.finance-goals-list .goal-detail-row{gap:6px}.finance-goals-list .goal-detail-values{gap:5px}.finance-goals-list .goal-detail-info small{max-width:190px}}
 .orders-finance-period-control{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 16px;margin:0 0 22px;background:var(--surface,#fff);border:1px solid var(--border-color,#e8e5ef);border-radius:14px;box-shadow:0 3px 12px rgba(35,20,65,.035)}
           .finance-period-presets{display:flex;align-items:center;gap:5px;padding:4px;background:#f4f1fa;border:1px solid #ece6f5;border-radius:10px}
           .finance-period-label{padding:0 9px;color:#777184;font-size:12px;font-weight:700}
