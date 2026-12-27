@@ -5131,13 +5131,13 @@ input,select,textarea{
 /* Pedidos: vista principal simplificada para priorizar la gestión diaria. */
 .orders-compact-table{table-layout:fixed!important;width:100%!important;min-width:0!important}
 .orders-compact-table th:nth-child(1){width:9%!important}
-.orders-compact-table th:nth-child(2){width:35%!important}
-.orders-compact-table th:nth-child(3){width:17%!important}
+.orders-compact-table th:nth-child(2){width:17%!important}
+.orders-compact-table th:nth-child(3){width:35%!important}
 .orders-compact-table th:nth-child(4){width:12%!important}
 .orders-compact-table th:nth-child(5){width:13%!important}
 .orders-compact-table th:nth-child(6){width:14%!important;min-width:0!important;text-align:center}
-.orders-compact-table td:nth-child(2){min-width:0}
-.orders-compact-table td:nth-child(2)>strong,
+.orders-compact-table td:nth-child(3){min-width:0}
+.orders-compact-table td:nth-child(3)>strong,
 .orders-compact-table .orders-table-description{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .orders-compact-table td:nth-child(3),
 .orders-compact-table td:nth-child(4),
@@ -5148,8 +5148,8 @@ input,select,textarea{
   .orders-compact-table th{font-size:9px!important}
   .orders-compact-table td{font-size:10px!important}
   .orders-compact-table th:nth-child(1){width:13%!important}
-  .orders-compact-table th:nth-child(2){width:31%!important}
-  .orders-compact-table th:nth-child(3){width:19%!important}
+  .orders-compact-table th:nth-child(2){width:19%!important}
+  .orders-compact-table th:nth-child(3){width:31%!important}
   .orders-compact-table th:nth-child(4){width:12%!important}
   .orders-compact-table th:nth-child(5){width:13%!important}
   .orders-compact-table th:nth-child(6){width:12%!important}
