@@ -5162,3 +5162,28 @@ input,select,textarea{
 /* Pedidos: alinear a la izquierda la columna Cliente y detalle. */
 .orders-compact-table th:nth-child(3),
 .orders-compact-table td:nth-child(3){text-align:left!important}
+
+
+/* Pedidos: sustituir Prioridad por muestras de los colores de vinilo. */
+.orders-compact-table th:nth-child(1){width:9%!important}
+.orders-compact-table th:nth-child(2){width:17%!important}
+.orders-compact-table th:nth-child(3){width:31%!important}
+.orders-compact-table th:nth-child(4){width:19%!important}
+.orders-compact-table th:nth-child(5){width:12%!important}
+.orders-compact-table th:nth-child(6){width:12%!important}
+.orders-compact-table .orders-table-vinyl-colors{text-align:left!important;vertical-align:middle}
+.orders-table-color-swatches{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.orders-table-color-item{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0;color:#62596f;font-size:10px;line-height:1.2}
+.orders-table-color-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orders-table-color-swatch{display:inline-block;width:13px!important;height:13px!important;min-width:13px;flex:0 0 13px;border:1px solid rgba(50,40,65,.2);border-radius:50%;background:var(--order-vinyl-color,#b9a8d5)}
+.orders-table-no-colors{color:#aaa3b2}
+@media(max-width:560px){
+  .orders-compact-table th:nth-child(1){width:13%!important}
+  .orders-compact-table th:nth-child(2){width:19%!important}
+  .orders-compact-table th:nth-child(3){width:27%!important}
+  .orders-compact-table th:nth-child(4){width:17%!important}
+  .orders-compact-table th:nth-child(5){width:12%!important}
+  .orders-compact-table th:nth-child(6){width:12%!important}
+  .orders-table-color-item{gap:3px;font-size:9px}
+  .orders-table-color-swatch{width:11px!important;height:11px!important;min-width:11px;flex-basis:11px}
+}
