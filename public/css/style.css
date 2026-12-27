@@ -5767,3 +5767,40 @@ input,select,textarea{
   .orders-panel-meta-line{flex-wrap:wrap!important;white-space:normal!important;gap:7px 10px!important}
   .orders-panel-meta-line .orders-workflow-inline{flex-wrap:wrap!important;white-space:normal!important;gap:7px 10px!important}
 }
+
+
+/* Contadores del flujo: mismo tratamiento tipográfico que visible-count, sin cajas; alineados a la izquierda. */
+.orders-panel-meta-line{
+  justify-content:flex-start!important;
+  align-self:flex-start!important;
+  width:100%!important;
+}
+.orders-panel-meta-line .orders-workflow-inline{
+  justify-content:flex-start!important;
+  margin-left:0!important;
+  margin-right:auto!important;
+}
+.orders-panel-meta-line .pg-workflow-item{
+  justify-content:flex-start!important;
+  background:transparent!important;
+  border:0!important;
+  padding:0!important;
+}
+.orders-panel-meta-line .pg-workflow-item strong,
+.orders-panel-meta-line .pg-workflow-total strong{
+  display:inline!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  font-size:11px!important;
+  line-height:inherit!important;
+  font-weight:800!important;
+}
+.orders-panel-meta-line [data-workflow-count="pendientes"]{color:#548fc9!important}
+.orders-panel-meta-line [data-workflow-count="insumos"]{color:#c28a42!important}
+.orders-panel-meta-line [data-workflow-count="produccion"]{color:#8b70c8!important}
+.orders-panel-meta-line [data-workflow-count="entrega"]{color:#4caa82!important}
+.orders-panel-meta-line [data-workflow-count="total"]{color:#6e4ba9!important}
