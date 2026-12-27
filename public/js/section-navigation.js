@@ -11,47 +11,6 @@
   let currentKey = location.pathname + location.search;
   let navigating = false;
 
-  // Dos capas independientes que desenfocan el contenido justo por fuera
-  // de los bordes superior e inferior del menú sticky.
-  function installTopbarBlurHalo() {
-    const topbar = document.querySelector("header.topbar");
-    if (!topbar || document.querySelector(".topbar-blur-halo")) return;
-    const topHalo = document.createElement("div");
-    const bottomHalo = document.createElement("div");
-    topHalo.className = "topbar-blur-halo topbar-blur-halo--top";
-    bottomHalo.className = "topbar-blur-halo topbar-blur-halo--bottom";
-    document.body.append(topHalo, bottomHalo);
-
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = topbar.getBoundingClientRect();
-        const common = {
-          left: rect.left + "px",
-          width: rect.width + "px"
-        };
-        Object.assign(topHalo.style, common, {
-          top: Math.max(0, rect.top - 24) + "px",
-          height: Math.min(24, Math.max(0, rect.top)) + "px"
-        });
-        Object.assign(bottomHalo.style, common, {
-          top: rect.bottom + "px",
-          height: "24px"
-        });
-      });
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(update).observe(topbar);
-    }
-  }
-
-  installTopbarBlurHalo();
-
   const pageKey = url => url.pathname + url.search;
 
   // Los cambios en pedidos afectan tanto el abastecimiento como la vista
