@@ -393,15 +393,44 @@ router.post("/eliminar-registros", async (req, res, next) => {
       req.session.toast = { type: "error", message: "Seleccioná al menos un registro para eliminar." };
       return res.redirect("/compras");
     }
-    const resultado = await CompraRealizada.deleteMany({
+    const userId = new mongoose.Types.ObjectId(req.session.user.id);
+    const registros = await CompraRealizada.find({
       _id: { $in: ids },
-      userId: new mongoose.Types.ObjectId(req.session.user.id)
+      userId
+    }).select("_id recibidoEn pedidos").lean();
+
+    const resultado = await CompraRealizada.deleteMany({
+      _id: { $in: registros.map(registro => registro._id) },
+      userId
     });
+
+    // Si se elimina una compra recibida, devolver a Esperando Insumo solo los
+    // pedidos activos que esa recepción había liberado y que siguen En curso.
+    // Entregados, cancelados y pedidos que avanzaron a otro estado no se tocan.
+    const pedidosRecibidos = [...new Set(
+      registros
+        .filter(registro => registro.recibidoEn)
+        .flatMap(registro => (registro.pedidos || []).map(item => String(item.pedidoId)))
+        .filter(mongoose.isValidObjectId)
+    )];
+    let pedidosRevertidos = 0;
+    if (pedidosRecibidos.length) {
+      const actualizacion = await Pedido.updateMany(
+        {
+          _id: { $in: pedidosRecibidos },
+          archivadoEn: null,
+          estado: "En curso"
+        },
+        { $set: { estado: "Esperando Insumo", estadoFinalizadoEn: null } }
+      );
+      pedidosRevertidos = actualizacion.modifiedCount || actualizacion.nModified || 0;
+    }
+
     const message = resultado.deletedCount === 1
-      ? "Se eliminó 1 registro de compra. Sus insumos volvieron al abastecimiento."
-      : "Se eliminaron " + resultado.deletedCount + " registros de compra. Sus insumos volvieron al abastecimiento.";
+      ? "Se eliminó 1 registro de compra. Sus insumos volvieron al abastecimiento." + (pedidosRevertidos ? " " + pedidosRevertidos + " pedidos volvieron a Esperando Insumo." : "")
+      : "Se eliminaron " + resultado.deletedCount + " registros de compra. Sus insumos volvieron al abastecimiento." + (pedidosRevertidos ? " " + pedidosRevertidos + " pedidos volvieron a Esperando Insumo." : "");
     if (req.get("X-Requested-With") === "XMLHttpRequest") {
-      return res.json({ ok: true, message });
+      return res.json({ ok: true, message, pedidosRevertidos });
     }
     req.session.toast = { type: "success", message };
     return res.redirect("/compras");
