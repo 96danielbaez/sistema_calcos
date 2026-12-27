@@ -4717,3 +4717,6 @@ input,select,textarea{
   .topbar-menu-editor{gap:3px}
   .topbar-menu-edit,.topbar-menu-edit-actions button{min-height:30px}
 }
+
+.topbar-menu-edit-actions button{width:auto;flex:0 0 auto}
+.topbar-menu-status:empty{display:none}
