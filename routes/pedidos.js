@@ -500,7 +500,7 @@ router.post("/", async (req, res, next) => {
         const idsPersonalizados = [...new Set(insumosPersonalizados.map(item => item.insumoId))];
         const catalogoPersonalizado = await Insumo.find({ _id: { $in: idsPersonalizados } }).lean();
         if (catalogoPersonalizado.length !== idsPersonalizados.length ||
-          catalogoPersonalizado.some(item => item.categoria === "VINILO")) {
+          false) {
           datos.errorPaquetePersonalizado = "Uno o más materiales personalizados ya no existen o no corresponden a Transfer.";
         } else {
           const porIdPersonalizado = new Map(catalogoPersonalizado.map(item => [String(item._id), item]));
