@@ -123,6 +123,12 @@
         const counts = await response.json();
         const total = attentionPanel.querySelector("[data-attention-total]");
         if (total) total.textContent = String(counts.total || 0);
+        const balance = attentionPanel.querySelector("[data-attention-balance]");
+        if (balance && Number.isFinite(Number(counts.saldoPendiente))) {
+          balance.textContent = new Intl.NumberFormat("es-AR", {
+            style: "currency", currency: "ARS", maximumFractionDigits: 0
+          }).format(Number(counts.saldoPendiente));
+        }
         let visibleRows = 0;
         attentionPanel.querySelectorAll("[data-attention-row]").forEach(row => {
           const key = row.dataset.attentionRow;
