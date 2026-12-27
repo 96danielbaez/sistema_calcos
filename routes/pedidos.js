@@ -363,6 +363,26 @@ router.get("/", async (req, res, next) => {
   }
 });
 
+
+router.get("/workflow", async (req, res, next) => {
+  try {
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    const estados = await Pedido.find({}).select("estado").lean();
+    const counts = { pendientes: 0, insumos: 0, produccion: 0, entrega: 0, total: 0 };
+    for (const pedido of estados) {
+      const estado = pedido.estado === "Terminado" ? "Por entregar" : pedido.estado;
+      if (estado === "Pendiente") counts.pendientes++;
+      else if (estado === "Esperando Insumo") counts.insumos++;
+      else if (estado === "En curso") counts.produccion++;
+      else if (estado === "Por entregar") counts.entrega++;
+      if (["Pendiente", "Esperando Insumo", "En curso", "Por entregar"].includes(estado)) counts.total++;
+    }
+    res.json(counts);
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/nuevo", async (req, res, next) => {
   try {
   const catalogoVinilos = await catalogosVinilos(req);
