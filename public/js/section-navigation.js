@@ -13,6 +13,20 @@
 
   const pageKey = url => url.pathname + url.search;
 
+  // Los cambios en pedidos afectan los materiales calculados en Compras.
+  // Al invalidar su página almacenada, la próxima visita vuelve a consultar
+  // los datos actualizados al servidor sin recargar toda la aplicación.
+  function invalidatePurchasesPage() {
+    for (const key of cache.keys()) {
+      const url = new URL(key, location.origin);
+      if (url.pathname === "/compras") cache.delete(key);
+    }
+  }
+
+  document.addEventListener("orders:list-updated", invalidatePurchasesPage);
+  window.addEventListener("orders:updated", invalidatePurchasesPage);
+  window.addEventListener("orders:deleted", invalidatePurchasesPage);
+
   function captureCurrentPage() {
     const main = document.querySelector("main.dashboard-main");
     if (!main) return null;
