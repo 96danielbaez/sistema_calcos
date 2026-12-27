@@ -6022,7 +6022,8 @@ input,select,textarea{
   mask-image:linear-gradient(to bottom,transparent 0%,#000 100%);
 }
 .topbar::after{
-  bottom:-30px;
+  height:80px;
+  bottom:-80px;
   background:linear-gradient(to top,rgba(255,255,255,0),rgba(255,255,255,.12));
   -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 100%);
   mask-image:linear-gradient(to top,transparent 0%,#000 100%);
