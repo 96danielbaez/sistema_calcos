@@ -255,7 +255,8 @@
     }
     await loadCalculatorOrderScript("/js/fecha-entrega.js", "calculator-fecha-entrega-script");
     await loadCalculatorOrderScript("/js/pedido-vinilos.js?v=20261226-4", "calculator-pedido-vinilos-script");
-    await loadCalculatorOrderScript("/js/pedidos-modal.js?v=20261227-5", "calculator-pedidos-modal-script");
+    await loadCalculatorOrderScript("/js/pedidos.js?v=20261227-1", "calculator-pedidos-ajax-script");
+    await loadCalculatorOrderScript("/js/pedidos-modal.js?v=20261227-6", "calculator-pedidos-modal-script");
 
     const liveModal = document.getElementById("new-order-modal");
     const form = document.getElementById("new-order-quick-form");
