@@ -153,15 +153,8 @@
 
       <section class="pg-section pg-deliveries-section">
         <div class="pg-section-heading"><div><p class="pg-section-kicker">ORGANIZÁ TUS TIEMPOS</p><h2>Próximas entregas</h2></div><a href="/pedidos" class="pg-icon-link" aria-label="Ver pedidos">↗</a></div>
-        <% if (resumen.proximasEntregas.length) { %>
-          <div class="pg-delivery-list">
-            <% resumen.proximasEntregas.forEach((pedido) => { %>
-              <a class="pg-delivery-row" href="/pedidos"><span class="pg-delivery-date"><strong><%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { day: "2-digit", timeZone: "UTC" }) %></strong><small><%= new Date(pedido.entregaEstimada).toLocaleDateString("es-AR", { month: "short", timeZone: "UTC" }) %></small></span><span class="pg-delivery-info"><strong><%= pedido.nombre || "Sin cliente" %></strong><small>#<%= String(pedido.numero).padStart(5, "0") %> · <%= pedido.descripcion || pedido.paqueteNombre || "Pedido" %></small></span><span class="pg-delivery-state"></span></a>
-            <% }) %>
-          </div>
-        <% } else { %>
-          <p class="pg-empty-note">No hay entregas futuras con fecha asignada.</p>
-        <% } %>
+        <div class="pg-delivery-list" data-deliveries-list aria-live="polite"></div>
+        <p class="pg-empty-note" data-deliveries-empty hidden>No hay entregas futuras con fecha asignada.</p>
       </section>
     </aside>
     </div>
@@ -304,9 +297,9 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script src="/js/fecha-entrega.js" defer></script>
   <script src="/js/pedidos.js?v=20261226-9" defer></script>
-  <script src="/js/pedidos-listado.js?v=20261227-1" defer></script>
+  <script src="/js/pedidos-listado.js?v=20261227-2" defer></script>
   <script src="/js/pedido-vinilos.js?v=20261226-4" defer></script>
-  <script src="/js/pedidos-modal.js?v=20261226-10" defer></script>
+  <script src="/js/pedidos-modal.js?v=20261227-1" defer></script>
   <script src="/js/delete-confirm.js?v=20261224-3" defer></script>
 <script src="/js/toast.js" defer></script>
 </body>
