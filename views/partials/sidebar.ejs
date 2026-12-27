@@ -2,7 +2,7 @@
   <nav class="topbar-module-nav" aria-label="Navegación principal" data-sidebar-nav data-menu-list>
     <% (menuItems || []).forEach((item) => { %>
       <a class="topbar-module-link <%= activeSection === item.id ? 'is-active' : '' %>" href="<%= item.href %>" data-menu-id="<%= item.id %>" <%= activeSection === item.id ? 'aria-current="page"' : '' %>>
-        <span class="topbar-module-icon"><%- item.icon %></span><span class="topbar-module-label"><%= item.label %></span>
+        <span class="topbar-module-icon"><%- item.icon %></span><span class="topbar-module-label" title="<%= item.label %>"><%= ({ insumos: "Insumos", paquetes: "Paquetes", cotizar: "Calculadora" })[item.id] || item.label %></span>
         <span class="module-nav-drag" aria-hidden="true">⠿</span>
       </a>
     <% }); %>
