@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   function init(form, initial = null) {
     const selector = form.querySelector("[data-vinyl-selector]");
     if (!selector || selector.dataset.initialized === "true") return;
@@ -99,4 +99,4 @@ document.addEventListener("DOMContentLoaded", () => {
       form?._setVinyls?.(values, options);
     }
   };
-});
+})();
