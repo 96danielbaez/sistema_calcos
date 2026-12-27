@@ -5991,45 +5991,45 @@ input,select,textarea{
 
 
 
-/* Topbar principal: vidrio esmerilado que desenfoca el contenido al pasar por detrás. */
-.topbar{
-  background:rgba(255,255,255,.76)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(150%)!important;
-  backdrop-filter:blur(16px) saturate(150%)!important;
-  border-bottom-color:rgba(139,99,204,.32)!important;
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .topbar{background:rgba(255,255,255,.96)!important}
-}
-
-
-/* Halo real de desenfoque: las franjas se posicionan por JS fuera de la barra. */
+/* Degradado de desenfoque integrado al topbar: transición suave arriba y abajo. */
 .topbar{
   position:sticky!important;
+  top:0!important;
   z-index:1000!important;
-  background:rgba(255,255,255,.78)!important;
-  -webkit-backdrop-filter:blur(8px) saturate(145%)!important;
-  backdrop-filter:blur(8px) saturate(145%)!important;
+  isolation:isolate;
+  overflow:visible!important;
+  background:rgba(255,255,255,.82)!important;
+  -webkit-backdrop-filter:blur(7px) saturate(140%)!important;
+  backdrop-filter:blur(7px) saturate(140%)!important;
   border-bottom-color:rgba(139,99,204,.32)!important;
 }
-.topbar-blur-halo{
-  position:fixed;
-  z-index:999;
-  height:24px;
+.topbar::before,
+.topbar::after{
+  content:"";
+  position:absolute;
+  left:0;
+  width:100%;
+  height:30px;
+  z-index:0;
   pointer-events:none;
-  -webkit-backdrop-filter:blur(15px) saturate(160%);
-  backdrop-filter:blur(15px) saturate(160%);
-  will-change:top,left,width;
+  -webkit-backdrop-filter:blur(13px) saturate(150%);
+  backdrop-filter:blur(13px) saturate(150%);
 }
-.topbar-blur-halo--top{
-  background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.16));
+.topbar::before{
+  top:-30px;
+  background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.12));
   -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 100%);
   mask-image:linear-gradient(to bottom,transparent 0%,#000 100%);
 }
-.topbar-blur-halo--bottom{
-  background:linear-gradient(to top,rgba(255,255,255,0),rgba(255,255,255,.16));
+.topbar::after{
+  bottom:-30px;
+  background:linear-gradient(to top,rgba(255,255,255,0),rgba(255,255,255,.12));
   -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 100%);
   mask-image:linear-gradient(to top,transparent 0%,#000 100%);
+}
+.topbar>*{
+  position:relative;
+  z-index:1;
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .topbar{background:rgba(255,255,255,.96)!important}
