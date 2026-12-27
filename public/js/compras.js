@@ -142,6 +142,11 @@
       control?.classList.toggle("is-received", result.recibido);
       if (label) label.textContent = result.recibido ? "Recibido" : "Marcar como recibido";
       if (date) date.textContent = result.recibido ? "Llegó: " + result.fecha : "Pendiente de recepción";
+      if (result.pedidosActualizados > 0) {
+        document.dispatchEvent(new CustomEvent("orders:list-updated", {
+          detail: { source: "purchase-received", count: result.pedidosActualizados }
+        }));
+      }
       window.showToast?.(result.message, "success");
     } catch (error) {
       checkbox.checked = previous;
