@@ -5991,16 +5991,16 @@ input,select,textarea{
 
 
 
-/* Degradado de desenfoque integrado al topbar: transición suave arriba y abajo. */
+/* Degradado de desenfoque inferior: el blur se aplica solo a la franja que sobresale. */
 .topbar{
   position:sticky!important;
   top:0!important;
   z-index:1000!important;
-  isolation:isolate;
+  isolation:auto!important;
   overflow:visible!important;
-  background:rgba(255,255,255,.82)!important;
-  -webkit-backdrop-filter:blur(7px) saturate(140%)!important;
-  backdrop-filter:blur(7px) saturate(140%)!important;
+  background:rgba(255,255,255,.94)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
   border-bottom-color:rgba(139,99,204,.32)!important;
 }
 .topbar::before,
