@@ -201,6 +201,9 @@
 
       currentContent.innerHTML = updatedContent.innerHTML;
       document.querySelectorAll(".purchase-provider").forEach(refresh);
+      document.dispatchEvent(new CustomEvent("orders:list-updated", {
+        detail: { source: "purchase-deleted", count: result.pedidosRevertidos || 0 }
+      }));
       window.showToast?.(result.message || "Registros eliminados.", "success");
     } catch (error) {
       window.showToast?.(error.message || "No se pudieron eliminar los registros.", "error");
