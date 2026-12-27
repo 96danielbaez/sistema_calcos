@@ -5999,7 +5999,7 @@ input,select,textarea{
   width:calc(100% - 40px)!important;
   max-width:1600px!important;
   margin:12px auto 0!important;
-  border:1px solid #eee8f5!important;
+  border:1px solid rgba(139,99,204,.42)!important;
   border-bottom:2px solid #8b63cc!important;
   border-radius:16px!important;
   background:rgba(255,255,255,.94)!important;
@@ -6009,7 +6009,7 @@ input,select,textarea{
      Crearía un límite que impediría al pseudo-elemento desenfocar lo que queda fuera. */
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
-  box-shadow:0 0 26px rgba(0,0,0,.16),0 4px 12px rgba(0,0,0,.10)!important;
+  box-shadow:0 0 0 1px rgba(139,99,204,.08),0 0 26px rgba(92,55,145,.13),0 4px 12px rgba(0,0,0,.10)!important;
 }
 .topbar::before{content:none!important}
 .topbar::after{
