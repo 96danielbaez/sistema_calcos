@@ -127,10 +127,14 @@
         });
       }
 
-      const script = document.createElement("script");
-      [...source.attributes].forEach(attribute => script.setAttribute(attribute.name, attribute.value));
-      script.textContent = source.textContent;
-      document.body.appendChild(script);
+      // Los scripts ejecutables inline están bloqueados por la CSP (script-src 'self').
+      // Solo se trasladan bloques de datos no ejecutables, como application/json.
+      const type = (source.getAttribute("type") || "").trim().toLowerCase();
+      if (type !== "application/json" && !type.endsWith("+json")) return undefined;
+      const dataScript = document.createElement("script");
+      [...source.attributes].forEach(attribute => dataScript.setAttribute(attribute.name, attribute.value));
+      dataScript.textContent = source.textContent;
+      document.body.appendChild(dataScript);
       return undefined;
     }), Promise.resolve());
   }
