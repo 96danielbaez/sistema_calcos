@@ -312,13 +312,15 @@
       label.textContent = type.value === "pedidos" ? "Cantidad de pedidos" : "Meta ($)";
     };
     document.addEventListener("click", event => {
-      const opener = event.target.closest("#finance-goal-open");
+      const target = event.target instanceof Element ? event.target : event.target.parentElement;
+      if (!target) return;
+      const opener = target.closest("#finance-goal-open");
       if (opener) {
         event.preventDefault();
         open();
         return;
       }
-      if (event.target.closest("[data-goal-modal-close]")) {
+      if (target.closest("[data-goal-modal-close]")) {
         event.preventDefault();
         close();
       }
@@ -331,7 +333,7 @@
     });
     sync();
   })();
-  </script>t>
+  </script>
   <script src="/js/finanzas.js?v=20261225-1" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
