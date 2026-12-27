@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f6fa">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261227-19">
+  <link rel="stylesheet" href="/css/style.css?v=20261227-20">
   <style>@import url("/css/propuesta-gestion.css?v=20261227-6");</style>
 
 
@@ -55,14 +55,11 @@
           <div class="orders-panel-meta-line">
             <p><span id="visible-count"><%= pedidos.length %></span> pedidos registrados</p>
             <section class="pg-workflow orders-workflow orders-workflow-inline" aria-label="Flujo de pedidos">
-            <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-pending"></span><strong data-workflow-count="pendientes"><%= workflowPendientes %></strong><span>Pendientes</span></a>
-            <span class="pg-workflow-arrow">›</span>
-            <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-waiting"></span><strong data-workflow-count="insumos"><%= workflowInsumos %></strong><span>Esperando insumos</span></a>
-            <span class="pg-workflow-arrow">›</span>
-            <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-progress"></span><strong data-workflow-count="produccion"><%= workflowProduccion %></strong><span>En producción</span></a>
-            <span class="pg-workflow-arrow">›</span>
-            <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-ready"></span><strong data-workflow-count="entrega"><%= workflowEntrega %></strong><span>Listos para entregar</span></a>
-            <div class="pg-workflow-total"><strong data-workflow-count="total"><%= pedidosActivosWorkflow.length %></strong><span>pedidos activos</span></div>
+            <p class="pg-workflow-item"><span data-workflow-count="pendientes"><%= workflowPendientes %></span> Pendientes</p>
+            <p class="pg-workflow-item"><span data-workflow-count="insumos"><%= workflowInsumos %></span> Esperando insumos</p>
+            <p class="pg-workflow-item"><span data-workflow-count="produccion"><%= workflowProduccion %></span> En producción</p>
+            <p class="pg-workflow-item"><span data-workflow-count="entrega"><%= workflowEntrega %></span> Listos para entregar</p>
+            <p class="pg-workflow-total"><span data-workflow-count="total"><%= pedidosActivosWorkflow.length %></span> pedidos activos</p>
             </section>
           </div>
         </div>
