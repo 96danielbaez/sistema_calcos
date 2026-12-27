@@ -407,7 +407,10 @@ router.get("/attention", async (req, res, next) => {
         (pedido.estadoPago || "") === "Seña" &&
         Number(pedido.precio || 0) > Number(pedido.montoAbonado || 0)).length,
       prioridadAlta: activos.filter(pedido => pedido.prioridadCalculada === "Alta").length,
-      paraEntregar: activos.filter(pedido => pedido.estado === "Por entregar").length
+      paraEntregar: activos.filter(pedido => pedido.estado === "Por entregar").length,
+      saldoPendiente: registros.filter(pedido => pedido.estado !== "Cancelado")
+        .reduce((total, pedido) => total + Math.max(0, Number(pedido.precio || 0) -
+          (pedido.estadoPago === "Abonado" || pedido.estado === "Abonado" ? Number(pedido.precio || 0) : Number(pedido.montoAbonado || 0))), 0)
     };
     const ids = new Set();
     for (const pedido of activos) {
