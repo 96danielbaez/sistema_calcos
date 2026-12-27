@@ -548,10 +548,15 @@ document.addEventListener("keydown", event => {
       });
       if (!response.ok) throw new Error("No se pudo guardar el cambio.");
       closeModal();
-      await refreshGoalsPanel();
+      try {
+        await refreshGoalsPanel();
+      } catch (refreshError) {
+        console.error(refreshError);
+        window.location.reload();
+      }
     } catch (error) {
       console.error(error);
-      // Si falla la actualización parcial, se conserva una vía segura para completar la acción.
+      // Si el envío falla, se usa el envío nativo; nunca se repite un POST ya aceptado.
       if (form.isConnected) HTMLFormElement.prototype.submit.call(form);
       else window.location.reload();
     } finally {
