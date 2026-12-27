@@ -5991,32 +5991,42 @@ input,select,textarea{
 
 
 
-/* Halo de desenfoque oscuro alrededor del topbar, siguiendo sus bordes redondeados. */
+/* Topbar original con sombra oscura y desenfoque únicamente debajo. */
 .topbar{
   position:sticky!important;
-  top:0!important;
+  top:12px!important;
   z-index:1000!important;
+  width:calc(100% - 40px)!important;
+  max-width:1600px!important;
+  margin:12px auto 0!important;
+  border:1px solid #eee8f5!important;
+  border-bottom:2px solid #8b63cc!important;
+  border-radius:16px!important;
+  background:rgba(255,255,255,.94)!important;
   isolation:auto!important;
   overflow:visible!important;
-  background:rgba(255,255,255,.94)!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  border-bottom-color:rgba(139,99,204,.32)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  backdrop-filter:blur(14px)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.10)!important;
 }
 .topbar::before{
-  content:"";
-  position:absolute;
-  inset:-30px;
-  border-radius:46px;
-  z-index:0;
-  pointer-events:none;
-  -webkit-backdrop-filter:blur(24px) saturate(150%);
-  backdrop-filter:blur(24px) saturate(150%);
-  background:rgba(35,24,52,.13);
-  filter:blur(18px);
+  content:none!important;
 }
 .topbar::after{
-  content:none!important;
+  content:"";
+  position:absolute;
+  top:calc(100% + 1px);
+  left:12px;
+  width:calc(100% - 24px);
+  height:58px;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:0 0 14px 14px;
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
+  background:linear-gradient(to bottom,rgba(20,15,30,.18),rgba(20,15,30,0));
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.72) 38%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.72) 38%,transparent 100%);
 }
 .topbar>*{
   position:relative;
