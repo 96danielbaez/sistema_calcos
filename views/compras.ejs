@@ -30,6 +30,13 @@
     .purchase-planning-layout .purchase-setting-form .planner-work-day span{width:100%;min-width:0;height:36px}
     .purchase-planning-layout .purchase-setting-form .primary-button{padding:0 9px;font-size:9px}
     .purchase-planning-layout .purchase-next-date{min-width:0}
+    .purchase-operations-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:16px;margin:18px 0}
+    .purchase-operations-layout>.purchase-supply-column,.purchase-operations-layout>.purchase-history-column{min-width:0}
+    .purchase-operations-layout .purchase-provider,.purchase-operations-layout .purchase-history{margin:0 0 14px}
+    .purchase-operations-layout .purchase-history{position:sticky;top:16px}
+    .purchase-operations-layout .purchase-table{max-width:100%}
+    @media(max-width:1050px){.purchase-operations-layout{grid-template-columns:minmax(0,1fr)}.purchase-operations-layout .purchase-history{position:static}}
+
     @media(max-width:1050px){.purchase-planning-layout{grid-template-columns:minmax(0,1fr)}.purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr) minmax(155px,auto)}.purchase-planning-layout>.purchase-settings .purchase-schedule-copy{grid-column:1/-1}.purchase-planning-layout>.purchase-settings .purchase-setting-form{grid-column:1;flex-direction:row;align-items:flex-end;flex-wrap:wrap}.purchase-planning-layout>.purchase-settings .purchase-next-date{grid-column:2;grid-row:2}}
     @media(max-width:720px){.purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr)}.purchase-planning-layout>.purchase-settings .purchase-schedule-copy,.purchase-planning-layout>.purchase-settings .purchase-setting-form,.purchase-planning-layout>.purchase-settings .purchase-next-date{grid-column:1;grid-row:auto}.purchase-planning-layout>.purchase-settings .purchase-setting-form{flex-direction:column;align-items:stretch}}
     .purchase-week-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
@@ -151,6 +158,8 @@
             <div class="purchase-next-date"><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) %></strong></div>
           </section>
     </div>
+    <div class="purchase-operations-layout">
+      <div class="purchase-supply-column">
     <% if (!grupos.length) { %>
       <section class="purchase-provider purchase-provider-empty">
         <div class="purchase-provider-head">
@@ -190,6 +199,8 @@
       <% }) %>
     <% } %>
     <p class="field-help">El cálculo actual usa la regla de 1 metro por pedido y combinación de insumo/color. Al registrar una compra, los pedidos incluidos dejan de figurar como faltantes. Si modificás un pedido después, sus materiales vuelven a calcularse.</p>
+      </div>
+      <div class="purchase-history-column">
     <section class="purchase-history">
       <div class="purchase-history-head"><div><h2>Registro de compras</h2><p>Historial de los insumos que ya registraste como comprados.</p></div><span class="purchase-provider-meta"><%= registrosCompras.length %> registros recientes</span></div>
       <% if (!registrosCompras.length) { %>
@@ -238,6 +249,8 @@
         </form>
       <% } %>
     </section>
+      </div>
+    </div>
     <div class="purchase-ticket-modal" data-purchase-ticket-modal hidden>
       <button type="button" class="purchase-ticket-backdrop" data-close-ticket aria-label="Cerrar detalle"></button>
       <section class="purchase-ticket-dialog" role="dialog" aria-modal="true" aria-label="Detalle de compra">
