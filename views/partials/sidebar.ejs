@@ -1,22 +1,21 @@
-<aside class="module-sidebar" aria-label="Navegación principal">
-  <p class="module-sidebar-label">MENÚ PRINCIPAL</p>
-  <nav class="module-sidebar-nav" data-sidebar-nav data-menu-list>
+<div class="topbar-module-menu">
+  <nav class="topbar-module-nav" aria-label="Navegación principal" data-sidebar-nav data-menu-list>
     <% (menuItems || []).forEach((item) => { %>
-      <a class="module-nav-link <%= activeSection === item.id ? 'is-active' : '' %>" href="<%= item.href %>" data-menu-id="<%= item.id %>" <%= activeSection === item.id ? 'aria-current="page"' : '' %>>
-        <span class="module-nav-icon"><%- item.icon %></span><span><%= item.label %></span>
+      <a class="topbar-module-link <%= activeSection === item.id ? 'is-active' : '' %>" href="<%= item.href %>" data-menu-id="<%= item.id %>" <%= activeSection === item.id ? 'aria-current="page"' : '' %>>
+        <span class="topbar-module-icon"><%- item.icon %></span><span class="topbar-module-label"><%= item.label %></span>
         <span class="module-nav-drag" aria-hidden="true">⠿</span>
       </a>
     <% }); %>
   </nav>
-  <div class="module-sidebar-editor" data-sidebar-editor data-menu-editor data-csrf="<%= csrfToken %>">
-    <button class="module-menu-edit" type="button" data-menu-edit>↕ Organizar menú</button>
-    <div class="module-menu-edit-actions">
-      <button class="module-menu-save" type="button" data-menu-save hidden>Guardar posición</button>
+  <div class="topbar-menu-editor" data-sidebar-editor data-menu-editor data-csrf="<%= csrfToken %>">
+    <button class="topbar-menu-edit" type="button" data-menu-edit title="Organizar menú">↕</button>
+    <div class="topbar-menu-edit-actions">
+      <button class="module-menu-save" type="button" data-menu-save hidden>Guardar</button>
       <button class="module-menu-cancel" type="button" data-menu-cancel hidden>Cancelar</button>
     </div>
-    <p class="module-menu-status" data-menu-status role="status" aria-live="polite"></p>
+    <span class="topbar-menu-status" data-menu-status role="status" aria-live="polite"></span>
   </div>
-</aside>
+</div>
 <%- include("delete-confirm-modal") %>
 <script src="/js/delete-confirm.js?v=20261224-2" defer></script>
-<script src="/js/sidebar-order.js" defer></script>
+<script src="/js/sidebar-order.js?v=20261227-1" defer></script>
