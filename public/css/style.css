@@ -5363,3 +5363,117 @@ input,select,textarea{
 @media(max-width:1100px){
   .orders-workflow-right-panel{padding:14px!important}
 }
+
+/* Pedidos: mejorar legibilidad del módulo Próximas entregas sin alterar su estructura. */
+.pg-deliveries-section{
+  padding:20px!important;
+}
+.pg-deliveries-section .pg-section-heading{
+  margin-bottom:16px;
+}
+.pg-deliveries-section .pg-section-heading h2{
+  font-size:17px;
+  line-height:1.3;
+}
+.pg-deliveries-section .pg-section-kicker{
+  font-size:9px;
+  letter-spacing:.9px;
+}
+.pg-deliveries-section .pg-delivery-list{
+  display:grid;
+  gap:9px;
+}
+.pg-deliveries-section .pg-delivery-row{
+  display:grid;
+  grid-template-columns:52px minmax(0,1fr) 12px;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+  padding:11px 10px;
+  border:1px solid #eee9f5;
+  border-radius:11px;
+  background:linear-gradient(110deg,#fff 0%,#fcfbfe 100%);
+  text-decoration:none;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.pg-deliveries-section .pg-delivery-row:hover{
+  border-color:#d9c8ef;
+  background:#faf7ff;
+  box-shadow:0 4px 12px rgba(92,57,145,.07);
+  transform:translateY(-1px);
+}
+.pg-deliveries-section .pg-delivery-date{
+  width:52px;
+  min-height:52px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  border:1px solid #e8def5;
+  border-radius:9px;
+  background:#f5f0fc;
+  color:#6842a1;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.pg-deliveries-section .pg-delivery-date strong{
+  font-size:20px;
+  line-height:1.05;
+  font-weight:800;
+}
+.pg-deliveries-section .pg-delivery-date small{
+  font-size:10px;
+  line-height:1.2;
+  font-weight:750;
+  text-transform:capitalize;
+}
+.pg-deliveries-section .pg-delivery-info{
+  display:grid;
+  gap:4px;
+  min-width:0;
+}
+.pg-deliveries-section .pg-delivery-info strong{
+  overflow:hidden;
+  color:#30283d;
+  font-size:13px;
+  line-height:1.3;
+  font-weight:750;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.pg-deliveries-section .pg-delivery-info small{
+  overflow:hidden;
+  color:#827b8d;
+  font-size:11px;
+  line-height:1.4;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.pg-deliveries-section .pg-delivery-state{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#9a78c7;
+  box-shadow:0 0 0 3px #f1eafa;
+}
+.pg-deliveries-section .pg-empty-note{
+  margin:2px 0 0;
+  padding:15px 12px;
+  border:1px dashed #e5dcef;
+  border-radius:10px;
+  background:#fcfaff;
+  color:#827b8d;
+  font-size:12px;
+  line-height:1.5;
+  text-align:center;
+}
+@media(max-width:560px){
+  .pg-deliveries-section{padding:15px!important}
+  .pg-deliveries-section .pg-delivery-row{grid-template-columns:48px minmax(0,1fr) 8px;gap:9px;padding:9px}
+  .pg-deliveries-section .pg-delivery-date{width:48px;min-height:48px}
+  .pg-deliveries-section .pg-delivery-date strong{font-size:18px}
+  .pg-deliveries-section .pg-delivery-info strong{font-size:12px}
+  .pg-deliveries-section .pg-delivery-info small{font-size:10px}
+}
+
