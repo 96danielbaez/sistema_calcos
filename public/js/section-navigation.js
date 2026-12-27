@@ -81,7 +81,7 @@
     updateNavigation(url);
     page.main.classList.add("spa-section-enter");
     requestAnimationFrame(() => page.main.classList.remove("spa-section-enter"));
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: 0, behavior: "auto" });
     return true;
   }
 
