@@ -5009,3 +5009,32 @@ input,select,textarea{
 .orders-compact-table tbody tr.orders-table-row[data-status="Cancelado"]>td:first-child{
   border-left-color:#c86e78!important;
 }
+
+
+/* Paleta unificada de estados: workflow, alertas y filas de pedidos. */
+:root{
+  --order-status-pending:#d6a34b;
+  --order-status-waiting:#d18b43;
+  --order-status-progress:#548fc9;
+  --order-status-ready:#58a77b;
+  --order-status-alert:#c86e78;
+  --order-status-priority:#8b70c8;
+}
+.orders-main .orders-workflow .dot-pending{background:var(--order-status-pending)!important}
+.orders-main .orders-workflow .dot-waiting{background:var(--order-status-waiting)!important}
+.orders-main .orders-workflow .dot-progress{background:var(--order-status-progress)!important}
+.orders-main .orders-workflow .dot-ready{background:var(--order-status-ready)!important}
+.orders-compact-table tbody tr.orders-table-row[data-status="Pendiente"]>td:first-child{border-left-color:var(--order-status-pending)!important}
+.orders-compact-table tbody tr.orders-table-row[data-status="Esperando Insumo"]>td:first-child{border-left-color:var(--order-status-waiting)!important}
+.orders-compact-table tbody tr.orders-table-row[data-status="En curso"]>td:first-child{border-left-color:var(--order-status-progress)!important}
+.orders-compact-table tbody tr.orders-table-row[data-status="Por entregar"]>td:first-child{border-left-color:var(--order-status-ready)!important}
+.orders-compact-table tbody tr.orders-table-row[data-status="Terminado"]>td:first-child,
+.orders-compact-table tbody tr.orders-table-row[data-status="Entregado"]>td:first-child{border-left-color:var(--order-status-ready)!important}
+.orders-compact-table tbody tr.orders-table-row[data-status="Cancelado"]>td:first-child{border-left-color:var(--order-status-alert)!important}
+.orders-compact-table .orders-table-state[data-state="Pendiente"]:before{background:var(--order-status-pending)!important}
+.orders-compact-table .orders-table-state[data-state="Esperando Insumo"]:before{background:var(--order-status-waiting)!important}
+.orders-compact-table .orders-table-state[data-state="En curso"]:before{background:var(--order-status-progress)!important}
+.orders-compact-table .orders-table-state[data-state="Por entregar"]:before,
+.orders-compact-table .orders-table-state[data-state="Terminado"]:before,
+.orders-compact-table .orders-table-state[data-state="Entregado"]:before{background:var(--order-status-ready)!important}
+.orders-compact-table .orders-table-state[data-state="Cancelado"]:before{background:var(--order-status-alert)!important}
