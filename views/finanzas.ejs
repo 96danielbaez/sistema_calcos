@@ -47,6 +47,63 @@
           </div>
         </form>
         <style>
+          .finance-goals-panel{background:linear-gradient(155deg,#fbf9ff 0%,#f5f1fb 100%);border:1px solid #e7def1;border-radius:18px;padding:18px;box-shadow:0 8px 26px rgba(54,35,82,.07)}
+          .finance-goals-heading{align-items:center;padding:2px 1px 15px;border-bottom:1px solid #e8e0f0}
+          .finance-goals-heading h2{font-size:19px;font-weight:800;color:#382c49;letter-spacing:-.35px}
+          .finance-goals-heading p{font-size:12px;color:#81758e;margin-top:5px}
+          .finance-goal-open{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 13px;border:1px solid #7043ad;border-radius:10px;background:linear-gradient(135deg,#8556c2,#693da8);color:#fff;font-size:12px;font-weight:750;white-space:nowrap;cursor:pointer;box-shadow:0 4px 10px rgba(105,61,168,.18);transition:transform .16s,box-shadow .16s,filter .16s}
+          .finance-goal-open:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 6px 14px rgba(105,61,168,.23)}
+          .finance-goals-list{gap:12px}
+          .finance-goals-list-heading{padding:1px 2px}
+          .finance-goals-list-heading h3{font-size:13px;font-weight:800;color:#574767}
+          .finance-goals-list-heading span{min-width:27px;height:25px;border-radius:8px;background:#e9e0f5;color:#6942a2;font-size:11px}
+          .finance-goals-list .goal-list{gap:12px}
+          .finance-goals-list .goal-card{padding:15px;border:1px solid #e9e2ef;border-radius:13px;background:rgba(255,255,255,.94);box-shadow:0 3px 10px rgba(52,36,72,.045);transition:border-color .16s,box-shadow .16s}
+          .finance-goals-list .goal-card:hover{border-color:#d9c9eb;box-shadow:0 6px 16px rgba(52,36,72,.07)}
+          .finance-goals-list .goal-card-head{display:flex;justify-content:space-between;gap:12px}
+          .finance-goals-list .goal-card h4{font-size:14px;font-weight:800;color:#3e334b}
+          .finance-goals-list .goal-meta{margin-top:4px;color:#8a8094;font-size:11px}
+          .finance-goals-list .goal-value{font-size:16px;font-weight:800;color:#6842a2}
+          .finance-goals-list .goal-progress{height:8px;margin:13px 0 7px;border-radius:99px;background:#eee9f4;overflow:hidden}
+          .finance-goals-list .goal-progress>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8050bd,#ae8be0)}
+          .finance-goals-list .goal-progress-caption{display:flex;justify-content:space-between;color:#81768c;font-size:10px}
+          .finance-goals-list .goal-progress-caption span:first-child{font-weight:750;color:#6842a2}
+          .finance-goals-list .goal-card-footer{display:flex;justify-content:space-between;padding-top:11px;border-top:1px solid #f0ecf4}
+          .finance-goals-list .goal-manual-form .field-group{display:grid;gap:5px}
+          .finance-goals-list .goal-manual-form .field-group span{font-size:10px;font-weight:700;color:#756a81}
+          .finance-goals-list .goal-manual-form input{min-height:35px;padding:7px 9px;border:1px solid #e3dce9;border-radius:8px;background:#fff;color:#40364b}
+          .finance-goals-list .goal-card-footer .secondary-button,.finance-goals-list .goal-delete{min-height:34px;padding:0 10px;border-radius:8px;font-size:11px;font-weight:700}
+          .finance-goals-list .goal-delete{border:1px solid #f0dede;background:#fff8f8;color:#b34e57;cursor:pointer}
+          .finance-goals-list .goal-delete:hover{background:#fff0f0;border-color:#e8bfc2}
+          .finance-goals-list .goal-detail{border-top:1px solid #eee8f3}
+          .finance-goals-list .goal-detail>summary{color:#6d4b99;font-size:11px;font-weight:750;cursor:pointer}
+          .finance-goals-list .goal-detail-row{border-bottom:1px solid #f1edf5}
+          .finance-goals-list .goal-detail-toggle{padding:5px 8px;border:1px solid #e5d9f0;border-radius:7px;background:#f8f4fc;color:#7043ad;font-size:10px;font-weight:750;cursor:pointer}
+          .finance-goals-list .goal-empty{padding:24px 16px;border:1px dashed #d9cce8;border-radius:12px;background:rgba(255,255,255,.75);color:#625570;text-align:center}
+          .finance-goals-list .goal-empty:before{content:"✦";display:grid;place-items:center;width:38px;height:38px;margin:0 auto 10px;border-radius:12px;background:#f0e9f8;color:#8054b7;font-size:18px}
+          .finance-goals-list .goal-empty p{color:#8a8094;line-height:1.5}
+          .finance-goal-modal[hidden]{display:none!important}
+          .finance-goal-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px}
+          .finance-goal-modal-backdrop{position:absolute;inset:0;border:0;background:rgba(27,19,38,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);cursor:default}
+          .finance-goal-dialog{position:relative;z-index:1;width:min(100%,480px);max-height:min(90vh,760px);overflow:auto;padding:23px;border:1px solid #e8def2;border-radius:19px;background:#fff;box-shadow:0 24px 70px rgba(25,15,40,.25);animation:financeGoalModalIn .2s ease-out}
+          @keyframes financeGoalModalIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+          .finance-goal-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:17px;border-bottom:1px solid #eee8f4}
+          .finance-goal-dialog-heading>div{display:flex;align-items:center;gap:12px}
+          .finance-goal-dialog-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 auto;border-radius:13px;background:#f1eafa;color:#7546b2;font-size:20px}
+          .finance-goal-dialog h2{margin:0;color:#3d304c;font-size:19px;font-weight:800}
+          .finance-goal-dialog-heading p{margin:5px 0 0;color:#887e92;font-size:12px;line-height:1.45}
+          .finance-goal-modal-close{display:grid;place-items:center;width:32px;height:32px;border:1px solid #eee8f3;border-radius:9px;background:#faf8fc;color:#766a82;font-size:22px;cursor:pointer}
+          .finance-goal-modal-close:hover{background:#f1eafa;color:#6940a5}
+          .finance-goal-modal-form{display:grid;gap:14px;padding-top:18px}
+          .finance-goal-modal-form .field-group{display:grid;gap:6px}
+          .finance-goal-modal-form .field-group>span{font-size:12px;font-weight:750;color:#5d506b}
+          .finance-goal-modal-form input,.finance-goal-modal-form select{width:100%;min-height:43px;box-sizing:border-box;padding:10px 12px;border:1px solid #e1d9e9;border-radius:10px;background:#fff;color:#40364b;font:inherit;font-size:13px}
+          .finance-goal-modal-form input:focus,.finance-goal-modal-form select:focus{outline:3px solid rgba(128,80,189,.14);border-color:#9875c1}
+          .finance-goal-dialog-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:7px}
+          .finance-goal-dialog-actions button{min-height:40px;padding:0 16px;border-radius:9px;font-size:12px;font-weight:750}
+          @media(max-width:850px){.finance-goals-panel{padding:15px}}
+          @media(max-width:520px){.finance-goals-heading{align-items:flex-start}.finance-goal-open{min-height:35px;padding:0 10px;font-size:11px}.finance-goal-dialog{padding:18px;border-radius:16px}.finance-goal-dialog-actions{flex-direction:column-reverse}.finance-goal-dialog-actions button{width:100%}}
+          @media(prefers-reduced-motion:reduce){.finance-goal-dialog{animation:none}.finance-goal-open{transition:none}}
           .finance-main-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.85fr);align-items:start;gap:18px;margin:18px 0 22px}
           .finance-main-grid>.finance-orders-panel{min-width:0;margin:0}
           .finance-goals-panel{display:grid;align-content:start;gap:14px;min-width:0;padding:17px;background:linear-gradient(180deg,#fbf9ff 0%,#f7f4fb 100%);border:1px solid #e7def1;border-radius:16px;box-shadow:0 5px 18px rgba(61,39,86,.06)}
@@ -163,17 +220,8 @@
         </section>
 
         <aside class="finance-goals-panel">
-          <div class="finance-goals-heading"><div><h2>Objetivos</h2><p>Seguimiento de metas y progreso del negocio.</p></div><a href="/finanzas/objetivos" title="Abrir objetivos completos">Ver más ↗</a></div>
-          <section class="finance-goal-create"><h3>Crear objetivo</h3><p>Las metas de ventas, pedidos y ganancia se actualizan automáticamente. El ahorro se actualiza manualmente.</p>
-            <form class="goal-form" method="POST" action="/finanzas/objetivos"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="finanzas">
-              <label class="field-group"><span>Nombre del objetivo</span><input name="titulo" maxlength="80" required placeholder="Ej. Ahorrar para una plotter"></label>
-              <label class="field-group"><span>Tipo de objetivo</span><select name="tipo" id="goal-type"><option value="ganancia">Ganancia estimada</option><option value="facturacion">Facturación</option><option value="pedidos">Cantidad de pedidos</option><option value="ahorro">Ahorro manual</option></select></label>
-              <label class="field-group" id="goal-period-field"><span>Período</span><select name="periodo"><option value="semanal">Semanal</option><option value="mensual" selected>Mensual</option><option value="anual">Anual</option></select></label>
-              <label class="field-group"><span id="goal-target-label">Meta ($)</span><input name="meta" type="number" min="0.01" step="0.01" required placeholder="250000"></label>
-              <button class="primary-button" type="submit">＋ Crear objetivo</button>
-            </form>
-          </section>
-          <section class="finance-goals-list"><div class="finance-goals-list-heading"><h3>Mis objetivos</h3><span><%= objetivos.length %></span></div>
+          <div class="finance-goals-heading"><div><h2>Mis objetivos</h2><p>Seguimiento de metas y progreso del negocio.</p></div><button class="finance-goal-open" type="button" id="finance-goal-open" aria-haspopup="dialog" aria-controls="finance-goal-modal">＋ Crear objetivo</button></div>
+          <section class="finance-goals-list"><div class="finance-goals-list-heading"><h3>Objetivos activos</h3><span><%= objetivos.length %></span></div>
             <% if(!objetivos.length){ %><div class="goal-empty">Todavía no creaste objetivos.<p>Creá tu primera meta para empezar a medir el crecimiento del negocio.</p></div><% } else { %>
               <div class="goal-list"><% objetivos.forEach(obj=>{ const dinero=obj.tipo!=="pedidos"; %><article class="goal-card">
                 <div class="goal-card-head"><div><h4><%= obj.titulo %></h4><div class="goal-meta"><%= ({ganancia:"Ganancia estimada",facturacion:"Facturación",pedidos:"Pedidos",ahorro:"Ahorro"})[obj.tipo] %> · <%= ({semanal:"Esta semana",mensual:"Este mes",anual:"Este año",unico:"Objetivo único"})[obj.periodo] %></div></div><div class="goal-value"><%= dinero?new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(obj.actual):Math.round(obj.actual)+" pedidos" %></div></div>
@@ -206,6 +254,20 @@
             <div class="order-details-content" id="finance-order-details-content"></div>
           </section>
         </div>
+        <div class="finance-goal-modal" id="finance-goal-modal" hidden>
+          <button class="finance-goal-modal-backdrop" type="button" data-goal-modal-close aria-label="Cerrar ventana"></button>
+          <section class="finance-goal-dialog" role="dialog" aria-modal="true" aria-labelledby="finance-goal-modal-title">
+            <div class="finance-goal-dialog-heading"><div><span class="finance-goal-dialog-icon" aria-hidden="true">✦</span><div><h2 id="finance-goal-modal-title">Crear objetivo</h2><p>Definí una meta para seguir el crecimiento de tu negocio.</p></div></div><button type="button" class="finance-goal-modal-close" data-goal-modal-close aria-label="Cerrar">×</button></div>
+            <form class="goal-form finance-goal-modal-form" method="POST" action="/finanzas/objetivos">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="returnTo" value="finanzas">
+              <label class="field-group"><span>Nombre del objetivo</span><input name="titulo" maxlength="80" required placeholder="Ej. Ahorrar para una plotter"></label>
+              <label class="field-group"><span>Tipo de objetivo</span><select name="tipo" id="goal-type"><option value="ganancia">Ganancia estimada</option><option value="facturacion">Facturación</option><option value="pedidos">Cantidad de pedidos</option><option value="ahorro">Ahorro manual</option></select></label>
+              <label class="field-group" id="goal-period-field"><span>Período</span><select name="periodo"><option value="semanal">Semanal</option><option value="mensual" selected>Mensual</option><option value="anual">Anual</option></select></label>
+              <label class="field-group"><span id="goal-target-label">Meta ($)</span><input name="meta" type="number" min="0.01" step="0.01" required placeholder="250000"></label>
+              <div class="finance-goal-dialog-actions"><button class="secondary-button" type="button" data-goal-modal-close>Cancelar</button><button class="primary-button" type="submit">Crear objetivo</button></div>
+            </form>
+          </section>
+        </div>
         <p class="finance-note">La ganancia es una estimación antes de mano de obra, envíos, comisiones, impuestos y otros gastos. El dinero cobrado se calcula por separado según el estado de pago registrado.</p>
       </div>
     </div>
@@ -218,8 +280,43 @@
   </div>
 </footer>
   <script>
-  (()=>{const type=document.getElementById("goal-type"),period=document.getElementById("goal-period-field"),label=document.getElementById("goal-target-label");if(!type)return;const sync=()=>{const saving=type.value==="ahorro";period.hidden=saving;period.querySelector("select").disabled=saving;label.textContent=type.value==="pedidos"?"Cantidad de pedidos":"Meta ($)";};type.addEventListener("change",sync);sync();})();
-  </script>
+  (() => {
+    const modal = document.getElementById("finance-goal-modal");
+    const openButton = document.getElementById("finance-goal-open");
+    const closeButtons = modal?.querySelectorAll("[data-goal-modal-close]");
+    const type = document.getElementById("goal-type");
+    const period = document.getElementById("goal-period-field");
+    const label = document.getElementById("goal-target-label");
+    let previousFocus = null;
+    const close = () => {
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+      previousFocus?.focus();
+    };
+    const open = () => {
+      if (!modal) return;
+      previousFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      modal.querySelector('input[name="titulo"]')?.focus();
+    };
+    const sync = () => {
+      if (!type || !period || !label) return;
+      const saving = type.value === "ahorro";
+      period.hidden = saving;
+      period.querySelector("select").disabled = saving;
+      label.textContent = type.value === "pedidos" ? "Cantidad de pedidos" : "Meta ($)";
+    };
+    openButton?.addEventListener("click", open);
+    closeButtons?.forEach(button => button.addEventListener("click", close));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") close();
+    });
+    type?.addEventListener("change", sync);
+    sync();
+  })();
+  </script>t>
   <script src="/js/finanzas.js?v=20261225-1" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
