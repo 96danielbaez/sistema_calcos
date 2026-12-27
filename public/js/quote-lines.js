@@ -68,6 +68,7 @@
       '<div class="cut-price-cell cut-price-value"><span>Precio unitario</span><strong class="cut-price-unit">$ 0,00</strong></div>',
       '<label class="cut-price-cell"><span>Cantidad</span><input class="cut-price-quantity" type="number" min="1" step="1" placeholder="Unidades" value="' + escapeHtml(data.quantity ?? "") + '"></label>',
       '<div class="cut-price-cell cut-price-value"><span>Precio final</span><strong class="cut-price-calculated">$ 0,00</strong></div>',
+      '<div class="cut-price-generate"><button type="button" class="cut-price-generate-order">Generar pedido</button></div>',
       '<div class="cut-price-actions"><button type="button" class="cut-price-duplicate" title="Duplicar" aria-label="Duplicar fila">⧉</button><button type="button" class="cut-price-remove" title="Eliminar" aria-label="Eliminar fila">×</button></div>'
     ].join("");
     return row;
@@ -211,6 +212,71 @@
     document.getElementById("summary-total").textContent = money(total);
     save();
   }
+  function generateOrderFromPriceRow(row) {
+    const quantity = Number(row.querySelector(".cut-price-quantity").value);
+    const profit = numeric(row.querySelector(".cut-price-profit").value);
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      notify("Ingresá una cantidad entera mayor a cero en esta fila.", "error");
+      row.querySelector(".cut-price-quantity").focus();
+      return;
+    }
+    const materialsForOrder = (type) => {
+      const result = [];
+      const container = document.getElementById(type === "vinyl" ? "vinyl-rows" : "transfer-rows");
+      for (const materialRow of container.querySelectorAll(".cut-material-row")) {
+        const materialId = materialRow.querySelector(".cut-row-material").value;
+        if (!materialId) continue;
+        const item = materials.find(material => material.id === materialId);
+        const width = numeric(materialRow.querySelector(".cut-row-width").value);
+        const height = numeric(materialRow.querySelector(".cut-row-height").value);
+        if (!item || !(Number(item.ancho) > 0) || !width || !height) {
+          notify("Completá el insumo, el ancho y el alto de cada fila que quieras incluir.", "error");
+          materialRow.querySelector(!materialId ? ".cut-row-material" : (!width ? ".cut-row-width" : ".cut-row-height")).focus();
+          return null;
+        }
+        const meters = (width * height / (Number(item.ancho) * 100)) * quantity;
+        result.push({ insumoId: materialId, cantidad: Math.round(meters * 10000) / 10000 });
+      }
+      return result;
+    };
+    const vinyl = materialsForOrder("vinyl");
+    if (vinyl === null) return;
+    const transfer = materialsForOrder("transfer");
+    if (transfer === null) return;
+    const vinyls = vinyl.filter(item => item.cantidad > 0);
+    const otherMaterials = new Map();
+    for (const item of transfer) {
+      const material = materials.find(entry => entry.id === item.insumoId);
+      if (material?.categoria === "VINILO") {
+        notify("En Transfer seleccioná materiales que no sean de categoría VINILO.", "error");
+        return;
+      }
+      otherMaterials.set(item.insumoId, (otherMaterials.get(item.insumoId) || 0) + item.cantidad);
+    }
+    if (!vinyls.length && !otherMaterials.size) {
+      notify("Seleccioná al menos un material antes de generar el pedido.", "error");
+      return;
+    }
+    const cost = Number(document.getElementById("summary-total").textContent.replace(/[^0-9,.-]/g, "").replace(/\./g, "").replace(",", ".")) || 0;
+    const unitPrice = cost * (1 + profit / 100);
+    const finalPrice = Math.round(unitPrice * quantity * 100) / 100;
+    const description = "Trabajo personalizado · " + quantity + " unidades · Generado desde la calculadora de corte.";
+    const payload = {
+      paqueteNombre: "Paquete personalizado",
+      descripcion,
+      precio: finalPrice,
+      cantidad: quantity,
+      vinilos: vinyls,
+      insumos: [...otherMaterials.entries()].map(([insumoId, cantidad]) => ({ insumoId, cantidad: Math.round(cantidad * 10000) / 10000 }))
+    };
+    try {
+      sessionStorage.setItem("sistema-calcos-calculadora-pedido", JSON.stringify(payload));
+      window.location.href = "/pedidos?nuevo=1&desdeCalculadora=1";
+    } catch {
+      notify("No se pudo preparar el pedido en este navegador.", "error");
+    }
+  }
+
   function applyData(data) {
     renderRows("vinyl", Array.isArray(data.vinyl) ? data.vinyl : [{}]);
     renderRows("transfer", Array.isArray(data.transfer) ? data.transfer : [{}]);
@@ -323,6 +389,11 @@
           notify('Plantilla "' + removed + '" eliminada.', "error");
         } catch { status.textContent = "No se pudo actualizar la lista de plantillas."; }
       });
+      return;
+    }
+    const generateOrder = event.target.closest(".cut-price-generate-order");
+    if (generateOrder) {
+      generateOrderFromPriceRow(generateOrder.closest(".cut-price-row"));
       return;
     }
     if (event.target.closest("#add-cut-price-row")) {
