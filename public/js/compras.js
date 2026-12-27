@@ -184,6 +184,10 @@
       try { result = JSON.parse(responseText); }
       catch { throw new Error(responseText.trim() || "El servidor devolvió una respuesta inesperada."); }
       if (!response.ok || !result.ok) throw new Error(result.message || "No se pudo actualizar la recepción.");
+      // Evitar que un modal de ticket deje el scroll bloqueado tras confirmar la recepción.
+      document.body.classList.remove("purchase-ticket-open");
+      const ticketModal = document.querySelector("[data-purchase-ticket-modal]");
+      if (ticketModal) ticketModal.hidden = true;
       control?.classList.toggle("is-received", result.recibido);
       if (label) label.textContent = result.recibido ? "Recibido" : "Marcar como recibido";
       if (date) date.textContent = result.recibido ? "Llegó: " + result.fecha : "Pendiente de recepción";
