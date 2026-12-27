@@ -379,7 +379,16 @@ document.addEventListener("finance:refresh", () => {
     if (direction) {
       direction.querySelector("span[aria-hidden]")?.replaceChildren(document.createTextNode(descending ? "↓" : "↑"));
       const label = direction.querySelector("span:not([aria-hidden])");
-      if (label) label.textContent = descending ? "Mayor a menor" : "Menor a mayor";
+      const isDateSort = sortBy === "fecha";
+      if (label) label.textContent = isDateSort
+        ? (descending ? "Más recientes" : "Más antiguos")
+        : (descending ? "Mayor a menor" : "Menor a mayor");
+      direction.setAttribute("aria-label", isDateSort
+        ? (descending ? "Ordenar de más antiguo a más reciente" : "Ordenar de más reciente a más antiguo")
+        : "Cambiar orden");
+      direction.title = isDateSort
+        ? (descending ? "Más recientes primero" : "Más antiguos primero")
+        : "Cambiar entre mayor y menor";
       direction.disabled = sortBy === "default";
     }
   };
