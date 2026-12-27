@@ -4413,3 +4413,47 @@ input,select,textarea{
   .orders-panel>.orders-panel-heading.orders-toolbar>div{width:100%;text-align:center;align-items:center}
   .orders-panel>.orders-panel-heading.orders-toolbar>[data-open-new-order].orders-create-order{grid-column:1!important;grid-row:2!important;width:min(100%,280px);justify-self:center}
 }
+
+
+/* Estilos autónomos del flujo trasladado a Pedidos. */
+.orders-main .orders-workflow .pg-workflow-item{
+  display:flex;
+  align-items:center;
+  min-width:0;
+  color:#5f5a6e;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:650;
+  white-space:nowrap;
+}
+.orders-main .orders-workflow .pg-workflow-item:hover{color:#7352c7}
+.orders-main .orders-workflow .pg-workflow-item strong{
+  margin-left:2px;
+  color:#272238;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+}
+.orders-main .orders-workflow .pg-workflow-dot{width:8px;height:8px;flex:none;border-radius:50%}
+.orders-main .orders-workflow .dot-pending{background:#a49bad}
+.orders-main .orders-workflow .dot-waiting{background:#d39a51}
+.orders-main .orders-workflow .dot-progress{background:#6e91cf}
+.orders-main .orders-workflow .dot-ready{background:#4caa82}
+.orders-main .orders-workflow .pg-workflow-arrow{color:#c4bfcc;font-size:17px}
+.orders-main .orders-workflow .pg-workflow-total{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding-left:15px;
+  border-left:1px solid #e9e6ef;
+  white-space:nowrap;
+}
+.orders-main .orders-workflow .pg-workflow-total strong{font-size:18px;letter-spacing:-.05em}
+.orders-main .orders-workflow .pg-workflow-total span{color:#858195;font-size:9px}
+@media(max-width:900px){
+  .orders-main .orders-workflow .pg-workflow-total{padding-left:12px}
+}
+@media(max-width:560px){
+  .orders-main .orders-workflow .pg-workflow-total{padding:10px 0 0;border-left:0}
+}
