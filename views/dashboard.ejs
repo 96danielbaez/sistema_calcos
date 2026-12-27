@@ -43,17 +43,6 @@
       <a class="pg-create-order" href="/pedidos?nuevo=1"><span>＋</span><span><strong>Cargar pedido</strong><small>Registrar un nuevo trabajo</small></span></a>
     </section>
 
-    <section class="pg-workflow" aria-label="Estado de los pedidos">
-      <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-pending"></span><span>Pendientes</span><strong><%= resumen.pendientes %></strong></a>
-      <span class="pg-workflow-arrow">›</span>
-      <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-waiting"></span><span>Esperando insumos</span><strong><%= resumen.esperandoInsumo %></strong></a>
-      <span class="pg-workflow-arrow">›</span>
-      <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-progress"></span><span>En producción</span><strong><%= resumen.enCurso %></strong></a>
-      <span class="pg-workflow-arrow">›</span>
-      <a class="pg-workflow-item" href="/pedidos"><span class="pg-workflow-dot dot-ready"></span><span>Listos para entregar</span><strong><%= resumen.porEntregar %></strong></a>
-      <div class="pg-workflow-total"><strong><%= resumen.activos %></strong><span>pedidos activos</span></div>
-    </section>
-
     <div class="pg-dashboard-grid">
       <section class="pg-section pg-orders-section">
         <div class="pg-section-heading">
