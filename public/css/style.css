@@ -6138,3 +6138,10 @@ input,select,textarea{
     0 10px 30px rgba(65,43,94,.085),
     0 2px 7px rgba(35,22,57,.045)!important;
 }
+
+
+/* Pedidos: el panel lateral (incluye Próximas entregas) acompaña el flujo normal. */
+.orders-workspace>.orders-side-column{
+  position:static!important;
+  top:auto!important;
+}
