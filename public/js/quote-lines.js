@@ -71,6 +71,14 @@
       '<div class="cut-price-generate"><button type="button" class="cut-price-generate-order">Generar pedido</button></div>',
       '<div class="cut-price-actions"><button type="button" class="cut-price-duplicate" title="Duplicar" aria-label="Duplicar fila">⧉</button><button type="button" class="cut-price-remove" title="Eliminar" aria-label="Eliminar fila">×</button></div>'
     ].join("");
+    row.querySelector(".cut-price-generate-order").addEventListener("click", () => {
+      try {
+        generateOrderFromPriceRow(row);
+      } catch (error) {
+        console.error("Error al generar pedido desde la calculadora:", error);
+        notify("No se pudo preparar el pedido. Revisá la consola para más detalles.", "error");
+      }
+    });
     return row;
   }
   function renderPriceRows(rows) {
@@ -391,11 +399,6 @@
           notify('Plantilla "' + removed + '" eliminada.', "error");
         } catch { status.textContent = "No se pudo actualizar la lista de plantillas."; }
       });
-      return;
-    }
-    const generateOrder = event.target.closest(".cut-price-generate-order");
-    if (generateOrder) {
-      generateOrderFromPriceRow(generateOrder.closest(".cut-price-row"));
       return;
     }
     if (event.target.closest("#add-cut-price-row")) {
