@@ -311,7 +311,7 @@
     const payload = {
       precio: finalPrice,
       descripcion: "Trabajo personalizado · " + quantity + " unidades · Generado desde la calculadora de corte.",
-      vinilos
+      vinilos: vinyls
     };
     try {
       await openCalculatorOrderModal(payload);
