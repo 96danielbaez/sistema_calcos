@@ -100,7 +100,7 @@
          0:{step:1,selector:"#edit-order-name"},
          1:{step:3,selector:"#edit-order-status"},
          2:{step:1,selector:"#edit-order-name"},
-         3:{step:3,selector:"#edit-order-priority"},
+         3:{step:2,selector:"[data-vinyl-material]"},
          4:{step:3,selector:"#edit-order-delivery"},
          5:{step:1,selector:"#edit-order-name"}
        };
