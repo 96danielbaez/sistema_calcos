@@ -90,6 +90,7 @@ router.post("/", async (req, res, next) => {
     }
     await Objetivo.create({ userId: req.session.user.id, titulo, tipo, periodo: tipo === "ahorro" ? "unico" : periodo, meta });
     req.session.toast = { type: "success", message: "Objetivo creado correctamente." };
+    if (req.get("X-Requested-With") === "XMLHttpRequest") return res.status(201).json({ ok: true, message: "Objetivo creado correctamente." });
     res.redirect(objetivosRedirect(req));
   } catch (error) { next(error); }
 });
@@ -139,6 +140,7 @@ router.post("/:id/eliminar", async (req, res, next) => {
     const objetivo = await Objetivo.findOneAndDelete({ _id: req.params.id, userId: req.session.user.id });
     if (!objetivo) return res.status(404).send("Objetivo no encontrado.");
     req.session.toast = { type: "success", message: "Objetivo eliminado." };
+    if (req.get("X-Requested-With") === "XMLHttpRequest") return res.json({ ok: true, message: "Objetivo eliminado." });
     res.redirect(objetivosRedirect(req));
   } catch (error) { next(error); }
 });
