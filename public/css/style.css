@@ -6021,7 +6021,7 @@ input,select,textarea{
   height:calc(100vh - 92px);
   min-height:240px;
   transform:translateX(-50%);
-  z-index:-1;
+  z-index:0;
   pointer-events:none;
   border-radius:0;
   -webkit-backdrop-filter:blur(16px) saturate(135%);
