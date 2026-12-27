@@ -17,8 +17,8 @@
   </style>
 </head>
 <body class="dashboard-page"><%- include("partials/toast") %>
-<header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
-<main class="dashboard-main orders-main"><div class="app-shell"><%- include("partials/sidebar", { activeSection: "objetivos" }) %><div class="app-content">
+<header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "objetivos" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
+<main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
   <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Objetivos</h1><p class="muted">Definí metas y seguí cuánto falta para alcanzarlas.</p></div></div>
   <div class="goals-layout">
     <section class="goal-create-panel"><h2>Crear objetivo</h2><p>Las metas de ventas, pedidos y ganancia se actualizan automáticamente. El ahorro se actualiza manualmente.</p>
