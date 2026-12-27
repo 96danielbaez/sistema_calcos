@@ -34,7 +34,8 @@ async function actualizarModuloPedidos(form) {
     const currentBody = document.querySelector("#orders-table-body");
     const newBody = parsed.querySelector("#orders-table-body");
 
-    if (!response.ok || !currentBody || !newBody) {
+    const isNewOrderForm = form.matches("#new-order-quick-form");
+    if (!response.ok || !newBody || (!currentBody && !isNewOrderForm)) {
       const detail = parsed.querySelector(".form-error, .alert, .error-message, [role='alert']")?.textContent?.trim();
       const text = (parsed.body?.innerText || "").trim();
       const message = detail || (text.length > 0 && text.length < 240 ? text : "No se pudieron guardar los cambios. Revisá los datos e intentá nuevamente.");
@@ -42,9 +43,12 @@ async function actualizarModuloPedidos(form) {
       return;
     }
 
-    // Actualiza únicamente las filas del módulo. No reemplaza la página ni mueve el scroll.
-    currentBody.replaceChildren(...Array.from(newBody.children));
-    document.dispatchEvent(new CustomEvent("orders:list-updated"));
+    // En Pedidos actualiza las filas; desde Calculadora confirma el guardado
+    // sin navegar ni reemplazar contenido de la pantalla actual.
+    if (currentBody) {
+      currentBody.replaceChildren(...Array.from(newBody.children));
+      document.dispatchEvent(new CustomEvent("orders:list-updated"));
+    }
 
     const toast = parsed.querySelector("[data-toast-initial]");
     const toastMessage = toast?.querySelector(".toast-message")?.textContent?.trim();
@@ -74,7 +78,10 @@ async function actualizarModuloPedidos(form) {
     // Recuperar el listado evita dejar la interfaz desactualizada y evita
     // reenviar el formulario (lo que podría duplicar un pedido nuevo).
     try {
-      const recovery = await fetch(window.location.pathname + window.location.search, {
+      const recoveryUrl = form.matches("#new-order-quick-form")
+        ? "/pedidos"
+        : window.location.pathname + window.location.search;
+      const recovery = await fetch(recoveryUrl, {
         method: "GET",
         credentials: "same-origin",
         cache: "no-store",
@@ -85,10 +92,14 @@ async function actualizarModuloPedidos(form) {
       const recoveryDocument = new DOMParser().parseFromString(recoveryHtml, "text/html");
       const currentBody = document.querySelector("#orders-table-body");
       const recoveredBody = recoveryDocument.querySelector("#orders-table-body");
-      if (!currentBody || !recoveredBody) throw new Error("La respuesta no contiene el listado de pedidos");
+      if (!recoveredBody || (!currentBody && !form.matches("#new-order-quick-form"))) {
+        throw new Error("La respuesta no contiene el listado de pedidos");
+      }
 
-      currentBody.replaceChildren(...Array.from(recoveredBody.children));
-      document.dispatchEvent(new CustomEvent("orders:list-updated"));
+      if (currentBody) {
+        currentBody.replaceChildren(...Array.from(recoveredBody.children));
+        document.dispatchEvent(new CustomEvent("orders:list-updated"));
+      }
 
       // Si el servidor alcanzó a guardar el pedido pero se perdió la respuesta,
       // la recuperación del listado también debe completar el cierre del modal.
