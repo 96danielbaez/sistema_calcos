@@ -4979,3 +4979,33 @@ input,select,textarea{
   .orders-compact-table .orders-table-date,
   .orders-compact-table .orders-table-state{font-size:9px!important}
 }
+
+
+/* Pedidos: borde lateral grueso por estado para identificar cada fila de un vistazo. */
+.orders-compact-table tbody tr.orders-table-row>td:first-child{
+  border-left:5px solid #a9a3b2!important;
+  padding-left:7px!important;
+  box-sizing:border-box;
+}
+.orders-compact-table tbody tr.orders-table-row[data-status="Pendiente"]>td:first-child{
+  border-left-color:#d6a34b!important;
+}
+.orders-compact-table tbody tr.orders-table-row[data-status="Abonado"]>td:first-child{
+  border-left-color:#8b70c8!important;
+}
+.orders-compact-table tbody tr.orders-table-row[data-status="Esperando Insumo"]>td:first-child{
+  border-left-color:#d18b43!important;
+}
+.orders-compact-table tbody tr.orders-table-row[data-status="En curso"]>td:first-child{
+  border-left-color:#548fc9!important;
+}
+.orders-compact-table tbody tr.orders-table-row[data-status="Por entregar"]>td:first-child{
+  border-left-color:#9a70ce!important;
+}
+.orders-compact-table tbody tr.orders-table-row[data-status="Terminado"]>td:first-child,
+.orders-compact-table tbody tr.orders-table-row[data-status="Entregado"]>td:first-child{
+  border-left-color:#58a77b!important;
+}
+.orders-compact-table tbody tr.orders-table-row[data-status="Cancelado"]>td:first-child{
+  border-left-color:#c86e78!important;
+}
