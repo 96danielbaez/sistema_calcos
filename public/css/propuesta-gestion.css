@@ -129,3 +129,15 @@
 .pg-attention-section .pg-attention-row[data-attention-row="prioridadAlta"] strong{
   color:var(--order-status-priority)!important;
 }
+
+
+/* Barra superior: efecto de vidrio esmerilado al desplazarse sobre el contenido. */
+.pg-topbar{
+  background:rgba(255,255,255,.82)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(145%);
+  backdrop-filter:blur(14px) saturate(145%);
+  border-bottom-color:rgba(115,82,199,.18)!important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .pg-topbar{background:#fff!important}
+}
