@@ -5,17 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8f7fb">
   <title>Panel | Sistema Calcos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/propuesta-gestion.css?v=20261227-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/propuesta-gestion.css?v=20261227-2">
 </head>
 <body class="proposal-page">
   <header class="pg-topbar">
     <a class="pg-brand" href="/panel"><span class="pg-brand-mark">SC</span><span>Sistema Calcos</span></a>
-    <div class="pg-top-actions">
+    <nav class="pg-nav" aria-label="Módulos principales">
+      <a class="is-active" href="/panel">Panel</a>
+      <a href="/pedidos">Pedidos</a>
+      <a href="/insumos">Insumos</a>
+      <a href="/compras">Compras</a>
+      <a href="/proveedores">Proveedores</a>
+      <a href="/calculadora">Corte</a>
+      <a href="/paquetes">Paquetes</a>
+      <a href="/objetivos">Objetivos</a>
       <a href="/ajustes">Ajustes</a>
+    </nav>
+    <div class="pg-top-actions">
       <span class="pg-user"><%= user.name %></span>
       <form action="/logout" method="POST">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <button class="pg-logout" type="submit">Cerrar sesión</button>
+        <button class="pg-logout" type="submit">Salir</button>
       </form>
     </div>
   </header>
@@ -59,17 +69,6 @@
           <% } %>
         </section>
 
-        <section class="pg-panel">
-          <div class="pg-panel-head"><h2>Accesos rápidos</h2><span class="pg-demo-note">Tus herramientas</span></div>
-          <div class="pg-shortcuts">
-            <a class="pg-shortcut" href="/pedidos"><span>＋</span>Cargar pedido</a>
-            <a class="pg-shortcut" href="/compras"><span>▧</span>Preparar compras</a>
-            <a class="pg-shortcut" href="/insumos"><span>◇</span>Ver materiales</a>
-            <a class="pg-shortcut" href="/calculadora"><span>⌁</span>Calcular corte</a>
-            <a class="pg-shortcut" href="/proveedores"><span>♧</span>Proveedores</a>
-            <a class="pg-shortcut" href="/objetivos"><span>◎</span>Objetivos</a>
-          </div>
-        </section>
       </div>
 
       <aside class="pg-stack">
@@ -105,12 +104,6 @@
       </aside>
     </div>
 
-    <section class="pg-modulebar">
-      <h2>Todos los módulos</h2>
-      <nav class="pg-modules">
-        <a href="/pedidos">Pedidos</a><a href="/insumos">Insumos y materiales</a><a href="/compras">Compras</a><a href="/proveedores">Proveedores</a><a href="/calculadora">Calculadora de corte</a><a href="/paquetes">Paquetes y servicios</a><a href="/objetivos">Objetivos</a><a href="/ajustes">Configuración</a>
-      </nav>
-    </section>
   </main>
   <script src="/js/toast.js" defer></script>
 </body>
