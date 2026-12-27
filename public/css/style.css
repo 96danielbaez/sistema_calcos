@@ -6001,3 +6001,29 @@ input,select,textarea{
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .topbar{background:rgba(255,255,255,.96)!important}
 }
+
+
+/* Vidrio esmerilado real: capa independiente para desenfocar lo que pasa detrás del menú. */
+.topbar{
+  position:sticky!important;
+  isolation:isolate!important;
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.topbar::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border:1px solid rgba(139,99,204,.18);
+  border-bottom:2px solid rgba(139,99,204,.42);
+  border-radius:inherit;
+  background:rgba(255,255,255,.58);
+  -webkit-backdrop-filter:blur(22px) saturate(165%);
+  backdrop-filter:blur(22px) saturate(165%);
+  pointer-events:none;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .topbar::before{background:rgba(255,255,255,.94)}
+}
