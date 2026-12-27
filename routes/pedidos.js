@@ -351,7 +351,13 @@ router.get("/", async (req, res, next) => {
       porEntregar: pedidos.filter((pedido) => pedido.estado === "Por entregar").length,
       atrasados: activos.filter((pedido) => pedido.atrasado).length,
       finalizados: pedidos.filter((pedido) => ["Entregado", "Cancelado"].includes(pedido.estado)).length,
-      saldoTotal: pedidos.reduce((total, pedido) => total + pedido.saldoPendiente, 0)
+      saldoTotal: pedidos.reduce((total, pedido) => total + pedido.saldoPendiente, 0),
+      vencidos: activos.filter((pedido) => pedido.atrasado).length,
+      esperandoInsumo: activos.filter((pedido) => pedido.estado === "Esperando Insumo").length,
+      saldoPendiente: pedidos.filter((pedido) => pedido.estado !== "Cancelado").reduce((total, pedido) => total + (Number(pedido.saldoPendiente) || 0), 0),
+      proximasEntregas: activos.filter((pedido) => pedido.entregaEstimada && !pedido.atrasado)
+        .sort((a, b) => new Date(a.entregaEstimada) - new Date(b.entregaEstimada))
+        .slice(0, 5)
     };
 
     res.render("pedidos", {
