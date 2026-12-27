@@ -5038,3 +5038,24 @@ input,select,textarea{
 .orders-compact-table .orders-table-state[data-state="Terminado"]:before,
 .orders-compact-table .orders-table-state[data-state="Entregado"]:before{background:var(--order-status-ready)!important}
 .orders-compact-table .orders-table-state[data-state="Cancelado"]:before{background:var(--order-status-alert)!important}
+
+
+/* Ajuste de paleta solicitado: Pendiente azul y En producción violeta. */
+:root{
+  --order-status-pending:#548fc9;
+  --order-status-progress:#8b70c8;
+}
+.orders-main .orders-workflow .dot-pending{background:var(--order-status-pending)!important}
+.orders-main .orders-workflow .dot-progress{background:var(--order-status-progress)!important}
+.orders-compact-table tbody tr.orders-table-row[data-status="Pendiente"]>td:first-child{
+  border-left-color:var(--order-status-pending)!important;
+}
+.orders-compact-table tbody tr.orders-table-row[data-status="En curso"]>td:first-child{
+  border-left-color:var(--order-status-progress)!important;
+}
+.orders-compact-table .orders-table-state[data-state="Pendiente"]:before{
+  background:var(--order-status-pending)!important;
+}
+.orders-compact-table .orders-table-state[data-state="En curso"]:before{
+  background:var(--order-status-progress)!important;
+}
