@@ -337,6 +337,10 @@ document.addEventListener("finance:refresh", () => {
 
     visible.sort((a, b) => {
       if (sortBy === "default") return Number(a.dataset.orderIndex) - Number(b.dataset.orderIndex);
+      if (sortBy === "fecha") {
+        const comparison = (a.dataset.orderDate || "").localeCompare(b.dataset.orderDate || "");
+        return descending ? -comparison : comparison;
+      }
       const key = sortBy === "venta" ? "orderSale" : sortBy === "materiales" ? "orderMaterials" : "orderProfit";
       const difference = Number(a.dataset[key] || 0) - Number(b.dataset[key] || 0);
       return descending ? -difference : difference;
