@@ -7,7 +7,7 @@ module.exports = function authRoutes(loginLimiter) {
   const router = express.Router();
 
   router.get("/login", (req, res) => {
-    if (req.session.user) return res.redirect("/panel");
+    if (req.session.user) return res.redirect("/pedidos");
     res.render("login", { error: null, email: "" });
   });
 
@@ -34,7 +34,7 @@ module.exports = function authRoutes(loginLimiter) {
         };
         req.session.save((saveError) => {
           if (saveError) return next(saveError);
-          res.redirect("/panel");
+          res.redirect("/pedidos");
         });
       });
     } catch (error) {
