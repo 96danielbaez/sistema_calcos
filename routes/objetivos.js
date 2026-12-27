@@ -74,31 +74,8 @@ async function metricasActuales() {
   return { calcular, pedidosDetalle, hoy };
 }
 
-router.get("/", async (req, res, next) => {
-  try {
-    const [objetivos, metricas] = await Promise.all([
-      Objetivo.find({ userId: req.session.user.id }).sort({ createdAt: -1 }).lean(),
-      metricasActuales()
-    ]);
-    const objetivosVista = objetivos.map(objetivo => {
-      const excluidos = (objetivo.pedidosExcluidos || []).map(String);
-      const pedidosPeriodo = metricas.pedidosDetalle
-        .filter(p => p.estado !== "Cancelado" && dentroDelPeriodo(p.fechaPedido, objetivo.periodo, metricas.hoy))
-        .sort((a,b) => new Date(b.fechaPedido) - new Date(a.fechaPedido));
-      const incluidos = pedidosPeriodo.filter(p => !excluidos.includes(p._id));
-      const datos = objetivo.tipo === "ahorro"
-        ? { valor: Number(objetivo.avanceManual || 0) }
-        : { valor: Number(metricas.calcular(objetivo.periodo, excluidos)[objetivo.tipo] || 0) };
-      const avance = Math.max(0, datos.valor);
-      return {
-        ...objetivo, actual: avance, porcentaje: Math.min(100, avance / objetivo.meta * 100),
-        pedidosDetalle: pedidosPeriodo.map(p => ({ ...p, incluido: !excluidos.includes(p._id) })),
-        pedidosIncluidos: incluidos.length
-      };
-    });
-    res.render("objetivos", { objetivos: objetivosVista });
-  } catch (error) { next(error); }
-});
+// La vista independiente de objetivos fue retirada; el panel vive dentro de Finanzas.
+router.get("/", (req, res) => res.redirect(301, "/finanzas"));
 
 router.post("/", async (req, res, next) => {
   try {
