@@ -1,6 +1,7 @@
 const express = require("express");
 const Pedido = require("../models/Pedido");
 const Insumo = require("../models/Insumo");
+const Objetivo = require("../models/Objetivo");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
@@ -198,8 +199,46 @@ router.get("/", async (req, res, next) => {
       ? req.query.hasta
       : hoyISO;
 
+    const objetivos = await Objetivo.find({ userId: req.session.user.id }).sort({ createdAt: -1 }).lean();
+    const hoyObjetivos = new Date(Date.UTC(anioHoy, mesHoy - 1, diaHoy));
+    const dentroDelPeriodoObjetivo = (fecha, periodo) => {
+      const date = new Date(fecha);
+      if (Number.isNaN(date.getTime())) return false;
+      const key = date.toISOString().slice(0, 10);
+      const todayKey = hoyObjetivos.toISOString().slice(0, 10);
+      if (periodo === "unico") return true;
+      if (periodo === "anual") return key.slice(0, 4) === todayKey.slice(0, 4);
+      if (periodo === "mensual") return key.slice(0, 7) === todayKey.slice(0, 7);
+      const inicio = new Date(hoyObjetivos);
+      inicio.setUTCDate(inicio.getUTCDate() - ((inicio.getUTCDay() + 6) % 7));
+      return date >= inicio && date <= new Date(hoyObjetivos.getTime() + 86400000 - 1);
+    };
+    const pedidosParaObjetivos = pedidosDetalleFinanzas.map(p => ({
+      _id: String(p._id), numero: p.numero, nombre: p.nombre || "Sin cliente",
+      descripcion: p.descripcion || p.paqueteNombre || "Sin descripción",
+      fechaPedido: p.fechaPedido, estado: p.estado,
+      facturacion: Number(p.precio || 0), ganancia: Number(p.ganancia || 0)
+    }));
+    const objetivosVista = objetivos.map(objetivo => {
+      const excluidos = (objetivo.pedidosExcluidos || []).map(String);
+      const pedidosPeriodo = pedidosParaObjetivos
+        .filter(p => p.estado !== "Cancelado" && dentroDelPeriodoObjetivo(p.fechaPedido, objetivo.periodo))
+        .sort((a,b) => new Date(b.fechaPedido) - new Date(a.fechaPedido));
+      const incluidos = pedidosPeriodo.filter(p => !excluidos.includes(p._id));
+      const valor = objetivo.tipo === "ahorro"
+        ? Number(objetivo.avanceManual || 0)
+        : objetivo.tipo === "pedidos" ? incluidos.length
+        : incluidos.reduce((sum,p) => sum + Number(p[objetivo.tipo] || 0), 0);
+      const actual = Math.max(0, valor);
+      return {
+        ...objetivo, actual, porcentaje: Math.min(100, actual / objetivo.meta * 100),
+        pedidosDetalle: pedidosPeriodo.map(p => ({ ...p, incluido: !excluidos.includes(p._id) })),
+        pedidosIncluidos: incluidos.length
+      };
+    });
+
     res.render("finanzas", {
-      resumenFinanzas, rentabilidadPorPeriodo, pedidosDetalleFinanzas,
+      resumenFinanzas, rentabilidadPorPeriodo, pedidosDetalleFinanzas, objetivos: objetivosVista,
       materialesFinanzas, paquetesResumenFinanzas, faltantesFinanzas,
       filtroFinanzas: {
         periodo: periodoSeleccionado,
