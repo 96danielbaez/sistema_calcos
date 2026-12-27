@@ -106,4 +106,45 @@
     if (document.visibilityState === "visible") refreshWorkflow();
   });
   document.addEventListener("orders:list-updated", refreshWorkflow);
+
+  const attentionPanel = document.querySelector("[data-attention-panel]");
+  if (attentionPanel) {
+    let attentionRequestActive = false;
+    const refreshAttention = async () => {
+      if (attentionRequestActive || document.visibilityState === "hidden") return;
+      attentionRequestActive = true;
+      try {
+        const response = await fetch("/pedidos/attention", {
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "X-Requested-With": "XMLHttpRequest", "Cache-Control": "no-cache" }
+        });
+        if (!response.ok) return;
+        const counts = await response.json();
+        const total = attentionPanel.querySelector("[data-attention-total]");
+        if (total) total.textContent = String(counts.total || 0);
+        let visibleRows = 0;
+        attentionPanel.querySelectorAll("[data-attention-row]").forEach(row => {
+          const key = row.dataset.attentionRow;
+          const value = Math.max(0, Number(counts[key]) || 0);
+          row.hidden = value === 0;
+          const number = row.querySelector("[data-attention-value]");
+          if (number) number.textContent = String(value);
+          if (value > 0) visibleRows++;
+        });
+        const clear = attentionPanel.querySelector("[data-attention-clear]");
+        if (clear) clear.hidden = visibleRows > 0;
+      } catch (_) {
+        // Mantener los últimos valores si la consulta temporalmente falla.
+      } finally {
+        attentionRequestActive = false;
+      }
+    };
+    refreshAttention();
+    window.setInterval(refreshAttention, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") refreshAttention();
+    });
+    document.addEventListener("orders:list-updated", refreshAttention);
+  }
 })();
