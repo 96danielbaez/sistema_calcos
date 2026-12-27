@@ -4932,3 +4932,50 @@ input,select,textarea{
     flex-basis:25px!important;
   }
 }
+
+
+/* Pedidos: recuperar espacio de Cliente y detalle y mejorar legibilidad. */
+.orders-compact-table th:nth-child(1){width:7%!important}
+.orders-compact-table th:nth-child(2){width:24%!important}
+.orders-compact-table th:nth-child(3){width:7%!important}
+.orders-compact-table th:nth-child(4){width:10%!important}
+.orders-compact-table th:nth-child(5){width:12%!important}
+.orders-compact-table th:nth-child(6){width:8%!important}
+.orders-compact-table th:nth-child(7){width:10%!important}
+.orders-compact-table th:nth-child(8){width:10%!important}
+.orders-compact-table th:nth-child(9){width:12%!important;min-width:0!important}
+.orders-compact-table th{
+  font-size:9px!important;
+  padding:9px 6px!important;
+  overflow-wrap:normal;
+}
+.orders-compact-table td{
+  font-size:11px!important;
+  padding:9px 6px!important;
+}
+.orders-compact-table td:nth-child(2)>strong{
+  font-size:12px!important;
+  line-height:1.25;
+}
+.orders-compact-table .orders-table-description{
+  font-size:10.5px!important;
+  line-height:1.3;
+}
+.orders-compact-table .orders-table-number,
+.orders-compact-table .orders-table-price,
+.orders-compact-table .orders-table-date{
+  font-size:10px!important;
+}
+.orders-compact-table .orders-table-state{
+  font-size:10px!important;
+}
+@media(max-width:1100px){
+  .orders-compact-table th{font-size:8px!important;padding-inline:4px!important}
+  .orders-compact-table td{font-size:10px!important;padding-inline:4px!important}
+  .orders-compact-table td:nth-child(2)>strong{font-size:11px!important}
+  .orders-compact-table .orders-table-description{font-size:9.5px!important}
+  .orders-compact-table .orders-table-number,
+  .orders-compact-table .orders-table-price,
+  .orders-compact-table .orders-table-date,
+  .orders-compact-table .orders-table-state{font-size:9px!important}
+}
