@@ -6187,3 +6187,35 @@ input,select,textarea{
 .finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(6){text-align:center!important;padding-left:8px!important;padding-right:8px!important}
 .finance-orders-panel .finance-order-ticket-button{width:32px;min-width:32px;height:30px;margin:0 auto;padding:5px}
 .finance-orders-panel .finance-order-ticket-button svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* Finanzas: fecha de pedido y barra de cantidad por página alineadas. */
+.finance-order-results{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.finance-order-results-right{display:flex;align-items:center;justify-content:flex-end;gap:16px;min-width:0;margin-left:auto}
+.finance-order-sort-hint{color:#9690a0;font-size:10px;white-space:nowrap}
+.finance-order-pagination-tools{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;min-height:34px;padding:3px 9px;border:1px solid #e9e3f0;border-radius:9px;background:#faf8fd;color:#81788f;font-size:10px;white-space:nowrap}
+.finance-order-pagination-tools select{width:62px;height:27px;min-width:62px;padding:0 23px 0 8px;border:1px solid #e2dbea;border-radius:6px;background-color:#fff;color:#51445f;font:650 11px Manrope,sans-serif;cursor:pointer}
+.finance-orders-panel .finance-orders-table{min-width:1000px!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(1),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(1),
+.finance-orders-panel .finance-orders-table thead th:nth-child(2),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(2){text-align:left!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(3),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(3){text-align:center!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(4),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(4),
+.finance-orders-panel .finance-orders-table thead th:nth-child(5),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(5),
+.finance-orders-panel .finance-orders-table thead th:nth-child(6),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(6){text-align:right!important}
+.finance-orders-panel .finance-orders-table thead th:nth-child(7),
+.finance-orders-panel .finance-orders-table tbody tr.finance-order-row>td:nth-child(7){text-align:center!important;padding-left:8px!important;padding-right:8px!important}
+@media(max-width:760px){
+  .finance-order-results{align-items:flex-start}
+  .finance-order-results-right{width:100%;justify-content:space-between;gap:8px;margin-left:0}
+  .finance-order-sort-hint{white-space:normal}
+}
+@media(max-width:460px){
+  .finance-order-results-right{align-items:flex-start;flex-direction:column}
+  .finance-order-pagination-tools{align-self:flex-end}
+}
