@@ -33,50 +33,67 @@ function dentroDelPeriodo(fecha, periodo, hoy) {
 
 async function metricasActuales() {
   const [pedidos, insumos] = await Promise.all([
-    Pedido.find({ estado: { $ne: "Cancelado" } }).lean(),
+    Pedido.find().lean(),
     Insumo.find().select("_id precio").lean()
   ]);
   const precioPorId = new Map(insumos.map(i => [String(i._id), Number(i.precio || 0)]));
   const hoy = hoyArgentinaUTC();
-  const cache = {};
-  const calcular = periodo => {
-    if (cache[periodo]) return cache[periodo];
-    const seleccionados = pedidos.filter(p => dentroDelPeriodo(p.fechaPedido, periodo, hoy));
-    let facturacion = 0, costo = 0;
-    for (const pedido of seleccionados) {
-      facturacion += Number(pedido.precio || 0);
-      const usados = new Set();
-      for (const vinilo of pedido.vinilos || []) {
-        const key = String(vinilo.insumoId || "") + "::" + String(vinilo.colorCategoria || "") + "::" + String(vinilo.colorNombre || "");
-        if (!vinilo.insumoId || !vinilo.colorNombre || usados.has(key)) continue;
-        usados.add(key);
-        costo += precioPorId.get(String(vinilo.insumoId)) || 0;
-      }
-      for (const componente of pedido.insumos || []) {
-        const cantidad = Number(componente.cantidad || 0);
-        if (componente.insumoId && Number.isFinite(cantidad) && cantidad > 0) {
-          costo += (precioPorId.get(String(componente.insumoId)) || 0) * cantidad;
-        }
+  const pedidosDetalle = pedidos.map(pedido => {
+    let costo = 0;
+    const usados = new Set();
+    for (const vinilo of pedido.vinilos || []) {
+      const key = String(vinilo.insumoId || "") + "::" + String(vinilo.colorCategoria || "") + "::" + String(vinilo.colorNombre || "");
+      if (!vinilo.insumoId || !vinilo.colorNombre || usados.has(key)) continue;
+      usados.add(key);
+      costo += precioPorId.get(String(vinilo.insumoId)) || 0;
+    }
+    for (const componente of pedido.insumos || []) {
+      const cantidad = Number(componente.cantidad || 0);
+      if (componente.insumoId && Number.isFinite(cantidad) && cantidad > 0) {
+        costo += (precioPorId.get(String(componente.insumoId)) || 0) * cantidad;
       }
     }
-    cache[periodo] = { facturacion, pedidos: seleccionados.length, ganancia: facturacion - costo };
-    return cache[periodo];
+    const facturacion = Number(pedido.precio || 0);
+    return {
+      _id: String(pedido._id), numero: pedido.numero, nombre: pedido.nombre || "Sin cliente",
+      descripcion: pedido.descripcion || pedido.paqueteNombre || "Sin descripción",
+      fechaPedido: pedido.fechaPedido, estado: pedido.estado,
+      facturacion, costo, ganancia: facturacion - costo
+    };
+  });
+  const calcular = (periodo, excluidos = []) => {
+    const excluidosSet = new Set(excluidos.map(String));
+    const seleccionados = pedidosDetalle.filter(p =>
+      p.estado !== "Cancelado" && !excluidosSet.has(p._id) && dentroDelPeriodo(p.fechaPedido, periodo, hoy)
+    );
+    const facturacion = seleccionados.reduce((sum, p) => sum + p.facturacion, 0);
+    const ganancia = seleccionados.reduce((sum, p) => sum + p.ganancia, 0);
+    return { facturacion, pedidos: seleccionados.length, ganancia };
   };
-  return calcular;
+  return { calcular, pedidosDetalle, hoy };
 }
 
 router.get("/", async (req, res, next) => {
   try {
-    const [objetivos, calcular] = await Promise.all([
+    const [objetivos, metricas] = await Promise.all([
       Objetivo.find({ userId: req.session.user.id }).sort({ createdAt: -1 }).lean(),
       metricasActuales()
     ]);
     const objetivosVista = objetivos.map(objetivo => {
+      const excluidos = (objetivo.pedidosExcluidos || []).map(String);
+      const pedidosPeriodo = metricas.pedidosDetalle
+        .filter(p => p.estado !== "Cancelado" && dentroDelPeriodo(p.fechaPedido, objetivo.periodo, metricas.hoy))
+        .sort((a,b) => new Date(b.fechaPedido) - new Date(a.fechaPedido));
+      const incluidos = pedidosPeriodo.filter(p => !excluidos.includes(p._id));
       const datos = objetivo.tipo === "ahorro"
         ? { valor: Number(objetivo.avanceManual || 0) }
-        : { valor: Number(calcular(objetivo.periodo)[objetivo.tipo] || 0) };
+        : { valor: Number(metricas.calcular(objetivo.periodo, excluidos)[objetivo.tipo] || 0) };
       const avance = Math.max(0, datos.valor);
-      return { ...objetivo, actual: avance, porcentaje: Math.min(100, avance / objetivo.meta * 100) };
+      return {
+        ...objetivo, actual: avance, porcentaje: Math.min(100, avance / objetivo.meta * 100),
+        pedidosDetalle: pedidosPeriodo.map(p => ({ ...p, incluido: !excluidos.includes(p._id) })),
+        pedidosIncluidos: incluidos.length
+      };
     });
     res.render("objetivos", { objetivos: objetivosVista });
   } catch (error) { next(error); }
@@ -95,6 +112,27 @@ router.post("/", async (req, res, next) => {
     }
     await Objetivo.create({ userId: req.session.user.id, titulo, tipo, periodo: tipo === "ahorro" ? "unico" : periodo, meta });
     req.session.toast = { type: "success", message: "Objetivo creado correctamente." };
+    res.redirect("/objetivos");
+  } catch (error) { next(error); }
+});
+
+router.post("/:id/pedidos/:pedidoId", async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id) || !mongoose.isValidObjectId(req.params.pedidoId)) {
+      return res.status(404).send("Objetivo o pedido no encontrado.");
+    }
+    const objetivo = await Objetivo.findOne({ _id: req.params.id, userId: req.session.user.id });
+    if (!objetivo || objetivo.tipo === "ahorro") return res.status(404).send("Objetivo no encontrado.");
+    const pedido = await Pedido.findById(req.params.pedidoId).select("_id estado fechaPedido");
+    if (!pedido || pedido.estado === "Cancelado" || !dentroDelPeriodo(pedido.fechaPedido, objetivo.periodo, hoyArgentinaUTC())) {
+      req.session.toast = { type: "error", message: "Ese pedido no pertenece al período del objetivo." };
+      return res.redirect("/objetivos");
+    }
+    const excluido = (objetivo.pedidosExcluidos || []).some(id => String(id) === String(pedido._id));
+    if (excluido) objetivo.pedidosExcluidos.pull(pedido._id);
+    else objetivo.pedidosExcluidos.addToSet(pedido._id);
+    await objetivo.save();
+    req.session.toast = { type: "success", message: excluido ? "Pedido incluido en el objetivo." : "Pedido excluido del objetivo." };
     res.redirect("/objetivos");
   } catch (error) { next(error); }
 });
