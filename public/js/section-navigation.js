@@ -73,6 +73,12 @@
   }
 
   function showPage(page, url) {
+    // Al abandonar Compras, cerrar cualquier modal de ticket y liberar el scroll.
+    if (currentKey.split("?")[0] === "/compras") {
+      document.body.classList.remove("purchase-ticket-open");
+      const purchaseModal = document.querySelector("[data-purchase-ticket-modal]");
+      if (purchaseModal) purchaseModal.hidden = true;
+    }
     const oldMain = document.querySelector("main.dashboard-main");
     if (!oldMain || !page || !page.main) return false;
     const oldFooter = document.querySelector("footer.dashboard-footer");
