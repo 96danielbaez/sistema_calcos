@@ -5987,3 +5987,9 @@ input,select,textarea{
 .orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="produccion"]{color:#59408e!important}
 .orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="entrega"]{color:#246b4d!important}
 .orders-panel>.orders-panel-heading.orders-toolbar .orders-panel-meta-line [data-workflow-count="total"]{color:#51317f!important}
+
+
+/* Ocultar los títulos principales de las vistas; conservar descripciones y acciones. */
+.page-heading>.page-heading-title,
+.page-heading h1,
+.page-heading .eyebrow{display:none!important}
