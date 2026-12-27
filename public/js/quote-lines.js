@@ -245,6 +245,7 @@
       if (!modal) throw new Error("No se encontró el formulario de nuevo pedido.");
       document.body.appendChild(document.importNode(modal, true));
     }
+    await loadCalculatorOrderScript("/js/fecha-entrega.js", "calculator-fecha-entrega-script");
     await loadCalculatorOrderScript("/js/pedido-vinilos.js?v=20261226-4", "calculator-pedido-vinilos-script");
     await loadCalculatorOrderScript("/js/pedidos-modal.js?v=20261227-5", "calculator-pedidos-modal-script");
     window.dispatchEvent(new CustomEvent("calculator:open-order", { detail: payload }));
