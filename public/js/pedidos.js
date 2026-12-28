@@ -1,3 +1,7 @@
+if (window.__pedidosAjaxHandlersInitialized) {
+  // Este archivo puede ser solicitado desde Calculadora y desde Pedidos.
+} else {
+  window.__pedidosAjaxHandlersInitialized = true;
 document.addEventListener("submit", (event) => {
   const form = event.target.closest("[data-confirm-purchase]");
   if (!form) return;
@@ -148,3 +152,5 @@ document.addEventListener("delete-confirmed", (event) => {
   if (!form?.matches(".orders-table-delete-form, #edit-order-delete-form")) return;
   actualizarModuloPedidos(form);
 });
+
+}
