@@ -6378,7 +6378,9 @@ body.dashboard-page > header.topbar{
 
 /* Ajustes: reinicio de pedidos de prueba */
 .ajustes-reset-panel {
-  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
   border: 1px solid rgba(190, 75, 91, .18);
 }
 .ajustes-reset-warning {
