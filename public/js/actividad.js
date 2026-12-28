@@ -17,6 +17,7 @@
 
   let timer = null;
   let requestId = 0;
+  let active = window.location.pathname === "/actividad";
   const search = form.querySelector('[name="buscar"]');
   const labels = {
     pedidos: "Pedidos", insumos: "Insumos", compras: "Compras",
@@ -94,7 +95,7 @@
       });
       if (!response.ok) throw new Error("No se pudo actualizar la actividad.");
       const data = await response.json();
-      if (current !== requestId) return;
+      if (current !== requestId || !active) return;
 
       const scrollActual = window.scrollY;
       actualizarLista(Array.isArray(data.actividades) ? data.actividades : []);
@@ -114,7 +115,11 @@
         hour: "2-digit", minute: "2-digit", second: "2-digit",
         timeZone: "America/Argentina/Buenos_Aires"
       }).format(new Date());
-      window.history.replaceState({}, "", "/actividad" + (query ? "?" + query : ""));
+      // La actualización automática solo puede modificar la URL mientras
+      // Actividad sea la sección visible. Conservar el estado SPA existente.
+      if (active && window.location.pathname === "/actividad") {
+        window.history.replaceState(window.history.state, "", "/actividad" + (query ? "?" + query : ""));
+      }
     } catch (error) {
       if (current === requestId) updated.textContent = "No se pudo actualizar";
       console.error("[Actividad]", error);
@@ -156,7 +161,30 @@
     programar(0);
   });
 
+  // La navegación SPA conserva los scripts cargados. Activar/desactivar
+  // este módulo según la sección visible evita que su intervalo siga
+  // actualizando la URL o el contenido después de salir de Actividad.
+  document.addEventListener("section:shown", event => {
+    let pathname = "";
+    try {
+      pathname = new URL(event.detail?.url || window.location.href, window.location.origin).pathname;
+    } catch (_) {}
+
+    const shouldBeActive = pathname === "/actividad";
+    if (active && !shouldBeActive) {
+      active = false;
+      requestId++;
+      window.clearTimeout(timer);
+      return;
+    }
+
+    if (!active && shouldBeActive) {
+      active = true;
+      programar(0);
+    }
+  });
+
   window.setInterval(() => {
-    if (!document.hidden) refrescar();
+    if (active && !document.hidden) refrescar();
   }, 10000);
 })();
