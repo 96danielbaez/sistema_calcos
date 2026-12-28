@@ -199,7 +199,7 @@ router.get("/", async (req, res, next) => {
       ? req.query.hasta
       : hoyISO;
 
-    const objetivos = await Objetivo.find({ userId: req.session.user.id }).sort({ createdAt: -1 }).lean();
+    const objetivos = await Objetivo.find({ userId: req.session.user.id }).sort({ createdAt: -1, _id: -1 }).lean();
     const hoyObjetivos = new Date(Date.UTC(anioHoy, mesHoy - 1, diaHoy));
     const dentroDelPeriodoObjetivo = (fecha, periodo) => {
       const date = new Date(fecha);
