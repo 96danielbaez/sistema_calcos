@@ -1,14 +1,33 @@
 (() => {
-  const resetOrdersForm = document.getElementById("ajustes-reset-orders form");
-  if (resetOrdersForm) {
-    resetOrdersForm.addEventListener("submit", event => {
-      const confirmed = window.confirm("¿Estás seguro? Se eliminarán TODOS los pedidos y la numeración volverá a empezar desde #00001. Esta acción no se puede deshacer.");
-      if (!confirmed) {
-        event.preventDefault();
-        return;
-      }
+  const resetOrdersForm = document.querySelector("#ajustes-reset-orders form");
+  const resetOpenButton = document.getElementById("ajustes-reset-open");
+  const resetModal = document.getElementById("ajustes-reset-modal");
+  const resetConfirmButton = document.getElementById("ajustes-reset-confirm");
+  if (resetOrdersForm && resetOpenButton && resetModal && resetConfirmButton) {
+    const closeResetModal = () => {
+      resetModal.hidden = true;
+      document.body.classList.remove("delete-confirm-open");
+      resetOpenButton.focus();
+    };
+    const openResetModal = () => {
+      resetModal.hidden = false;
+      document.body.classList.add("delete-confirm-open");
+      resetConfirmButton.focus();
+    };
+    resetOpenButton.addEventListener("click", openResetModal);
+    resetModal.querySelectorAll("[data-reset-modal-close]").forEach(button => button.addEventListener("click", closeResetModal));
+    resetConfirmButton.addEventListener("click", () => {
       const confirmationInput = resetOrdersForm.querySelector('[name="confirmacion"]');
       if (confirmationInput) confirmationInput.value = "CONFIRMADO";
+      resetConfirmButton.disabled = true;
+      resetConfirmButton.textContent = "Reiniciando…";
+      resetOrdersForm.requestSubmit();
+    });
+    resetModal.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeResetModal();
+    });
+    resetModal.addEventListener("click", event => {
+      if (event.target === resetModal) closeResetModal();
     });
   }
 
