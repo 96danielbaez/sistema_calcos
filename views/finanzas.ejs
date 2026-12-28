@@ -249,7 +249,7 @@
 
         <aside class="finance-goals-panel" id="finance-goals-panel">
           <div class="finance-goals-heading"><div><h2>Mis objetivos</h2><p>Seguimiento de metas y progreso del negocio.</p></div><button class="finance-goal-open" type="button" data-goal-modal-open aria-haspopup="dialog" aria-controls="finance-goal-modal">＋ Crear objetivo</button></div>
-          <section class="finance-goals-list"><div class="finance-goals-list-heading"><h3>Objetivos activos</h3><div class="finance-goals-list-tools"><label class="finance-goal-sort-label" for="finance-goal-sort">Orden</label><select id="finance-goal-sort" aria-label="Ordenar objetivos"><option value="desc" selected>Más reciente</option><option value="asc">Más antiguo</option></select><span><%= objetivos.length %></span></div></div>
+          <section class="finance-goals-list"><div class="finance-goals-list-heading"><h3>Objetivos activos</h3><div class="finance-goals-list-tools"><label class="finance-goal-sort-label" for="finance-goal-sort">Orden de pedidos</label><select id="finance-goal-sort" aria-label="Ordenar pedidos dentro de los objetivos"><option value="desc" selected>Más reciente</option><option value="asc">Más antiguo</option></select><span><%= objetivos.length %></span></div></div>
             <% if(!objetivos.length){ %><div class="goal-empty">Todavía no creaste objetivos.<p>Creá tu primera meta para empezar a medir el crecimiento del negocio.</p></div><% } else { %>
               <div class="goal-list"><% objetivos.forEach(obj=>{ const dinero=obj.tipo!=="pedidos"; %><article class="goal-card" data-created-at="<%= obj.createdAt ? new Date(obj.createdAt).toISOString() : '' %>" data-goal-id="<%= String(obj._id) %>">
                 <div class="goal-card-head"><div><h4><%= obj.titulo %></h4><div class="goal-meta"><%= ({ganancia:"Ganancia estimada",facturacion:"Facturación",pedidos:"Pedidos",ahorro:"Ahorro"})[obj.tipo] %> · <%= ({semanal:"Esta semana",mensual:"Este mes",anual:"Este año",unico:"Objetivo único"})[obj.periodo] %></div></div><div class="goal-value"><% if(dinero){ %><span class="goal-value-current"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(obj.actual) %></span> / <span class="goal-value-target"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(obj.meta) %></span><% } else { %><%= Math.round(obj.actual) %> pedidos<% } %></div></div>
@@ -304,7 +304,7 @@
     <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
   </div>
 </footer>
-  <script src="/js/finanzas.js?v=20261227-49" defer></script>
+  <script src="/js/finanzas.js?v=20261227-50" defer></script>
   <script src="/js/toast.js" defer></script>
 </body>
 </html>
