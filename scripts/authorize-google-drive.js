@@ -8,6 +8,7 @@ const REDIRECT_URI = "http://localhost:53682/oauth2callback";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const DRIVE_API = "https://www.googleapis.com/drive/v3";
 const SCOPE = "https://www.googleapis.com/auth/drive.file";
+const crypto = require("node:crypto");
 
 function required(name) {
   const value = process.env[name];
@@ -28,6 +29,8 @@ async function main() {
   const outputPath = path.resolve(required("GOOGLE_DRIVE_OAUTH_FILE"));
 
   const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  const state = crypto.randomBytes(24).toString("hex");
+  authUrl.searchParams.set("state", state);
   authUrl.searchParams.set("client_id", clientId);
   authUrl.searchParams.set("redirect_uri", REDIRECT_URI);
   authUrl.searchParams.set("response_type", "code");
@@ -42,6 +45,12 @@ async function main() {
       return;
     }
     const code = callbackUrl.searchParams.get("code");
+    if (callbackUrl.searchParams.get("state") !== state) {
+      res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("La verificación de seguridad no coincide. Volvé a ejecutar la autorización.");
+      server.close();
+      return;
+    }
     const oauthError = callbackUrl.searchParams.get("error");
     if (oauthError || !code) {
       res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
