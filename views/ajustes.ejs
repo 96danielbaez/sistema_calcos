@@ -93,6 +93,11 @@
         <h2 id="ajustes-reset-modal-title">¿Reiniciar todos los pedidos?</h2>
         <p id="ajustes-reset-modal-description">Esta acción eliminará definitivamente todos los pedidos, incluidos los datos de clientes, estados, pagos y materiales asociados. La numeración volverá a empezar desde <strong>#00001</strong>.</p>
         <p class="ajustes-reset-modal-note">No se borrarán insumos, proveedores, paquetes, colores ni la configuración de horarios. Esta acción no se puede deshacer.</p>
+        <label class="field-group ajustes-reset-password-field" for="ajustes-reset-password">
+          <span>Contraseña de administrador</span>
+          <input type="password" id="ajustes-reset-password" name="password" autocomplete="current-password" placeholder="Ingresá tu contraseña" required>
+        </label>
+        <p class="ajustes-reset-feedback" id="ajustes-reset-feedback" role="alert" aria-live="polite" hidden></p>
         <div class="delete-confirm-actions">
           <button type="button" class="secondary-button" data-reset-modal-close>Cancelar</button>
           <button type="button" class="delete-confirm-submit" id="ajustes-reset-confirm">Sí, reiniciar pedidos</button>
@@ -112,6 +117,6 @@
         </div>
       </section>
     </div>
-  <script src="/js/planificador.js" defer></script><script src="/js/ajustes.js?v=20261227-1" defer></script><script src="/js/toast.js" defer></script>
+  <script src="/js/planificador.js" defer></script><script src="/js/ajustes.js?v=20261227-2" defer></script><script src="/js/toast.js" defer></script>
 </body>
 </html>
