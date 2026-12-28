@@ -28,14 +28,14 @@
           ? row.dataset.priority === "Alta" : row.dataset.status === selected);
         return matchSearch && matchStatus;
       });
-      const direction = dateSort?.value === "asc" ? 1 : -1;
+      const direction = dateSort?.value === "desc" ? -1 : 1;
       matches.sort((a, b) => {
         const dateA = a.dataset.orderDate ? Date.parse(a.dataset.orderDate + "T12:00:00") : NaN;
         const dateB = b.dataset.orderDate ? Date.parse(b.dataset.orderDate + "T12:00:00") : NaN;
-        if (Number.isNaN(dateA) && Number.isNaN(dateB)) return 0;
+        if (Number.isNaN(dateA) && Number.isNaN(dateB)) return Number(a.dataset.orderNumber) - Number(b.dataset.orderNumber);
         if (Number.isNaN(dateA)) return 1;
         if (Number.isNaN(dateB)) return -1;
-        return (dateA - dateB) * direction;
+        return (dateA - dateB) * direction || (Number(a.dataset.orderNumber) - Number(b.dataset.orderNumber));
       });
       const size = Math.max(1, Number(pageSize?.value || 30));
       const pages = Math.max(1, Math.ceil(matches.length / size));
@@ -58,7 +58,7 @@
     const onReset = () => {
       if (search) search.value = "";
       if (status) status.value = "";
-      if (dateSort) dateSort.value = "desc";
+      if (dateSort) dateSort.value = "asc";
       if (pageSize) pageSize.value = "30";
       page = 1;
       render();
