@@ -184,6 +184,12 @@
       if (!showPage(page, url)) throw new Error("No se pudo mostrar la sección.");
       if (push) history.pushState({ sistemaCalcosSpa: true }, "", url.href);
       if (scripts.length) await loadPageScripts(scripts);
+
+      // Finanzas conserva su HTML en la caché SPA; al volver a mostrarla,
+      // hay que volver a enlazar los controles de filtros a los nodos restaurados.
+      if (key === "/finanzas" || key.startsWith("/finanzas?")) {
+        document.dispatchEvent(new Event("finance:refresh"));
+      }
     } catch (error) {
       console.warn("[Navegación] Se usará la carga tradicional:", error);
       location.assign(url.href);
