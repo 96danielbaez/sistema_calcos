@@ -2,7 +2,8 @@ require("dotenv").config();
 
 const crypto = require("node:crypto");
 const { spawn } = require("node:child_process");
-const { createReadStream } = require("node:fs");
+const { createReadStream, createWriteStream } = require("node:fs");
+const { pipeline } = require("node:stream/promises");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
@@ -41,6 +42,16 @@ function getDatabaseName(uri) {
     throw new Error("No se pudo determinar la base de datos de la URI. Definí MONGODB_DATABASE con el nombre correcto.");
   }
   return name;
+}
+
+async function encryptArchive(sourcePath, encryptedPath, keyHex) {
+  if (!/^[a-f0-9]{64}$/i.test(keyHex)) throw new Error("BACKUP_ENCRYPTION_KEY debe contener exactamente 64 caracteres hexadecimales.");
+  const key = Buffer.from(keyHex, "hex");
+  const iv = crypto.randomBytes(12);
+  await fs.writeFile(encryptedPath, Buffer.concat([Buffer.from("SCB1"), iv]));
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+  await pipeline(createReadStream(sourcePath), cipher, createWriteStream(encryptedPath, { flags: "a" }));
+  await fs.appendFile(encryptedPath, cipher.getAuthTag());
 }
 
 async function getDriveAccessToken(config) {
@@ -98,7 +109,7 @@ async function uploadBackup(token, folderId, filePath, fileName) {
   const stats = await fs.stat(filePath);
   const metadata = {
     name: fileName,
-    mimeType: "application/gzip",
+    mimeType: "application/octet-stream",
     parents: [folderId],
     description: "Copia automática de la base de datos de Sistema Calcos."
   };
@@ -107,7 +118,7 @@ async function uploadBackup(token, folderId, filePath, fileName) {
     headers: {
       Authorization: "Bearer " + token,
       "Content-Type": "application/json; charset=UTF-8",
-      "X-Upload-Content-Type": "application/gzip",
+      "X-Upload-Content-Type": "application/octet-stream",
       "X-Upload-Content-Length": String(stats.size)
     },
     body: JSON.stringify(metadata)
@@ -120,7 +131,7 @@ async function uploadBackup(token, folderId, filePath, fileName) {
     method: "PUT",
     headers: {
       Authorization: "Bearer " + token,
-      "Content-Type": "application/gzip",
+      "Content-Type": "application/octet-stream",
       "Content-Length": String(stats.size)
     },
     body: createReadStream(filePath),
@@ -191,6 +202,7 @@ async function applyRetention(token, folderId) {
 async function main() {
   const uri = required("MONGODB_URI");
   const oauthPath = path.resolve(required("GOOGLE_DRIVE_OAUTH_FILE"));
+  const encryptionKey = required("BACKUP_ENCRYPTION_KEY");
   const database = process.env.MONGODB_DATABASE || getDatabaseName(uri);
   const config = JSON.parse(await fs.readFile(oauthPath, "utf8"));
   if (!config.client_id || !config.client_secret || !config.refresh_token || !config.folder_id) {
@@ -199,17 +211,20 @@ async function main() {
 
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "sistema-calcos-backup-"));
   const archivePath = path.join(tempDir, "database.archive.gz");
-  const name = backupName(new Date());
+  const encryptedPath = path.join(tempDir, "database.archive.gz.enc");
+  const name = backupName(new Date()).replace(".archive.gz", ".archive.gz.enc");
 
   try {
     console.log("Iniciando copia de seguridad de la base de datos " + database + "...");
     await runMongodump(uri, database, archivePath);
     const stats = await fs.stat(archivePath);
     if (!stats.size) throw new Error("mongodump generó un archivo vacío.");
+    await encryptArchive(archivePath, encryptedPath, encryptionKey);
+    await fs.rm(archivePath, { force: true });
 
     const token = await getDriveAccessToken(config);
-    const uploaded = await uploadBackup(token, config.folder_id, archivePath, name);
-    console.log("Copia subida correctamente:", uploaded.name, "|", uploaded.size, "bytes");
+    const uploaded = await uploadBackup(token, config.folder_id, encryptedPath, name);
+    console.log("Copia cifrada subida correctamente:", uploaded.name, "|", uploaded.size, "bytes");
     console.log("Enlace de Drive:", uploaded.webViewLink || "Disponible en la carpeta Sistema Calcos - Backups.");
     await applyRetention(token, config.folder_id);
   } finally {
