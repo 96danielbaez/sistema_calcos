@@ -20,18 +20,7 @@
       
       <div class="app-content ajustes-content">
       
-      <section class="planner-settings-panel ajustes-panel ajustes-reset-panel" id="ajustes-reset-orders">
-        <div class="planner-panel-heading"><div><p class="eyebrow">LIMPIEZA DE PRUEBAS</p><h2>Reiniciar pedidos</h2><p>Como todavía estás probando el sistema, podés eliminar todos los pedidos de prueba y volver a iniciar la numeración desde <strong>#00001</strong>.</p></div></div>
-        <div class="ajustes-reset-warning">
-          <strong>Esta acción no se puede deshacer.</strong>
-          <span>Se eliminarán todos los pedidos, incluidos sus datos de clientes, estados, pagos y materiales asociados al pedido. No se borrarán los insumos, proveedores, paquetes, colores ni la configuración de horarios.</span>
-        </div>
-        <form method="POST" action="/ajustes/reiniciar-pedidos" class="ajustes-reset-form" onsubmit="if (!window.confirm('¿Estás seguro? Se eliminarán TODOS los pedidos y la numeración volverá a empezar desde #00001. Esta acción no se puede deshacer.')) return false; const confirmacion = window.prompt('Para confirmar, escribí REINICIAR:'); this.elements.confirmacion.value = confirmacion || ''; return confirmacion === 'REINICIAR';">
-          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-          <input type="hidden" name="confirmacion" value="">
-          <button type="submit" class="secondary-button ajustes-reset-button">Reiniciar todos los pedidos</button>
-        </form>
-      </section>
+
       <div class="ajustes-grid">
         <section class="planner-work-panel ajustes-panel">
           <div class="planner-panel-heading"><div><p class="eyebrow">HORARIO DE NEGOCIO</p><h2>Jornada laboral</h2><p>Definí los días y rangos horarios en los que trabajás. Se utilizan para identificar días laborables y feriados en la agenda semanal de Pedidos.</p></div></div>
@@ -50,6 +39,18 @@
           </form>
           <p class="planner-holiday-note"><span class="planner-holiday-dot"></span> Se contemplan feriados nacionales y días no laborables argentinos. <a href="https://www.argentina.gob.ar/feriados" target="_blank" rel="noopener noreferrer">Consultar calendario oficial</a>.</p>
         </section>
+      <section class="planner-settings-panel ajustes-panel ajustes-reset-panel" id="ajustes-reset-orders">
+        <div class="planner-panel-heading"><div><p class="eyebrow">LIMPIEZA DE PRUEBAS</p><h2>Reiniciar pedidos</h2><p>Como todavía estás probando el sistema, podés eliminar todos los pedidos de prueba y volver a iniciar la numeración desde <strong>#00001</strong>.</p></div></div>
+        <div class="ajustes-reset-warning">
+          <strong>Esta acción no se puede deshacer.</strong>
+          <span>Se eliminarán todos los pedidos, incluidos sus datos de clientes, estados, pagos y materiales asociados al pedido. No se borrarán los insumos, proveedores, paquetes, colores ni la configuración de horarios.</span>
+        </div>
+        <form method="POST" action="/ajustes/reiniciar-pedidos" class="ajustes-reset-form" onsubmit="if (!window.confirm('¿Estás seguro? Se eliminarán TODOS los pedidos y la numeración volverá a empezar desde #00001. Esta acción no se puede deshacer.')) return false; this.querySelector('[name=confirmacion]').value = 'CONFIRMADO'; return true;">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="confirmacion" value="">
+          <button type="submit" class="secondary-button ajustes-reset-button">Reiniciar todos los pedidos</button>
+        </form>
+      </section>
         <section class="planner-settings-panel ajustes-panel ajustes-colors-panel">
           <div class="planner-panel-heading"><div><p class="eyebrow">CATÁLOGO DE VINILOS</p><h2>Colores disponibles</h2><p>Al guardar un insumo con variantes seleccionadas, se crea su grupo con el nombre del insumo. También podés crear grupos manuales y reorganizar las variantes.</p></div></div>
           <form method="POST" action="/ajustes/colores" id="vinyl-colors-form" class="ajustes-colors-form">
