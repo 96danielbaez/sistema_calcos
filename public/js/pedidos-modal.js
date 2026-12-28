@@ -1,4 +1,8 @@
 (() => {
+  // Evitar listeners globales obsoletos cuando se reemplaza el modal entre secciones.
+  window.__pedidosModalGlobalController?.abort();
+  const globalController = new AbortController();
+  window.__pedidosModalGlobalController = globalController;
  const pageEditModal=document.getElementById("edit-order-modal");
  if(pageEditModal && window.__pedidosModalInitializedFor===pageEditModal)return;
  if(pageEditModal)window.__pedidosModalInitializedFor=pageEditModal;
@@ -50,11 +54,11 @@
    window.PedidoVinilos?.set(form,payload.vinilos,{locked:true});
    syncDeposit();
    open();
- });
- modal.querySelectorAll("[data-close-new-order]").forEach(b=>b.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close()});
+ }, { signal: globalController.signal });
+ modal.querySelectorAll("[data-close-new-order]").forEach(b=>b.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close()},{signal:globalController.signal});
  next.addEventListener("click",()=>{if(valid())show(Math.min(3,current+1))});back.addEventListener("click",()=>show(Math.max(1,current-1)));contactList.querySelectorAll("[data-contact-row]").forEach(configureContactRow);addContact.addEventListener("click",addContactRow);pkg.addEventListener("change",()=>{customPackageName.value="";customMaterials.value="[]";syncPackage();});clear.addEventListener("click",()=>{pkg.value="";syncPackage()});price.addEventListener("input",()=>{if(pkg.value){const entered=price.value;pkg.value="";syncPackage();price.value=entered;}if(payment.value==="Abonado")deposit.value=price.value});payment.addEventListener("change",syncDeposit);
  form.addEventListener("submit",e=>{syncContact();if(current!==3||!valid()){e.preventDefault();return;}let total=Number(price.value),paid=payment.value==="Abonado"?total:payment.value==="No abonado"?0:Number(deposit.value);if(payment.value==="Seña"&&(!(paid>0)||paid>=total)){e.preventDefault();deposit.setCustomValidity("La seña debe ser mayor a cero y menor que el precio total.");deposit.reportValidity();deposit.addEventListener("input",()=>deposit.setCustomValidity(""),{once:true});return;}if(form.dataset.nativeSubmitting==="true"){e.preventDefault();return;}form.dataset.nativeSubmitting="true";save.disabled=true;save.textContent="Guardando...";});
-  window.addEventListener("orders:updated",event=>{if(event.detail?.form===form){close();form.reset();syncContact();syncPackage();syncDeposit();show(1);save.disabled=false;save.textContent="Guardar pedido";}});
+  window.addEventListener("orders:updated",event=>{if(event.detail?.form===form){close();form.reset();syncContact();syncPackage();syncDeposit();show(1);save.disabled=false;save.textContent="Guardar pedido";}},{signal:globalController.signal});
  syncContact();syncPackage();syncDeposit();show(1);
   
 
@@ -126,8 +130,8 @@
        const target=targetByColumn[cell.cellIndex]||targetByColumn[1];
        event.preventDefault();
        openEdit(row,target.step,target.selector);
-     });
-     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!editModal.hidden)closeEdit();});
+     },{signal:globalController.signal});
+     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!editModal.hidden)closeEdit();},{signal:globalController.signal});
    }
  }
  const ticketModal=document.getElementById("order-ticket-modal");
@@ -229,7 +233,7 @@
     const trigger=event.target.closest("[data-open-order-ticket]");
     if(trigger){event.preventDefault();event.stopPropagation();const row=trigger.closest(".orders-table-row");if(row)openTicket(row);}
     if(event.target.closest("[data-ticket-close]")){ticketModal.hidden=true;document.body.classList.remove("calendar-modal-open");}
-  });
-  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&ticketModal&&!ticketModal.hidden){ticketModal.hidden=true;document.body.classList.remove("calendar-modal-open");}});
+  },{signal:globalController.signal});
+   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&ticketModal&&!ticketModal.hidden){ticketModal.hidden=true;document.body.classList.remove("calendar-modal-open");}},{signal:globalController.signal});
 
 })();
