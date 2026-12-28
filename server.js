@@ -27,6 +27,7 @@ const PreferenciasColores = require("./models/PreferenciasColores");
 const Insumo = require("./models/Insumo");
 const { safeUrl } = require("./services/extractorProductos");
 const Pedido = require("./models/Pedido");
+const Counter = require("./models/Counter");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -343,6 +344,28 @@ app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
   } catch (error) {
     console.error("[Catálogo de colores] Error al extraer colores:", error);
     return res.status(502).json({ ok: false, message: error.message || "No se pudieron extraer los colores del proveedor." });
+  }
+});
+
+app.post("/ajustes/reiniciar-pedidos", requireAuth, async (req, res, next) => {
+  try {
+    if (String(req.body.confirmacion || "").trim().toUpperCase() !== "REINICIAR") {
+      req.session.toast = { type: "error", message: "No se confirmó el reinicio. No se modificó ningún pedido." };
+      return res.redirect("/ajustes");
+    }
+    const resultado = await Pedido.deleteMany({});
+    await Counter.findOneAndUpdate(
+      { _id: "pedidos" },
+      { $set: { seq: 0 } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
+    );
+    req.session.toast = {
+      type: "success",
+      message: "Reinicio completado: " + resultado.deletedCount + " pedidos eliminados y numeración restablecida desde #00001."
+    };
+    return res.redirect("/ajustes");
+  } catch (error) {
+    next(error);
   }
 });
 
