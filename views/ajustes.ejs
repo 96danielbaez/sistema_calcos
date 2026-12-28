@@ -48,7 +48,7 @@
         <form method="POST" action="/ajustes/reiniciar-pedidos" class="ajustes-reset-form">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <input type="hidden" name="confirmacion" value="">
-          <button type="submit" class="secondary-button ajustes-reset-button">Reiniciar todos los pedidos</button>
+          <button type="button" class="secondary-button ajustes-reset-button" id="ajustes-reset-open">Reiniciar todos los pedidos</button>
         </form>
       </section>
         <section class="planner-settings-panel ajustes-panel ajustes-colors-panel">
@@ -86,6 +86,19 @@
       <span class="dashboard-footer-copy">© <%= new Date().getFullYear() %> · Todos los derechos reservados</span>
     </div>
   </footer>
+    <div class="delete-confirm-modal ajustes-reset-modal" id="ajustes-reset-modal" hidden>
+      <button type="button" class="delete-confirm-backdrop" data-reset-modal-close aria-label="Cerrar ventana"></button>
+      <section class="delete-confirm-dialog ajustes-reset-dialog" role="dialog" aria-modal="true" aria-labelledby="ajustes-reset-modal-title" aria-describedby="ajustes-reset-modal-description">
+        <div class="delete-confirm-icon">!</div>
+        <h2 id="ajustes-reset-modal-title">¿Reiniciar todos los pedidos?</h2>
+        <p id="ajustes-reset-modal-description">Esta acción eliminará definitivamente todos los pedidos, incluidos los datos de clientes, estados, pagos y materiales asociados. La numeración volverá a empezar desde <strong>#00001</strong>.</p>
+        <p class="ajustes-reset-modal-note">No se borrarán insumos, proveedores, paquetes, colores ni la configuración de horarios. Esta acción no se puede deshacer.</p>
+        <div class="delete-confirm-actions">
+          <button type="button" class="secondary-button" data-reset-modal-close>Cancelar</button>
+          <button type="button" class="delete-confirm-submit" id="ajustes-reset-confirm">Sí, reiniciar pedidos</button>
+        </div>
+      </section>
+    </div>
     <div class="delete-confirm-modal ajustes-group-modal" id="ajustes-group-modal" hidden>
       <button type="button" class="delete-confirm-backdrop" data-group-modal-close aria-label="Cerrar ventana"></button>
       <section class="delete-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="ajustes-group-modal-title">
