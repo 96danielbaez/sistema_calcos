@@ -176,7 +176,9 @@
           if (!response.ok) throw new Error("No se pudo actualizar");
           const data = await response.json();
           if (current !== requestId) return;
-          const scrollActual = window.scrollY;\n          actualizarLista(data.actividades || []);\n          window.scrollTo(0, scrollActual);
+          const scrollActual = window.scrollY;
+          actualizarLista(data.actividades || []);
+          window.scrollTo(0, scrollActual);
           total.textContent = (data.total || 0) + ((data.total === 1) ? " registro" : " registros");
           note.textContent = data.total > data.limite ? "Se muestran los 100 movimientos más recientes. Usá los filtros para acotar la búsqueda." : "";
           updated.textContent = "Actualizado " + new Intl.DateTimeFormat("es-AR", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
