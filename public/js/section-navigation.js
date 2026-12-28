@@ -119,7 +119,12 @@
       const src = source.getAttribute("src");
       if (src) {
         const absolute = new URL(src, location.href);
-        if (loadedScripts.has(absolute.pathname)) return;
+        // pedidos-modal.js captura referencias a los modales de la página actual.
+        // Si se vuelve a insertar otra instancia de Pedidos, hay que inicializarla
+        // aunque el mismo archivo ya se haya ejecutado en una sección anterior.
+        const refreshOrderModal = absolute.pathname === "/js/pedidos-modal.js"
+          && window.__pedidosModalInitializedFor !== document.getElementById("edit-order-modal");
+        if (loadedScripts.has(absolute.pathname) && !refreshOrderModal) return;
         loadedScripts.add(absolute.pathname);
         return new Promise((resolve, reject) => {
           const script = document.createElement("script");
@@ -160,7 +165,7 @@
 
     try {
       let page = cache.get(key);
-      let scripts = [];
+      let scripts = page?.scripts || [];
       if (!page) {
         const response = await fetch(url.href, {
           method: "GET",
