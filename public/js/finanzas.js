@@ -615,7 +615,7 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
       rows.forEach(row => detailList.appendChild(row));
       detailList.dataset.page = "1";
     });
-    document.dispatchEvent(new Event("goal-orders:refresh"));
+    document.dispatchEvent(new Event("goal-orders:sorted"));
   };
 
   document.addEventListener("change", event => {
@@ -804,6 +804,7 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
   });
 
   document.addEventListener("goal-orders:refresh", renderGoalOrderPages);
+  document.addEventListener("goal-orders:sorted", renderGoalOrderPages);
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", renderGoalOrderPages, { once: true });
   } else {
