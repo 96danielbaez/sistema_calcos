@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Pedido = require("../models/Pedido");
+const ActivityLog = require("../models/ActivityLog");
 const Insumo = require("../models/Insumo");
 const Counter = require("../models/Counter");
 const Paquete = require("../models/Paquete");
@@ -727,9 +728,23 @@ router.post("/:id/eliminar", async (req, res, next) => {
     // La eliminación es idempotente: si una petición repetida llega después de borrar,
     // no se devuelve un 404 que deje la interfaz en un estado inconsistente.
     if (pedido) {
+      const numero = String(pedido.numero).padStart(5, "0");
+      // Esperar a que el movimiento exista en MongoDB antes de responder.
+      // Así /actividad puede mostrarlo incluso si se abre inmediatamente.
+      await ActivityLog.create({
+        actorId: req.session.user.id,
+        actorName: String(req.session.user.name || "Usuario").slice(0, 120),
+        section: "pedidos",
+        action: "eliminacion",
+        entityType: "pedido",
+        entityId: String(pedido._id),
+        summary: `Eliminó pedido #${numero}`,
+        path: req.path,
+        fields: []
+      });
       req.session.toast = {
         type: "success",
-        message: `Pedido #${String(pedido.numero).padStart(5, "0")} eliminado correctamente.`
+        message: `Pedido #${numero} eliminado correctamente.`
       };
     }
     res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
