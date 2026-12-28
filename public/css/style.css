@@ -6419,3 +6419,31 @@ body.dashboard-page > header.topbar{
 .ajustes-reset-modal .ajustes-reset-dialog{animation:delete-confirm-in .18s ease-out}
 .ajustes-reset-modal .ajustes-reset-modal-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff5f4;color:#a34a50;font-size:12px;line-height:1.5}
 .ajustes-reset-modal #ajustes-reset-confirm:disabled{opacity:.7;cursor:wait;transform:none}
+
+
+/* Seguridad adicional para el reinicio de pedidos */
+.ajustes-reset-password-field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin:18px 0 8px;
+  text-align:left;
+}
+.ajustes-reset-password-field input{
+  width:100%;
+  box-sizing:border-box;
+}
+.ajustes-reset-feedback{
+  margin:8px 0 0;
+  color:#b84b5a;
+  font-size:13px;
+  line-height:1.45;
+}
+.ajustes-reset-feedback[hidden]{
+  display:none;
+}
+.ajustes-reset-modal #ajustes-reset-confirm:disabled{
+  opacity:.7;
+  cursor:wait;
+  transform:none;
+}
