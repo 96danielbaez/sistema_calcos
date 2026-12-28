@@ -132,6 +132,8 @@ function registrarActividad(req, res, next) {
 
   const requestPath = String(req.path || "").slice(0, 240);
   if (/^\/(login|logout|actividad)(\/|$)/.test(requestPath)) return next();
+  // La eliminación de pedidos registra su actividad antes de responder.
+  if (/^\/pedidos\/[a-f\d]{24}\/eliminar$/i.test(requestPath)) return next();
   if (/\/(extraer|verificar-enlaces|recargar|actualizar-precios|organizacion|orden)(\/|$)/.test(requestPath)) return next();
 
   const partes = requestPath.split("/").filter(Boolean);
