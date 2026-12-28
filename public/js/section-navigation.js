@@ -73,13 +73,21 @@
   }
 
   function showPage(page, url) {
-    // Al abandonar Compras, cerrar cualquier modal de ticket y liberar el scroll.
+    // Al cambiar de sección, liberar cualquier bloqueo de scroll de modales.
+    document.body.classList.remove("new-order-modal-open");
     if (currentKey.split("?")[0] === "/compras") {
       document.body.classList.remove("purchase-ticket-open");
       const purchaseModal = document.querySelector("[data-purchase-ticket-modal]");
       if (purchaseModal) purchaseModal.hidden = true;
     }
     const oldMain = document.querySelector("main.dashboard-main");
+    // La calculadora monta el modal de alta directamente en body. Al salir,
+    // retirarlo evita que quede un modal huérfano y duplique IDs al entrar a Pedidos.
+    if (oldMain && currentKey.split("?")[0] === "/calculadora" && pageKey(url).split("?")[0] !== "/calculadora") {
+      document.querySelectorAll("#new-order-modal").forEach(modal => {
+        if (!oldMain.contains(modal)) modal.remove();
+      });
+    }
     if (!oldMain || !page || !page.main) return false;
     const oldFooter = document.querySelector("footer.dashboard-footer");
     const oldToast = document.querySelector("[data-toast-stack]");
