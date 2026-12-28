@@ -699,7 +699,7 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
       rows.forEach(row => detailList.appendChild(row));
       detailList.dataset.page = "1";
     });
-    document.dispatchEvent(new Event("goal-orders:refresh"));
+    document.dispatchEvent(new Event("goal-orders:sorted"));
   };
 
   // El selector se maneja globalmente fuera de este inicializador para que
