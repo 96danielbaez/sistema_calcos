@@ -314,9 +314,20 @@ router.get("/", async (req, res, next) => {
       });
     });
     const catalogoVinilos = await catalogosVinilos(req);
-    // Orden inicial por número de pedido: los más antiguos primero,
-    // sin depender del estado ni de la fecha estimada de entrega.
-    pedidos.sort((a, b) => a.numero - b.numero);
+    // Los pedidos activos van primero por número. Los finalizados quedan
+    // al final, en el orden cronológico en que fueron finalizados.
+    pedidos.sort((a, b) => {
+      const finalA = ["Entregado", "Cancelado", "Terminado"].includes(a.estado);
+      const finalB = ["Entregado", "Cancelado", "Terminado"].includes(b.estado);
+      if (finalA !== finalB) return finalA ? 1 : -1;
+      if (finalA && finalB) {
+        const fechaA = a.estadoFinalizadoEn ? new Date(a.estadoFinalizadoEn).getTime() : NaN;
+        const fechaB = b.estadoFinalizadoEn ? new Date(b.estadoFinalizadoEn).getTime() : NaN;
+        if (Number.isFinite(fechaA) && Number.isFinite(fechaB) && fechaA !== fechaB) return fechaA - fechaB;
+        if (Number.isFinite(fechaA) !== Number.isFinite(fechaB)) return Number.isFinite(fechaA) ? -1 : 1;
+      }
+      return a.numero - b.numero;
+    });
 
     const activos = pedidos.filter((pedido) => !["Entregado", "Cancelado"].includes(pedido.estado));
     const pedidosDeHoy = pedidos.filter((pedido) => {
