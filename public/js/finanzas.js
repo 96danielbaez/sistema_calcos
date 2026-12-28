@@ -629,15 +629,22 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
     if (!list) return;
     const cards = Array.from(list.querySelectorAll(".goal-card"));
     cards.sort((a, b) => {
-      const comparison = (a.dataset.createdAt || "").localeCompare(b.dataset.createdAt || "");
+      const aCreated = a.dataset.createdAt || "";
+      const bCreated = b.dataset.createdAt || "";
+      const comparison = aCreated && bCreated
+        ? aCreated.localeCompare(bCreated)
+        : (a.dataset.goalId || "").localeCompare(b.dataset.goalId || "");
       return direction === "asc" ? comparison : -comparison;
     });
     cards.forEach(card => list.appendChild(card));
   };
 
+  // El selector se maneja de forma delegada para seguir funcionando
+  // aunque el panel de objetivos sea reemplazado por una actualización AJAX.
   document.addEventListener("change", event => {
-    if (event.target?.id !== "finance-goal-sort") return;
-    sortGoalCards(document.querySelector(panelSelector), event.target.value);
+    const selector = event.target?.closest?.("#finance-goal-sort");
+    if (!selector) return;
+    sortGoalCards(document.querySelector(panelSelector), selector.value);
   });
 
   async function refreshGoalsPanel() {
