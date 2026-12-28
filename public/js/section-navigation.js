@@ -128,7 +128,12 @@
         // Si se vuelve a insertar otra instancia de Pedidos, hay que inicializarla
         // aunque el mismo archivo ya se haya ejecutado en una sección anterior.
         const refreshOrderModal = absolute.pathname === "/js/pedidos-modal.js"
-          && window.__pedidosModalInitializedFor !== document.getElementById("edit-order-modal");
+          && (
+            window.__pedidosModalInitializedFor !== document.getElementById("edit-order-modal") ||
+            window.__pedidosModalNewInitializedFor !== document.getElementById("new-order-modal") ||
+            !window.__pedidosModalGlobalController ||
+            window.__pedidosModalGlobalController.signal.aborted
+          );
         if (loadedScripts.has(absolute.pathname) && !refreshOrderModal) return;
         loadedScripts.add(absolute.pathname);
         return new Promise((resolve, reject) => {
