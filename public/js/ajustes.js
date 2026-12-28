@@ -4,24 +4,72 @@
   const resetModal = document.getElementById("ajustes-reset-modal");
   const resetConfirmButton = document.getElementById("ajustes-reset-confirm");
   if (resetOrdersForm && resetOpenButton && resetModal && resetConfirmButton) {
+    const passwordInput = document.getElementById("ajustes-reset-password");
+    const feedback = document.getElementById("ajustes-reset-feedback");
+    const csrfToken = resetOrdersForm.querySelector('[name="_csrf"]')?.value || "";
     const closeResetModal = () => {
+      if (resetConfirmButton.disabled) return;
       resetModal.hidden = true;
       document.body.classList.remove("delete-confirm-open");
+      passwordInput.value = "";
+      feedback.hidden = true;
+      feedback.textContent = "";
       resetOpenButton.focus();
     };
     const openResetModal = () => {
       resetModal.hidden = false;
       document.body.classList.add("delete-confirm-open");
-      resetConfirmButton.focus();
+      feedback.hidden = true;
+      feedback.textContent = "";
+      passwordInput.value = "";
+      window.setTimeout(() => passwordInput.focus(), 30);
     };
     resetOpenButton.addEventListener("click", openResetModal);
     resetModal.querySelectorAll("[data-reset-modal-close]").forEach(button => button.addEventListener("click", closeResetModal));
-    resetConfirmButton.addEventListener("click", () => {
-      const confirmationInput = resetOrdersForm.querySelector('[name="confirmacion"]');
-      if (confirmationInput) confirmationInput.value = "CONFIRMADO";
+    const submitReset = async () => {
+      const password = passwordInput.value;
+      if (!password) {
+        feedback.textContent = "Ingresá tu contraseña para continuar.";
+        feedback.hidden = false;
+        passwordInput.focus();
+        return;
+      }
       resetConfirmButton.disabled = true;
-      resetConfirmButton.textContent = "Reiniciando…";
-      resetOrdersForm.requestSubmit();
+      resetConfirmButton.textContent = "Verificando…";
+      feedback.hidden = true;
+      try {
+        const body = new URLSearchParams({ _csrf: csrfToken, password });
+        const response = await fetch(resetOrdersForm.action, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "X-Requested-With": "XMLHttpRequest",
+            "Accept": "application/json",
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.ok !== true) {
+          throw new Error(result.message || "No se pudo confirmar el reinicio. No se modificaron los pedidos.");
+        }
+        resetConfirmButton.textContent = "Reinicio completado";
+        window.location.reload();
+      } catch (error) {
+        feedback.textContent = error.message || "No se pudo completar la operación.";
+        feedback.hidden = false;
+        resetConfirmButton.disabled = false;
+        resetConfirmButton.textContent = "Sí, reiniciar pedidos";
+        passwordInput.focus();
+        passwordInput.select();
+      }
+    };
+    resetConfirmButton.addEventListener("click", submitReset);
+    passwordInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        submitReset();
+      }
     });
     resetModal.addEventListener("keydown", event => {
       if (event.key === "Escape") closeResetModal();
