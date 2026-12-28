@@ -1,12 +1,20 @@
 (() => {
  const pageEditModal=document.getElementById("edit-order-modal");
- if(pageEditModal && window.__pedidosModalInitializedFor===pageEditModal)return;
- // Evitar listeners globales obsoletos cuando se reemplaza el modal entre secciones.
+ const modal=document.getElementById("new-order-modal");
+ const form=document.getElementById("new-order-quick-form");
+ if(!modal||!form)return;
+ const samePageInstances =
+   window.__pedidosModalInitializedFor===pageEditModal &&
+   window.__pedidosModalNewInitializedFor===modal &&
+   window.__pedidosModalGlobalController &&
+   !window.__pedidosModalGlobalController.signal.aborted;
+ if(samePageInstances)return;
+ // Reinstalar listeners cuando cambia cualquiera de los modales entre secciones.
  window.__pedidosModalGlobalController?.abort();
  const globalController = new AbortController();
  window.__pedidosModalGlobalController = globalController;
- if(pageEditModal)window.__pedidosModalInitializedFor=pageEditModal;
- const modal=document.getElementById("new-order-modal"),form=document.getElementById("new-order-quick-form");if(!modal||!form)return;
+ window.__pedidosModalInitializedFor=pageEditModal;
+ window.__pedidosModalNewInitializedFor=modal;
  const q=s=>form.querySelector(s),name=q('[name="nombre"]'),contactList=q("#quick-order-contact-list"),addContact=q("#quick-order-contact-add"),pkg=q("#quick-order-package"),clear=q("#quick-order-package-clear"),desc=q("#quick-order-description"),descField=q("#quick-order-description-field"),price=q("#quick-order-price"),payment=q("#quick-order-payment"),deposit=q("#quick-order-deposit"),depositField=q("#quick-order-deposit-field"),customPackageName=q("#quick-order-package-name"),customMaterials=q("#quick-order-custom-materials");
  const steps=[...form.querySelectorAll("[data-step]")],indicators=[...form.querySelectorAll("[data-step-indicator]")],back=q("#new-order-step-back"),next=q("#new-order-step-next"),save=q("#new-order-submit"),caption=q("#new-order-step-caption");let current=1,focus=null;
  const titles={1:"Datos del cliente",2:"Contenido del pedido",3:"Precio y entrega"};
