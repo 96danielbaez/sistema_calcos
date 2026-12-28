@@ -346,7 +346,10 @@ document.addEventListener("finance:refresh", () => {
     });
 
     visible.sort((a, b) => {
-      if (sortBy === "default") return Number(b.dataset.orderNumber || 0) - Number(a.dataset.orderNumber || 0);
+      if (sortBy === "default") {
+        const comparison = (a.dataset.orderCreatedAt || "").localeCompare(b.dataset.orderCreatedAt || "");
+        return descending ? -comparison : comparison;
+      }
       if (sortBy === "fecha") {
         const comparison = (a.dataset.orderDate || "").localeCompare(b.dataset.orderDate || "");
         return descending ? -comparison : comparison;
@@ -389,7 +392,7 @@ document.addEventListener("finance:refresh", () => {
     if (direction) {
       direction.querySelector("span[aria-hidden]")?.replaceChildren(document.createTextNode(descending ? "↓" : "↑"));
       const label = direction.querySelector("span:not([aria-hidden])");
-      const isDateSort = sortBy === "fecha";
+      const isDateSort = sortBy === "fecha" || sortBy === "default";
       if (label) label.textContent = isDateSort
         ? (descending ? "Más recientes" : "Más antiguos")
         : (descending ? "Mayor a menor" : "Menor a mayor");
@@ -399,7 +402,7 @@ document.addEventListener("finance:refresh", () => {
       direction.title = isDateSort
         ? (descending ? "Más recientes primero" : "Más antiguos primero")
         : "Cambiar entre mayor y menor";
-      direction.disabled = sortBy === "default";
+      direction.disabled = false;
     }
   };
 
@@ -621,9 +624,26 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
     }
   });
 
+  const sortGoalCards = (panel, direction) => {
+    const list = panel?.querySelector(".goal-list");
+    if (!list) return;
+    const cards = Array.from(list.querySelectorAll(".goal-card"));
+    cards.sort((a, b) => {
+      const comparison = (a.dataset.createdAt || "").localeCompare(b.dataset.createdAt || "");
+      return direction === "asc" ? comparison : -comparison;
+    });
+    cards.forEach(card => list.appendChild(card));
+  };
+
+  document.addEventListener("change", event => {
+    if (event.target?.id !== "finance-goal-sort") return;
+    sortGoalCards(document.querySelector(panelSelector), event.target.value);
+  });
+
   async function refreshGoalsPanel() {
     const currentPanel = document.querySelector(panelSelector);
     if (!currentPanel) throw new Error("No se encontró el panel Mis objetivos.");
+    const previousSort = currentPanel.querySelector("#finance-goal-sort")?.value || "desc";
     const url = new URL(window.location.href);
     url.hash = "";
     url.searchParams.set("_goals_refresh", Date.now().toString());
@@ -636,7 +656,10 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
     const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
     const freshPanel = parsed.querySelector(panelSelector);
     if (!freshPanel) throw new Error("La respuesta no contiene Mis objetivos.");
+    const freshSort = freshPanel.querySelector("#finance-goal-sort");
+    if (freshSort) freshSort.value = previousSort;
     currentPanel.replaceWith(freshPanel);
+    sortGoalCards(freshPanel, previousSort);
     document.dispatchEvent(new Event("goal-orders:refresh"));
   }
 
