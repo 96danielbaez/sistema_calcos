@@ -346,7 +346,7 @@ document.addEventListener("finance:refresh", () => {
     });
 
     visible.sort((a, b) => {
-      if (sortBy === "default") return Number(a.dataset.orderIndex) - Number(b.dataset.orderIndex);
+      if (sortBy === "default") return Number(b.dataset.orderNumber || 0) - Number(a.dataset.orderNumber || 0);
       if (sortBy === "fecha") {
         const comparison = (a.dataset.orderDate || "").localeCompare(b.dataset.orderDate || "");
         return descending ? -comparison : comparison;
