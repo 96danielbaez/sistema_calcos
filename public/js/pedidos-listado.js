@@ -30,6 +30,22 @@
       });
       const direction = dateSort?.value === "desc" ? -1 : 1;
       matches.sort((a, b) => {
+        const finalA = ["Terminado", "Entregado", "Cancelado"].includes(a.dataset.status);
+        const finalB = ["Terminado", "Entregado", "Cancelado"].includes(b.dataset.status);
+        if (finalA !== finalB) return finalA ? 1 : -1;
+
+        if (finalA && finalB) {
+          const finalizedA = a.dataset.finalizedAt ? Date.parse(a.dataset.finalizedAt) : NaN;
+          const finalizedB = b.dataset.finalizedAt ? Date.parse(b.dataset.finalizedAt) : NaN;
+          if (Number.isFinite(finalizedA) && Number.isFinite(finalizedB) && finalizedA !== finalizedB) {
+            return finalizedA - finalizedB;
+          }
+          if (Number.isFinite(finalizedA) !== Number.isFinite(finalizedB)) {
+            return Number.isFinite(finalizedA) ? -1 : 1;
+          }
+          return Number(a.dataset.orderNumber) - Number(b.dataset.orderNumber);
+        }
+
         const dateA = a.dataset.orderDate ? Date.parse(a.dataset.orderDate + "T12:00:00") : NaN;
         const dateB = b.dataset.orderDate ? Date.parse(b.dataset.orderDate + "T12:00:00") : NaN;
         if (Number.isNaN(dateA) && Number.isNaN(dateB)) return Number(a.dataset.orderNumber) - Number(b.dataset.orderNumber);
