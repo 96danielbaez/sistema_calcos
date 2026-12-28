@@ -253,12 +253,22 @@
       if (!modal) throw new Error("No se encontró el formulario de nuevo pedido.");
       document.body.appendChild(document.importNode(modal, true));
     }
-    await loadCalculatorOrderScript("/js/fecha-entrega.js?v=20261227-1", "calculator-fecha-entrega-script");
+    const liveModal = document.getElementById("new-order-modal");
+    if (!liveModal) throw new Error("El formulario de nuevo pedido no quedó inicializado.");
+
+    // Al volver a la calculadora puede haberse creado una instancia nueva del modal.
+    // Los scripts que capturan referencias al formulario deben volver a inicializarse
+    // para esa instancia, sin duplicar listeners sobre el mismo modal.
+    if (window.__calculatorOrderModalInitializedFor !== liveModal) {
+      document.getElementById("calculator-fecha-entrega-script")?.remove();
+      document.getElementById("calculator-pedidos-modal-script")?.remove();
+      await loadCalculatorOrderScript("/js/fecha-entrega.js?v=20261227-1", "calculator-fecha-entrega-script");
+      await loadCalculatorOrderScript("/js/pedidos-modal.js?v=20261227-7", "calculator-pedidos-modal-script");
+      window.__calculatorOrderModalInitializedFor = liveModal;
+    }
     await loadCalculatorOrderScript("/js/pedido-vinilos.js?v=20261226-4", "calculator-pedido-vinilos-script");
     await loadCalculatorOrderScript("/js/pedidos.js?v=20261227-1", "calculator-pedidos-ajax-script");
-    await loadCalculatorOrderScript("/js/pedidos-modal.js?v=20261227-6", "calculator-pedidos-modal-script");
 
-    const liveModal = document.getElementById("new-order-modal");
     const form = document.getElementById("new-order-quick-form");
     if (!liveModal || !form) throw new Error("El formulario de nuevo pedido no quedó inicializado.");
 
