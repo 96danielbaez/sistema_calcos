@@ -9,6 +9,10 @@
     [...document.querySelectorAll("script[src]")].map(script => new URL(script.src, location.href).pathname)
   );
   let currentKey = location.pathname + location.search;
+  // Conservar también los scripts asociados a la página activa: la caché SPA
+  // guarda el DOM, pero necesita esta lista para reactivar módulos ligados a
+  // nodos que se reemplazaron (en especial los modales de Pedidos).
+  let currentPageScripts = [...document.body.querySelectorAll("script")];
   let navigating = false;
 
   const pageKey = url => url.pathname + url.search;
@@ -37,7 +41,8 @@
       footer: document.querySelector("footer.dashboard-footer"),
       toast: document.querySelector("[data-toast-stack]"),
       styles,
-      title: document.title
+      title: document.title,
+      scripts: currentPageScripts
     };
   }
 
@@ -192,6 +197,7 @@
       }
 
       if (!showPage(page, url)) throw new Error("No se pudo mostrar la sección.");
+      currentPageScripts = scripts;
       if (push) history.pushState({ sistemaCalcosSpa: true }, "", url.href);
       if (scripts.length) await loadPageScripts(scripts);
 
