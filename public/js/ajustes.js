@@ -191,13 +191,13 @@
   });
   groupModal.addEventListener("keydown", event => { if (event.key === "Escape") closeGroupModal(); });
   let draggedColorIndex = null;
-  // Toda modificación del catálogo pasa por render() y sync(): aquí se marca como pendiente y se guarda automáticamente.
+  // El render inicial solo dibuja; los cambios explícitos solicitan el autoguardado.
   const sync = () => {
     hidden.value = JSON.stringify({ colores: colors, categorias: categories });
     empty.hidden = colors.length > 0;
     scheduleSave();
   };
-  const render = () => {
+  const render = (save = false) => {
     list.replaceChildren();
     const usedSupplyGroups = [...new Set(colors.map(color => String(color.categoria || "")).filter(name => name.startsWith("__insumo_")))];
     const groups = [...usedSupplyGroups, ...categories, ""];
@@ -236,7 +236,7 @@
       });
       section.addEventListener("dragover", event => { event.preventDefault(); section.classList.add("is-drop-target"); });
       section.addEventListener("dragleave", event => { if (!section.contains(event.relatedTarget)) section.classList.remove("is-drop-target"); });
-      section.addEventListener("drop", event => { event.preventDefault(); section.classList.remove("is-drop-target"); if (draggedColorIndex === null || !colors[draggedColorIndex]) return; colors[draggedColorIndex].categoria = groupName; draggedColorIndex = null; render(); });
+      section.addEventListener("drop", event => { event.preventDefault(); section.classList.remove("is-drop-target"); if (draggedColorIndex === null || !colors[draggedColorIndex]) return; colors[draggedColorIndex].categoria = groupName; draggedColorIndex = null; render(true); });
       if (groupName && !isSupplyGroup) {
         const actions = document.createElement("div");
         actions.className = "ajustes-color-group-actions";
@@ -261,7 +261,7 @@
             if (categories.some(item => item !== groupName && !isUnnamed(item) && item.toLocaleLowerCase("es") === nextName.toLocaleLowerCase("es"))) return window.alert("Ya existe un grupo con ese nombre.");
             categories = categories.map(item => item === groupName ? nextName : item);
             colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = nextName; });
-            render();
+            render(true);
           }
         });
         makeAction('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>', "Cambiar nombre", renameGroup);
@@ -274,7 +274,7 @@
           categories.push(copyName);
           colors.push(...groupColors.map(({ color }) => ({ ...color, categoria: copyName })));
           categories.sort((a, b) => a.localeCompare(b, "es"));
-          render();
+          render(true);
         });
         makeAction('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>', "Eliminar grupo", () => openGroupModal({
           title: "Eliminar grupo",
@@ -286,7 +286,7 @@
           onConfirm: () => {
             categories = categories.filter(item => item !== groupName);
             colors.forEach(color => { if ((color.categoria || "") === groupName) color.categoria = ""; });
-            render();
+            render(true);
           }
         }), "planner-schedule-delete");
         heading.append(actions);
@@ -327,23 +327,23 @@
         remove.className = "ajustes-color-remove";
         remove.textContent = "×";
         remove.setAttribute("aria-label", "Eliminar " + color.nombre);
-        remove.addEventListener("click", () => { colors.splice(index, 1); render(); });
+        remove.addEventListener("click", () => { colors.splice(index, 1); render(true); });
         item.append(swatch, name, hex, remove);
         items.append(item);
       });
       section.append(heading, preview, items);
       list.append(section);
     });
-    sync();
+    if (save) sync();
   };
-  document.getElementById("vinyl-group-create").addEventListener("click", () => { if (categories.length >= 30) return window.alert("Alcanzaste el máximo de 30 grupos."); categories.push(createUnnamedGroup()); render(); });
+  document.getElementById("vinyl-group-create").addEventListener("click", () => { if (categories.length >= 30) return window.alert("Alcanzaste el máximo de 30 grupos."); categories.push(createUnnamedGroup()); render(true); });
   addButton.addEventListener("click", () => {
     const nombre = clean(nameInput.value), categoria = "", hex = hexInput.value.toUpperCase();
     if (!nombre) return nameInput.focus();
     if (colors.length >= 100 || colors.some(color => color.nombre.toLocaleLowerCase("es") === nombre.toLocaleLowerCase("es") && (color.categoria || "") === categoria)) return nameInput.focus();
     colors.push({ nombre, categoria, hex });
     nameInput.value = "";
-    render();
+    render(true);
     nameInput.focus();
   });
   nameInput.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); addButton.click(); } });
@@ -435,7 +435,7 @@
       added++;
     });
     if (!added) { setScrapeStatus("No hay " + (scrapedVariantType === "Modelo" ? "modelos" : "colores") + " nuevos seleccionados para importar.", "error"); return; }
-    render();
+    render(true);
     renderScrapeResults();
     setScrapeStatus(added + (added === 1 ? (scrapedVariantType === "Modelo" ? " modelo agregado" : " color agregado") : (scrapedVariantType === "Modelo" ? " modelos agregados" : " colores agregados")) + ". Se guardarán automáticamente.", "success");
   });
