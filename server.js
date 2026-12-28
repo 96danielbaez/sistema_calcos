@@ -153,7 +153,14 @@ function registrarActividad(req, res, next) {
     total: "total", categoria: "categoría", unidad: "unidad",
     diaCompra: "día de compra", horariosJson: "horarios", coloresJson: "colores"
   };
-  const fields = Object.keys(req.body || {}).filter(key => fieldLabels[key]).map(key => fieldLabels[key]);
+  const fields = Object.entries(req.body || {})
+    .filter(([key]) => Boolean(fieldLabels[key]))
+    .map(([key, value]) => {
+      if (["horariosJson", "coloresJson"].includes(key)) return fieldLabels[key];
+      if (!["string", "number", "boolean"].includes(typeof value)) return fieldLabels[key];
+      const safeValue = String(value).trim().slice(0, 60);
+      return safeValue ? fieldLabels[key] + ": " + safeValue : fieldLabels[key];
+    });
   let action = "actualizacion";
   let verb = "Actualizó";
 
