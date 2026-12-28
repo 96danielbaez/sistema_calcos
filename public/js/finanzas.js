@@ -588,21 +588,9 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
 // Orden de objetivos: listener global independiente del modal y de las recargas SPA/AJAX.
 (() => {
   const sortGoalCards = (panel, direction) => {
-    const list = panel?.querySelector(".goal-list");
-    if (!list) return;
-    const cards = Array.from(list.querySelectorAll(".goal-card"));
-    cards.sort((a, b) => {
-      const aTime = Date.parse(a.dataset.createdAt || "");
-      const bTime = Date.parse(b.dataset.createdAt || "");
-      const comparison = Number.isFinite(aTime) && Number.isFinite(bTime)
-        ? aTime - bTime
-        : (a.dataset.goalId || "").localeCompare(b.dataset.goalId || "");
-      return direction === "asc" ? comparison : -comparison;
-    });
-    cards.forEach(card => {
-      list.appendChild(card);
-      const detailList = card.querySelector("[data-goal-page-list]");
-      if (!detailList) return;
+    // El selector ordena exclusivamente los pedidos dentro de cada objetivo.
+    // Las goal-card mantienen siempre su posición original.
+    panel?.querySelectorAll(".goal-card [data-goal-page-list]").forEach(detailList => {
       const rows = Array.from(detailList.querySelectorAll(".goal-detail-row"));
       rows.sort((a, b) => {
         const aDate = Date.parse(a.dataset.orderDate || "");
@@ -616,7 +604,7 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
       detailList.dataset.page = "1";
     });
     document.dispatchEvent(new Event("goal-orders:sorted"));
-  };
+  };;
 
   document.addEventListener("change", event => {
     if (!event.target?.matches?.("#finance-goal-sort")) return;
@@ -672,21 +660,9 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
   });
 
   const sortGoalCards = (panel, direction) => {
-    const list = panel?.querySelector(".goal-list");
-    if (!list) return;
-    const cards = Array.from(list.querySelectorAll(".goal-card"));
-    cards.sort((a, b) => {
-      const aCreated = a.dataset.createdAt || "";
-      const bCreated = b.dataset.createdAt || "";
-      const comparison = aCreated && bCreated
-        ? aCreated.localeCompare(bCreated)
-        : (a.dataset.goalId || "").localeCompare(b.dataset.goalId || "");
-      return direction === "asc" ? comparison : -comparison;
-    });
-    cards.forEach(card => {
-      list.appendChild(card);
-      const detailList = card.querySelector("[data-goal-page-list]");
-      if (!detailList) return;
+    // El selector ordena exclusivamente los pedidos dentro de cada objetivo.
+    // Las goal-card mantienen siempre su posición original.
+    panel?.querySelectorAll(".goal-card [data-goal-page-list]").forEach(detailList => {
       const rows = Array.from(detailList.querySelectorAll(".goal-detail-row"));
       rows.sort((a, b) => {
         const aDate = Date.parse(a.dataset.orderDate || "");
@@ -700,7 +676,7 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
       detailList.dataset.page = "1";
     });
     document.dispatchEvent(new Event("goal-orders:sorted"));
-  };
+  };;
 
   // El selector se maneja globalmente fuera de este inicializador para que
   // también funcione si el modal de objetivos todavía no existe al cargar el script.
