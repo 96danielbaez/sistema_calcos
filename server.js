@@ -3,6 +3,7 @@ require("dotenv").config();
 const dns = require("node:dns");
 const express = require("express");
 const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
 const cron = require("node-cron");
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
@@ -28,6 +29,7 @@ const Insumo = require("./models/Insumo");
 const { safeUrl } = require("./services/extractorProductos");
 const Pedido = require("./models/Pedido");
 const Counter = require("./models/Counter");
+const User = require("./models/User");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -97,6 +99,14 @@ const loginLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: "Demasiados intentos. Esperá unos minutos y volvé a intentar."
+});
+
+const resetPedidosLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: "Demasiados intentos de reinicio. Esperá 15 minutos antes de volver a intentar."
 });
 
 app.use((req, res, next) => {
@@ -347,24 +357,44 @@ app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
   }
 });
 
-app.post("/ajustes/reiniciar-pedidos", requireAuth, async (req, res, next) => {
+app.post("/ajustes/reiniciar-pedidos", requireAuth, resetPedidosLimiter, async (req, res, next) => {
+  const wantsJson = req.get("X-Requested-With") === "XMLHttpRequest";
   try {
-    if (String(req.body.confirmacion || "") !== "CONFIRMADO") {
-      req.session.toast = { type: "error", message: "No se confirmó el reinicio. No se modificó ningún pedido." };
-      return res.redirect("/ajustes");
+    const password = String(req.body.password || "");
+    if (!password) {
+      return res.status(400).json({ ok: false, message: "Ingresá tu contraseña para confirmar el reinicio." });
     }
-    const resultado = await Pedido.deleteMany({});
-    await Counter.findOneAndUpdate(
-      { _id: "pedidos" },
-      { $set: { seq: 0 } },
-      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
-    );
-    req.session.toast = {
-      type: "success",
-      message: "Reinicio completado: " + resultado.deletedCount + " pedidos eliminados y numeración restablecida desde #00001."
-    };
+
+    const user = await User.findById(req.session.user.id).select("passwordHash");
+    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+      return res.status(401).json({ ok: false, message: "La contraseña no es correcta. No se modificó ningún pedido." });
+    }
+
+    let deletedCount = 0;
+    const transaction = await mongoose.startSession();
+    try {
+      await transaction.withTransaction(async () => {
+        const result = await Pedido.deleteMany({}).session(transaction);
+        deletedCount = result.deletedCount || 0;
+        await Counter.findOneAndUpdate(
+          { _id: "pedidos" },
+          { $set: { seq: 0 } },
+          { upsert: true, returnDocument: "after", setDefaultsOnInsert: true, session: transaction }
+        );
+      });
+    } finally {
+      await transaction.endSession();
+    }
+
+    const message = "Reinicio completado: " + deletedCount + " pedidos eliminados y numeración restablecida desde #00001.";
+    req.session.toast = { type: "success", message };
+    if (wantsJson) return res.json({ ok: true, message });
     return res.redirect("/ajustes");
   } catch (error) {
+    if (wantsJson) {
+      console.error("[Reinicio de pedidos] Error:", error);
+      return res.status(500).json({ ok: false, message: "No se pudo completar el reinicio. No vuelvas a intentarlo hasta verificar el estado de los pedidos." });
+    }
     next(error);
   }
 });
