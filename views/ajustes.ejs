@@ -26,9 +26,9 @@
           <strong>Esta acción no se puede deshacer.</strong>
           <span>Se eliminarán todos los pedidos, incluidos sus datos de clientes, estados, pagos y materiales asociados al pedido. No se borrarán los insumos, proveedores, paquetes, colores ni la configuración de horarios.</span>
         </div>
-        <form method="POST" action="/ajustes/reiniciar-pedidos" class="ajustes-reset-form" onsubmit="return window.confirm('¿Estás seguro? Se eliminarán TODOS los pedidos y la numeración volverá a empezar desde #00001. Esta acción no se puede deshacer.') && window.prompt('Para confirmar, escribí REINICIAR:') === 'REINICIAR';">
+        <form method="POST" action="/ajustes/reiniciar-pedidos" class="ajustes-reset-form" onsubmit="if (!window.confirm('¿Estás seguro? Se eliminarán TODOS los pedidos y la numeración volverá a empezar desde #00001. Esta acción no se puede deshacer.')) return false; const confirmacion = window.prompt('Para confirmar, escribí REINICIAR:'); this.elements.confirmacion.value = confirmacion || ''; return confirmacion === 'REINICIAR';">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-          <input type="hidden" name="confirmacion" value="REINICIAR">
+          <input type="hidden" name="confirmacion" value="">
           <button type="submit" class="secondary-button ajustes-reset-button">Reiniciar todos los pedidos</button>
         </form>
       </section>
