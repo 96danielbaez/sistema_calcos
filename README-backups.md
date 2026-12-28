@@ -1,6 +1,6 @@
 # Copias de seguridad de Sistema Calcos (MongoDB M0 + Google Drive)
 
-El respaldo independiente se ejecuta desde una PC o servidor que tenga acceso de red a MongoDB Atlas y a Google Drive. Usa mongodump y la API de Google Drive con autorización OAuth de tu propia cuenta. No depende de los backups administrados de Atlas.
+El respaldo independiente se ejecuta desde una PC o servidor que tenga acceso de red a MongoDB Atlas y a Google Drive. Usa mongodump, cifrado AES-256-GCM antes de salir del equipo y la API de Google Drive con autorización OAuth de tu propia cuenta. No depende de los backups administrados de Atlas.
 
 ## Requisitos
 
@@ -29,6 +29,11 @@ El respaldo independiente se ejecuta desde una PC o servidor que tenga acceso de
 
 8. El programa mostrará un enlace. Abrilo, elegí tu cuenta de Google y autorizá el acceso solicitado.
 9. Se creará automáticamente la carpeta Sistema Calcos - Backups en tu Drive y se guardará el refresh token en el archivo indicado por GOOGLE_DRIVE_OAUTH_FILE, fuera del repositorio.
+10. Generá una clave de cifrado única con este comando y guardala en BACKUP_ENCRYPTION_KEY dentro del .env:
+
+   node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+
+   Guardá también esa clave en un gestor de contraseñas o en un lugar seguro fuera del equipo. Sin ella no se pueden descifrar los respaldos. No la subas a GitHub ni la guardes dentro de la misma carpeta de Drive.
 
 El permiso solicitado es drive.file: la aplicación puede crear y administrar los archivos que genera para esta función, no acceder a todo tu Drive.
 
@@ -45,7 +50,7 @@ Ejecutá:
 
    node scripts/backup-mongodb-drive.js
 
-Confirmá que el archivo .archive.gz aparezca en la carpeta Sistema Calcos - Backups y que el comando termine sin errores.
+Confirmá que el archivo .archive.gz.enc aparezca en la carpeta Sistema Calcos - Backups y que el comando termine sin errores. El contenido se cifra localmente con AES-256-GCM antes de subirlo.
 
 ## Programación diaria en Windows
 
@@ -69,13 +74,17 @@ Las copias sobrantes se eliminan de la carpeta de respaldos.
 
 ## Restauración de emergencia
 
-1. Descargá el archivo .archive.gz deseado desde Drive.
+1. Descargá el archivo .archive.gz.enc deseado desde Drive.
 2. Detené Sistema Calcos y cualquier proceso que escriba en la base.
-3. Ejecutá mongorestore apuntando a la URI de destino y al archivo descargado:
+3. Con la misma BACKUP_ENCRYPTION_KEY, descifrá el archivo:
+
+   node scripts/decrypt-backup.js archivo.archive.gz.enc database.archive.gz
+
+4. Ejecutá mongorestore apuntando a la URI de destino y al archivo descifrado:
 
    mongorestore --uri="MONGODB_URI_DE_DESTINO" --gzip --archive="database.archive.gz" --drop
 
-4. Verificá los datos antes de volver a habilitar el sistema.
+5. Verificá los datos antes de volver a habilitar el sistema.
 
 Importante: --drop elimina las colecciones existentes que se restauran. Usalo solamente sobre la base de destino correcta y después de comprobar la URI. Hacé primero una prueba de restauración sobre una base de prueba, nunca sobre producción.
 
