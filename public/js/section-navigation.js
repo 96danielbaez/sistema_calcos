@@ -84,8 +84,13 @@
     // La calculadora monta el modal de alta directamente en body. Al salir,
     // retirarlo evita que quede un modal huérfano y duplique IDs al entrar a Pedidos.
     if (oldMain && currentKey.split("?")[0] === "/calculadora" && pageKey(url).split("?")[0] !== "/calculadora") {
-      document.querySelectorAll("#new-order-modal").forEach(modal => {
-        if (!oldMain.contains(modal)) modal.remove();
+      // Los tres modales de Pedidos se importan al body desde la calculadora.
+      // Si quedan fuera de main, al entrar en /pedidos pueden ocultar las instancias
+      // nuevas y hacer que pedidos-modal.js inicialice los nodos equivocados.
+      ["#new-order-modal", "#edit-order-modal", "#order-ticket-modal"].forEach(selector => {
+        document.querySelectorAll(selector).forEach(modal => {
+          if (!oldMain.contains(modal)) modal.remove();
+        });
       });
     }
     if (!oldMain || !page || !page.main) return false;
