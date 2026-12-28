@@ -599,7 +599,23 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
         : (a.dataset.goalId || "").localeCompare(b.dataset.goalId || "");
       return direction === "asc" ? comparison : -comparison;
     });
-    cards.forEach(card => list.appendChild(card));
+    cards.forEach(card => {
+      list.appendChild(card);
+      const detailList = card.querySelector("[data-goal-page-list]");
+      if (!detailList) return;
+      const rows = Array.from(detailList.querySelectorAll(".goal-detail-row"));
+      rows.sort((a, b) => {
+        const aDate = Date.parse(a.dataset.orderDate || "");
+        const bDate = Date.parse(b.dataset.orderDate || "");
+        const comparison = Number.isFinite(aDate) && Number.isFinite(bDate)
+          ? aDate - bDate
+          : (a.dataset.orderNumber || "").localeCompare(b.dataset.orderNumber || "", "es", { numeric: true });
+        return direction === "asc" ? comparison : -comparison;
+      });
+      rows.forEach(row => detailList.appendChild(row));
+      detailList.dataset.page = "1";
+    });
+    document.dispatchEvent(new Event("goal-orders:refresh"));
   };
 
   document.addEventListener("change", event => {
@@ -667,7 +683,23 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
         : (a.dataset.goalId || "").localeCompare(b.dataset.goalId || "");
       return direction === "asc" ? comparison : -comparison;
     });
-    cards.forEach(card => list.appendChild(card));
+    cards.forEach(card => {
+      list.appendChild(card);
+      const detailList = card.querySelector("[data-goal-page-list]");
+      if (!detailList) return;
+      const rows = Array.from(detailList.querySelectorAll(".goal-detail-row"));
+      rows.sort((a, b) => {
+        const aDate = Date.parse(a.dataset.orderDate || "");
+        const bDate = Date.parse(b.dataset.orderDate || "");
+        const comparison = Number.isFinite(aDate) && Number.isFinite(bDate)
+          ? aDate - bDate
+          : (a.dataset.orderNumber || "").localeCompare(b.dataset.orderNumber || "", "es", { numeric: true });
+        return direction === "asc" ? comparison : -comparison;
+      });
+      rows.forEach(row => detailList.appendChild(row));
+      detailList.dataset.page = "1";
+    });
+    document.dispatchEvent(new Event("goal-orders:refresh"));
   };
 
   // El selector se maneja globalmente fuera de este inicializador para que
