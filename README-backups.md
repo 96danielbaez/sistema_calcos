@@ -1,37 +1,51 @@
 # Copias de seguridad de Sistema Calcos (MongoDB M0 + Google Drive)
 
-El respaldo independiente se ejecuta desde una PC o servidor que tenga acceso de red a MongoDB Atlas y a Google Drive. No depende de los backups administrados de Atlas.
+El respaldo independiente se ejecuta desde una PC o servidor que tenga acceso de red a MongoDB Atlas y a Google Drive. Usa mongodump y la API de Google Drive con autorización OAuth de tu propia cuenta. No depende de los backups administrados de Atlas.
 
 ## Requisitos
 
 - Node.js 20.19 o superior.
 - MongoDB Database Tools, con mongodump disponible en el PATH.
 - Un proyecto de Google Cloud con Google Drive API habilitada.
-- Una cuenta de servicio de Google y su archivo JSON de credenciales.
-- Una carpeta de Google Drive compartida con el correo de la cuenta de servicio como Editor.
+- Un cliente OAuth 2.0 de tipo Desktop app.
 - La IP pública del equipo que ejecuta el respaldo debe estar autorizada en Network Access de MongoDB Atlas.
 
-## Configuración
+## Configurar Google Drive (una sola vez)
 
-1. En Google Cloud Console, habilitá Google Drive API.
-2. Creá una cuenta de servicio y generá una clave JSON. Guardá el archivo fuera del repositorio, por ejemplo C:\SistemaCalcos-secrets\drive-service-account.json.
-3. Creá una carpeta en Google Drive llamada Sistema Calcos - Backups.
-4. Compartí esa carpeta con el correo client_email que aparece en el JSON, con permiso de Editor.
-5. Copiá el ID de la carpeta desde su URL de Drive.
-6. Agregá estas variables al .env local (nunca las subas a GitHub):
+1. Abrí Google Cloud Console y creá un proyecto.
+2. Habilitá Google Drive API.
+3. Configurá la pantalla de consentimiento OAuth. Si la aplicación es externa, agregá tu cuenta como usuario de prueba mientras la configurás.
+4. Creá un OAuth Client ID de tipo Desktop app.
+5. Copiá el Client ID y el Client Secret al archivo .env local:
 
-   GOOGLE_SERVICE_ACCOUNT_FILE=C:\SistemaCalcos-secrets\drive-service-account.json
-   DRIVE_BACKUP_FOLDER_ID=ID_DE_LA_CARPETA
-   MONGODB_DATABASE=sistema_calcos
+   GOOGLE_CLIENT_ID=CLIENT_ID_DE_GOOGLE
+   GOOGLE_CLIENT_SECRET=CLIENT_SECRET_DE_GOOGLE
+   GOOGLE_DRIVE_OAUTH_FILE=C:\SistemaCalcos-secrets\google-drive-oauth.json
 
-   El script también obtiene el nombre de la base desde la ruta de MONGODB_URI si no definís MONGODB_DATABASE.
+6. Configurá el estado de publicación de la aplicación OAuth como In production antes de depender de ella a largo plazo. Los refresh tokens emitidos a aplicaciones externas que permanecen en Testing pueden expirar a los 7 días.
+7. Ejecutá desde la carpeta raíz del proyecto:
 
-7. Instalá MongoDB Database Tools y verificá desde una terminal que mongodump --version funcione.
-8. Ejecutá una primera copia manual desde la carpeta del proyecto:
+   node scripts/authorize-google-drive.js
+
+8. El programa mostrará un enlace. Abrilo, elegí tu cuenta de Google y autorizá el acceso solicitado.
+9. Se creará automáticamente la carpeta Sistema Calcos - Backups en tu Drive y se guardará el refresh token en el archivo indicado por GOOGLE_DRIVE_OAUTH_FILE, fuera del repositorio.
+
+El permiso solicitado es drive.file: la aplicación puede crear y administrar los archivos que genera para esta función, no acceder a todo tu Drive.
+
+## Configurar MongoDB
+
+1. Instalá MongoDB Database Tools.
+2. Verificá desde una terminal que mongodump --version funcione.
+3. Confirmá que la IP pública del equipo esté permitida en Atlas > Network Access.
+4. La variable MONGODB_URI debe ser la misma URI de conexión que utiliza la aplicación. El nombre de la base se obtiene de la ruta de la URI; si no está presente, definí MONGODB_DATABASE.
+
+## Primera copia manual
+
+Ejecutá:
 
    node scripts/backup-mongodb-drive.js
 
-9. Confirmá que el archivo .archive.gz aparezca en la carpeta de Drive y que el comando termine sin errores.
+Confirmá que el archivo .archive.gz aparezca en la carpeta Sistema Calcos - Backups y que el comando termine sin errores.
 
 ## Programación diaria en Windows
 
@@ -40,10 +54,9 @@ Usá el Programador de tareas de Windows para ejecutar diariamente, por ejemplo 
 - Programa: ruta completa a node.exe.
 - Argumentos: ruta completa a scripts\backup-mongodb-drive.js.
 - Iniciar en: carpeta raíz del proyecto.
-- Ejecutar aunque el usuario no haya iniciado sesión, si el equipo y la cuenta lo permiten.
 - Activar "Ejecutar lo antes posible después de un inicio programado perdido".
 
-La PC debe estar encendida, conectada a Internet y no suspendida para que se ejecute la tarea.
+La PC debe estar encendida, conectada a Internet y no suspendida para que se ejecute la tarea. Si el sistema está alojado en un servidor, conviene programar el script en ese mismo servidor en lugar de depender de la PC.
 
 ## Retención
 
@@ -52,7 +65,7 @@ Después de cada copia, el script conserva:
 - La copia más reciente de cada una de las últimas 4 semanas.
 - La copia más reciente de cada uno de los últimos 3 meses.
 
-Las copias sobrantes se eliminan de la carpeta configurada.
+Las copias sobrantes se eliminan de la carpeta de respaldos.
 
 ## Restauración de emergencia
 
@@ -66,4 +79,4 @@ Las copias sobrantes se eliminan de la carpeta configurada.
 
 Importante: --drop elimina las colecciones existentes que se restauran. Usalo solamente sobre la base de destino correcta y después de comprobar la URI. Hacé primero una prueba de restauración sobre una base de prueba, nunca sobre producción.
 
-El respaldo no incluye usuarios ni roles internos de admin; incluye los documentos, índices y colecciones de la base de datos de la aplicación.
+El respaldo incluye documentos, índices y colecciones de la base de datos de la aplicación. No incluye usuarios ni roles internos de admin.
