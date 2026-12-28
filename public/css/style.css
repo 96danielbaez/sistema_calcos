@@ -6413,3 +6413,9 @@ body.dashboard-page > header.topbar{
   border-color: #b84b5a;
   background: #b84b5a;
 }
+
+
+/* Modal central de confirmación para reiniciar pedidos */
+.ajustes-reset-modal .ajustes-reset-dialog{animation:delete-confirm-in .18s ease-out}
+.ajustes-reset-modal .ajustes-reset-modal-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff5f4;color:#a34a50;font-size:12px;line-height:1.5}
+.ajustes-reset-modal #ajustes-reset-confirm:disabled{opacity:.7;cursor:wait;transform:none}
