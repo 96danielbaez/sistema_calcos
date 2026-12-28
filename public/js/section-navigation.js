@@ -174,6 +174,21 @@
     const key = pageKey(url);
     if (key === currentKey) return;
 
+    // El formulario de alta de la Calculadora se importa desde /pedidos y sus
+    // módulos capturan referencias a nodos externos al main. Al pasar luego a
+    // Pedidos, una restauración SPA puede conservar listeners de esa instancia
+    // y dejar inactivos edición/ticket. En ese único recorrido reiniciamos el
+    // documento completo para que Pedidos monte sus tres modales y módulos
+    // desde el HTML original, con un ciclo de vida limpio.
+    if (
+      currentKey.split("?")[0] === "/calculadora" &&
+      url.pathname === "/pedidos" &&
+      window.__calculatorOrderModalInitializedFor
+    ) {
+      location.assign(url.href);
+      return;
+    }
+
     navigating = true;
     const currentPage = captureCurrentPage();
     if (currentPage) cache.set(currentKey, currentPage);
