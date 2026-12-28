@@ -54,14 +54,31 @@ Confirmá que el archivo .archive.gz.enc aparezca en la carpeta Sistema Calcos -
 
 ## Programación diaria en Windows
 
-Usá el Programador de tareas de Windows para ejecutar diariamente, por ejemplo a las 03:00:
+El repositorio incluye un instalador de la tarea programada y un ejecutor que guarda registros locales.
 
-- Programa: ruta completa a node.exe.
-- Argumentos: ruta completa a scripts\backup-mongodb-drive.js.
-- Iniciar en: carpeta raíz del proyecto.
-- Activar "Ejecutar lo antes posible después de un inicio programado perdido".
+1. Abrí PowerShell como tu usuario habitual (no hace falta ejecutarlo como administrador en una instalación personal).
+2. Ubicate en la carpeta raíz del proyecto.
+3. Ejecutá:
 
-La PC debe estar encendida, conectada a Internet y no suspendida para que se ejecute la tarea. Si el sistema está alojado en un servidor, conviene programar el script en ese mismo servidor en lugar de depender de la PC.
+   npm run backup:task:install
+
+   Por defecto, Windows programará la copia todos los días a las 03:00. Para elegir otro horario, ejecutá:
+
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-backup-task.ps1 -Time "02:30"
+
+4. Para iniciar una prueba manual desde el Programador de tareas:
+
+   Start-ScheduledTask -TaskName "Sistema Calcos - Backup Google Drive"
+
+5. Para consultar el estado de la última ejecución:
+
+   Get-ScheduledTaskInfo -TaskName "Sistema Calcos - Backup Google Drive"
+
+6. Los registros quedan en logs\backups, dentro del proyecto. Se conservan los últimos 60 días.
+
+La tarea se registra para tu usuario de Windows, usa la ruta completa de Node.js detectada al instalarla, intenta ejecutarse al volver de una ausencia y solicita despertar la PC si Windows y el plan de energía permiten los temporizadores de activación. La tarea no se ejecutará si la PC está apagada; para que pueda usar las credenciales del usuario, mantené la sesión de Windows iniciada (podés bloquearla).
+
+Antes de instalar la tarea, completá el .env, autorizá Google Drive y ejecutá una primera copia manual correctamente. Si la PC está suspendida, WakeToRun depende de que los temporizadores de activación estén habilitados en Windows/BIOS.
 
 ## Retención
 
