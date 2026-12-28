@@ -6374,3 +6374,40 @@ body.dashboard-page > header.topbar{
     margin:0 8px 10px;
   }
 }
+
+
+/* Ajustes: reinicio de pedidos de prueba */
+.ajustes-reset-panel {
+  grid-column: 1 / -1;
+  border: 1px solid rgba(190, 75, 91, .18);
+}
+.ajustes-reset-warning {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(190, 75, 91, .2);
+  border-radius: 12px;
+  background: rgba(190, 75, 91, .055);
+  color: var(--text-secondary, #626477);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ajustes-reset-warning strong {
+  color: #b84b5a;
+  font-weight: 650;
+}
+.ajustes-reset-form {
+  display: flex;
+  justify-content: flex-end;
+}
+.ajustes-reset-button {
+  color: #b84b5a;
+  border-color: rgba(190, 75, 91, .28);
+}
+.ajustes-reset-button:hover {
+  color: #fff;
+  border-color: #b84b5a;
+  background: #b84b5a;
+}
