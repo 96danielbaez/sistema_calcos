@@ -79,7 +79,12 @@ async function main() {
         Authorization: "Bearer " + tokens.access_token,
         "Content-Type": "application/json"
       };
-      const folder = await requestJson(DRIVE_API + "/files?fields=id,name", {
+      const folderSearch = new URL(DRIVE_API + "/files");
+      folderSearch.searchParams.set("q", "name = 'Sistema Calcos - Backups' and mimeType = 'application/vnd.google-apps.folder' and trashed = false");
+      folderSearch.searchParams.set("pageSize", "10");
+      folderSearch.searchParams.set("fields", "files(id,name)");
+      const foundFolders = await requestJson(folderSearch.toString(), { headers: { Authorization: driveHeaders.Authorization } });
+      const folder = foundFolders.files?.[0] || await requestJson(DRIVE_API + "/files?fields=id,name", {
         method: "POST",
         headers: driveHeaders,
         body: JSON.stringify({
