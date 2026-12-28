@@ -1,4 +1,17 @@
 (() => {
+  const resetOrdersForm = document.getElementById("ajustes-reset-orders form");
+  if (resetOrdersForm) {
+    resetOrdersForm.addEventListener("submit", event => {
+      const confirmed = window.confirm("¿Estás seguro? Se eliminarán TODOS los pedidos y la numeración volverá a empezar desde #00001. Esta acción no se puede deshacer.");
+      if (!confirmed) {
+        event.preventDefault();
+        return;
+      }
+      const confirmationInput = resetOrdersForm.querySelector('[name="confirmacion"]');
+      if (confirmationInput) confirmationInput.value = "CONFIRMADO";
+    });
+  }
+
   const form = document.getElementById("vinyl-colors-form");
   if (!form) return;
   const nameInput = document.getElementById("vinyl-color-name");
