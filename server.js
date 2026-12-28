@@ -22,6 +22,8 @@ const planificadorRoutes = require("./routes/planificador");
 const comprasRoutes = require("./routes/compras");
 const objetivosRoutes = require("./routes/objetivos");
 const finanzasRoutes = require("./routes/finanzas");
+const actividadRoutes = require("./routes/actividad");
+const ActivityLog = require("./models/ActivityLog");
 const PreferenciasMenu = require("./models/PreferenciasMenu");
 const PreferenciasPlanificador = require("./models/PreferenciasPlanificador");
 const PreferenciasColores = require("./models/PreferenciasColores");
@@ -124,6 +126,86 @@ app.use((req, res, next) => {
 
 
 
+// Registra operaciones exitosas sin almacenar contraseñas, contactos ni sesiones.
+function registrarActividad(req, res, next) {
+  if (!["POST", "PUT", "PATCH", "DELETE"].includes(req.method) || !req.session?.user) return next();
+
+  const requestPath = String(req.path || "").slice(0, 240);
+  if (/^\/(login|logout|actividad)(\/|$)/.test(requestPath)) return next();
+  if (/\/(extraer|verificar-enlaces|recargar|actualizar-precios|organizacion|orden)(\/|$)/.test(requestPath)) return next();
+
+  const partes = requestPath.split("/").filter(Boolean);
+  const section = partes[0] || "sistema";
+  const idMatch = requestPath.match(/\/([a-f\d]{24})(?:\/|$)/i);
+  const entityId = idMatch ? idMatch[1] : "";
+  const suffix = partes[partes.length - 1] || "";
+  const labels = {
+    pedidos: "pedido", insumos: "insumo", compras: "compra",
+    paquetes: "paquete", proveedores: "proveedor", ajustes: "configuración",
+    planificador: "jornada laboral", finanzas: "finanzas"
+  };
+  const entityType = labels[section] || section;
+  const fieldLabels = {
+    estado: "estado", prioridad: "prioridad", estadoPago: "estado de pago",
+    montoAbonado: "monto abonado", medioPago: "medio de pago", precio: "precio",
+    cantidad: "cantidad", recibido: "recepción", proveedor: "proveedor",
+    fechaProgramada: "fecha programada", fechaCompra: "fecha de compra",
+    total: "total", categoria: "categoría", unidad: "unidad",
+    diaCompra: "día de compra", horariosJson: "horarios", coloresJson: "colores"
+  };
+  const fields = Object.keys(req.body || {}).filter(key => fieldLabels[key]).map(key => fieldLabels[key]);
+  let action = "actualizacion";
+  let verb = "Actualizó";
+
+  if (/reiniciar-pedidos/.test(requestPath)) {
+    action = "eliminacion";
+    verb = "Reinició";
+  } else if (suffix === "eliminar" || suffix === "eliminar-registros" || req.method === "DELETE") {
+    action = "eliminacion";
+    verb = "Eliminó";
+  } else if (suffix === "editar" || (section === "proveedores" && suffix === "actualizar")) {
+    action = "edicion";
+    verb = "Editó";
+  } else if (req.method === "POST" && (requestPath === "/" + section || (section === "pedidos" && partes.length === 1))) {
+    action = "creacion";
+    verb = "Creó";
+  } else if (suffix === "prioridad") {
+    verb = "Cambió la prioridad de";
+  } else if (suffix === "recepcion") {
+    verb = "Actualizó la recepción de";
+  } else if (suffix === "marcar") {
+    verb = "Actualizó";
+  }
+
+  let summary;
+  if (section === "ajustes" && suffix === "reiniciar-pedidos") {
+    summary = "Reinició los pedidos y restableció la numeración";
+  } else {
+    summary = verb + " " + entityType;
+    if (entityId) summary += " (" + entityId.slice(0, 8) + ")";
+  }
+  if (fields.length && action !== "eliminacion") summary += " · Campos: " + fields.join(", ");
+
+  const actor = req.session.user;
+  res.once("finish", () => {
+    if (res.statusCode < 200 || res.statusCode >= 400) return;
+    ActivityLog.create({
+      actorId: actor.id,
+      actorName: String(actor.name || "Usuario").slice(0, 120),
+      section,
+      action,
+      entityType,
+      entityId,
+      summary: summary.slice(0, 240),
+      path: requestPath,
+      fields: fields.slice(0, 20)
+    }).catch(error => console.error("[Actividad] No se pudo guardar el registro:", error.message));
+  });
+  next();
+}
+
+app.use(registrarActividad);
+
 // Orden personalizado del menú lateral, guardado por usuario.
 const MENU_ITEMS = [
   { id: "pedidos", label: "Pedidos", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM9 11h6M9 15h6M9 18h3"/></svg>', href: "/pedidos" },
@@ -132,6 +214,7 @@ const MENU_ITEMS = [
   { id: "compras", label: "Compras", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M9 12h9"/></svg>', href: "/compras" },
   { id: "finanzas", label: "Finanzas", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>', href: "/finanzas" },
   { id: "paquetes", label: "Paquetes y servicios", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12.1V21"/></svg>', href: "/paquetes" },
+  { id: "actividad", label: "Actividad", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>', href: "/actividad" },
   { id: "cotizar", label: "Calculadora de corte", icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 19.5 4.5M6.5 4.5h13v13"/><path d="M4 9V4h5M15 20h5v-5"/><path d="M8 16h.01M12 12h.01"/></svg>', href: "/calculadora" }
 ];
 
@@ -434,6 +517,7 @@ app.use("/planificador", planificadorRoutes);
 app.use("/compras", comprasRoutes);
 app.use("/finanzas/objetivos", objetivosRoutes);
 app.use("/finanzas", finanzasRoutes);
+app.use("/actividad", actividadRoutes);
 // Objetivos existe únicamente dentro de Finanzas: /finanzas/objetivos.
 
 app.use((req, res) => {
