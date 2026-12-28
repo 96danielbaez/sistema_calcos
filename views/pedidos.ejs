@@ -73,7 +73,7 @@
             <option value="Entregado">Entregado</option>
             <option value="Cancelado">Cancelado</option>
           </select></label>
-          <label><span>Fecha de pedido</span><select id="order-date-sort" aria-label="Ordenar por fecha de pedido"><option value="desc">Más recientes primero</option><option value="asc">Más antiguos primero</option></select></label>
+          <label><span>Fecha de pedido</span><select id="order-date-sort" aria-label="Ordenar por fecha de pedido"><option value="asc" selected>Más antiguos primero</option><option value="desc">Más recientes primero</option></select></label>
           <label><span>Pedidos por página</span><select id="order-page-size" aria-label="Pedidos por página">
             <option value="10">10</option>
             <option value="20">20</option>
@@ -265,7 +265,7 @@
   <script>function money(value){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(Number(value)||0)}</script>
   <script src="/js/fecha-entrega.js?v=20261227-1" defer></script>
   <script src="/js/pedidos.js?v=20261226-9" defer></script>
-  <script src="/js/pedidos-listado.js?v=20261227-3" defer></script>
+  <script src="/js/pedidos-listado.js?v=20261227-4" defer></script>
   <script src="/js/pedido-vinilos.js?v=20261226-4" defer></script>
   <script src="/js/pedidos-modal.js?v=20261227-6" defer></script>
   <script src="/js/delete-confirm.js?v=20261224-3" defer></script>
