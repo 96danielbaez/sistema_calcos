@@ -349,7 +349,7 @@ app.post("/ajustes/colores/extraer", requireAuth, async (req, res) => {
 
 app.post("/ajustes/reiniciar-pedidos", requireAuth, async (req, res, next) => {
   try {
-    if (String(req.body.confirmacion || "").trim().toUpperCase() !== "REINICIAR") {
+    if (String(req.body.confirmacion || "") !== "CONFIRMADO") {
       req.session.toast = { type: "error", message: "No se confirmó el reinicio. No se modificó ningún pedido." };
       return res.redirect("/ajustes");
     }
