@@ -314,14 +314,9 @@ router.get("/", async (req, res, next) => {
       });
     });
     const catalogoVinilos = await catalogosVinilos(req);
-    const prioridadPeso = { Alta: 0, Normal: 1 };
-    pedidos.sort((a, b) =>
-      Number(["Entregado", "Cancelado"].includes(a.estado)) - Number(["Entregado", "Cancelado"].includes(b.estado)) ||
-      Number(b.atrasado) - Number(a.atrasado) ||
-      prioridadPeso[a.prioridadCalculada] - prioridadPeso[b.prioridadCalculada] ||
-      (a.diasEntrega ?? 99999) - (b.diasEntrega ?? 99999) ||
-      b.numero - a.numero
-    );
+    // Orden inicial por número de pedido: los más antiguos primero,
+    // sin depender del estado ni de la fecha estimada de entrega.
+    pedidos.sort((a, b) => a.numero - b.numero);
 
     const activos = pedidos.filter((pedido) => !["Entregado", "Cancelado"].includes(pedido.estado));
     const pedidosDeHoy = pedidos.filter((pedido) => {
