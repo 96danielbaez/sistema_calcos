@@ -10,7 +10,9 @@
     "crear-admin": "node scripts/create-admin.js",
     "authorize:drive": "node scripts/authorize-google-drive.js",
     "backup:drive": "node scripts/backup-mongodb-drive.js",
-    "decrypt:backup": "node scripts/decrypt-backup.js"
+    "decrypt:backup": "node scripts/decrypt-backup.js",
+    "backup:task:install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-backup-task.ps1",
+    "backup:task:run": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-backup.ps1"
   },
   "engines": {
     "node": ">=20.19.0"
