@@ -7,7 +7,13 @@
   const updated = document.getElementById("activity-updated");
   const note = document.getElementById("activity-note");
   const clear = document.getElementById("activity-clear");
-  if (!form || !list || !total || !updated || !note || !clear) return;
+  const pageLabel = document.getElementById("activity-page-label");
+  const range = document.getElementById("activity-range");
+  const inlineTotal = document.getElementById("activity-total-inline");
+  const pagination = document.getElementById("activity-pagination");
+  const deleteForm = document.querySelector(".activity-delete-form");
+  const pageInput = form?.querySelector('[name="pagina"]');
+  if (!form || !list || !total || !updated || !note || !clear || !pageLabel || !range || !inlineTotal || !pagination || !deleteForm || !pageInput) return;
 
   let timer = null;
   let requestId = 0;
@@ -94,9 +100,16 @@
       actualizarLista(Array.isArray(data.actividades) ? data.actividades : []);
       window.scrollTo(0, scrollActual);
       total.textContent = (data.total || 0) + (data.total === 1 ? " registro" : " registros");
-      note.textContent = data.total > data.limite
-        ? "Se muestran los 100 movimientos más recientes. Usá los filtros para acotar la búsqueda."
-        : "";
+      inlineTotal.textContent = data.total || 0;
+      const primero = data.total ? ((data.pagina - 1) * data.limite + 1) : 0;
+      const ultimo = Math.min(data.pagina * data.limite, data.total);
+      range.textContent = primero ? primero + "–" + ultimo : "0";
+      pageLabel.textContent = "Página " + data.pagina + " de " + data.paginas;
+      pageInput.value = data.pagina;
+      pagination.querySelector('[data-activity-page="-1"]').disabled = data.pagina <= 1;
+      pagination.querySelector('[data-activity-page="1"]').disabled = data.pagina >= data.paginas;
+      deleteForm.querySelector('button[type="submit"]').disabled = data.total === 0;
+      note.textContent = data.total ? "Los registros se muestran del más reciente al más antiguo." : "";
       updated.textContent = "Actualizado " + new Intl.DateTimeFormat("es-AR", {
         hour: "2-digit", minute: "2-digit", second: "2-digit",
         timeZone: "America/Argentina/Buenos_Aires"
@@ -113,8 +126,26 @@
     timer = window.setTimeout(refrescar, delay);
   }
 
-  form.addEventListener("change", () => programar(100));
-  if (search) search.addEventListener("input", () => programar(350));
+  form.addEventListener("change", event => {
+    if (event.target.name !== "pagina") pageInput.value = "1";
+    programar(100);
+  });
+  if (search) search.addEventListener("input", () => {
+    pageInput.value = "1";
+    programar(350);
+  });
+  pagination.addEventListener("click", event => {
+    const button = event.target.closest("[data-activity-page]");
+    if (!button || button.disabled) return;
+    pageInput.value = String(Math.max(1, Number(pageInput.value || 1) + Number(button.dataset.activityPage)));
+    programar(0);
+  });
+  deleteForm.addEventListener("submit", () => {
+    const params = new FormData(form);
+    ["desde", "hasta", "seccion", "accion", "buscar"].forEach(name => {
+      deleteForm.elements[name].value = params.get(name) || "";
+    });
+  });
   form.addEventListener("submit", event => {
     event.preventDefault();
     programar(0);
