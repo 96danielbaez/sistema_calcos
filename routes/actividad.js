@@ -17,7 +17,7 @@ const SECCIONES = [
 ];
 
 function fechaValida(value) {
-  return /^\\d{4}-\\d{2}-\\d{2}$/.test(String(value || ""));
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(value || ""));
 }
 
 function construirFiltro(query) {
@@ -36,7 +36,7 @@ function construirFiltro(query) {
   if (seccion) filtro.section = seccion;
   if (accion) filtro.action = accion;
   if (buscar) {
-    const escaped = buscar.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
+    const escaped = buscar.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     filtro.$or = [
       { summary: { $regex: escaped, $options: "i" } },
       { entityId: { $regex: escaped, $options: "i" } },
