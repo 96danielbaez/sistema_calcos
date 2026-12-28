@@ -588,28 +588,39 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
 // Orden de objetivos: listener global independiente del modal y de las recargas SPA/AJAX.
 (() => {
   const sortGoalCards = (panel, direction) => {
-    // El selector ordena exclusivamente los pedidos dentro de cada objetivo.
-    // Las goal-card mantienen siempre su posición original.
-    panel?.querySelectorAll(".goal-card [data-goal-page-list]").forEach(detailList => {
-      const rows = Array.from(detailList.querySelectorAll(".goal-detail-row"));
+    // Ordena cada lista de pedidos de forma independiente; nunca mueve objetivos.
+    const goalCards = panel?.querySelectorAll(".goal-card") || [];
+    goalCards.forEach(card => {
+      const detailList = card.querySelector("[data-goal-page-list]");
+      if (!detailList) return;
+
+      const rows = Array.from(detailList.querySelectorAll(":scope > .goal-detail-row"));
       rows.sort((a, b) => {
-        const aDate = Date.parse(a.dataset.orderDate || "");
-        const bDate = Date.parse(b.dataset.orderDate || "");
-        const comparison = Number.isFinite(aDate) && Number.isFinite(bDate)
-          ? aDate - bDate
-          : (a.dataset.orderNumber || "").localeCompare(b.dataset.orderNumber || "", "es", { numeric: true });
+        const dateA = a.getAttribute("data-order-date") || "";
+        const dateB = b.getAttribute("data-order-date") || "";
+        const dateComparison = dateA.localeCompare(dateB);
+        const comparison = dateComparison ||
+          (a.getAttribute("data-order-number") || "").localeCompare(
+            b.getAttribute("data-order-number") || "", "es", { numeric: true }
+          );
         return direction === "asc" ? comparison : -comparison;
       });
+
       rows.forEach(row => detailList.appendChild(row));
       detailList.dataset.page = "1";
     });
-    document.dispatchEvent(new Event("goal-orders:sorted"));
-  };;
 
-  document.addEventListener("change", event => {
-    if (!event.target?.matches?.("#finance-goal-sort")) return;
-    sortGoalCards(document.getElementById("finance-goals-panel"), event.target.value);
-  });
+    document.dispatchEvent(new Event("goal-orders:sorted"));
+  };;;
+
+    const applyGoalOrder = event => {
+    if (event && !event.target?.matches?.("#finance-goal-sort")) return;
+    const selector = document.getElementById("finance-goal-sort");
+    if (!selector) return;
+    sortGoalCards(document.getElementById("finance-goals-panel"), selector.value);
+  };
+  document.addEventListener("change", applyGoalOrder);
+  document.addEventListener("input", applyGoalOrder);
 
   const applyInitialOrder = () => {
     const selector = document.getElementById("finance-goal-sort");
@@ -660,23 +671,30 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
   });
 
   const sortGoalCards = (panel, direction) => {
-    // El selector ordena exclusivamente los pedidos dentro de cada objetivo.
-    // Las goal-card mantienen siempre su posición original.
-    panel?.querySelectorAll(".goal-card [data-goal-page-list]").forEach(detailList => {
-      const rows = Array.from(detailList.querySelectorAll(".goal-detail-row"));
+    // Ordena cada lista de pedidos de forma independiente; nunca mueve objetivos.
+    const goalCards = panel?.querySelectorAll(".goal-card") || [];
+    goalCards.forEach(card => {
+      const detailList = card.querySelector("[data-goal-page-list]");
+      if (!detailList) return;
+
+      const rows = Array.from(detailList.querySelectorAll(":scope > .goal-detail-row"));
       rows.sort((a, b) => {
-        const aDate = Date.parse(a.dataset.orderDate || "");
-        const bDate = Date.parse(b.dataset.orderDate || "");
-        const comparison = Number.isFinite(aDate) && Number.isFinite(bDate)
-          ? aDate - bDate
-          : (a.dataset.orderNumber || "").localeCompare(b.dataset.orderNumber || "", "es", { numeric: true });
+        const dateA = a.getAttribute("data-order-date") || "";
+        const dateB = b.getAttribute("data-order-date") || "";
+        const dateComparison = dateA.localeCompare(dateB);
+        const comparison = dateComparison ||
+          (a.getAttribute("data-order-number") || "").localeCompare(
+            b.getAttribute("data-order-number") || "", "es", { numeric: true }
+          );
         return direction === "asc" ? comparison : -comparison;
       });
+
       rows.forEach(row => detailList.appendChild(row));
       detailList.dataset.page = "1";
     });
+
     document.dispatchEvent(new Event("goal-orders:sorted"));
-  };;
+  };;;
 
   // El selector se maneja globalmente fuera de este inicializador para que
   // también funcione si el modal de objetivos todavía no existe al cargar el script.
