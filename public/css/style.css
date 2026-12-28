@@ -1874,7 +1874,7 @@ body{font-size:16px;zoom:1.06}
 /* Ajustes generales, independientes del Planificador */
 .topbar-settings-link{color:#7046a7!important;font-weight:800!important}
 .topbar-settings-link.is-current{padding:8px 12px;border-radius:9px;background:#f3eefe}
-.ajustes-content{width:100%;max-width:1180px;margin:0 auto}
+.ajustes-content{width:100%;max-width:none;margin:0}
 .ajustes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
 .ajustes-panel{min-width:0;width:100%;height:auto;box-sizing:border-box}
 .ajustes-panel.planner-work-panel{margin-top:0}
