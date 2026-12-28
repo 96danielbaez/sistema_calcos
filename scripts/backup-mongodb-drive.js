@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const crypto = require("node:crypto");
 const { spawn } = require("node:child_process");
+const { createReadStream } = require("node:fs");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
@@ -14,10 +15,6 @@ function required(name) {
   const value = process.env[name];
   if (!value) throw new Error("Falta configurar " + name + " en el archivo .env.");
   return value;
-}
-
-function base64url(value) {
-  return Buffer.from(value).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 
 function isoDateParts(date) {
@@ -40,37 +37,26 @@ function backupName(date) {
 function getDatabaseName(uri) {
   const parsed = new URL(uri);
   const name = decodeURIComponent(parsed.pathname.replace(/^\/+/, "").split("/")[0] || "");
-  if (!name || name === "admin" || name === "local" || name === "config") {
+  if (!name || ["admin", "local", "config"].includes(name)) {
     throw new Error("No se pudo determinar la base de datos de la URI. Definí MONGODB_DATABASE con el nombre correcto.");
   }
   return name;
 }
 
-async function getDriveAccessToken(serviceAccount) {
-  const now = Math.floor(Date.now() / 1000);
-  const header = base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const claims = base64url(JSON.stringify({
-    iss: serviceAccount.client_email,
-    scope: "https://www.googleapis.com/auth/drive",
-    aud: TOKEN_URL,
-    iat: now,
-    exp: now + 3600
-  }));
-  const unsigned = header + "." + claims;
-  const signature = crypto.sign("RSA-SHA256", Buffer.from(unsigned), serviceAccount.private_key);
-  const assertion = unsigned + "." + signature.toString("base64url");
-
+async function getDriveAccessToken(config) {
   const response = await fetch(TOKEN_URL, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion
+      client_id: config.client_id,
+      client_secret: config.client_secret,
+      refresh_token: config.refresh_token,
+      grant_type: "refresh_token"
     })
   });
   const data = await response.json();
   if (!response.ok || !data.access_token) {
-    throw new Error("Google no autorizó el acceso a Drive: " + (data.error_description || data.error || response.status));
+    throw new Error("No se pudo renovar el acceso a Google Drive: " + (data.error_description || data.error || response.status) + ". Puede ser necesario volver a autorizar la cuenta.");
   }
   return data.access_token;
 }
@@ -95,7 +81,7 @@ function runMongodump(uri, database, archivePath) {
   });
 }
 
-async function driveRequest(url, token, options = {}) {
+async function driveJson(url, token, options = {}) {
   const response = await fetch(url, {
     ...options,
     headers: { Authorization: "Bearer " + token, ...(options.headers || {}) }
@@ -109,26 +95,39 @@ async function driveRequest(url, token, options = {}) {
 }
 
 async function uploadBackup(token, folderId, filePath, fileName) {
-  const boundary = "sc_backup_" + crypto.randomBytes(12).toString("hex");
-  const metadata = Buffer.from(JSON.stringify({
+  const stats = await fs.stat(filePath);
+  const metadata = {
     name: fileName,
     mimeType: "application/gzip",
     parents: [folderId],
     description: "Copia automática de la base de datos de Sistema Calcos."
-  }));
-  const file = await fs.readFile(filePath);
-  const body = Buffer.concat([
-    Buffer.from("--" + boundary + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"),
-    metadata,
-    Buffer.from("\r\n--" + boundary + "\r\nContent-Type: application/gzip\r\n\r\n"),
-    file,
-    Buffer.from("\r\n--" + boundary + "--")
-  ]);
-  return driveRequest(DRIVE_API + "/files?uploadType=multipart&fields=id,name,size,createdTime,webViewLink", token, {
+  };
+  const initResponse = await fetch(DRIVE_API + "/files?uploadType=resumable&fields=id,name,size,createdTime,webViewLink", {
     method: "POST",
-    headers: { "Content-Type": "multipart/related; boundary=" + boundary },
-    body
+    headers: {
+      Authorization: "Bearer " + token,
+      "Content-Type": "application/json; charset=UTF-8",
+      "X-Upload-Content-Type": "application/gzip",
+      "X-Upload-Content-Length": String(stats.size)
+    },
+    body: JSON.stringify(metadata)
   });
+  if (!initResponse.ok) throw new Error("No se pudo iniciar la carga a Drive: HTTP " + initResponse.status + " " + (await initResponse.text()).slice(0, 1000));
+  const uploadUrl = initResponse.headers.get("location");
+  if (!uploadUrl) throw new Error("Google Drive no devolvió la URL de carga reanudable.");
+
+  const uploadResponse = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: {
+      Authorization: "Bearer " + token,
+      "Content-Type": "application/gzip",
+      "Content-Length": String(stats.size)
+    },
+    body: createReadStream(filePath),
+    duplex: "half"
+  });
+  if (!uploadResponse.ok) throw new Error("Falló la carga del respaldo: HTTP " + uploadResponse.status + " " + (await uploadResponse.text()).slice(0, 1200));
+  return uploadResponse.json();
 }
 
 function isoWeekKey(date) {
@@ -151,7 +150,7 @@ async function listBackupFiles(token, folderId) {
   let pageToken = "";
   do {
     if (pageToken) url.searchParams.set("pageToken", pageToken);
-    const data = await driveRequest(url.toString(), token);
+    const data = await driveJson(url.toString(), token);
     files.push(...(data.files || []));
     pageToken = data.nextPageToken || "";
   } while (pageToken);
@@ -183,7 +182,7 @@ async function applyRetention(token, folderId) {
   let deleted = 0;
   for (const file of files) {
     if (keep.has(file.id)) continue;
-    await driveRequest(DRIVE_API + "/files/" + encodeURIComponent(file.id), token, { method: "DELETE" });
+    await driveJson(DRIVE_API + "/files/" + encodeURIComponent(file.id), token, { method: "DELETE" });
     deleted++;
   }
   console.log("Retención aplicada. Copias conservadas:", keep.size, "| eliminadas:", deleted);
@@ -191,12 +190,11 @@ async function applyRetention(token, folderId) {
 
 async function main() {
   const uri = required("MONGODB_URI");
-  const folderId = required("DRIVE_BACKUP_FOLDER_ID");
-  const serviceAccountPath = required("GOOGLE_SERVICE_ACCOUNT_FILE");
+  const oauthPath = path.resolve(required("GOOGLE_DRIVE_OAUTH_FILE"));
   const database = process.env.MONGODB_DATABASE || getDatabaseName(uri);
-  const serviceAccount = JSON.parse(await fs.readFile(path.resolve(serviceAccountPath), "utf8"));
-  if (!serviceAccount.client_email || !serviceAccount.private_key) {
-    throw new Error("El JSON de la cuenta de servicio de Google no contiene client_email y private_key.");
+  const config = JSON.parse(await fs.readFile(oauthPath, "utf8"));
+  if (!config.client_id || !config.client_secret || !config.refresh_token || !config.folder_id) {
+    throw new Error("El archivo OAuth de Google Drive está incompleto. Volvé a ejecutar la autorización.");
   }
 
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "sistema-calcos-backup-"));
@@ -209,11 +207,11 @@ async function main() {
     const stats = await fs.stat(archivePath);
     if (!stats.size) throw new Error("mongodump generó un archivo vacío.");
 
-    const token = await getDriveAccessToken(serviceAccount);
-    const uploaded = await uploadBackup(token, folderId, archivePath, name);
+    const token = await getDriveAccessToken(config);
+    const uploaded = await uploadBackup(token, config.folder_id, archivePath, name);
     console.log("Copia subida correctamente:", uploaded.name, "|", uploaded.size, "bytes");
-    console.log("Enlace de Drive:", uploaded.webViewLink || "Disponible desde la carpeta de copias.");
-    await applyRetention(token, folderId);
+    console.log("Enlace de Drive:", uploaded.webViewLink || "Disponible en la carpeta Sistema Calcos - Backups.");
+    await applyRetention(token, config.folder_id);
   } finally {
     await fs.rm(tempDir, { recursive: true, force: true });
   }
