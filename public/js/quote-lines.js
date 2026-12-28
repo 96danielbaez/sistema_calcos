@@ -263,7 +263,7 @@
       document.getElementById("calculator-fecha-entrega-script")?.remove();
       document.getElementById("calculator-pedidos-modal-script")?.remove();
       await loadCalculatorOrderScript("/js/fecha-entrega.js?v=20261227-1", "calculator-fecha-entrega-script");
-      await loadCalculatorOrderScript("/js/pedidos-modal.js?v=20261227-7", "calculator-pedidos-modal-script");
+      await loadCalculatorOrderScript("/js/pedidos-modal.js?v=20261227-8", "calculator-pedidos-modal-script");
       window.__calculatorOrderModalInitializedFor = liveModal;
     }
     await loadCalculatorOrderScript("/js/pedido-vinilos.js?v=20261226-4", "calculator-pedido-vinilos-script");
