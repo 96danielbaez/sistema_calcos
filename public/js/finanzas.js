@@ -585,6 +585,37 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
 })();
 
 
+// Orden de objetivos: listener global independiente del modal y de las recargas SPA/AJAX.
+(() => {
+  const sortGoalCards = (panel, direction) => {
+    const list = panel?.querySelector(".goal-list");
+    if (!list) return;
+    const cards = Array.from(list.querySelectorAll(".goal-card"));
+    cards.sort((a, b) => {
+      const aTime = Date.parse(a.dataset.createdAt || "");
+      const bTime = Date.parse(b.dataset.createdAt || "");
+      const comparison = Number.isFinite(aTime) && Number.isFinite(bTime)
+        ? aTime - bTime
+        : (a.dataset.goalId || "").localeCompare(b.dataset.goalId || "");
+      return direction === "asc" ? comparison : -comparison;
+    });
+    cards.forEach(card => list.appendChild(card));
+  };
+
+  document.addEventListener("change", event => {
+    if (!event.target?.matches?.("#finance-goal-sort")) return;
+    sortGoalCards(document.getElementById("finance-goals-panel"), event.target.value);
+  });
+
+  const applyInitialOrder = () => {
+    const selector = document.getElementById("finance-goal-sort");
+    if (selector) sortGoalCards(document.getElementById("finance-goals-panel"), selector.value);
+  };
+  applyInitialOrder();
+  document.addEventListener("finance:refresh", applyInitialOrder);
+  document.addEventListener("goal-orders:refresh", applyInitialOrder);
+})();
+
 /* Mis objetivos: operaciones AJAX y actualización exclusiva del panel. */
 (() => {
   const modal = document.getElementById("finance-goal-modal");
@@ -639,13 +670,9 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
     cards.forEach(card => list.appendChild(card));
   };
 
-  // El selector se maneja de forma delegada para seguir funcionando
-  // aunque el panel de objetivos sea reemplazado por una actualización AJAX.
-  document.addEventListener("change", event => {
-    const selector = event.target?.closest?.("#finance-goal-sort");
-    if (!selector) return;
-    sortGoalCards(document.querySelector(panelSelector), selector.value);
-  });
+  // El selector se maneja globalmente fuera de este inicializador para que
+  // también funcione si el modal de objetivos todavía no existe al cargar el script.
+  // (El listener delegado global se registra una sola vez al final del archivo.)
 
   async function refreshGoalsPanel() {
     const currentPanel = document.querySelector(panelSelector);
