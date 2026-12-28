@@ -7,7 +7,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "crear-admin": "node scripts/create-admin.js"
+    "crear-admin": "node scripts/create-admin.js",
+    "authorize:drive": "node scripts/authorize-google-drive.js",
+    "backup:drive": "node scripts/backup-mongodb-drive.js"
   },
   "engines": {
     "node": ">=20.19.0"
