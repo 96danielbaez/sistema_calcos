@@ -1,10 +1,10 @@
 (() => {
-  // Evitar listeners globales obsoletos cuando se reemplaza el modal entre secciones.
-  window.__pedidosModalGlobalController?.abort();
-  const globalController = new AbortController();
-  window.__pedidosModalGlobalController = globalController;
  const pageEditModal=document.getElementById("edit-order-modal");
  if(pageEditModal && window.__pedidosModalInitializedFor===pageEditModal)return;
+ // Evitar listeners globales obsoletos cuando se reemplaza el modal entre secciones.
+ window.__pedidosModalGlobalController?.abort();
+ const globalController = new AbortController();
+ window.__pedidosModalGlobalController = globalController;
  if(pageEditModal)window.__pedidosModalInitializedFor=pageEditModal;
  const modal=document.getElementById("new-order-modal"),form=document.getElementById("new-order-quick-form");if(!modal||!form)return;
  const q=s=>form.querySelector(s),name=q('[name="nombre"]'),contactList=q("#quick-order-contact-list"),addContact=q("#quick-order-contact-add"),pkg=q("#quick-order-package"),clear=q("#quick-order-package-clear"),desc=q("#quick-order-description"),descField=q("#quick-order-description-field"),price=q("#quick-order-price"),payment=q("#quick-order-payment"),deposit=q("#quick-order-deposit"),depositField=q("#quick-order-deposit-field"),customPackageName=q("#quick-order-package-name"),customMaterials=q("#quick-order-custom-materials");
@@ -112,7 +112,7 @@
      editIndicators.forEach(ind=>ind.addEventListener("click",()=>showEditStep(Number(ind.dataset.editStepIndicator))));
      editModal.querySelectorAll("[data-close-edit-order]").forEach(b=>b.addEventListener("click",closeEdit));
      editForm.addEventListener("submit",event=>{const total=Number(editForm.querySelector("#edit-order-price")?.value||0),paid=Number(editForm.querySelector("#edit-order-deposit")?.value||0),status=editForm.querySelector("#edit-order-payment")?.value;if(status==="Seña"&&(!(paid>0)||paid>=total)){event.preventDefault();showEditStep(3);const field=editForm.querySelector("#edit-order-deposit");field.setCustomValidity("La seña debe ser mayor a cero y menor que el precio total.");field.reportValidity();field.addEventListener("input",()=>field.setCustomValidity(""),{once:true});return;}if(editForm.dataset.submitting==="true"){event.preventDefault();return;}editForm.dataset.submitting="true";editSave.disabled=true;editSave.textContent="Guardando...";});
-      window.addEventListener("orders:updated",event=>{if(event.detail?.form===editForm||event.detail?.form===editDelete)closeEdit();});
+      window.addEventListener("orders:updated",event=>{if(event.detail?.form===editForm||event.detail?.form===editDelete)closeEdit();},{signal:globalController.signal});
      document.addEventListener("click",event=>{
        const row=event.target.closest(".orders-table-row");
        if(!row||event.target.closest("a,button,form,input,select,textarea"))return;
