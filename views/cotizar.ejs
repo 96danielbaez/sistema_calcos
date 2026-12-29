@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#171a20"><title>Calculadora de corte | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261229-layout-2"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#171a20"><title>Calculadora de corte | Sistema Calcos</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap-grid.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/style.css?v=20261229-bootstrap-1"></head>
 <body class="dashboard-page"><%- include("partials/toast") %><%- include("partials/delete-confirm-modal") %>
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "cotizar" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
@@ -32,15 +33,15 @@
       </div>
     </section>
   </div>
-  <div class="cut-builder-columns sc-grid">
-    <div class="cut-builder-left">
-      <div class="cut-builder-panels sc-grid">
-        <section class="cut-builder-panel sc-panel">
+  <div class="cut-builder-columns row g-3">
+    <div class="cut-builder-left col-9 d-flex flex-column gap-3">
+      <div class="cut-builder-panels row g-3">
+        <section class="cut-builder-panel sc-panel col-6">
           <div class="cut-builder-heading"><div><span class="cut-builder-icon">V</span><div><h2>Vinilos</h2><p>Vinilos utilizados.</p></div></div><button type="button" class="cut-add-button" data-add-row="vinyl">＋ Agregar insumo</button></div>
           <div class="cut-rows" id="vinyl-rows"></div>
           <p class="cut-panel-subtotal">Subtotal vinilos <strong id="vinyl-subtotal">$ 0,00</strong></p>
         </section>
-        <section class="cut-builder-panel transfer-panel sc-panel">
+        <section class="cut-builder-panel transfer-panel sc-panel col-6">
           <div class="cut-builder-heading"><div><span class="cut-builder-icon">T</span><div><h2>Transfer</h2><p>Transfer utilizado.</p></div></div><button type="button" class="cut-add-button" data-add-row="transfer">＋ Agregar insumo</button></div>
           <div class="cut-rows" id="transfer-rows"></div>
           <p class="cut-panel-subtotal">Subtotal transfer <strong id="transfer-subtotal">$ 0,00</strong></p>
@@ -56,7 +57,7 @@
         <p class="cut-price-help">El precio se calcula automáticamente según el costo unitario de V + T + M.O., la ganancia y la cantidad indicada.</p>
       </section>
     </div>
-    <section class="cut-cost-panel sc-panel">
+    <section class="cut-cost-panel sc-panel col-3">
       <div class="cut-cost-heading"><div><p class="eyebrow">RESUMEN DEL TRABAJO</p><h2>Costos y total</h2></div><span class="cut-saved-indicator" id="cut-saved-status">Guardado automáticamente</span></div>
       <div class="cut-quantity-per-meter">
         <span>CANTIDAD × METRO</span>
