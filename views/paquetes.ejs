@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#101014"><title>Paquetes y servicios | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261229-cyan-2"></head>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#121212"><title>Paquetes y servicios | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261229-cyan-2"></head>
 <body class="dashboard-page paquetes-page"><%- include("partials/toast") %><header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "paquetes" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
 <style>
-.paquete-insumos-section{padding:14px 15px;margin:15px 0;border:1px solid #393440;border-radius:12px;background:#211f28}
+.paquete-insumos-section{padding:14px 15px;margin:15px 0;border:1px solid #3a3a3a;border-radius:12px;background:#242424}
 .paquete-insumos-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.paquete-insumos-heading label{font-size:13px;font-weight:750;color:#f2edf4}
-.paquete-insumos-heading p{margin:3px 0 0;color:#898092;font-size:11px}
+.paquete-insumos-heading label{font-size:13px;font-weight:750;color:#edf3f4}
+.paquete-insumos-heading p{margin:3px 0 0;color:#898989;font-size:11px}
 .paquete-insumos-list{display:grid;gap:8px}
 .paquete-insumo-row{display:grid;grid-template-columns:minmax(0,1fr) 125px 32px;align-items:end;gap:8px}
-.paquete-insumo-row select,.paquete-insumo-row input{width:100%;min-width:0;height:39px;padding:0 10px;border:1px solid #393440;border-radius:8px;background:#211f28;color:#f2edf4;font:inherit;font-size:12px}
-.paquete-insumo-quantity{display:grid;gap:4px;color:#81768d;font-size:10px;font-weight:700}
-.paquete-insumo-remove{width:32px;height:32px;border:1px solid #393440;border-radius:8px;background:#211f28;color:#b45b70;font-size:20px;cursor:pointer}
-.paquete-insumos-empty{margin:9px 0 0;color:#8a8292;font-size:11px}.paquete-insumos-empty a{color:#7044ae;font-weight:700}
+.paquete-insumo-row select,.paquete-insumo-row input{width:100%;min-width:0;height:39px;padding:0 10px;border:1px solid #3a3a3a;border-radius:8px;background:#242424;color:#edf3f4;font:inherit;font-size:12px}
+.paquete-insumo-quantity{display:grid;gap:4px;color:#828282;font-size:10px;font-weight:700}
+.paquete-insumo-remove{width:32px;height:32px;border:1px solid #3a3a3a;border-radius:8px;background:#242424;color:#b45b70;font-size:20px;cursor:pointer}
+.paquete-insumos-empty{margin:9px 0 0;color:#8a8a8a;font-size:11px}.paquete-insumos-empty a{color:#449cae;font-weight:700}
 @media(max-width:520px){.paquete-insumo-row{grid-template-columns:minmax(0,1fr) 92px 30px;gap:6px}.paquete-insumos-heading{align-items:flex-start;flex-direction:column}}
 </style>
 <div class="paquete-modal" id="paquete-modal" <%= mostrarFormulario ? "" : "hidden" %>><button class="paquete-modal-backdrop" type="button" data-close-paquete-modal aria-label="Cerrar ventana"></button><section class="paquete-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="paquete-modal-title"><div class="paquete-modal-heading"><div><p class="eyebrow">CATÁLOGO COMERCIAL</p><h2 id="paquete-modal-title"><%= paquete._id ? "Editar paquete o servicio" : "Nuevo paquete o servicio" %></h2><p>Este precio es manual y no cambia al actualizar los insumos.</p></div><button class="paquete-modal-close" type="button" data-close-paquete-modal aria-label="Cerrar">×</button></div><% if (error) { %><div class="alert form-alert"><%= error %></div><% } %>
