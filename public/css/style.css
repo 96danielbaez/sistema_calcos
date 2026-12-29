@@ -3423,17 +3423,27 @@ body.proposal-page main.pg-wrap .pg-tools {color: var(--sc-text)}
 /* Sistema de layouts compartidos: una única implementación de grid. */
 .sc-grid{display:grid;grid-template-columns:var(--sc-grid-columns,repeat(2,minmax(0,1fr)));align-items:var(--sc-grid-align,start);gap:var(--sc-grid-gap,18px);min-width:0}
 .sc-grid>*{min-width:0}
-.insumos-layout.sc-grid{--sc-grid-columns:minmax(0,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
-.insumos-layout>.insumos-link-panel{position:static;width:100%;box-sizing:border-box}
-.purchase-planning-layout.sc-grid{--sc-grid-columns:minmax(0,1.5fr) minmax(320px,.9fr);--sc-grid-align:stretch;--sc-grid-gap:16px}
-.purchase-operations-layout.sc-grid{--sc-grid-columns:minmax(0,1.15fr) minmax(0,.85fr);--sc-grid-align:start;--sc-grid-gap:16px}
+.insumos-layout.sc-grid--main{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
+.insumos-layout>.orders-panel{grid-column:1;min-width:0;width:100%}
+.insumos-layout>.insumos-link-panel{grid-column:2;position:static;width:100%;box-sizing:border-box;align-self:start}
+.purchase-planning-layout.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:stretch;--sc-grid-gap:18px}
+.purchase-operations-layout.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
 .finance-main-grid.sc-grid--main{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
-.ajustes-grid.sc-grid{--sc-grid-columns:repeat(2,minmax(0,1fr));--sc-grid-align:start;--sc-grid-gap:20px}
-.goals-layout.sc-grid{--sc-grid-columns:minmax(260px,.75fr) minmax(0,1.5fr);--sc-grid-align:start;--sc-grid-gap:18px}
-.orders-workspace.sc-grid{--sc-grid-columns:minmax(0,1fr) minmax(330px,360px);--sc-grid-align:start;--sc-grid-gap:18px}
-.cut-builder-columns.sc-grid{--sc-grid-columns:minmax(0,1fr) minmax(265px,320px);--sc-grid-align:start;--sc-grid-gap:14px}
+.ajustes-grid.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
+.goals-layout.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
+.orders-workspace.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
+.cut-builder-columns.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
 .cut-builder-panels.sc-grid{--sc-grid-columns:repeat(2,minmax(0,1fr));--sc-grid-align:start;--sc-grid-gap:14px}
 .provider-analyzer-grid.sc-grid{--sc-grid-columns:minmax(190px,.85fr) minmax(260px,1.5fr) minmax(175px,auto);--sc-grid-align:end;--sc-grid-gap:16px}
+
+/* Distribución común de módulos: principal 3/4 y secundario 1/4. */
+.providers-layout.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
+.providers-main-column,.providers-side-column{display:grid;align-content:start;gap:16px;min-width:0}
+.activity-content{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-rows:auto auto;align-items:start;gap:16px}
+.activity-content>.activity-panel:nth-child(1){grid-column:2;grid-row:1}
+.activity-content>.activity-panel:nth-child(2){grid-column:2;grid-row:2}
+.activity-content>.activity-panel:nth-child(3){grid-column:1;grid-row:1 / span 2;min-width:0}
+.activity-content .activity-filters{grid-template-columns:minmax(0,1fr)}
 
 /* Estilos centralizados desde views/compras.ejs */
 .purchase-reload-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid var(--sc-border-dark);border-radius:8px;background:var(--sc-surface-dark);color:var(--sc-color-01);font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
