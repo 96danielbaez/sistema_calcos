@@ -3,7 +3,7 @@
 :root{font-family:'IBM Plex Sans',sans-serif;color:#edf3f4;background:#242424;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 html{scrollbar-gutter:stable}
-body{margin:0;min-height:100vh;background-image:radial-gradient(circle,rgba(145,155,160,.19) .8px,transparent 1px),linear-gradient(180deg,#050505 0%,#171717 48%,#303030 100%);background-size:15px 15px,100% 100%;background-position:7px 7px,0 0;background-attachment:fixed,fixed}
+body{margin:0;min-height:100vh;background-color:#080808;background-image:radial-gradient(circle,rgba(160,170,175,.13) .75px,transparent 1px),linear-gradient(180deg,#050505 0%,#151515 42%,#292929 72%,#414141 100%);background-size:15px 15px,100% 100%;background-position:7px 7px,0 0;background-attachment:fixed,fixed}
 button,input{font:inherit}
 .login-page{display:grid;place-items:center;padding:32px;background:#111827}
 .login-layout{width:min(100%,1040px);min-height:650px;display:grid;grid-template-columns:1fr 1fr;background:#242424;border-radius:24px;overflow:hidden;box-shadow:0 28px 90px #0005}
@@ -5998,7 +5998,7 @@ input,select,textarea{
 
 
 
-/* Topbar: borde inferior con desenfoque degradado del contenido que pasa por debajo. */
+/* Topbar flotante: halo oscuro difuminado justo debajo del menú. */
 .topbar{
   position:sticky!important;
   top:12px!important;
@@ -6006,14 +6006,12 @@ input,select,textarea{
   width:calc(100% - 40px)!important;
   max-width:1600px!important;
   margin:12px auto 0!important;
-  border:1px solid rgba(0,234,255,.42)!important;
-  border-bottom:2px solid #00d9f5!important;
+  border:1px solid rgba(0,234,255,.30)!important;
+  border-bottom:1px solid rgba(0,217,245,.48)!important;
   border-radius:16px!important;
-  background:rgba(28,28,28,.94)!important;
+  background:rgba(20,20,20,.96)!important;
   isolation:isolate!important;
   overflow:visible!important;
-  /* Importante: no aplicar backdrop-filter al menú.
-     Crearía un límite que impediría al pseudo-elemento desenfocar lo que queda fuera. */
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
   box-shadow:none!important;
@@ -6023,27 +6021,27 @@ input,select,textarea{
   content:""!important;
   position:absolute!important;
   top:calc(100% - 1px)!important;
-  left:-8px!important;
-  right:-8px!important;
-  height:80px!important;
+  left:-10px!important;
+  right:-10px!important;
+  height:105px!important;
   z-index:0!important;
   display:block!important;
   pointer-events:none!important;
   border:0!important;
-  border-radius:0 0 18px 18px!important;
-  /* El gradiente define la intensidad del borde difuminado, no tapa el contenido. */
+  border-radius:0 0 22px 22px!important;
   background:linear-gradient(
     to bottom,
-    rgba(17,23,23,.34) 0%,
-    rgba(17,23,23,.22) 24%,
-    rgba(17,23,23,.08) 62%,
-    rgba(255,255,255,0) 100%
+    rgba(0,0,0,.58) 0%,
+    rgba(8,8,8,.42) 24%,
+    rgba(16,16,16,.22) 55%,
+    rgba(24,24,24,.07) 78%,
+    rgba(24,24,24,0) 100%
   )!important;
-  -webkit-backdrop-filter:blur(13px) saturate(140%)!important;
-  backdrop-filter:blur(13px) saturate(140%)!important;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.82) 38%,transparent 100%)!important;
-  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.82) 38%,transparent 100%)!important;
-  box-shadow:none!important;
+  -webkit-backdrop-filter:blur(16px) saturate(125%)!important;
+  backdrop-filter:blur(16px) saturate(125%)!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.9) 35%,rgba(0,0,0,.35) 72%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.9) 35%,rgba(0,0,0,.35) 72%,transparent 100%)!important;
+  box-shadow:0 16px 28px rgba(0,0,0,.20)!important;
 }
 .topbar>*{position:relative;z-index:1}
 
@@ -6134,7 +6132,7 @@ input,select,textarea{
 
 
 
-/* Topbar flotante sin sombra. */
+/* Mantener el menú limpio; el degradado inferior se dibuja en ::after. */
 .topbar{
   border:0!important;
   border-bottom:0!important;
