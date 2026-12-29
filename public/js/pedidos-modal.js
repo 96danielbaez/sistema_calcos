@@ -149,6 +149,7 @@
   function ticketAdd(label,value){
     if(value===undefined||value===null||value==="")return;
     const item=document.createElement("div");item.className="calendar-order-detail";
+    if(label==="Descripción"||label==="Información adicional")item.classList.add("is-wide-detail");
     const name=document.createElement("span");name.className="calendar-order-detail-label";name.textContent=label;
     const content=document.createElement("strong");content.textContent=value;item.append(name,content);ticketContent.appendChild(item);
   }
@@ -224,6 +225,8 @@
         section.append(heading,list);ticketContent.appendChild(section);
       }
     }catch(error){console.warn("No se pudieron mostrar los insumos del ticket:",error);}
+    const detailItems=ticketContent.querySelectorAll(".calendar-order-detail");
+    detailItems[detailItems.length-1]?.classList.add("is-last-detail");
     ticketPaymentSummary(row);
     ticketModal.hidden=false;document.body.classList.add("calendar-modal-open");
   }
