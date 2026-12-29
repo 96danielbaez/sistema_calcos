@@ -5,49 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101014">
   <title>Actividad | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261228-night-3">
+  <link rel="stylesheet" href="/css/style.css?v=20261228-night-4">
   <style>
-    .activity-content{display:grid;gap:12px;padding:14px;margin:0 0 20px;background:#f8f7fb;border:1px solid #e9e5ef;border-radius:14px}
-    .activity-panel{background:#fff;border:1px solid #ece9f1;border-radius:11px;padding:14px 16px;min-width:0}
+    .activity-content{display:grid;gap:12px;padding:14px;margin:0 0 20px;background:#211f28;border:1px solid #393440;border-radius:14px}
+    .activity-panel{background:#211f28;border:1px solid #393440;border-radius:11px;padding:14px 16px;min-width:0}
     .activity-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .activity-title{display:flex;align-items:center;gap:10px;min-width:0}
-    .activity-mark{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#f1eafa;color:#7952b5}
+    .activity-mark{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#211f28;color:#7952b5}
     .activity-heading .eyebrow{margin:0 0 2px;font-size:10px;letter-spacing:.08em}
-    .activity-heading h1{margin:0;color:#282438;font-size:20px;line-height:1.2}
+    .activity-heading h1{margin:0;color:#f2edf4;font-size:20px;line-height:1.2}
     .activity-heading p{margin:3px 0 0;color:#858194;font-size:12px}
     .activity-status{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-    .activity-total{font-size:12px;font-weight:650;color:#70519c;background:#f5f0fb;border:1px solid #e9def5;border-radius:7px;padding:6px 9px;white-space:nowrap}
+    .activity-total{font-size:12px;font-weight:650;color:#70519c;background:#211f28;border:1px solid #393440;border-radius:7px;padding:6px 9px;white-space:nowrap}
     .activity-updated{font-size:11px;color:#9995a5;white-space:nowrap}
     .activity-filters{display:grid;grid-template-columns:repeat(5,minmax(105px,1fr)) minmax(95px,.65fr) auto;gap:8px;align-items:end}
     .activity-filters label{display:grid;gap:4px;color:#696477;font-size:11px;font-weight:650}
-    .activity-filters input,.activity-filters select{width:100%;min-width:0;height:34px;padding:0 9px;border:1px solid #e3dfeb;border-radius:7px;background:#fff;color:#302c3d;font:inherit;font-size:12px;outline:none;transition:border-color .15s,box-shadow .15s}
+    .activity-filters input,.activity-filters select{width:100%;min-width:0;height:34px;padding:0 9px;border:1px solid #393440;border-radius:7px;background:#211f28;color:#f2edf4;font:inherit;font-size:12px;outline:none;transition:border-color .15s,box-shadow .15s}
     .activity-filters input:focus,.activity-filters select:focus{border-color:#a78aca;box-shadow:0 0 0 3px rgba(121,82,181,.09)}
-    .activity-clear-button{height:34px;padding:0 11px;border:1px solid #e3dfeb;border-radius:7px;background:#fff;color:#716b7d;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-    .activity-clear-button:hover{background:#f8f5fc;border-color:#d7c9e8;color:#704ca5}
+    .activity-clear-button{height:34px;padding:0 11px;border:1px solid #393440;border-radius:7px;background:#211f28;color:#716b7d;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+    .activity-clear-button:hover{background:#211f28;border-color:#393440;color:#704ca5}
     .activity-list{display:grid}
-    .activity-item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0eef4}
+    .activity-item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #393440}
     .activity-item:first-child{padding-top:0}
     .activity-item:last-child{border-bottom:0;padding-bottom:0}
-    .activity-icon{width:28px;height:28px;border-radius:8px;background:#f4effa;color:#7952b5;display:grid;place-items:center;font-size:15px;font-weight:600}
-    .activity-item[data-action="eliminacion"] .activity-icon{background:#fff0f0;color:#c35d67}
-    .activity-item[data-action="creacion"] .activity-icon{background:#edf8f1;color:#438b61}
+    .activity-icon{width:28px;height:28px;border-radius:8px;background:#211f28;color:#7952b5;display:grid;place-items:center;font-size:15px;font-weight:600}
+    .activity-item[data-action="eliminacion"] .activity-icon{background:#211f28;color:#c35d67}
+    .activity-item[data-action="creacion"] .activity-icon{background:#211f28;color:#438b61}
     .activity-main{min-width:0}
-    .activity-summary{font-size:12.5px;font-weight:650;color:#302c3d;line-height:1.35;overflow-wrap:anywhere}
+    .activity-summary{font-size:12.5px;font-weight:650;color:#f2edf4;line-height:1.35;overflow-wrap:anywhere}
     .activity-meta{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:3px;color:#918c9d;font-size:10.5px;line-height:1.35}
     .activity-meta span{overflow-wrap:anywhere}
-    .activity-entity{font-size:10px;color:#786b8c;background:#f7f5fa;border:1px solid #eeeaf3;border-radius:6px;padding:4px 7px;white-space:nowrap}
+    .activity-entity{font-size:10px;color:#786b8c;background:#211f28;border:1px solid #393440;border-radius:6px;padding:4px 7px;white-space:nowrap}
     .activity-empty{padding:28px 12px;text-align:center;color:#8b8797;font-size:12px}
-    .activity-empty strong{display:block;color:#393449;font-size:13px;margin-bottom:3px}
+    .activity-empty strong{display:block;color:#f2edf4;font-size:13px;margin-bottom:3px}
     .activity-note{margin:9px 0 0;color:#9893a2;font-size:10.5px}
-    .activity-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #f0edf4}
+    .activity-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #393440}
     .activity-pagination{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;color:#777184;font-size:11px}
-    .activity-pagination button{height:30px;padding:0 11px;border:1px solid #e5dfec;border-radius:7px;background:#fff;color:#6d548b;font-size:11px;font-weight:650;cursor:pointer}
-    .activity-pagination button:hover:not(:disabled){background:#f7f3fb;border-color:#d8c9e8}
+    .activity-pagination button{height:30px;padding:0 11px;border:1px solid #393440;border-radius:7px;background:#211f28;color:#6d548b;font-size:11px;font-weight:650;cursor:pointer}
+    .activity-pagination button:hover:not(:disabled){background:#211f28;border-color:#393440}
     .activity-pagination button:disabled{opacity:.4;cursor:not-allowed}
     .activity-page-label{min-width:88px;text-align:center;font-variant-numeric:tabular-nums}
     .activity-delete-form{margin:0}
-    .activity-delete-button{height:31px;padding:0 10px;border:1px solid #f0d9dc;border-radius:7px;background:#fffafa;color:#b45b65;font-size:11px;font-weight:650;cursor:pointer}
-    .activity-delete-button:hover{background:#fff0f1;border-color:#e8c1c6}
+    .activity-delete-button{height:31px;padding:0 10px;border:1px solid #393440;border-radius:7px;background:#211f28;color:#b45b65;font-size:11px;font-weight:650;cursor:pointer}
+    .activity-delete-button:hover{background:#211f28;border-color:#393440}
     .activity-filters .activity-page-size{min-width:0}
     @media(max-width:1050px){.activity-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:650px){.activity-content{padding:9px;gap:9px}.activity-panel{padding:12px}.activity-heading h1{font-size:18px}.activity-heading p{max-width:230px}.activity-status{align-items:flex-end;flex-direction:column;gap:3px}.activity-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.activity-filters label:last-of-type{grid-column:1/-1}.activity-item{grid-template-columns:28px minmax(0,1fr);gap:8px}.activity-entity{grid-column:2;justify-self:start;margin-top:-2px}.activity-meta{gap:3px 8px}}
