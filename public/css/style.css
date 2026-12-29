@@ -847,7 +847,8 @@ body.insumo-modal-open {overflow: hidden}
 .cut-price-result-featured {border-color: var(--sc-accent-pale);background: var(--sc-white)}
 .cut-price-result-featured > strong {color: var(--sc-accent);font-size: 22px}
 /*Corrección: conservar Vinilos y Transfer en dos columnas*/
-.cut-builder-panels > .cut-builder-panel {min-width: 0;width: 100%}
+.cut-builder-left {min-width: 0}
+.cut-builder-panels > .cut-builder-panel {min-width: 0}
 .cut-calculated-costs,
 .cut-price-panel {grid-column: 1/-1;min-width: 0}
 /*Precios por cantidad: filas horizontales configurables*/
