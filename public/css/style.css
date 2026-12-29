@@ -79,10 +79,17 @@ h3 {font-family: "IBM Plex Sans", sans-serif;letter-spacing: -0.7px}
 .orders-panel,
 .order-form-panel {background: var(--sc-white);border: 1px solid var(--sc-border);border-radius: 16px;overflow: hidden;border-color: var(--sc-border);color: var(--sc-text)}
 .orders-panel-heading {padding: 22px 24px;border-bottom: 1px solid var(--sc-border)}
-.orders-panel-heading h2 {font:
-    700 17px "IBM Plex Sans",
-    sans-serif;margin: 0 0 5px}
-.orders-panel-heading p {font-size: 12px;color: var(--sc-muted-strong);margin: 0}
+.orders-panel-heading h2,
+.planner-panel-heading h2,
+.finance-costing-section-heading h2,
+.purchase-week-head h2,
+.pg-section-heading h2 {margin: 0 0 5px;color: var(--sc-text);font: 700 16px/1.3 "IBM Plex Sans", sans-serif;letter-spacing: -0.25px}
+.orders-panel-heading p,
+.planner-panel-heading p:not(.eyebrow),
+.finance-costing-section-heading p,
+.finance-manual-heading p,
+.purchase-week-head p,
+.pg-section-heading p:not(.pg-section-kicker) {margin: 0;color: var(--sc-muted);font-size: 11px;line-height: 1.5}
 .table-scroll {width: 100%;overflow-x: auto}
 .orders-table {width: 100%;border-collapse: collapse;text-align: left;white-space: nowrap}
 .orders-table th {background: var(--sc-surface-muted);color: var(--sc-muted);font-size: 10px;letter-spacing: 0.6px;text-transform: uppercase;font-weight: 700;padding: 14px 16px}
@@ -293,7 +300,6 @@ h3 {font-family: "IBM Plex Sans", sans-serif;letter-spacing: -0.7px}
 .calendar-order-detail {display: flex;flex-direction: column;min-width: 0}
 .calendar-order-detail strong {overflow-wrap: anywhere;white-space: pre-wrap}
 
-.calendar-order-detail:nth-child(4) {grid-column: 1/-1}
 body.calendar-modal-open {overflow: hidden}
 @keyframes calendarModalIn {
   from {opacity: 0;transform: translateY(8px) scale(0.985)}
@@ -1077,11 +1083,6 @@ body.new-order-modal-open {overflow: hidden}
     sans-serif}
 .finance-costing-form {display: grid;gap: 14px}
 .finance-costing-panel {padding: 21px;border: 1px solid var(--sc-border);border-radius: 14px;background: var(--sc-white);border-color: var(--sc-border)}
-.finance-costing-section-heading h2 {margin: 0;color: var(--sc-text);font:
-    800 16px "IBM Plex Sans",
-    sans-serif}
-.finance-costing-section-heading p,
-.finance-manual-heading p {margin: 5px 0 0;color: var(--sc-muted);font-size: 10px;line-height: 1.5}
 .finance-origin-options {display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap: 10px;margin: 17px 0}
 .finance-origin-option {display: flex;align-items: flex-start;gap: 10px;padding: 13px;border: 1px solid var(--sc-border);border-radius: 10px;background: var(--sc-white);cursor: pointer}
 .finance-origin-option:has(input:checked) {border-color: #a5ced6;background: var(--sc-white)}
@@ -1307,7 +1308,6 @@ a.planner-event:hover {border-color: var(--sc-muted-dark);box-shadow: 0 3px 10px
 .planner-settings-panel {padding: 20px;min-width: 0}
 .planner-panel-heading {display: flex;align-items: flex-start;justify-content: space-between;gap: 12px}
 .planner-panel-heading .eyebrow {margin: 0 0 7px;font-size: 9px;letter-spacing: 1px}
-.planner-panel-heading h2 {font-size: 15px}
 .planner-panel-heading p:not(.eyebrow) {max-width: 450px}
 .planner-smart-icon {width: 34px;height: 34px;flex: none;display: grid;place-items: center;border-radius: 10px;background: var(--sc-white);color: var(--sc-accent);font-size: 18px}
 .planner-smart-stats {display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 8px;margin-top: 17px}
@@ -2482,7 +2482,7 @@ textarea {transition:
 .orders-table-row:focus-within {outline-offset: -2px}
 /*El ticket permanece centrado en el viewport, incluso cuando su contenido crece.*/
 .calendar-order-modal:not([hidden]) {display: grid !important;place-items: center !important;align-items: center !important;justify-items: center !important}
-.calendar-order-dialog {margin: auto;max-height: min(88vh, 760px)}
+.calendar-order-dialog {margin: auto;max-height: min(88vh, 820px)}
 /*Edición de pedidos: navegación por etapas junto al control de cierre.*/
 .edit-order-dialog .new-order-dialog-heading {align-items: center}
 .edit-order-header-arrows {display: flex;align-items: center;gap: 3px;margin-left: auto}
@@ -2495,22 +2495,24 @@ textarea {transition:
 .edit-order-dialog .edit-order-step-caption {color: #949494;font-size: 10px;line-height: 1.4}
 .edit-order-dialog .edit-order-footer-left {gap: 14px !important}
 /*Ticket de pedido: jerarquía visual y resumen económico destacado.*/
-.calendar-order-dialog {width: min(100%, 680px);padding: 27px 29px 22px;border-color: var(--sc-border);border-radius: 19px}
+.calendar-order-dialog {width: min(100%, 760px);padding: 24px 28px 20px;border-color: var(--sc-border);border-radius: 18px}
 .calendar-order-modal-heading {padding-bottom: 18px;border-bottom: 1px solid var(--sc-border)}
 .calendar-order-modal-heading .eyebrow {margin-bottom: 5px;color: var(--sc-accent-soft);font-size: 8px;letter-spacing: 1.15px}
 .calendar-order-modal-heading h2 {color: var(--sc-text);font-size: 20px;line-height: 1.3}
-.calendar-order-modal-content {gap: 0 22px;padding-top: 15px}
+.calendar-order-modal-content {gap: 0 26px;padding-top: 12px}
 .order-ticket-payment-summary {grid-column: 1/-1;margin: 4px 0 10px;padding: 0;border: 0;background: transparent}
 .order-ticket-payment-cards {display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 8px}
-.order-ticket-payment-card {display: flex;flex-direction: column;justify-content: space-between;gap: 6px;min-width: 0;min-height: 59px;padding: 9px 11px;border: 1px solid var(--sc-border-dark);border-radius: 9px;background: var(--sc-white)}
+.order-ticket-payment-card {display: flex;flex-direction: column;justify-content: space-between;gap: 7px;min-width: 0;min-height: 66px;padding: 11px 13px;border: 1px solid var(--sc-border);border-radius: 10px;background: var(--sc-surface-soft)}
 .order-ticket-payment-card span {color: var(--sc-muted);font-size: 9px;font-weight: 650}
 .order-ticket-payment-card strong {color: var(--sc-text);font-size: 15px;font-weight: 800;line-height: 1.2;font-variant-numeric: tabular-nums;overflow-wrap: anywhere}
 .order-ticket-payment-card.is-estimated strong {color: var(--sc-accent)}
 .order-ticket-payment-card.is-deposit strong {color: #b17a37}
 .order-ticket-payment-card.is-paid strong {color: #36845e}
-.calendar-order-detail {gap: 5px;padding: 11px 0;border-bottom: 1px solid var(--sc-border)}
-.calendar-order-detail-label {color: var(--sc-color-35);font-size: 9px;font-weight: 650}
-.calendar-order-detail strong {color: var(--sc-text);font-size: 11px;line-height: 1.5}
+.calendar-order-detail {gap: 5px;padding: 12px 0;border-bottom: 1px solid var(--sc-border)}
+.calendar-order-detail-label {color: var(--sc-muted);font-size: 10px;font-weight: 700;letter-spacing: 0.02em}
+.calendar-order-detail strong {color: var(--sc-text);font-size: 12px;line-height: 1.55}
+.calendar-order-detail.is-wide-detail {grid-column: 1/-1}
+.calendar-order-detail.is-last-detail {border-bottom: 0}
 .calendar-order-modal-footer {display: flex;justify-content: flex-end;padding-top: 16px;margin-top: 5px;border-top: 1px solid var(--sc-border-dark)}
 .calendar-order-modal-footer .secondary-button {min-width: 90px}
 /*Pedidos: encabezado con acción a la derecha y controles compactos en una sola línea.*/
@@ -2561,7 +2563,7 @@ textarea {transition:
 .calendar-order-ticket-heading-copy {display: flex;flex-direction: column;align-items: flex-start;justify-content: center;min-width: 0;gap: 3px}
 .calendar-order-ticket-heading-copy .eyebrow {margin: 0}
 .calendar-order-ticket-heading-copy h2 {margin: 0}
-.calendar-order-ticket-client-name {color: var(--sc-accent)}
+.calendar-order-ticket-client-name {color: var(--sc-accent);font-weight: 700}
 .calendar-order-ticket-client {margin: 1px 0 0;color: var(--sc-palette-261);font-size: 12px;font-weight: 600;line-height: 1.4;overflow-wrap: anywhere}
 .calendar-order-ticket-close {display: grid;place-items: center;align-self: center;flex: 0 0 34px;width: 34px;height: 34px;margin-left: auto;padding: 0;font-size: 22px;line-height: 1}
 /*Ticket: agrupar fechas y datos de pago en filas dobles.*/
@@ -2571,7 +2573,7 @@ textarea {transition:
 /*Ticket: separación del resumen de pago y última fila sin divisores.*/
 #order-ticket-content .calendar-order-detail {border-bottom: 1px solid var(--sc-border)}
 /*Quitar el borde inferior de todos los datos que integran la última fila, tanto si es una fila simple como si contiene dos columnas.*/
-#order-ticket-content > :nth-last-child(2) .calendar-order-detail {border-bottom: 0 !important}
+#order-ticket-content .calendar-order-detail.is-last-detail {border-bottom: 0}
 #order-ticket-content > .order-ticket-payment-summary {border-top: 0 !important;padding-top: 0 !important;margin-top: 18px !important}
 /*Pedidos: alinear cada encabezado con el contenido de su columna.*/
 .orders-compact-table thead th,
@@ -2795,7 +2797,7 @@ textarea {transition:
 .orders-compact-table .orders-table-state[data-state="Pendiente"]:before {background: var(--order-status-pending) !important}
 .orders-compact-table .orders-table-state[data-state="En curso"]:before {background: var(--order-status-progress) !important}
 /*Ticket de pedido: insumos en lista con indicador de color a la izquierda.*/
-.order-ticket-materials {grid-column: 1/-1;min-width: 0;padding: 13px 0 10px;border-bottom: 1px solid var(--sc-border)}
+.order-ticket-materials {grid-column: 1/-1;min-width: 0;padding: 15px 0 12px;border-bottom: 1px solid var(--sc-border)}
 .order-ticket-materials-heading {margin: 0 0 9px;color: var(--sc-muted-strong);font-size: 10px;font-weight: 750;letter-spacing: 0.025em}
 .order-ticket-materials-list {display: grid;gap: 6px;margin: 0;padding: 0;list-style: none}
 .order-ticket-material {display: flex;align-items: center;gap: 9px;min-width: 0;padding: 7px 9px;border: 1px solid var(--sc-border);border-radius: 8px;background: var(--sc-white)}
@@ -3430,7 +3432,6 @@ body.proposal-page main.pg-wrap .pg-tools {color: var(--sc-text)}
     .purchase-operations-layout .purchase-table{max-width:100%}
 
     .purchase-week-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-    .purchase-week-head h2{margin:0;color:var(--sc-text-light);font-size:16px}.purchase-week-head p{margin:4px 0 0;color:var(--sc-gray-2);font-size:11px}
     .purchase-week-nav{display:flex;align-items:center;gap:6px}
     .purchase-week-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 10px;border:1px solid var(--sc-border-dark);border-radius:8px;background:var(--sc-surface-dark);color:var(--sc-color-01);font-size:17px;font-weight:750;text-decoration:none;transition:background .15s,border-color .15s}
     .purchase-week-nav a:hover{background:var(--sc-surface-dark);border-color:var(--sc-border-dark)}
