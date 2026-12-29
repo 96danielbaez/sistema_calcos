@@ -6017,32 +6017,7 @@ input,select,textarea{
   box-shadow:none!important;
 }
 .topbar::before{content:none!important}
-.topbar::after{
-  content:""!important;
-  position:absolute!important;
-  top:calc(100% - 1px)!important;
-  left:-10px!important;
-  right:-10px!important;
-  height:105px!important;
-  z-index:0!important;
-  display:block!important;
-  pointer-events:none!important;
-  border:0!important;
-  border-radius:0 0 22px 22px!important;
-  background:linear-gradient(
-    to bottom,
-    rgba(0,0,0,.58) 0%,
-    rgba(8,8,8,.42) 24%,
-    rgba(16,16,16,.22) 55%,
-    rgba(24,24,24,.07) 78%,
-    rgba(24,24,24,0) 100%
-  )!important;
-  -webkit-backdrop-filter:blur(16px) saturate(125%)!important;
-  backdrop-filter:blur(16px) saturate(125%)!important;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.9) 35%,rgba(0,0,0,.35) 72%,transparent 100%)!important;
-  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.9) 35%,rgba(0,0,0,.35) 72%,transparent 100%)!important;
-  box-shadow:0 16px 28px rgba(0,0,0,.20)!important;
-}
+.topbar::after{content:none!important}
 .topbar>*{position:relative;z-index:1}
 
 /* Topbar: navegación limpia, activa y con acento celeste. */
