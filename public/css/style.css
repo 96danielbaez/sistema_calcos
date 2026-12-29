@@ -1733,8 +1733,6 @@ body {font-size: 16px;zoom: 1.06}
 .finance-profit-value.is-positive {color: #25815b !important}
 .finance-profit-value.is-negative {color: #c24f5c !important}
 .finance-orders-no-results td {padding: 28px 14px !important;text-align: center;color: #8e8e8e !important;font-size: 12px !important}/*Finanzas: corrección de alineación del detalle de pedidos*/
-.finance-orders-panel,
-
 .finance-order-filters {grid-column:1;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(125px,.9fr);align-items:end;gap:8px;padding:12px;background:var(--sc-white);border:1px solid var(--sc-border);border-radius:12px}
 .finance-order-filters label {width: 100%;min-width: 0;margin: 0}
 .finance-order-filters input,
