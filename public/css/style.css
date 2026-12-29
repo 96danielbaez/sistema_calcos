@@ -6899,3 +6899,137 @@ input[type="checkbox"],input[type="radio"]{accent-color:#f02b91}
 .planner-work-day input:checked+span{background:rgba(240,43,145,.18)!important;color:#ff80c0!important;border-color:#f02b91!important}
 .ajustes-color-picker{border-color:#48414e!important;background:#292631!important}
 .ajustes-colors-save-status{color:#8fe0b2!important}
+
+
+/* Cobertura final: componentes locales que conservaban superficies claras. */
+body.dashboard-page .activity-panel,
+body.dashboard-page .activity-filters,
+body.dashboard-page .activity-item,
+body.dashboard-page .activity-list-toolbar,
+body.dashboard-page .activity-pagination,
+body.dashboard-page .activity-clear-button,
+body.dashboard-page .activity-pagination button,
+body.dashboard-page .activity-delete-button,
+body.dashboard-page .purchase-week,
+body.dashboard-page .purchase-week-nav a,
+body.dashboard-page .purchase-week-day,
+body.dashboard-page .purchase-stat,
+body.dashboard-page .purchase-provider,
+body.dashboard-page .purchase-date-inline select,
+body.dashboard-page .purchase-empty,
+body.dashboard-page .purchase-history,
+body.dashboard-page .purchase-history-item,
+body.dashboard-page .purchase-ticket-dialog,
+body.dashboard-page .purchase-ticket-body,
+body.dashboard-page .purchase-ticket-orders,
+body.dashboard-page .purchase-ticket-totals,
+body.dashboard-page .goal-create-panel,
+body.dashboard-page .goal-card,
+body.dashboard-page .goal-detail-row,
+body.dashboard-page .goal-empty,
+body.dashboard-page .finance-goal-create,
+body.dashboard-page .finance-goal-dialog,
+body.dashboard-page .finance-goals-list .goal-card,
+body.dashboard-page .finance-goals-list .goal-empty,
+body.dashboard-page .finance-date-field,
+body.dashboard-page .finance-calendar,
+body.dashboard-page .finance-period-presets,
+body.dashboard-page .finance-period-option,
+body.dashboard-page .paquete-insumos-section,
+body.dashboard-page .paquete-insumo-row select,
+body.dashboard-page .paquete-insumo-row input,
+body.dashboard-page .paquete-insumo-remove,
+body.dashboard-page .orders-table-scroll,
+body.dashboard-page .orders-table-pagination button,
+body.dashboard-page .orders-table-archive-button,
+body.dashboard-page .orders-table-priority-toggle,
+body.dashboard-page .orders-table-detail-link,
+body.dashboard-page .order-ticket-payment-card,
+body.dashboard-page .order-ticket-body,
+body.dashboard-page .order-ticket-section,
+body.dashboard-page .provider-panel,
+body.dashboard-page .provider-table,
+body.dashboard-page .insumos-group,
+body.dashboard-page .insumos-group-table,
+body.dashboard-page .insumos-toolbar,
+body.dashboard-page .insumos-filters,
+body.dashboard-page .planner-work-panel,
+body.dashboard-page .planner-settings-panel,
+body.dashboard-page .planner-schedule-row,
+body.dashboard-page .planner-schedule-days,
+body.dashboard-page .ajustes-colors-panel,
+body.dashboard-page .ajustes-color-tool-card,
+body.dashboard-page .ajustes-colors-list,
+body.dashboard-page .ajustes-group-modal-field {
+  background-color:#211f28!important;
+  color:#e9e2ed!important;
+  border-color:#393440!important;
+}
+body.dashboard-page .activity-item *,
+body.dashboard-page .purchase-history-item *,
+body.dashboard-page .goal-detail-row *,
+body.dashboard-page .purchase-week-day *,
+body.dashboard-page .order-ticket-payment-card * {
+  border-color:#393440;
+}
+body.dashboard-page .activity-item,
+body.dashboard-page .purchase-history-item,
+body.dashboard-page .goal-detail-row,
+body.dashboard-page .orders-table-scroll,
+body.dashboard-page .order-ticket-payment-card {
+  box-shadow:none!important;
+}
+body.dashboard-page .activity-filters label,
+body.dashboard-page .activity-item time,
+body.dashboard-page .activity-item p,
+body.dashboard-page .purchase-week-day,
+body.dashboard-page .purchase-history-item,
+body.dashboard-page .goal-card p,
+body.dashboard-page .goal-detail-info small,
+body.dashboard-page .goal-detail-empty,
+body.dashboard-page .purchase-date-inline label {
+  color:#aaa3b1!important;
+}
+body.dashboard-page .activity-item strong,
+body.dashboard-page .purchase-history-item strong,
+body.dashboard-page .goal-card h3,
+body.dashboard-page .goal-card h4,
+body.dashboard-page .goal-detail-info strong,
+body.dashboard-page .goal-detail-values strong {
+  color:#f2edf4!important;
+}
+body.dashboard-page .activity-filters input,
+body.dashboard-page .activity-filters select,
+body.dashboard-page .purchase-date-inline select,
+body.dashboard-page .goal-form input,
+body.dashboard-page .goal-form select,
+body.dashboard-page .goal-manual-form input,
+body.dashboard-page .finance-goal-modal-form input,
+body.dashboard-page .finance-goal-modal-form select,
+body.dashboard-page .finance-goals-list-tools select {
+  background:#24222c!important;color:#f2edf4!important;border-color:#48414e!important;
+  color-scheme:dark;
+}
+body.dashboard-page .activity-filters input::placeholder,
+body.dashboard-page input::placeholder,
+body.dashboard-page textarea::placeholder {color:#898290!important}
+body.dashboard-page .activity-clear-button:hover,
+body.dashboard-page .activity-pagination button:hover,
+body.dashboard-page .purchase-week-nav a:hover,
+body.dashboard-page .orders-table-pagination button:hover {
+  background:rgba(240,43,145,.15)!important;color:#ff75bb!important;border-color:rgba(240,43,145,.42)!important;
+}
+body.dashboard-page .purchase-week-day.is-weekend,
+body.dashboard-page .purchase-week-day.is-holiday,
+body.dashboard-page .goal-detail-row.is-excluded {
+  background:#1b1a22!important;
+}
+body.dashboard-page .purchase-week-day.is-today {
+  background:rgba(240,43,145,.09)!important;border-color:#e7479b!important;
+}
+body.dashboard-page .orders-table th,
+body.dashboard-page .orders-table-scroll thead th,
+body.dashboard-page .purchase-week-day-head,
+body.dashboard-page .activity-list-toolbar {
+  background:#292631!important;color:#c8c0cc!important;border-color:#393440!important;
+}
