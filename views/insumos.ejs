@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#101014"><title>Insumos y materiales | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261228-contrast-1"></head>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#101014"><title>Insumos y materiales | Sistema Calcos</title><link rel="stylesheet" href="/css/style.css?v=20261229-cyan-1"></head>
 <body class="dashboard-page"><%- include("partials/toast") %>
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "insumos" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
