@@ -36,7 +36,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .dashboard-brand{text-decoration:none;color:#f2edf4;font-weight:700}
 .brand-mark.small{width:36px;height:36px;border-radius:11px;font-size:13px}
 .topbar-right{gap:20px}
-.user-label{font-size:13px;color:#687184}
+.user-label{font-size:13px;color:#e8e1ec}
 .logout-button{border:1px solid #393440;background:#211f28;padding:9px 13px;border-radius:8px;color:#f2edf4;cursor:pointer;font-size:12px}
 .dashboard-main{width:min(1100px,90%);margin:54px auto}
 .dashboard-main .app-content>.eyebrow{margin:0 0 10px}
@@ -82,7 +82,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .table-subtext{display:block;color:#d8d1df;font-size:11px;margin-top:4px}
 .order-description{max-width:230px;overflow:hidden;text-overflow:ellipsis}
 .order-price{font-weight:700;color:#f2edf4!important}
-.order-status{display:inline-block;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:700;background:#211f28;color:#626b7a}
+.order-status{display:inline-block;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:700;background:#211f28;color:#e8e1ec}
 .status-pendiente{background:#3b3020;color:#ffd27a}
 .status-en-curso{background:#202f45;color:#9cc8ff}
 .status-abonado{background:#1e392c;color:#91e2ae}
@@ -112,7 +112,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .form-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .field-group{display:flex;flex-direction:column;gap:8px;min-width:0}
-.field-group label{font-size:12px;font-weight:700;color:#4b5565}
+.field-group label{font-size:12px;font-weight:700;color:#f2edf4}
 .field-group input,.field-group textarea,.field-group select{width:100%;font:inherit;font-size:13px;color:#f2edf4;background:#211f28;border:1px solid #393440;border-radius:9px;padding:12px 13px;outline:none}
 .field-group textarea{resize:vertical;min-height:88px;line-height:1.5}
 .field-group input:focus,.field-group textarea:focus,.field-group select:focus{border-color:#7c3aed;box-shadow:0 0 0 3px #7c3aed1a}
@@ -140,26 +140,26 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 /* Panel inteligente de pedidos */
 .order-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}
 .summary-card{background:#211f28;border:1px solid #393440;border-radius:13px;padding:18px 19px;display:flex;flex-direction:column;gap:5px}
-.summary-card>span{font-size:10px;letter-spacing:.8px;font-weight:800;color:#858c99}
+.summary-card>span{font-size:10px;letter-spacing:.8px;font-weight:800;color:#d8d1df}
 .summary-card>strong{font:800 28px Manrope,sans-serif;color:#f2edf4;line-height:1.2}
-.summary-card>small{font-size:11px;color:#9299a5}
+.summary-card>small{font-size:11px;color:#d8d1df}
 .summary-card.summary-danger>strong{color:#c12c3a}
 .orders-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.orders-search{width:min(360px,48%);display:flex;align-items:center;gap:9px;border:1px solid #393440;border-radius:9px;padding:0 12px;color:#9299a5}
-.orders-search input{width:100%;border:0;outline:0;padding:11px 0;font:inherit;font-size:12px;background:transparent;color:#252d3d}
+.orders-search{width:min(360px,48%);display:flex;align-items:center;gap:9px;border:1px solid #393440;border-radius:9px;padding:0 12px;color:#d8d1df}
+.orders-search input{width:100%;border:0;outline:0;padding:11px 0;font:inherit;font-size:12px;background:transparent;color:#f2edf4}
 .order-filters{display:flex;gap:7px;padding:13px 20px;border-bottom:1px solid #393440;overflow-x:auto}
 .order-filter{border:1px solid transparent;border-radius:8px;background:#211f28;color:#e8e1ec;padding:8px 11px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
-.order-filter span{margin-left:4px;color:#9299a5}
+.order-filter span{margin-left:4px;color:#d8d1df}
 .order-filter:hover{background:#211f28}
 .order-filter.active{background:#211f28;border-color:#dfd0f7;color:#6d3cc7}
 .order-client{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}
-.order-client h3{font:700 13px Manrope,sans-serif;margin:0;color:#252d3d}
-.order-contact{font-size:11px;color:#9299a5}
-.priority-badge{display:inline-flex;align-items:center;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;background:#211f28;color:#626b7a}
+.order-client h3{font:700 13px Manrope,sans-serif;margin:0;color:#f2edf4}
+.order-contact{font-size:11px;color:#d8d1df}
+.priority-badge{display:inline-flex;align-items:center;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;background:#211f28;color:#e8e1ec}
 .priority-urgente{background:#211f28;color:#6d3cc7}
 .priority-alta{background:#3a3020;color:#f4cf85}
 .priority-normal{background:#211f28;color:#315f9e}
-.priority-baja{background:#211f28;color:#687184}
+.priority-baja{background:#211f28;color:#e8e1ec}
 .payment-state{font-size:10px;font-weight:800}
 .payment-paid{color:#287447}
 .payment-partial{color:#a45b08}
@@ -183,7 +183,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 }
 
 .orders-balance-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 19px;margin:0 0 18px;background:#211f28;border:1px solid #393440;border-radius:12px;color:#e8e1ec;font-size:12px}
-.orders-balance-summary strong{font:800 16px Manrope,sans-serif;color:#252d3d}
+.orders-balance-summary strong{font:800 16px Manrope,sans-serif;color:#f2edf4}
 @media(max-width:480px){.orders-balance-summary{align-items:flex-start;flex-direction:column;gap:5px}}
 
 /* Saldo pendiente compacto en el panel lateral de Pedidos */
@@ -198,7 +198,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 
 
 /* Estados de cobro separados del estado de trabajo */
-.payment-badge{display:inline-flex;align-items:center;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;background:#211f28;color:#626b7a}
+.payment-badge{display:inline-flex;align-items:center;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;background:#211f28;color:#e8e1ec}
 .payment-badge-abonado{background:#211f28;color:#287447}
 .payment-badge-seña{background:#3a3020;color:#f4cf85}
 .payment-badge-no-abonado{background:#211f28;color:#a52a35}
@@ -264,7 +264,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .orders-workspace{display:grid;grid-template-columns:minmax(0,1fr) 292px;align-items:start;gap:18px}
 .delivery-calendar-panel{position:sticky;top:20px;background:#211f28;border:1px solid #393440;border-radius:16px;padding:19px;min-width:0}
 .delivery-calendar-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.delivery-calendar-heading h2{font:700 17px Manrope,sans-serif;margin:0 0 4px;color:#252d3d}
+.delivery-calendar-heading h2{font:700 17px Manrope,sans-serif;margin:0 0 4px;color:#f2edf4}
 .delivery-calendar-heading p{font-size:11px;color:#d8d1df;margin:0}
 .calendar-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#211f28;color:#6d3cc7;font-size:19px}
 .delivery-calendar-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
@@ -314,7 +314,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .calendar-order-modal-close:hover{background:#211f28}
 .calendar-order-modal-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding-top:8px}
 .calendar-order-detail{display:flex;flex-direction:column;gap:5px;padding:12px 0;border-bottom:1px solid #393440;min-width:0}
-.calendar-order-detail-label{font-size:10px;color:#9299a5}
+.calendar-order-detail-label{font-size:10px;color:#d8d1df}
 .calendar-order-detail strong{font-size:12px;line-height:1.5;color:#f2edf4;overflow-wrap:anywhere;white-space:pre-wrap}
 .calendar-order-detail:has(.calendar-order-detail-label:first-child) {}
 .calendar-order-detail:nth-child(4){grid-column:1/-1}
@@ -402,7 +402,7 @@ a.module-nav-link:hover{background:#211f28;color:#6d3cc7}
 .toast-error .toast-icon{background:#211f28;color:#b42332}
 .toast-message{margin:0;color:#f2edf4;font-size:12px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 .toast-close{position:absolute;top:8px;right:9px;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:#d8d1df;font-size:20px;line-height:1;cursor:pointer}
-.toast-close:hover{background:#211f28;color:#454d5d}
+.toast-close:hover{background:#211f28;color:#f2edf4}
 .toast-progress{position:absolute;right:0;bottom:0;left:0;height:3px;background:#35a66a;transform-origin:left;animation:toastProgress 3.8s linear forwards}
 .toast-error .toast-progress{background:#d45b65}
 .toast-hiding{animation:toastExit .2s ease-in forwards}
@@ -413,7 +413,7 @@ a.module-nav-link:hover{background:#211f28;color:#6d3cc7}
 @media(prefers-reduced-motion:reduce){.toast-notification,.toast-hiding,.toast-progress{animation:none}}
 
 /* Módulos de insumos, paquetes y cotizaciones */
-.module-nav-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:#687184}
+.module-nav-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:#e8e1ec}
 .module-nav-link.is-active{background:#211f28;color:#6d3cc7;font-weight:700}
 .module-edit-panel{margin-bottom:20px}
 .module-edit-panel .form-section-title{margin-bottom:22px}
@@ -610,7 +610,7 @@ body.insumo-modal-open{overflow:hidden}
 .module-menu-save{border:0;background:#6d3cc7;color:#fff}
 .module-menu-save:hover{background:#5521a8}
 .module-menu-save:disabled{opacity:.6;cursor:wait}
-.module-menu-cancel{border:1px solid #393440;background:#211f28;color:#687184}
+.module-menu-cancel{border:1px solid #393440;background:#211f28;color:#e8e1ec}
 .module-menu-status{min-height:14px;margin:7px 1px 0;color:#d8d1df;font-size:10px;line-height:1.4}
 .module-menu-status:empty{display:none}
 .module-menu-edit[hidden],.module-menu-save[hidden],.module-menu-cancel[hidden]{display:none}
@@ -673,7 +673,7 @@ body.insumo-modal-open{overflow:hidden}
 .quote-insumo-info{align-self:stretch;min-width:0;padding:11px 13px;border:1px solid #393440;border-radius:9px;background:#211f28}
 .quote-insumo-info-title{margin:0 0 7px;color:#5f3e8e;font-size:11px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;overflow-wrap:anywhere}
 .quote-info-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:4px 0;border-top:1px solid #393440;font-size:10px;line-height:1.35}
-.quote-info-row span{color:#858092}
+.quote-info-row span{color:#d8d1df}
 .quote-info-row strong{color:#f2edf4;text-align:right;font-size:10px;font-weight:700}
 .quote-insumo-info-empty{display:flex;align-items:center;min-height:100%;color:#9a96a5;font-size:11px}
 @media(max-width:1050px){.quote-line{grid-template-columns:minmax(170px,1.5fr) minmax(100px,.7fr) 76px}.quote-insumo-info{grid-column:1/-1}}
@@ -696,7 +696,7 @@ body.insumo-modal-open{overflow:hidden}
 .cut-material-card .field-group select{width:100%}
 .cut-material-details{display:grid;gap:0;margin-top:13px;padding:11px 13px;border:1px solid #393440;border-radius:10px;background:#211f28}
 .cut-material-stat,.cut-material-rate{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:10px}
-.cut-material-stat span,.cut-material-rate span{color:#858092}
+.cut-material-stat span,.cut-material-rate span{color:#d8d1df}
 .cut-material-stat strong{color:#f2edf4;text-align:right}
 .cut-material-rate{margin-top:3px;padding-top:10px;border-top:1px solid #393440}
 .cut-material-rate strong{color:#7046a7;font-size:13px}
@@ -708,7 +708,7 @@ body.insumo-modal-open{overflow:hidden}
 .cut-dimension-fields .field-group label{font-size:10px}
 .cut-dimension-fields input{width:100%}
 .cut-result{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin-top:17px;padding:13px;border-radius:10px;background:#211f28;font-size:10px}
-.cut-result span{color:#858092}
+.cut-result span{color:#d8d1df}
 .cut-result strong{color:#f2edf4;text-align:right}
 .cut-result strong:last-child{color:#7046a7;font-size:13px}
 .cut-total-panel{padding:22px;background:#211f28;border:1px solid #393440;border-radius:15px}
@@ -1637,7 +1637,7 @@ body.provider-preview-open{overflow:hidden}
 .insumos-link-status{width:max-content;max-width:100%;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:800}
 .insumos-link-status.is-broken{background:#211f28;color:#b42332}
 .insumos-link-status.is-pending{background:#3b3020;color:#ffd27a}
-.insumos-link-status.is-unchecked{background:#211f28;color:#687184}
+.insumos-link-status.is-unchecked{background:#211f28;color:#e8e1ec}
 .insumos-link-empty{margin:0;color:#d8d1df;font-size:10px;line-height:1.5}
 .insumos-link-check-button{width:100%;min-height:39px;margin:0;padding:0 10px;font-size:10px}
 .insumos-link-check-button:disabled{opacity:.65;cursor:wait}
@@ -1753,7 +1753,7 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
   .planner-legend{gap:9px}
 }
 
-.planner-last-purchase{margin:10px 0 0;color:#d8d1df;font-size:9px;line-height:1.5}.planner-last-purchase strong{color:#596273}
+.planner-last-purchase{margin:10px 0 0;color:#d8d1df;font-size:9px;line-height:1.5}.planner-last-purchase strong{color:#e8e1ec}
 
 
 /* Jornada laboral y feriados del Planificador */
@@ -1772,7 +1772,7 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
 .planner-hours-separator{padding-bottom:12px;color:#d8d1df;font-size:11px}
 .planner-work-form .planner-save-button{grid-column:1/-1;width:max-content;min-width:210px;margin:0}
 .planner-day-hours{width:max-content;max-width:100%;padding:3px 6px;border-radius:6px;background:#211f28;color:#7046a7;font-size:8px!important;letter-spacing:0;text-transform:none!important}
-.planner-day-hours.is-off{background:#211f28;color:#858c99}
+.planner-day-hours.is-off{background:#211f28;color:#d8d1df}
 .planner-event-feriado{border-left-color:#c43b4a;background:#211f28}
 
 .planner-holiday-note{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;color:#d8d1df;font-size:9px;line-height:1.55}
@@ -1865,7 +1865,7 @@ body{font-size:16px;zoom:1.06}
 .orders-mini-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .orders-mini-summary-grid>div{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:7px 9px;border:1px solid #393440;border-radius:8px;background:#211f28}
 .orders-mini-summary-grid span{overflow:hidden;color:#d8d1df;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
-.orders-mini-summary-grid strong{font:800 13px Manrope,sans-serif;color:#252d3d}
+.orders-mini-summary-grid strong{font:800 13px Manrope,sans-serif;color:#f2edf4}
 .orders-mini-summary-grid .mini-summary-pending strong{color:#a8750a}
 .orders-mini-summary-grid .mini-summary-production strong{color:#7042ad}
 .orders-mini-summary-grid .mini-summary-success strong{color:#287447}
@@ -2280,7 +2280,7 @@ body{font-size:16px;zoom:1.06}
 .calendar-day-dots .dot-off,.calendar-dot.dot-off{background:#9aa1ad}
 .calendar-day.is-selected .calendar-day-dots i{background:#211f28}
 .calendar-day.has-holiday:not(.is-selected){background:#211f28;color:#b84c57}
-.calendar-day.has-nonworking:not(.is-selected){background:#211f28;color:#858c99}
+.calendar-day.has-nonworking:not(.is-selected){background:#211f28;color:#d8d1df}
 .calendar-event-item{display:block;width:100%;padding:9px 10px;margin:0 0 5px;border:1px solid #393440;border-radius:9px;background:#211f28;text-align:left}
 .calendar-event-item .calendar-order-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
 .calendar-event-item .calendar-order-title{font-size:10px;min-width:0}
@@ -2371,7 +2371,7 @@ body{font-size:16px;zoom:1.06}
 
 /* Selector único para el período de todo el resumen financiero */
 .orders-finance-period-control{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:14px 0 -7px}
-.orders-finance-period-control label{font-size:12px;font-weight:600;color:#777184}
+.orders-finance-period-control label{font-size:12px;font-weight:600;color:#d8d1df}
 .orders-finance-period-control select{min-width:112px;padding:7px 28px 7px 10px;border:1px solid #393440;border-radius:8px;background:#211f28;color:#655578;font:inherit;font-size:12px;cursor:pointer}
 .orders-finance-period-control select:focus{outline:2px solid #cbb6e8;outline-offset:1px}
 @media(max-width:520px){.orders-finance-period-control{margin-bottom:0}.orders-finance-period-control select{flex:1;max-width:180px}}
