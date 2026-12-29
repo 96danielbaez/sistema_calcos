@@ -657,7 +657,7 @@ body.insumo-modal-open{overflow:hidden}
 .quote-line-remove,.quote-line-duplicate{width:34px;height:38px;display:grid;place-items:center;padding:0;border:1px solid #3a3a3a;border-radius:9px;background:#242424;color:#70f2ff;font-size:19px;cursor:pointer}
 .quote-line-remove:hover{background:#242424;border-color:#efd0d0;color:#b65b65}
 .quote-line-duplicate{font-size:17px;color:#5398a6}
-.quote-line-duplicate:hover{background:#242424;border-color:#c9e7ed;color:#48a3b5}
+.quote-line-duplicate:hover{background:#242424;border-color:#555b5e;color:#48a3b5}
 .quote-line-duplicate:disabled{opacity:.35;cursor:not-allowed}
 .quote-line-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;margin-bottom:22px}
 .quote-add-button{padding:9px 13px;font-size:12px}
@@ -3490,7 +3490,7 @@ input,select,textarea{
   transition:background .15s,border-color .15s,color .15s;
 }
 .insumos-group-actions button:hover{
-  border-color:#c8e7ed;
+  border-color:#555b5e;
   background:#242424;
   color:#3692a4;
   text-decoration:none;
@@ -3590,7 +3590,7 @@ input,select,textarea{
   white-space:nowrap;
 }
 .insumos-group-table .order-actions .table-action:hover{
-  border-color:#c9e5eb;
+  border-color:#555b5e;
   background:#242424;
 }
 .insumos-group-table .order-actions .delete-action{
