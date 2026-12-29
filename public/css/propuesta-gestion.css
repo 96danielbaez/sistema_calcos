@@ -45,7 +45,7 @@
 .pg-order-main strong{font-size:10px;font-weight:750}.pg-order-main small{margin-top:4px;color:#918da0;font-size:9px}
 .pg-order-date{color:#777286;font-size:9px;text-align:right;white-space:nowrap}
 .pg-status{padding:5px 8px;border-radius:20px;font-size:8px;font-weight:700;white-space:nowrap}
-.status-pending{background:#211f28;color:#777083}.status-waiting{background:#3a3020;color:#f4cf85}.status-progress{background:#203047;color:#a9ceff}.status-ready{background:#1e382d;color:#8de0b2}
+.status-pending{background:#302d37;color:#c7bfcb}.status-waiting{background:#3a3020;color:#f4cf85}.status-progress{background:#203047;color:#a9ceff}.status-ready{background:#1e382d;color:#8de0b2}
 .pg-row-arrow{color:#b1aaba;font-size:12px;text-align:right}
 .pg-orders-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:13px;margin-top:2px;border-top:1px solid #393440;color:#8a8598;font-size:9px}
 .pg-orders-footer strong{color:var(--pg-ink)}.pg-orders-footer a{color:var(--pg-purple);font-weight:700;text-decoration:none}
