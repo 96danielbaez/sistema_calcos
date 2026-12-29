@@ -4747,7 +4747,7 @@ input,select,textarea{
   transition:background .25s ease,transform .25s ease;
 }
 .topbar:hover{
-  box-shadow:0 12px 32px rgba(0,0,0,.34),0 3px 8px rgba(0,0,0,.22);
+  box-shadow:none!important;
 }
 .topbar-module-link{
   transition:background .22s ease,color .22s ease,transform .22s ease;
