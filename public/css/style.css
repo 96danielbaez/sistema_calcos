@@ -157,7 +157,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .order-contact{font-size:11px;color:#9299a5}
 .priority-badge{display:inline-flex;align-items:center;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;background:#211f28;color:#626b7a}
 .priority-urgente{background:#211f28;color:#6d3cc7}
-.priority-alta{background:#fff4e5;color:#a45b08}
+.priority-alta{background:#3a3020;color:#f4cf85}
 .priority-normal{background:#211f28;color:#315f9e}
 .priority-baja{background:#211f28;color:#687184}
 .payment-state{font-size:10px;font-weight:800}
@@ -200,7 +200,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 /* Estados de cobro separados del estado de trabajo */
 .payment-badge{display:inline-flex;align-items:center;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;background:#211f28;color:#626b7a}
 .payment-badge-abonado{background:#211f28;color:#287447}
-.payment-badge-seña{background:#fff4e5;color:#a45b08}
+.payment-badge-seña{background:#3a3020;color:#f4cf85}
 .payment-badge-no-abonado{background:#211f28;color:#a52a35}
 .field-help{font-size:11px;color:#9299a5;line-height:1.4}
 
@@ -218,7 +218,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .payment-choice:hover{background:#211f28;border-color:#393440}
 .payment-choice-paid.is-active{background:#211f28;border-color:#c9e8d4;color:#287447}
 .payment-choice-unpaid.is-active{background:#211f28;border-color:#f0d0d3;color:#a52a35}
-.payment-choice-partial.is-active{background:#fff4e5;border-color:#f0dfc2;color:#a45b08}
+.payment-choice-partial.is-active{background:#3a3020;border-color:#71552c;color:#f4cf85}
 .deposit-entry{display:flex;align-items:center;gap:5px;width:100%}
 .deposit-entry .quick-deposit-input{flex:1;width:0}
 .quick-payment-confirm{border:0;border-radius:7px;background:#211f28;color:#287447;padding:8px 9px;font:700 10px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
@@ -1602,7 +1602,7 @@ body.provider-preview-open{overflow:hidden}
 .toast-stack .toast-notification{position:relative;top:auto;right:auto;flex:0 0 auto;width:100%;pointer-events:auto;animation:toastEnter .32s cubic-bezier(.2,.8,.2,1) both}
 .toast-stack .toast-progress{animation-duration:4s}
 .toast-warning{border-color:#f0dfb8}
-.toast-warning .toast-icon{background:#fff5df;color:#93650b}
+.toast-warning .toast-icon{background:#3b3020;color:#ffd27a}
 .toast-warning .toast-progress{background:#d9a441}
 .toast-info{border-color:#d8d0ef}
 .toast-info .toast-icon{background:#211f28;color:#6d3cc7}
@@ -1636,7 +1636,7 @@ body.provider-preview-open{overflow:hidden}
 .insumos-link-issue a{width:max-content;max-width:100%;color:#7046a7;font-size:9px;font-weight:700;overflow-wrap:anywhere}
 .insumos-link-status{width:max-content;max-width:100%;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:800}
 .insumos-link-status.is-broken{background:#211f28;color:#b42332}
-.insumos-link-status.is-pending{background:#fff6e5;color:#95630b}
+.insumos-link-status.is-pending{background:#3b3020;color:#ffd27a}
 .insumos-link-status.is-unchecked{background:#211f28;color:#687184}
 .insumos-link-empty{margin:0;color:#858c99;font-size:10px;line-height:1.5}
 .insumos-link-check-button{width:100%;min-height:39px;margin:0;padding:0 10px;font-size:10px}
@@ -1693,7 +1693,7 @@ a.planner-event:hover{border-color:#cbb8e7;box-shadow:0 3px 10px #3520500c}
 .planner-event>small{color:#9299a5;font-size:8px;line-height:1.4;overflow-wrap:anywhere}
 .planner-event-pedido{border-left-color:#8b68cf;background:#211f28}
 .planner-event-entrega{border-left-color:#2b9b78;background:#211f28}
-.planner-event-compra{padding:5px 6px;border:1px solid #efd7a8;border-left:3px solid #d39b36;border-radius:6px;background:linear-gradient(135deg,#fff4dc 0%,#211f28 100%);box-shadow:none}.planner-event-compra>span{color:#94620d;font-size:8px;line-height:1.25;font-weight:800}.planner-event-no-laborable{padding:10px 9px;border:1px solid #efd7a8;border-left:4px solid #d39b36;background:linear-gradient(135deg,#fff4dc 0%,#211f28 100%);box-shadow:0 2px 7px #b27a1714}.planner-event-no-laborable>span{color:#94620d;font-size:10px}.planner-event-no-laborable>strong{color:#72521d}
+.planner-event-compra{padding:5px 6px;border:1px solid #efd7a8;border-left:3px solid #d39b36;border-radius:6px;background:linear-gradient(135deg,#3b3020 0%,#211f28 100%);box-shadow:none}.planner-event-compra>span{color:#f4cf85;font-size:8px;line-height:1.25;font-weight:800}.planner-event-no-laborable{padding:10px 9px;border:1px solid #efd7a8;border-left:4px solid #d39b36;background:linear-gradient(135deg,#fff4dc 0%,#211f28 100%);box-shadow:0 2px 7px #b27a1714}.planner-event-no-laborable>span{color:#94620d;font-size:10px}.planner-event-no-laborable>strong{color:#72521d}
 .planner-legend{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-top:15px;padding-top:13px;border-top:1px solid #393440}
 .planner-legend>span{display:flex;align-items:center;gap:6px;color:#7d8593;font-size:9px}
 .planner-legend-dot{width:7px;height:7px;border-radius:50%;background:#8b68cf}
@@ -1989,7 +1989,7 @@ body{font-size:16px;zoom:1.06}
 .pedido-vinilo-row select{min-width:0;padding:7px 8px;font-size:12px}
 .pedido-vinilo-preview{width:23px;height:23px;border:1px solid #393440;border-radius:6px;margin-bottom:5px;background:transparent}
 .pedido-vinilo-remove{width:27px;height:27px;margin-bottom:3px;border:0;border-radius:7px;background:#211f28;color:#a33b55;font-size:18px;cursor:pointer}
-.pedido-vinilo-remove:hover{background:#fce4e9}
+.pedido-vinilo-remove:hover{background:#40252b;color:#ff9da7}
 .pedido-vinilo-add{justify-self:start;padding:7px 10px;font-size:11px}
 @media(max-width:600px){.pedido-vinilo-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px 25px;gap:5px;padding:6px}.pedido-vinilo-row select{padding:7px 5px;font-size:11px}.pedido-vinilo-preview{width:21px;height:21px}.pedido-vinilo-remove{width:25px;height:25px}}
 @media(max-width:600px){
@@ -3444,7 +3444,7 @@ input,select,textarea{
 /* Indicador compacto de integridad del scrap en la lista de insumos. */
 .insumo-scrape-check{display:inline-flex;align-items:center;justify-content:center;flex:0 0 21px;width:21px;height:21px;margin-left:3px;border-radius:50%;font-size:13px;font-weight:800;line-height:1;cursor:help}
 .insumo-scrape-check.is-complete{background:#211f28;color:#238451;border:1px solid #c8ead5}
-.insumo-scrape-check.is-pending{background:#fff5e6;color:#a96a16;border:1px solid #f2dfbd}
+.insumo-scrape-check.is-pending{background:#3a3020;color:#f4cf85;border:1px solid #71552c}
 
 
 /* Refinamiento visual de las tablas agrupadas de Insumos */
@@ -3793,7 +3793,7 @@ input,select,textarea{
 .orders-table-priority-toggle{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;padding:0;border:1px solid #393440;border-radius:7px;background:#211f28;color:#b9b2c3;font-size:17px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .orders-table-priority-toggle:hover{border-color:#e8d7a8;background:#211f28;color:#c39a42}
 .orders-table-priority-toggle.is-high{border-color:#f0dfb5;background:#211f28;color:#c18d2e}
-.orders-table-priority-toggle.is-high:hover{border-color:#e8cf91;background:#fff4dc;color:#a9771e}
+.orders-table-priority-toggle.is-high:hover{border-color:#71552c;background:#3a3020;color:#f4cf85}
 .orders-table-delete-form{display:inline-flex;margin:0}
 .orders-table-delete-button{min-height:29px;padding:5px 8px;border:1px solid #393440;border-radius:7px;background:#211f28;color:#ad5965;font-size:10px;font-weight:650;cursor:pointer}
 .orders-table-delete-button:hover{border-color:#e7c4ca;background:#211f28;color:#a33e4c}
