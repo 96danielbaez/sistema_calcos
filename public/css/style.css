@@ -49,7 +49,7 @@ h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.7px}
 .welcome-symbol{font-size:100px;color:#ffffff25;padding:0 24px}
 .section-title{font-size:19px;margin:38px 0 18px}
 .module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.module-card{background:#242424;border:1px solid #3a3a3a;border-radius:14px;padding:22px;min-height:190px}
+.module-card{background:#ffffff;border:1px solid #3a3a3a;border-radius:14px;padding:22px;min-height:190px;border-color:#dce4e8}
 .module-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#242424;color:#00eaff;font-size:20px;font-weight:700}
 .module-card h3{font-size:16px;margin:17px 0 6px}
 .module-card p{font-size:12px;line-height:1.5;color:#d1dddf;min-height:36px;margin:0 0 14px}
@@ -68,7 +68,7 @@ h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.7px}
 .page-heading h1,.order-form-main .app-content>h1{font-size:34px;margin:0 0 8px}
 .page-heading .muted{margin:0}
 .new-order-button{margin:0;text-decoration:none;gap:10px;white-space:nowrap}
-.orders-panel,.order-form-panel{background:#242424;border:1px solid #3a3a3a;border-radius:16px;overflow:hidden}
+.orders-panel,.order-form-panel{background:#ffffff;border:1px solid #3a3a3a;border-radius:16px;overflow:hidden;border-color:#dce4e8;color:#263238}
 .orders-panel-heading{padding:22px 24px;border-bottom:1px solid #3a3a3a}
 .orders-panel-heading h2{font:700 17px 'IBM Plex Sans',sans-serif;margin:0 0 5px}
 .orders-panel-heading p{font-size:12px;color:#f2f7fa;margin:0}
@@ -139,7 +139,7 @@ h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.7px}
 
 /* Panel inteligente de pedidos */
 .order-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}
-.summary-card{background:#242424;border:1px solid #3a3a3a;border-radius:13px;padding:18px 19px;display:flex;flex-direction:column;gap:5px}
+.summary-card{background:#ffffff;border:1px solid #3a3a3a;border-radius:13px;padding:18px 19px;display:flex;flex-direction:column;gap:5px;border-color:#dce4e8}
 .summary-card>span{font-size:10px;letter-spacing:.8px;font-weight:800;color:#d1dddf}
 .summary-card>strong{font:800 28px 'IBM Plex Sans',sans-serif;color:#edf3f4;line-height:1.2}
 .summary-card>small{font-size:11px;color:#d1dddf}
@@ -262,7 +262,7 @@ h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.7px}
 
 /* Calendario lateral de entregas */
 .orders-workspace{display:grid;grid-template-columns:minmax(0,1fr) 292px;align-items:start;gap:18px}
-.delivery-calendar-panel{position:sticky;top:20px;background:#242424;border:1px solid #3a3a3a;border-radius:16px;padding:19px;min-width:0}
+.delivery-calendar-panel{position:sticky;top:20px;background:#ffffff;border:1px solid #3a3a3a;border-radius:16px;padding:19px;min-width:0;border-color:#dce4e8;color:#263238}
 .delivery-calendar-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .delivery-calendar-heading h2{font:700 17px 'IBM Plex Sans',sans-serif;margin:0 0 4px;color:#edf3f4}
 .delivery-calendar-heading p{font-size:11px;color:#d1dddf;margin:0}
@@ -306,7 +306,7 @@ h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.7px}
 .calendar-order-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px}
 .calendar-order-modal[hidden]{display:none!important}
 .calendar-order-modal-backdrop{position:absolute;inset:0;background:#13232680;backdrop-filter:blur(3px)}
-.calendar-order-dialog{position:relative;width:min(100%,560px);max-height:min(760px, 88vh);overflow:auto;background:#242424;border:1px solid #3a3a3a;border-radius:18px;padding:24px;box-shadow:0 24px 80px #13232640;animation:calendarModalIn .18s ease-out}
+.calendar-order-dialog{position:relative;width:min(100%,560px);max-height:min(760px, 88vh);overflow:auto;background:#ffffff;border:1px solid #3a3a3a;border-radius:18px;padding:24px;box-shadow:0 24px 80px #13232640;animation:calendarModalIn .18s ease-out;border-color:#dce4e8;color:#263238}
 .calendar-order-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:17px;border-bottom:1px solid #3a3a3a}
 .calendar-order-dialog-heading .eyebrow{margin:0 0 6px;color:#00eaff;font-size:9px;font-weight:800;letter-spacing:1px}
 .calendar-order-dialog-heading h2{margin:0;color:#edf3f4;font:800 19px 'IBM Plex Sans',sans-serif;overflow-wrap:anywhere}
@@ -340,9 +340,7 @@ body.calendar-modal-open{overflow:hidden}
   padding:15px;
   margin-bottom:18px;
   border:1px solid #3a3a3a;
-  border-radius:13px;
-  background:linear-gradient(145deg,#242424,#242424);
-}
+  border-radius:13px;background:#ffffff;;border-color:#dce4e8}
 .today-summary-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .today-summary-heading h2{font:800 15px 'IBM Plex Sans',sans-serif;color:#edf3f4;margin:0 0 4px}
 .today-summary-heading p{font-size:10px;color:#d1dddf;margin:0}
@@ -627,7 +625,7 @@ body.insumo-modal-open{overflow:hidden}
 .dashboard-modules-heading .muted{margin:0;font-size:11px}
 .dashboard-menu-editor{width:190px;flex:0 0 190px;margin:0;padding:0;border:0}
 .dashboard-menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}
-.dashboard-module-card{position:relative;min-width:0}
+.dashboard-module-card{position:relative;min-width:0;background:#ffffff;border-color:#dce4e8}
 .dashboard-menu-list.is-reordering .dashboard-module-card{border:1px dashed #b8faff;background:#242424;cursor:grab;user-select:none}
 .dashboard-menu-list.is-reordering .dashboard-module-card.is-dragging{opacity:.42;cursor:grabbing}
 .module-card-drag{display:none;position:absolute;top:15px;right:17px;color:#f2f7fa;font-size:21px;line-height:1;cursor:grab}
@@ -687,7 +685,7 @@ body.insumo-modal-open{overflow:hidden}
 .cut-calculator-intro h2,.cut-total-panel h2{margin:0 0 4px;color:#edf3f4;font:800 17px 'IBM Plex Sans',sans-serif}
 .cut-calculator-intro p,.cut-total-panel p{margin:0;color:#d1dddf;font-size:11px}
 .cut-material-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.cut-material-card{min-width:0;padding:21px;background:#242424;border:1px solid #3a3a3a;border-radius:15px;box-shadow:0 4px 18px #20363a08}
+.cut-material-card{min-width:0;padding:21px;background:#ffffff;border:1px solid #3a3a3a;border-radius:15px;box-shadow:0 4px 18px #20363a08;border-color:#dce4e8}
 .cut-material-heading{display:flex;align-items:center;gap:11px;margin-bottom:19px}
 .cut-material-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#242424;color:#00d9f5;font:800 15px 'IBM Plex Sans',sans-serif}
 .transfer-icon{background:#242424;color:#38768b}
@@ -711,7 +709,7 @@ body.insumo-modal-open{overflow:hidden}
 .cut-result span{color:#d1dddf}
 .cut-result strong{color:#edf3f4;text-align:right}
 .cut-result strong:last-child{color:#00d9f5;font-size:13px}
-.cut-total-panel{padding:22px;background:#242424;border:1px solid #3a3a3a;border-radius:15px}
+.cut-total-panel{padding:22px;background:#ffffff;border:1px solid #3a3a3a;border-radius:15px;border-color:#dce4e8}
 .cut-total-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .cut-total-grid>div{display:flex;justify-content:space-between;gap:12px;padding:12px;border:1px solid #3a3a3a;border-radius:9px}
 .cut-total-grid span{color:#d1dddf;font-size:10px}
@@ -725,7 +723,7 @@ body.insumo-modal-open{overflow:hidden}
 
 
 /* Calculadora de corte simplificada y configuración persistente */
-.cut-simple{max-width:850px;padding:22px;background:#242424;border:1px solid #3a3a3a;border-radius:15px}
+.cut-simple{max-width:850px;padding:22px;background:#ffffff;border:1px solid #3a3a3a;border-radius:15px;border-color:#dce4e8}
 .cut-simple-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cut-simple .field-group{gap:7px}
 .cut-simple .field-group label{font-size:11px}
@@ -748,14 +746,14 @@ body.insumo-modal-open{overflow:hidden}
 .cut-size-heading{grid-column:1/-1;margin-bottom:-5px;padding:0 2px}
 .cut-size-heading h2{margin:0;color:#edf3f4;font:800 12px 'IBM Plex Sans',sans-serif;letter-spacing:.8px}
 .cut-calculated-costs{grid-column:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-self:start}
-.cut-calculated-cost-card{display:grid;gap:7px;min-width:0;padding:17px 18px;border:1px solid #3a3a3a;border-radius:12px;background:#242424}
+.cut-calculated-cost-card{display:grid;gap:7px;min-width:0;padding:17px 18px;border:1px solid #3a3a3a;border-radius:12px;background:#ffffff;border-color:#dce4e8}
 .cut-calculated-cost-card>span{color:#f2f7fa;font-size:11px;font-weight:700}
 .cut-calculated-cost-card>strong{color:#00d9f5;font:800 22px 'IBM Plex Sans',sans-serif}
 .cut-calculated-cost-card>small{color:#d1dddf;font-size:10px;line-height:1.4}
 .cut-calculated-cost-main{background:#242424;border-color:#b8faff}
 .cut-calculated-cost-main>strong{font-size:24px}
 @media(max-width:760px){.cut-calculated-costs{grid-column:1;grid-template-columns:1fr}.cut-calculated-cost-card{padding:15px}.cut-calculated-cost-card>strong,.cut-calculated-cost-main>strong{font-size:20px}}
-.cut-builder-panel,.cut-cost-panel{min-width:0;padding:20px;background:#242424;border:1px solid #3a3a3a;border-radius:15px}
+.cut-builder-panel,.cut-cost-panel{min-width:0;padding:20px;background:#ffffff;border:1px solid #3a3a3a;border-radius:15px;border-color:#dce4e8}
 .cut-builder-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
 .cut-builder-heading>div{display:flex;align-items:center;gap:10px;min-width:0}
 .cut-builder-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:#242424;color:#00d9f5;font:800 14px 'IBM Plex Sans',sans-serif}
@@ -1353,7 +1351,7 @@ body.new-order-modal-open{overflow:hidden}
 .finance-period-filter input{height:37px;padding:0 10px;border:1px solid #3a3a3a;border-radius:9px;background:#242424;color:#edf3f4;font:500 12px 'IBM Plex Sans',sans-serif}
 .finance-period-filter .secondary-button{min-height:37px;margin:0;padding:0 13px}
 .finance-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.finance-summary-card{display:grid;gap:7px;min-width:0;padding:17px 18px;border:1px solid #3a3a3a;border-radius:13px;background:#242424}
+.finance-summary-card{display:grid;gap:7px;min-width:0;padding:17px 18px;border:1px solid #3a3a3a;border-radius:13px;background:#ffffff;border-color:#dce4e8}
 .finance-summary-card>span{color:#d1dddf;font-size:9px;font-weight:800;letter-spacing:.8px}
 .finance-summary-card>strong{overflow-wrap:anywhere;color:#edf3f4;font:800 clamp(17px,2vw,23px) 'IBM Plex Sans',sans-serif}
 .finance-summary-card>small{color:#f2f7fa;font-size:10px}
@@ -1390,7 +1388,7 @@ body.new-order-modal-open{overflow:hidden}
 .finance-costing-top span,.finance-current-cost span{color:#f2f7fa;font-size:9px;font-weight:800;letter-spacing:.6px}
 .finance-costing-top strong{color:#edf3f4;font:800 17px 'IBM Plex Sans',sans-serif}
 .finance-costing-form{display:grid;gap:14px}
-.finance-costing-panel{padding:21px;border:1px solid #3a3a3a;border-radius:14px;background:#242424}
+.finance-costing-panel{padding:21px;border:1px solid #3a3a3a;border-radius:14px;background:#ffffff;border-color:#dce4e8}
 .finance-costing-section-heading h2{margin:0;color:#edf3f4;font:800 16px 'IBM Plex Sans',sans-serif}
 .finance-costing-section-heading p,.finance-manual-heading p{margin:5px 0 0;color:#d1dddf;font-size:10px;line-height:1.5}
 .finance-origin-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}
@@ -1615,7 +1613,7 @@ body.provider-preview-open{overflow:hidden}
 /* Panel lateral: comprobación de enlaces de proveedores */
 .insumos-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;align-items:start;gap:18px}
 .insumos-layout>.orders-panel{min-width:0}
-.insumos-link-panel{position:sticky;top:18px;display:grid;gap:16px;min-width:0;padding:19px;background:#242424;border:1px solid #3a3a3a;border-radius:16px}
+.insumos-link-panel{position:sticky;top:18px;display:grid;gap:16px;min-width:0;padding:19px;background:#ffffff;border:1px solid #3a3a3a;border-radius:16px;border-color:#dce4e8;color:#263238}
 .insumos-link-panel-heading .eyebrow{margin:0 0 7px;font-size:9px;letter-spacing:1px}
 .insumos-link-panel-heading h2{margin:0 0 6px;color:#edf3f4;font:800 15px 'IBM Plex Sans',sans-serif}
 .insumos-link-panel-heading p:not(.eyebrow){margin:0;color:#d1dddf;font-size:10px;line-height:1.5}
@@ -1666,7 +1664,7 @@ body.provider-preview-open{overflow:hidden}
 .planner-main .app-content{min-width:0}
 .planner-page-heading{align-items:center}
 .planner-today-button{white-space:nowrap}
-.planner-week-panel,.planner-smart-panel,.planner-settings-panel{background:#242424;border:1px solid #3a3a3a;border-radius:16px}
+.planner-week-panel,.planner-smart-panel,.planner-settings-panel{background:#ffffff;border:1px solid #3a3a3a;border-radius:16px;border-color:#dce4e8}
 .planner-week-panel{padding:17px}
 .planner-week-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:13px}
 .planner-week-heading h2,.planner-panel-heading h2{margin:0 0 5px;color:#edf3f4;font:800 16px 'IBM Plex Sans',sans-serif}
@@ -1757,7 +1755,7 @@ a.planner-event:hover{border-color:#555b5e;box-shadow:0 3px 10px #0002}
 
 
 /* Jornada laboral y feriados del Planificador */
-.planner-work-panel{margin-top:17px;padding:20px;background:#242424;border:1px solid #3a3a3a;border-radius:16px}
+.planner-work-panel{margin-top:17px;padding:20px;background:#ffffff;border:1px solid #3a3a3a;border-radius:16px;border-color:#dce4e8}
 .planner-work-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;margin-top:18px}
 .planner-work-days{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
 .planner-work-day{position:relative;cursor:pointer}
@@ -1880,7 +1878,7 @@ body{font-size:16px;zoom:1.06}
 .topbar-settings-link.is-current{padding:8px 12px;border-radius:9px;background:#242424}
 .ajustes-content{width:100%;max-width:none;margin:0}
 .ajustes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
-.ajustes-panel{min-width:0;width:100%;height:auto;box-sizing:border-box}
+.ajustes-panel{min-width:0;width:100%;height:auto;box-sizing:border-box;background:#ffffff;border-color:#dce4e8}
 .ajustes-panel.planner-work-panel{margin-top:0}
 .ajustes-panel .planner-panel-heading{min-width:0}
 .ajustes-panel .planner-work-form{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:14px;margin-top:18px}
@@ -2419,7 +2417,7 @@ body{font-size:16px;zoom:1.06}
 
 
 /* Finanzas: detalle de pedidos con filtros y jerarquía visual */
-.finance-orders-panel{border-color:#3a3a3a;box-shadow:0 5px 18px rgba(35,84,84,.035)}
+.finance-orders-panel{border-color:#dce4e8;box-shadow:0 5px 18px rgba(35,84,84,.035);background:#ffffff}
 .finance-orders-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .finance-orders-heading>div{min-width:0}
 .finance-orders-total{flex:0 0 auto;padding:6px 11px;border-radius:20px;background:#242424;color:#4295a5;font-size:11px;font-weight:750}
