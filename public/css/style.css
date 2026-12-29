@@ -17,7 +17,7 @@ h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.7px}
 .login-form label{font-size:13px;font-weight:600;margin-top:9px}
 .login-form input{width:100%;padding:14px 15px;border:1px solid #3a3a3a;border-radius:10px;outline:none;background:#242424;color:#edf3f4}
 .login-form input:focus{border-color:#00eaff;box-shadow:0 0 0 3px #00eaff1a}
-.primary-button{margin-top:18px;padding:15px 17px;border:0;border-radius:10px;background:#00eaff;color:#fff;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.primary-button{margin-top:18px;padding:15px 17px;border:0;border-radius:10px;background:#00eaff;color:#07151a;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .primary-button:hover{background:#2192a8}
 .login-footnote{font-size:12px;color:#d1dddf;text-align:center;margin-top:34px}
 .alert{padding:12px 14px;margin-top:20px;border-radius:9px;background:#242424;color:#a21f2d;font-size:13px}
@@ -276,7 +276,7 @@ h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.7px}
 .calendar-day{position:relative;min-width:0;height:38px;border:1px solid transparent;border-radius:8px;background:#242424;color:#e1eaec;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .calendar-day:hover{border-color:#b8faff;background:#242424}
 .calendar-day.is-today{font-weight:800;color:#00eaff;border-color:#b8faff}
-.calendar-day.is-selected{background:#00eaff;color:#fff;border-color:#00eaff}
+.calendar-day.is-selected{background:#00eaff;color:#07151a;border-color:#00eaff}
 .calendar-day.is-outside{visibility:hidden}
 .calendar-day-dots{height:4px;display:flex;align-items:center;gap:3px}
 .calendar-day-dots i,.calendar-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#00eaff}
@@ -607,7 +607,7 @@ body.insumo-modal-open{overflow:hidden}
 .module-menu-edit{border:1px solid #3a3a3a;background:#242424;color:#00eaff}
 .module-menu-edit:hover{background:#242424}
 .module-menu-edit-actions{display:flex;gap:7px}
-.module-menu-save{border:0;background:#00eaff;color:#fff}
+.module-menu-save{border:0;background:#00eaff;color:#07151a}
 .module-menu-save:hover{background:#2192a8}
 .module-menu-save:disabled{opacity:.6;cursor:wait}
 .module-menu-cancel{border:1px solid #3a3a3a;background:#242424;color:#e1eaec}
@@ -1208,7 +1208,7 @@ body.insumo-modal-open{overflow:hidden}
 .cut-template-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 .cut-template-modal-actions button{height:37px;padding:0 14px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
 .cut-template-modal-cancel{border:1px solid #3a3a3a;background:#242424;color:#6b6b6b}
-.cut-template-modal-save{border:1px solid #00d9f5;background:#00d9f5;color:#fff}
+.cut-template-modal-save{border:1px solid #00d9f5;background:#00d9f5;color:#07151a}
 @keyframes cutTemplateModalIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 
 /* Cotizador: acciones de insumos alineadas a la derecha del título */
@@ -1921,7 +1921,7 @@ body{font-size:16px;zoom:1.06}
 .custom-time-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:166px;overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:#c2e2e8 #f5fafb}
 .custom-time-option{min-height:29px;padding:4px 2px;border:1px solid transparent;border-radius:7px;background:#242424;color:#496166;font:inherit;font-size:11px;font-weight:650;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
 .custom-time-option:hover{border-color:#cde9ef;background:#242424;color:#448f9e}
-.custom-time-option.is-selected{border-color:#00d9f5;background:#00d9f5;color:#fff;box-shadow:0 2px 5px rgba(0,190,220,.2)}
+.custom-time-option.is-selected{border-color:#00d9f5;background:#00d9f5;color:#07151a;box-shadow:0 2px 5px rgba(0,190,220,.2)}
 .custom-time-divider{align-self:center;padding-top:20px;color:#9cb8bd;font-size:17px;font-weight:800;text-align:center}
 @media(max-width:650px){.custom-time-popover{min-width:180px}}
 
@@ -2020,7 +2020,7 @@ body{font-size:16px;zoom:1.06}
 .new-order-step-indicator{display:flex;align-items:center;gap:7px;color:#9c9c9c;font-size:10px;font-weight:650;white-space:nowrap}
 .new-order-step-indicator i{display:grid;place-items:center;width:25px;height:25px;border:1px solid #3a3a3a;border-radius:50%;font-style:normal;font-size:10px;background:#242424}
 .new-order-step-indicator.is-active{color:#00d9f5}
-.new-order-step-indicator.is-active i,.new-order-step-indicator.is-complete i{background:#00d9f5;border-color:#00d9f5;color:#fff}
+.new-order-step-indicator.is-active i,.new-order-step-indicator.is-complete i{background:#00d9f5;border-color:#00d9f5;color:#07151a}
 .new-order-step-indicator.is-complete{color:#00d9f5}
 .new-order-step-heading{margin:0 0 16px}
 .new-order-step-heading h3{margin:0 0 5px;color:#edf3f4;font-size:15px;font-weight:750}
@@ -2203,7 +2203,7 @@ body{font-size:16px;zoom:1.06}
 .ajustes-group-modal-field>span{color:#656565;font-size:11px;font-weight:700}
 .ajustes-group-modal-field input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #3a3a3a;border-radius:9px;color:#edf3f4;font:inherit;font-size:13px;outline:none}
 .ajustes-group-modal-field input:focus{border-color:#52a5b5;box-shadow:0 0 0 3px rgba(82,181,181,.12)}
-.ajustes-group-modal .ajustes-group-modal-save{border:0;border-radius:9px;padding:10px 18px;min-width:116px;min-height:42px;background:#00d9f5;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ajustes-group-modal .ajustes-group-modal-save{border:0;border-radius:9px;padding:10px 18px;min-width:116px;min-height:42px;background:#00d9f5;color:#07151a;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .ajustes-group-modal .ajustes-group-modal-save:hover{background:#36808f}
 
 
@@ -2964,7 +2964,7 @@ body,button,input,select,textarea{
 .edit-order-dialog .edit-order-step-indicator.is-complete{color:#4090a0!important}
 .edit-order-dialog .edit-order-step-indicator.is-active i,
 .edit-order-dialog .edit-order-step-indicator.is-complete i{
-  background:#00d9f5!important;color:#fff!important;
+  background:#00d9f5!important;color:#07151a!important;
 }
 .edit-order-dialog .edit-order-step-indicator:hover:not(.is-active) i{
   background:#242424!important;color:#00d9f5!important;
