@@ -3382,8 +3382,6 @@ body.proposal-page main.pg-wrap .pg-welcome,
 body.proposal-page main.pg-wrap .pg-tools {color: var(--sc-text)}
 
 /* Separación uniforme entre módulos y paneles principales. */
-.sc-grid{display:grid;grid-template-columns:var(--sc-grid-columns,repeat(2,minmax(0,1fr)));align-items:var(--sc-grid-align,start);gap:var(--sc-grid-gap,22px);min-width:0}
-.sc-grid>*{min-width:0}
 
 
 /* Estructura compartida para secciones con panel principal y panel lateral. */
