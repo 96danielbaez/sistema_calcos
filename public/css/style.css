@@ -814,7 +814,7 @@ body.insumo-modal-open {overflow: hidden}
 .cut-calculated-cost-highlight span {color: var(--sc-color-09)}
 .cut-calculated-cost-highlight strong {color: var(--sc-accent)}
 .cut-calculated-cost-note {margin: 0;color: var(--sc-muted);font-size: 10px;line-height: 1.45}
-.cut-cost-panel {grid-column: auto;position: sticky;top: 20px;align-self: start;max-height: calc(100vh - 40px);overflow-y: auto}
+.cut-cost-panel {position: sticky;top: 20px;align-self: start;max-height: calc(100vh - 40px);overflow-y: auto}
 .cut-cost-fields {grid-template-columns: minmax(0, 1fr)}
 .cut-cost-breakdown {grid-template-columns: 1fr}
 .cut-cost-breakdown .cut-cost-grand {grid-column: auto}
@@ -2704,10 +2704,7 @@ textarea {transition:
 .topbar-module-icon svg {width: 15px;height: 15px}
 .topbar-menu-edit {width: 29px;min-height: 30px}
 /*Pedidos: listado principal más compacto y panel lateral con mayor espacio.*/
-.sc-grid--main{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
-.orders-workspace.sc-grid--main{width:100%}
-.orders-workspace > .orders-panel {grid-column: 1;width: 100%;min-width: 0;max-width: none}
-.orders-workspace > .orders-side-column {grid-column: 2;display: grid;align-self: start;align-content: start;gap: 15px;min-width: 0}
+.orders-workspace > .orders-side-column {display: grid;align-self: start;align-content: start;gap: 15px;min-width: 0}
 .orders-side-column .pg-section {padding: 17px}
 .orders-side-column .pg-section-heading h2 {font-size: 15px}
 /*Pedidos: acciones compactas con iconos para evitar scroll horizontal innecesario.*/
@@ -3387,17 +3384,10 @@ body.proposal-page main.pg-wrap .pg-tools {color: var(--sc-text)}
 /* Sistema de layouts compartidos: una única implementación de grid. */
 .sc-grid{display:grid;grid-template-columns:var(--sc-grid-columns,repeat(2,minmax(0,1fr)));align-items:var(--sc-grid-align,start);gap:var(--sc-grid-gap,18px);min-width:0}
 .sc-grid>*{min-width:0}
-.insumos-layout.sc-grid--main{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
-.insumos-layout>.orders-panel{grid-column:1;min-width:0;width:100%}.insumos-layout>.insumos-link-panel{grid-column:2;position:static;width:100%;align-self:start}
-.purchase-planning-layout.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:stretch;--sc-grid-gap:18px}
-.purchase-operations-layout.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
 .ajustes-grid.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
-.goals-layout.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
-.orders-workspace.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
 .provider-analyzer-grid.sc-grid{--sc-grid-columns:minmax(190px,.85fr) minmax(260px,1.5fr) minmax(175px,auto);--sc-grid-align:end;--sc-grid-gap:16px}
 
 /* Distribución común de módulos: principal 3/4 y secundario 1/4. */
-.providers-layout.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
 .providers-main-column,.providers-side-column{display:grid;align-content:start;gap:16px;min-width:0}
 .activity-content{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-rows:auto auto;align-items:start;gap:16px}
 .activity-content>.activity-panel:nth-child(1){grid-column:2;grid-row:1}
@@ -3758,7 +3748,5 @@ body.proposal-page main.pg-wrap .pg-tools {color: var(--sc-text)}
 .ajustes-grid>.ajustes-colors-panel{grid-column:1;grid-row:1 / span 2;min-width:0}
 .ajustes-grid>.planner-work-panel{grid-column:2;grid-row:1;min-width:0}
 .ajustes-grid>.ajustes-reset-panel{grid-column:2;grid-row:2;min-width:0}
-.goals-layout>.goal-create-panel{grid-column:2;grid-row:1;min-width:0}
-.goals-layout>section:not(.goal-create-panel){grid-column:1;grid-row:1;min-width:0}
 .providers-side-column .provider-analyzer-grid{grid-template-columns:minmax(0,1fr)}
 .providers-side-column .provider-analyzer-action .primary-button{width:100%}
