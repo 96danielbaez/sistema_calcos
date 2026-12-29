@@ -20,7 +20,7 @@
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "finanzas" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
   
-  <div class="goals-layout">
+  <div class="goals-layout sc-grid">
     <section class="goal-create-panel"><h2>Crear objetivo</h2><p>Las metas de ventas, pedidos y ganancia se actualizan automáticamente. El ahorro se actualiza manualmente.</p>
       <form class="goal-form" method="POST" action="/finanzas/objetivos"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <label class="field-group"><span>Nombre del objetivo</span><input name="titulo" maxlength="80" required placeholder="Ej. Ahorrar para una plotter"></label>
