@@ -1133,7 +1133,7 @@ body.new-order-modal-open {overflow: hidden}
 .cut-builder-footer-actions .primary-button {min-height: 35px;margin: 0;padding: 0 13px;font-size: 10px}
 /*Alineación específica del formulario y la tabla de proveedores*/
 .provider-analyzer-panel .order-form {gap: 14px}
-.provider-analyzer-grid{align-items:end}
+.provider-analyzer-grid{display:grid;grid-template-columns:minmax(190px,.85fr) minmax(260px,1.5fr) minmax(175px,auto);align-items:end;gap:16px}
 .provider-analyzer-grid .field-group {min-width: 0}
 .provider-analyzer-grid .field-group input {height: 43px;box-sizing: border-box}
 .provider-analyzer-action {display: flex;align-items: flex-end;min-width: 0}
