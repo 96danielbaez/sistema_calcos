@@ -94,12 +94,12 @@ h3 {font-family: "IBM Plex Sans", sans-serif;letter-spacing: -0.7px}
 .order-description {max-width: 230px;overflow: hidden;text-overflow: ellipsis}
 .order-price {font-weight: 700;color: var(--sc-text) !important}
 .order-status {display: inline-block;border-radius: 20px;padding: 6px 9px;font-size: 10px;font-weight: 700;background: var(--sc-surface-dark);color: var(--sc-border-soft)}
-.status-pendiente {background: var(--sc-color-23);color: var(--sc-color-24)}
-.status-en-curso {background: #202f45;color: #9cc8ff}
-.status-abonado {background: #1e392c;color: #91e2ae}
-.status-por-entregar {background: #274247;color: var(--sc-palette-024)}
-.status-entregado {background: #1d3937;color: #8fe0d6}
-.status-cancelado {background: var(--sc-palette-027);color: var(--sc-palette-028)}
+.status-pendiente {background:#fff4df;color:#94620d}
+.status-en-curso {background:#eaf1ff;color:#315f9b}
+.status-abonado {background:#e8f6ee;color:#267447}
+.status-por-entregar {background:#e8f6f7;color:#287481}
+.status-entregado {background:#eef2f4;color:#52616a}
+.status-cancelado {background:#fcebed;color:#a33e4c}
 .order-actions {display: flex;align-items: center;gap: 12px}
 .order-actions form {margin: 0}
 .table-action {border: 0;background: none;padding: 0;color: var(--sc-accent-bright);text-decoration: none;font-size: 11px;font-weight: 700;cursor: pointer}
