@@ -3187,22 +3187,98 @@ body.dashboard-page > header.topbar{width:min(1440px,96%) !important;max-width:1
 .ajustes-reset-feedback[hidden]{display:none;}
 .ajustes-reset-modal #ajustes-reset-confirm:disabled{opacity:.7;cursor:wait;transform:none;}
 
-/* Superficies de los módulos: el fondo general de la página se conserva.
-   Solo los contenedores de contenido dentro de main usan blanco. */
-body.dashboard-page main.dashboard-main :is(
-  [class*="-panel"],
-  [class*="-card"],
-  [class*="-section"],
-  [class*="-container"],
-  [class*="-module"]
+/* Superficies principales de cada sección.
+   El fondo negro con degradé de la página queda visible alrededor de estos paneles.
+   Se usan clases concretas para no blanquear tarjetas de estado, controles ni elementos internos. */
+body.dashboard-page main.dashboard-main .app-content :is(
+  .orders-panel,
+  .order-form-panel,
+  .purchase-week,
+  .purchase-settings,
+  .purchase-provider,
+  .purchase-history,
+  .finance-panel,
+  .finance-goals-panel,
+  .planner-work-panel,
+  .planner-settings-panel,
+  .activity-panel,
+  .cut-builder-panel,
+  .cut-price-panel,
+  .cut-cost-panel,
+  .goal-create-panel,
+  .goal-card,
+  .provider-analyzer-panel,
+  .extractors-panel,
+  .insumos-link-panel
 ),
-body.dashboard-page main.pg-wrap :is(
-  [class*="-panel"],
-  [class*="-card"],
-  [class*="-section"],
-  [class*="-container"],
-  [class*="-module"]
-) {
+body.dashboard-page main.dashboard-main .app-content .insumos-group,
+body.dashboard-page main.dashboard-main .app-content .paquete-insumos-section,
+body.dashboard-page main.dashboard-main .app-content .pg-section,
+body.proposal-page main.pg-wrap :is(.pg-welcome, .pg-section, .pg-tools) {
   background-color: #fff;
   background-image: none;
+  color: #263238;
+  border-radius: 16px;
+  border-color: #dce4e8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+}
+
+/* Los paneles blancos conservan una separación clara respecto del fondo general. */
+body.dashboard-page main.dashboard-main .app-content :is(
+  .orders-panel,
+  .order-form-panel,
+  .purchase-week,
+  .purchase-settings,
+  .purchase-provider,
+  .purchase-history,
+  .finance-panel,
+  .finance-goals-panel,
+  .planner-work-panel,
+  .planner-settings-panel,
+  .activity-panel,
+  .cut-builder-panel,
+  .cut-price-panel,
+  .cut-cost-panel,
+  .goal-create-panel,
+  .goal-card,
+  .provider-analyzer-panel,
+  .extractors-panel,
+  .insumos-link-panel,
+  .insumos-group,
+  .paquete-insumos-section,
+  .pg-section
+) {
+  border: 1px solid #dce4e8;
+}
+
+/* Contraste de textos que originalmente estaban pensados para tarjetas oscuras. */
+body.dashboard-page main.dashboard-main .app-content .goal-card :is(
+  .goal-value,
+  .goal-detail-info strong,
+  .goal-detail-values strong
+) {
+  color: #263238;
+}
+body.dashboard-page main.dashboard-main .app-content .goal-card .goal-progress {
+  background: #e9eef0;
+}
+body.dashboard-page main.dashboard-main .app-content .goal-card .goal-detail-row {
+  background: #f8fafb;
+  border-color: #e2e8eb;
+}
+body.dashboard-page main.dashboard-main .app-content .goal-card .goal-detail-row.is-excluded {
+  background: #f1f3f4;
+}
+body.dashboard-page main.dashboard-main .app-content .goal-card .goal-detail-toggle {
+  background: #eef3f5;
+}
+body.dashboard-page main.dashboard-main .app-content .goal-card .goal-detail-toggle:hover {
+  background: #e5edf0;
+}
+
+/* La portada también usa paneles blancos sin convertir el fondo de pg-wrap en blanco. */
+body.proposal-page main.pg-wrap .pg-section,
+body.proposal-page main.pg-wrap .pg-welcome,
+body.proposal-page main.pg-wrap .pg-tools {
+  color: #263238;
 }
