@@ -2932,6 +2932,18 @@ to{opacity:1;transform:translateY(0)}
 .orders-workflow-right .pg-workflow-total{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;border:1px solid #dce4e8!important;background:#ffffff!important;}
 .orders-workflow-right .pg-workflow-total strong{color:#4497a7!important;font-weight:800;font-variant-numeric:tabular-nums;}
 .orders-workflow-right .pg-workflow-total span{color:#7c7c7c!important;font-weight:650;}
+/*Pedidos: contraste suave en la lista y borde limpio en el encabezado.*/
+.pg-deliveries-section .pg-delivery-list{
+  padding:10px;
+  border:1px solid #e2e6e9;
+  border-radius:13px;
+  background:#f1f3f5;
+}
+.pg-deliveries-section .pg-section-heading{
+  border:0!important;
+  border-bottom:1px solid #e2e6e9!important;
+  box-shadow:none!important;
+}
 /*Pedidos: mejorar legibilidad del módulo Próximas entregas sin alterar su estructura.*/
 .pg-deliveries-section{padding:20px!important;}
 .pg-deliveries-section .pg-section-heading{margin-bottom:16px;}
