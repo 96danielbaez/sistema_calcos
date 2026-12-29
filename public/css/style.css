@@ -29,7 +29,7 @@ h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.7px}
 .login-aside h2{font-size:43px;line-height:1.12;margin:0 0 16px;position:relative}
 .login-aside>p:not(.eyebrow){color:#f3cbd0;line-height:1.7;max-width:330px;position:relative}
 .aside-caption{font-size:10px;letter-spacing:2px;color:#e8aeb5;margin-top:50px;position:relative}
-.dashboard-page{position:relative;isolation:isolate;background:transparent}
+.dashboard-page{position:relative;isolation:isolate}
 .dashboard-page::before{content:none!important}
 .topbar{height:76px;padding:0 max(5vw,24px);background:#242424;border-bottom:2px solid #00d9f5;display:flex;align-items:center;justify-content:space-between}
 .dashboard-brand,.topbar-right{display:flex;align-items:center;gap:12px}
