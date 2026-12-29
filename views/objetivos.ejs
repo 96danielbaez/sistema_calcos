@@ -10,8 +10,8 @@
 <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "finanzas" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
 <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
   
-  <div class="goals-layout row g-3">
-    <section class="goal-create-panel sc-panel col-3 order-2"><h2>Crear objetivo</h2><p>Las metas de ventas, pedidos y ganancia se actualizan automáticamente. El ahorro se actualiza manualmente.</p>
+  <div class="goals-layout sc-split-layout">
+    <section class="goal-create-panel sc-panel"><h2>Crear objetivo</h2><p>Las metas de ventas, pedidos y ganancia se actualizan automáticamente. El ahorro se actualiza manualmente.</p>
       <form class="goal-form" method="POST" action="/finanzas/objetivos"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <label class="field-group"><span>Nombre del objetivo</span><input name="titulo" maxlength="80" required placeholder="Ej. Ahorrar para una plotter"></label>
         <label class="field-group"><span>Tipo de objetivo</span><select name="tipo" id="goal-type"><option value="ganancia">Ganancia estimada</option><option value="facturacion">Facturación</option><option value="pedidos">Cantidad de pedidos</option><option value="ahorro">Ahorro manual</option></select></label>
@@ -20,7 +20,7 @@
         <button class="primary-button" type="submit">＋ Crear objetivo</button>
       </form>
     </section>
-    <section class="col-9 order-1"><div class="goal-list-heading"><h2>Mis objetivos</h2><p>El progreso se calcula con los pedidos registrados.</p></div>
+    <section class="goal-list-column"><div class="goal-list-heading"><h2>Mis objetivos</h2><p>El progreso se calcula con los pedidos registrados.</p></div>
       <% if(!objetivos.length){ %><div class="goal-empty"><strong>Todavía no creaste objetivos.</strong><p>Creá tu primera meta para empezar a medir el crecimiento del negocio.</p></div><% } else { %>
         <div class="goal-list"><% objetivos.forEach(obj=>{ const dinero=obj.tipo!=="pedidos"; %><article class="goal-card sc-panel">
           <div class="goal-card-head"><div><h3><%= obj.titulo %></h3><div class="goal-meta"><%= ({ganancia:"Ganancia estimada",facturacion:"Facturación",pedidos:"Pedidos",ahorro:"Ahorro"})[obj.tipo] %> · <%= ({semanal:"Esta semana",mensual:"Este mes",anual:"Este año",unico:"Objetivo único"})[obj.periodo] %></div></div><div class="goal-value"><%= dinero?new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(obj.actual):Math.round(obj.actual)+" pedidos" %></div></div>
