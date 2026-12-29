@@ -4,7 +4,7 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#121212"><title>Compras | Sistema Calcos</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap-grid.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="/css/style.css?v=20261229-heading-finance-ticket-1">
+  <link rel="stylesheet" href="/css/style.css?v=20261229-shared-headings-finance-table-1">
   
 </head>
 <body class="dashboard-page">
@@ -15,7 +15,7 @@
     
         <div class="purchase-planning-layout sc-split-layout">
       <section class="purchase-week sc-panel">
-            <div class="purchase-week-head"><div><h2>Calendario de compras</h2><p><%= calendario.titulo %> · Se respetan la jornada de Ajustes y los feriados y días no laborables de Argentina.</p></div><nav class="purchase-week-nav" aria-label="Navegar semanas"><a href="/compras?semana=<%= calendario.anterior %>" aria-label="Semana anterior" title="Semana anterior">‹</a><% if(!calendario.esSemanaActual){ %><a class="week-reset" href="/compras" title="Volver a la semana actual">Hoy</a><% } %><a href="/compras?semana=<%= calendario.siguiente %>" aria-label="Semana siguiente" title="Semana siguiente">›</a></nav></div>
+            <div class="purchase-week-head sc-panel-heading"><div><h2>Calendario de compras</h2><p><%= calendario.titulo %> · Se respetan la jornada de Ajustes y los feriados y días no laborables de Argentina.</p></div><nav class="purchase-week-nav" aria-label="Navegar semanas"><a href="/compras?semana=<%= calendario.anterior %>" aria-label="Semana anterior" title="Semana anterior">‹</a><% if(!calendario.esSemanaActual){ %><a class="week-reset" href="/compras" title="Volver a la semana actual">Hoy</a><% } %><a href="/compras?semana=<%= calendario.siguiente %>" aria-label="Semana siguiente" title="Semana siguiente">›</a></nav></div>
             <div class="purchase-week-grid">
               <% calendario.dias.forEach(dia=>{ %>
                 <article class="purchase-week-day <%= dia.esHoy?'is-today':'' %> <%= !dia.laborable?'is-weekend':'' %> <%= dia.feriado?'is-holiday':'' %>">
@@ -28,7 +28,7 @@
             <div class="purchase-week-legend"><span><i></i> Día de compra programado</span><span><i class="work-dot"></i> Jornada laboral configurada</span><span><i style="background:#c87568"></i> Feriado o día no laborable</span></div>
           </section>
       <section class="orders-panel purchase-settings sc-panel">
-            <div class="purchase-schedule-copy"><p class="eyebrow">PLANIFICACIÓN SEMANAL</p><h2>Planificador semanal</h2><p class="muted">Elegí uno o varios días fijos para organizar los pedidos a proveedores. Si un pedido vence antes de la próxima fecha programada o tiene prioridad alta, aparecerá como urgente para adelantar la compra.</p></div>
+            <div class="purchase-schedule-copy sc-panel-heading"><p class="eyebrow">PLANIFICACIÓN SEMANAL</p><h2>Planificador semanal</h2><p class="muted">Elegí uno o varios días fijos para organizar los pedidos a proveedores. Si un pedido vence antes de la próxima fecha programada o tiene prioridad alta, aparecerá como urgente para adelantar la compra.</p></div>
             <form class="purchase-setting-form" method="POST" action="/compras/configuracion">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
               <div class="field-group planner-purchase-days"><span>Días de compra</span><div class="planner-work-days"><% dias.forEach((dia,i)=>{ %><label class="planner-work-day"><input type="checkbox" name="diasCompra" value="<%= i+1 %>" <%= diasCompra.includes(i+1)?"checked":"" %>><span><%= dia.slice(0,3) %></span></label><% }) %></div></div>
@@ -41,7 +41,7 @@
       <div class="purchase-supply-column">
     <% if (!grupos.length) { %>
       <section class="purchase-provider purchase-provider-empty sc-panel">
-        <div class="purchase-provider-head">
+        <div class="purchase-provider-head sc-panel-heading">
           <div><h2>Abastecimiento de insumos</h2><div class="purchase-provider-meta">No hay pedidos esperando insumos</div></div>
           <div class="purchase-header-actions">
             <button class="secondary-button purchase-reload-button" type="button" data-reload-purchases data-url="/compras/recargar" data-csrf="<%= csrfToken %>"><span aria-hidden="true">↻</span> Recargar insumos pendientes</button>
@@ -66,7 +66,7 @@
     <% } else { %>
       <% grupos.forEach((grupo,gi)=>{ %>
         <section class="purchase-provider sc-panel">
-          <div class="purchase-provider-head"><div><h2>Abastecimiento de insumos</h2><div class="purchase-provider-meta"><span><%= grupo.cantidadPedidos %> pedidos</span><span>·</span><span>Entrega más próxima: <%= grupo.fechaEntregaMasProxima ? new Date(grupo.fechaEntregaMasProxima+"T12:00:00Z").toLocaleDateString("es-AR",{timeZone:"UTC"}) : "Sin fecha" %></span><% if(grupo.urgente){ %><span class="purchase-urgent">Conviene adelantar la compra</span><% } %></div></div><div class="purchase-header-actions"><% if(gi === 0){ %><button class="secondary-button purchase-reload-button" type="button" data-reload-purchases data-url="/compras/recargar" data-csrf="<%= csrfToken %>"><span aria-hidden="true">↻</span> Recargar insumos pendientes</button><% } %><form class="purchase-shipping-form" method="POST" action="/compras/envio"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="field-group"><span>Envío estimado ($)</span><input type="number" name="costoEnvio" min="0" step="0.01" value="<%= grupo.envio %>" required></label><button class="secondary-button" type="submit">Guardar envío</button></form></div></div>
+          <div class="purchase-provider-head sc-panel-heading"><div><h2>Abastecimiento de insumos</h2><div class="purchase-provider-meta"><span><%= grupo.cantidadPedidos %> pedidos</span><span>·</span><span>Entrega más próxima: <%= grupo.fechaEntregaMasProxima ? new Date(grupo.fechaEntregaMasProxima+"T12:00:00Z").toLocaleDateString("es-AR",{timeZone:"UTC"}) : "Sin fecha" %></span><% if(grupo.urgente){ %><span class="purchase-urgent">Conviene adelantar la compra</span><% } %></div></div><div class="purchase-header-actions"><% if(gi === 0){ %><button class="secondary-button purchase-reload-button" type="button" data-reload-purchases data-url="/compras/recargar" data-csrf="<%= csrfToken %>"><span aria-hidden="true">↻</span> Recargar insumos pendientes</button><% } %><form class="purchase-shipping-form" method="POST" action="/compras/envio"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="proveedor" value="<%= grupo.proveedor %>"><label class="field-group"><span>Envío estimado ($)</span><input type="number" name="costoEnvio" min="0" step="0.01" value="<%= grupo.envio %>" required></label><button class="secondary-button" type="submit">Guardar envío</button></form></div></div>
           <div class="table-scroll purchase-table"><table class="orders-table"><thead><tr><th class="purchase-select-cell">Comprar</th><th>Insumo y pedido(s)</th><th>Color</th><th>Cantidad</th><th>Precio / unidad</th><th>Subtotal</th><th class="purchase-product-link-heading" aria-label="Producto">↗</th></tr></thead><tbody>
             <% grupo.materiales.forEach(item=>{ %><tr data-purchase-row data-subtotal="<%= item.cantidad*item.precioUnidad %>"><td class="purchase-select-cell"><input type="checkbox" name="materialesSeleccionados" value="<%= item.key %>" form="purchase-form-<%= gi %>" checked aria-label="Incluir <%= item.insumo %> en la compra"></td><td><strong><%= item.insumo %></strong><div class="purchase-order-links"><% item.pedidos.forEach(pedido=>{ %><a href="/pedidos/<%= pedido.pedidoId %>/editar" title="Abrir pedido de <%= pedido.nombre %>">Pedido #<%= String(pedido.numero).padStart(5,"0") %></a><% }) %></div></td><td><%= item.color %></td><td><%= item.cantidad %> <%= item.unidad %></td><td><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.precioUnidad) %></td><td class="order-price"><%= new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(item.cantidad*item.precioUnidad) %></td><td class="purchase-product-link-cell"><% if(item.urlProveedor){ %><a class="purchase-product-link-icon" href="<%= item.urlProveedor %>" target="_blank" rel="noopener noreferrer" title="Ver producto" aria-label="Ver producto">↗</a><% }else{ %><span class="purchase-product-link-unavailable" aria-label="Sin enlace">—</span><% } %></td></tr><% }) %>
           </tbody></table></div>
@@ -81,7 +81,7 @@
       </div>
       <div class="purchase-history-column">
     <section class="purchase-history sc-panel">
-      <div class="purchase-history-head"><div><h2>Registro de compras</h2><p>Historial de los insumos que ya registraste como comprados.</p></div><span class="purchase-provider-meta"><%= registrosCompras.length %> registros recientes</span></div>
+      <div class="purchase-history-head sc-panel-heading"><div><h2>Registro de compras</h2><p>Historial de los insumos que ya registraste como comprados.</p></div><span class="purchase-provider-meta"><%= registrosCompras.length %> registros recientes</span></div>
       <% if (!registrosCompras.length) { %>
         <div class="purchase-history-empty">Todavía no hay compras registradas. Cuando confirmes una compra, va a aparecer acá.</div>
       <% } else { %>
