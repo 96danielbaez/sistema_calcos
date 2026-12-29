@@ -190,6 +190,12 @@
     }
 
     navigating = true;
+
+    // Las notificaciones son temporales: no deben quedar guardadas en la
+    // caché SPA ni reaparecer al regresar a una sección.
+    const activeToastStack = document.querySelector("[data-toast-stack]");
+    if (activeToastStack) activeToastStack.replaceChildren();
+
     const currentPage = captureCurrentPage();
     if (currentPage) cache.set(currentKey, currentPage);
 
