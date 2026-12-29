@@ -2759,7 +2759,6 @@ textarea {transition:
 .orders-workspace > .orders-panel {min-height: 0 !important;height: auto !important;align-self: start !important;background: var(--sc-white) !important}
 /*Pedidos: flujo integrado bajo el título del listado, con jerarquía de leyenda.*/
 .orders-panel-title-block {display: flex;flex-direction: column;align-items: flex-start;min-width: 0}
-.orders-panel-title-block > p {margin: 0 !important}
 .orders-workflow-inline {display: flex !important;align-items: center !important;flex-wrap: wrap !important;gap: 6px 9px !important;margin: 3px 0 0 !important;padding: 0 !important;border: 0 !important;border-radius: 0 !important;background: transparent !important;box-shadow: none !important}
 .orders-workflow-inline .pg-workflow-item {flex: 0 0 auto !important;background: transparent !important;color: var(--sc-muted-strong) !important;text-decoration: none !important}
 .orders-workflow-inline .pg-workflow-item:hover {color: var(--sc-palette-301) !important;background: transparent !important;transform: none !important;box-shadow: none !important}
@@ -3037,7 +3036,7 @@ textarea {transition:
 .finance-orders-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:18px 22px}
 .finance-orders-heading>div {min-width:0}
 .finance-orders-total {flex:0 0 auto;padding:6px 11px;border-radius:20px;background:var(--sc-surface-muted);color:var(--sc-link);font-size:11px;font-weight:750;white-space:nowrap}
-.finance-orders-panel .finance-orders-table {width:100%;min-width:0;max-width:100%;table-layout:fixed}
+.finance-orders-panel .finance-orders-table {width:100%;min-width:900px;table-layout:fixed}
 .finance-orders-panel .finance-orders-table th,
 .finance-orders-panel .finance-orders-table td {padding:11px 8px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 .finance-orders-panel .finance-orders-table thead th {font-size:10px;line-height:1.3;white-space:normal;text-align:left}
@@ -3058,7 +3057,7 @@ textarea {transition:
 .finance-orders-panel .finance-order-ticket-button {width:32px;min-width:32px;height:30px;margin:0 auto;padding:5px}
 .finance-orders-panel .finance-order-ticket-button svg {display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .finance-order-results {width:calc(100% - 24px);min-height:36px;margin:10px 12px;padding:10px 13px;border:1px solid var(--sc-border);border-radius:11px;background:var(--sc-white);color:var(--sc-muted-strong);font-size:10px;box-shadow:0 2px 7px var(--sc-color-44)}
-.finance-orders-panel .table-scroll {width:calc(100% - 24px);max-width:calc(100% - 24px);margin:0 12px 14px;overflow:hidden;border:1px solid var(--sc-border);border-radius:11px;background:var(--sc-white);box-shadow:0 2px 7px var(--sc-color-44)}
+.finance-orders-panel .table-scroll {width:calc(100% - 24px);max-width:calc(100% - 24px);margin:0 12px 14px;overflow-x:auto;overflow-y:hidden;border:1px solid var(--sc-border);border-radius:11px;background:var(--sc-white);box-shadow:0 2px 7px var(--sc-color-44)}
 .finance-order-results-right {display:flex;align-items:center;justify-content:flex-end;gap:16px;min-width:0;margin-left:auto}
 .finance-order-sort-hint {color:var(--sc-muted-strong);font-size:10px;white-space:nowrap}
 .finance-order-pagination-tools {display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;min-height:34px;padding:4px 10px;border:1px solid var(--sc-border);border-radius:9px;background:var(--sc-white);color:var(--sc-muted-strong);font-size:10px;white-space:nowrap}
