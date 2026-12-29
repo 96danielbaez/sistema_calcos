@@ -22,7 +22,7 @@
   <main class="dashboard-main orders-main">
     <div class="app-shell">
       <div class="app-content activity-content">
-        <section class="activity-panel">
+        <section class="activity-panel sc-panel">
           <div class="activity-heading">
             <div class="activity-title">
               <span class="activity-mark" aria-hidden="true">↗</span>
@@ -31,7 +31,7 @@
             <div class="activity-status"><span class="activity-total" id="activity-total"><%= total %> registros</span><span class="activity-updated" id="activity-updated">Actualizando automáticamente</span></div>
           </div>
         </section>
-        <section class="activity-panel">
+        <section class="activity-panel sc-panel">
           <form class="activity-filters" id="activity-filters" method="GET" action="/actividad">
             <label>Desde<input type="date" name="desde" value="<%= filtros.desde %>"></label>
             <label>Hasta<input type="date" name="hasta" value="<%= filtros.hasta %>"></label>
@@ -43,7 +43,7 @@
             <a class="activity-clear-button" id="activity-clear" href="/actividad">Limpiar filtros</a>
           </form>
         </section>
-        <section class="activity-panel">
+        <section class="activity-panel sc-panel">
           <div class="activity-list-toolbar">
             <span class="activity-updated">Mostrando <strong id="activity-range"><%= actividades.length ? ((pagina - 1) * limite + 1) + "–" + Math.min(pagina * limite, total) : "0" %></strong> de <strong id="activity-total-inline"><%= total %></strong></span>
             <form action="/actividad/eliminar" method="POST" class="activity-delete-form" data-confirm-delete data-confirm-message="Se eliminarán todos los registros que coincidan con los filtros actuales. Si no aplicaste filtros, se eliminará todo el historial de actividad. Esta acción no se puede deshacer.">
