@@ -13,8 +13,8 @@
   <header class="topbar"><a class="dashboard-brand" href="/panel"><span class="brand-mark small">SC</span><span>Sistema Calcos</span></a><%- include("partials/sidebar", { activeSection: "compras" }) %><div class="topbar-right"><a class="back-link topbar-settings-link" href="/ajustes">Ajustes</a><span class="user-label"><%= currentUser.name %></span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Cerrar sesión</button></form></div></header>
   <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
     
-        <div class="purchase-planning-layout row g-3">
-      <section class="purchase-week sc-panel col-9">
+        <div class="purchase-planning-layout sc-split-layout">
+      <section class="purchase-week sc-panel">
             <div class="purchase-week-head"><div><h2>Calendario de compras</h2><p><%= calendario.titulo %> · Se respetan la jornada de Ajustes y los feriados y días no laborables de Argentina.</p></div><nav class="purchase-week-nav" aria-label="Navegar semanas"><a href="/compras?semana=<%= calendario.anterior %>" aria-label="Semana anterior" title="Semana anterior">‹</a><% if(!calendario.esSemanaActual){ %><a class="week-reset" href="/compras" title="Volver a la semana actual">Hoy</a><% } %><a href="/compras?semana=<%= calendario.siguiente %>" aria-label="Semana siguiente" title="Semana siguiente">›</a></nav></div>
             <div class="purchase-week-grid">
               <% calendario.dias.forEach(dia=>{ %>
@@ -27,7 +27,7 @@
             </div>
             <div class="purchase-week-legend"><span><i></i> Día de compra programado</span><span><i class="work-dot"></i> Jornada laboral configurada</span><span><i style="background:#c87568"></i> Feriado o día no laborable</span></div>
           </section>
-      <section class="orders-panel purchase-settings sc-panel col-3">
+      <section class="orders-panel purchase-settings sc-panel">
             <div class="purchase-schedule-copy"><p class="eyebrow">PLANIFICACIÓN SEMANAL</p><h2>Planificador semanal</h2><p class="muted">Elegí uno o varios días fijos para organizar los pedidos a proveedores. Si un pedido vence antes de la próxima fecha programada o tiene prioridad alta, aparecerá como urgente para adelantar la compra.</p></div>
             <form class="purchase-setting-form" method="POST" action="/compras/configuracion">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -37,8 +37,8 @@
             <div class="purchase-next-date"><p class="eyebrow">PRÓXIMA COMPRA PROGRAMADA</p><strong><%= new Date(siguienteCompra + "T12:00:00Z").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) %></strong></div>
           </section>
     </div>
-    <div class="purchase-operations-layout row g-3">
-      <div class="purchase-supply-column col-9">
+    <div class="purchase-operations-layout sc-split-layout">
+      <div class="purchase-supply-column">
     <% if (!grupos.length) { %>
       <section class="purchase-provider purchase-provider-empty sc-panel">
         <div class="purchase-provider-head">
@@ -79,7 +79,7 @@
     <% } %>
     <p class="field-help">El cálculo actual usa la regla de 1 metro por pedido y combinación de insumo/color. Al registrar una compra, los pedidos incluidos dejan de figurar como faltantes. Si modificás un pedido después, sus materiales vuelven a calcularse.</p>
       </div>
-      <div class="purchase-history-column col-3">
+      <div class="purchase-history-column">
     <section class="purchase-history sc-panel">
       <div class="purchase-history-head"><div><h2>Registro de compras</h2><p>Historial de los insumos que ya registraste como comprados.</p></div><span class="purchase-provider-meta"><%= registrosCompras.length %> registros recientes</span></div>
       <% if (!registrosCompras.length) { %>
