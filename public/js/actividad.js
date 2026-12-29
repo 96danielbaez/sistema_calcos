@@ -87,6 +87,14 @@
   async function refrescar() {
     const current = ++requestId;
     const params = new URLSearchParams(new FormData(form));
+
+    // No incluir filtros vacíos ni valores predeterminados en la URL.
+    for (const [key, value] of [...params.entries()]) {
+      if (!String(value).trim()) params.delete(key);
+    }
+    if (params.get("limite") === "20") params.delete("limite");
+    if (params.get("pagina") === "1") params.delete("pagina");
+
     const query = params.toString();
     try {
       const response = await fetch("/actividad/datos" + (query ? "?" + query : ""), {
