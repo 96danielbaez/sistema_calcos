@@ -6839,3 +6839,63 @@ input[type="checkbox"],input[type="radio"]{accent-color:#f02b91}
 .toast-stack .toast-notification{background:#292631!important;color:#f4eff5!important;border-color:#48414e!important;box-shadow:0 10px 28px #0007!important}
 .toast-notification .toast-message{color:#f4eff5!important}
 :focus-visible{outline-color:#ff5cad}
+
+
+/* Detalles finales: calendarios de Finanzas, historial de Compras y estados de Objetivos. */
+.finance-calendar{background:#211f28!important;color:#f2edf4!important;border-color:#48414e!important;box-shadow:0 14px 38px #0008!important}
+.finance-calendar-head,.finance-calendar-foot{border-color:#393440!important}
+.finance-calendar-month,.finance-calendar-weekdays span{color:#d7cfda!important}
+.finance-calendar-nav{background:#292631!important;color:#f2edf4!important;border-color:#48414e!important}
+.finance-calendar-day{background:transparent!important;color:#e9e2ed!important;border-color:transparent!important}
+.finance-calendar-day:hover,.finance-calendar-today:hover{background:rgba(240,43,145,.16)!important;color:#ff80c0!important}
+.finance-calendar-day.is-selected{background:#d91d7d!important;color:#fff!important}
+.finance-calendar-day.is-today:not(.is-selected){border-color:#f02b91!important;color:#ff80c0!important}
+.finance-calendar-day.is-outside{color:#716a78!important}
+.finance-calendar-today{background:#292631!important;color:#ff80c0!important;border-color:#514052!important}
+.finance-date-trigger{color:#f2edf4!important}
+.finance-date-trigger:hover{color:#ff80c0!important}
+.finance-date-field{background:#211f28!important;border-color:#48414e!important}
+.finance-date-field:focus-within,.finance-date-field.is-open{background:#292631!important;border-color:#f02b91!important}
+.finance-date-field>span{color:#aaa3b1!important}
+.finance-date-separator{color:#aaa3b1!important}
+.button.button-primary.finance-apply-dates{background:#d91d7d!important;color:#fff!important;border-color:#f02b91!important}
+.button.button-primary.finance-apply-dates:hover{background:#f02b91!important}
+.finance-goal-open{background:#d91d7d!important;color:#fff!important;border-color:#f02b91!important}
+.finance-goals-list-heading span{background:rgba(240,43,145,.16)!important;color:#ff80c0!important}
+.finance-goals-list .goal-card:hover{border-color:#70405d!important;background:#24212b!important}
+.finance-goals-list .goal-detail-row.is-excluded,.goal-detail-row.is-excluded{background:#1b1a21!important}
+.finance-goals-list .goal-empty:before{background:rgba(240,43,145,.15)!important;color:#ff80c0!important}
+.finance-goals-list .goal-detail-pagination{color:#aaa3b1!important}
+
+/* Historial y ticket de Compras: sin superficies blancas residuales. */
+.purchase-history-toolbar,.purchase-history-detail,.purchase-history-actions,
+.purchase-history-amount,.purchase-history-tracking,.purchase-received-control,
+.purchase-ticket-body,.purchase-ticket-orders,.purchase-ticket-totals{
+  background:#211f28!important;color:#e9e2ed!important;border-color:#393440!important;
+}
+.purchase-history-item-head strong,.purchase-history-total strong,
+.purchase-ticket-head h3,.purchase-ticket-total-row strong{color:#f4eff5!important}
+.purchase-history-item-head span,.purchase-history-tracking span,
+.purchase-history-total,.purchase-ticket-head p{color:#aaa3b1!important}
+.purchase-history-table th,.purchase-ticket-table th{background:#292631!important;color:#c8c0cc!important}
+.purchase-history-table td,.purchase-ticket-table td{background:transparent!important;color:#e9e2ed!important;border-color:#393440!important}
+.purchase-history-table tr:hover td,.purchase-ticket-table tr:hover td{background:rgba(240,43,145,.045)!important}
+.purchase-history-detail{color:#ff80c0!important}
+.purchase-history-detail:hover{background:rgba(240,43,145,.14)!important}
+.purchase-history-delete{background:#30232b!important;color:#ff9aa5!important;border-color:#62404a!important}
+.purchase-received-control.is-received{background:rgba(55,160,105,.15)!important;color:#8fe0b2!important}
+.purchase-ticket-total-row.grand{background:rgba(240,43,145,.13)!important;border-color:rgba(240,43,145,.3)!important}
+.purchase-ticket-orders a{color:#ff80c0!important}
+.purchase-ticket-legacy{background:#302d37!important;color:#c8c0cc!important}
+
+/* Ajustes: jornada laboral, días seleccionables y grupos de colores. */
+.planner-schedule-row,.planner-schedule-days,.planner-work-day,
+.ajustes-color-tool-card,.ajustes-colors-list,.ajustes-group-modal-field{
+  background:#211f28!important;color:#e9e2ed!important;border-color:#393440!important;
+}
+.planner-schedule-label,.planner-schedule-hours,.planner-holiday-note,
+.ajustes-color-tool-heading,.ajustes-colors-empty{color:#c8c0cc!important}
+.planner-work-day span,.planner-work-day label{background:#292631!important;color:#d8cfdb!important;border-color:#48414e!important}
+.planner-work-day input:checked+span{background:rgba(240,43,145,.18)!important;color:#ff80c0!important;border-color:#f02b91!important}
+.ajustes-color-picker{border-color:#48414e!important;background:#292631!important}
+.ajustes-colors-save-status{color:#8fe0b2!important}
