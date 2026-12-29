@@ -3385,7 +3385,6 @@ body.proposal-page main.pg-wrap .pg-tools {color: var(--sc-text)}
 .sc-grid{display:grid;grid-template-columns:var(--sc-grid-columns,repeat(2,minmax(0,1fr)));align-items:var(--sc-grid-align,start);gap:var(--sc-grid-gap,18px);min-width:0}
 .sc-grid>*{min-width:0}
 .ajustes-grid.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
-.provider-analyzer-grid.sc-grid{--sc-grid-columns:minmax(190px,.85fr) minmax(260px,1.5fr) minmax(175px,auto);--sc-grid-align:end;--sc-grid-gap:16px}
 
 /* Distribución común de módulos: principal 3/4 y secundario 1/4. */
 .providers-main-column,.providers-side-column{display:grid;align-content:start;gap:16px;min-width:0}
