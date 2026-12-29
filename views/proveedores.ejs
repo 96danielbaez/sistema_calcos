@@ -5,7 +5,7 @@
 <main class="dashboard-main orders-main"><div class="app-shell"><div class="app-content">
 
 <section class="orders-panel provider-analyzer-panel sc-panel"><div class="orders-panel-heading"><h2>Agregar proveedor con extractor automático</h2><p>Pegá un enlace público de un producto. El sistema analizará la página y guardará el método que pudo detectar para ese dominio.</p></div>
-<form id="provider-analyzer" class="order-form" action="/proveedores/analizar" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><div class="provider-analyzer-grid">
+<form id="provider-analyzer" class="order-form" action="/proveedores/analizar" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><div class="provider-analyzer-grid sc-grid">
 <div class="field-group"><label for="provider-name">Nombre del proveedor *</label><input id="provider-name" name="nombre" maxlength="120" required placeholder="Ej. Vinilos del Sur"></div>
 <div class="field-group"><label for="provider-sample">Enlace de un producto *</label><input id="provider-sample" name="urlEjemplo" type="url" maxlength="500" required placeholder="https://tienda.com/producto/ejemplo"></div>
 <div class="provider-analyzer-action"><button class="primary-button" type="submit" id="provider-analyze-button">Analizar enlace</button></div>
