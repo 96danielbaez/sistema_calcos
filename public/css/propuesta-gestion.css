@@ -109,7 +109,7 @@
 
 /* Atención: reutiliza los colores del flujo para las mismas etapas. */
 .pg-attention-section .pg-attention-row[data-attention-row="esperandoInsumo"] .pg-attention-symbol{
-  background:#fff7df!important;color:var(--order-status-waiting)!important;
+  background:#3a3020!important;color:#f4cf85!important;
 }
 .pg-attention-section .pg-attention-row[data-attention-row="insumoRegistrado"] .pg-attention-symbol{
   background:#211f28!important;color:var(--order-status-progress)!important;
