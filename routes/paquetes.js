@@ -40,7 +40,15 @@ async function render(req, res, paquete = null, error = null, status = 200) {
     Paquete.find().sort({ orden: 1, createdAt: 1, _id: 1 }).lean(),
     Insumo.find().sort({ categoria: 1, grupo: 1, orden: 1, nombre: 1 }).lean()
   ]);
-  res.status(status).render("paquetes", { paquetes, insumos, paquete: paquete || {}, mostrarFormulario: paquete !== null, error });
+  const costosPorId = new Map(insumos.map(item => [String(item._id), Number(item.precio) || 0]));
+  const paquetesConGanancia = paquetes.map(p => {
+    const costo = (p.insumos || []).reduce((total, item) => {
+      const precioUnitario = costosPorId.get(String(item.insumoId)) ?? 0;
+      return total + precioUnitario * (Number(item.cantidad) || 0);
+    }, 0);
+    return { ...p, ganancia: (Number(p.precio) || 0) - costo };
+  });
+  res.status(status).render("paquetes", { paquetes: paquetesConGanancia, insumos, paquete: paquete || {}, mostrarFormulario: paquete !== null, error });
 }
 router.post("/orden", async (req, res, next) => {
   try {
