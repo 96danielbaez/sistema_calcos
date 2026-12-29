@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#121212">
   <title>Pedidos | Sistema Calcos</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap-grid.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="/css/style.css?v=20261229-heading-finance-ticket-1">
+  <link rel="stylesheet" href="/css/style.css?v=20261229-shared-headings-finance-table-1">
   <style>@import url("/css/propuesta-gestion.css?v=20261229-ui-4");</style>
 
 
@@ -44,7 +44,7 @@
 
     <div class="orders-workspace sc-split-layout">
     <section class="orders-panel sc-panel">
-      <div class="orders-panel-heading orders-toolbar">
+      <div class="orders-panel-heading orders-toolbar sc-panel-heading">
         <div class="orders-panel-title-block">
           <h2 id="orders-panel-title">Todos los pedidos</h2>
           <div class="orders-panel-meta-line">
@@ -121,7 +121,7 @@
     </section>
     <aside class="orders-side-column">
       <section class="pg-section pg-deliveries-section">
-        <div class="pg-section-heading"><div><p class="pg-section-kicker">ORGANIZÁ TUS TIEMPOS</p><h2>Próximas entregas</h2></div><a href="/pedidos" class="pg-icon-link" aria-label="Ver pedidos">↗</a></div>
+        <div class="pg-section-heading sc-panel-heading"><div><p class="pg-section-kicker">ORGANIZÁ TUS TIEMPOS</p><h2>Próximas entregas</h2></div><a href="/pedidos" class="pg-icon-link" aria-label="Ver pedidos">↗</a></div>
         <div class="pg-delivery-list" data-deliveries-list aria-live="polite"></div>
         <p class="pg-empty-note" data-deliveries-empty hidden>No hay entregas futuras con fecha asignada.</p>
       </section>
@@ -145,7 +145,7 @@
         <form action="/pedidos" method="POST" class="new-order-quick-form" id="new-order-quick-form">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="paqueteNombre" id="quick-order-package-name"><input type="hidden" name="insumosPersonalizadosJson" id="quick-order-custom-materials" value="[]"><input type="hidden" name="fechaPedido" value="<%= new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) %>"><input type="hidden" name="estado" value="Pendiente"><input type="hidden" name="prioridad" value="Normal">
           <div class="new-order-step-progress" aria-label="Progreso del formulario"><div class="new-order-step-indicator is-active" data-step-indicator="1"><i>1</i><span>Cliente</span></div><b></b><div class="new-order-step-indicator" data-step-indicator="2"><i>2</i><span>Pedido</span></div><b></b><div class="new-order-step-indicator" data-step-indicator="3"><i>3</i><span>Precio y entrega</span></div></div>
-          <section class="new-order-step" data-step="1"><div class="new-order-step-heading"><h3>Datos del cliente</h3><p>¿Quién realiza el pedido y cómo podemos contactarlo?</p></div><div class="new-order-form-grid">
+          <section class="new-order-step" data-step="1"><div class="new-order-step-heading sc-panel-heading"><h3>Datos del cliente</h3><p>¿Quién realiza el pedido y cómo podemos contactarlo?</p></div><div class="new-order-form-grid">
             <label class="new-order-field new-order-field-wide"><span>Nombre del cliente <b>*</b></span><input name="nombre" type="text" maxlength="120" placeholder="Nombre y apellido" autocomplete="name" required></label>
             <div class="quick-order-contacts-field new-order-field new-order-field-wide">
               <span>Datos de contacto</span>
@@ -160,7 +160,7 @@
               <input type="hidden" name="whatsapp" id="quick-order-whatsapp"><input type="hidden" name="instagram" id="quick-order-instagram"><input type="hidden" name="correo" id="quick-order-email"><input type="hidden" name="otroContacto" id="quick-order-other-contact">
             </div>
           </div></section>
-          <section class="new-order-step" data-step="2" hidden><div class="new-order-step-heading"><h3>Contenido del pedido</h3><p>Elegí un paquete existente o describí un trabajo personalizado.</p></div><div class="new-order-form-grid">
+          <section class="new-order-step" data-step="2" hidden><div class="new-order-step-heading sc-panel-heading"><h3>Contenido del pedido</h3><p>Elegí un paquete existente o describí un trabajo personalizado.</p></div><div class="new-order-form-grid">
             <label class="new-order-field new-order-field-wide"><span>Paquete o servicio</span><div class="quick-order-package-row"><select name="paqueteId" id="quick-order-package"><option value="">Pedido personalizado (sin paquete)</option><% paquetes.forEach((paquete) => { %><option value="<%= paquete._id %>" data-price="<%= paquete.precio %>" data-description="<%= paquete.descripcion || paquete.caracteristicas || '' %>" data-vinyls="<%- JSON.stringify(paquete.vinilosRequeridos || []).replace(/"/g, '&quot;') %>"><%= paquete.nombre %> · <%= new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(paquete.precio) %></option><% }) %></select><button type="button" class="secondary-button quick-order-package-clear" id="quick-order-package-clear" hidden>Quitar</button></div></label>
             <label class="new-order-field new-order-field-wide" id="quick-order-description-field"><span>Descripción (opcional)</span><textarea name="descripcion" id="quick-order-description" rows="3" maxlength="3000" placeholder="Cantidad, medidas, características y otros detalles..."></textarea></label>
             <div class="new-order-field new-order-field-wide"><span>Vinilos y colores</span><div class="pedido-vinilos" data-vinyl-selector><div class="pedido-vinilos-list" data-vinyl-list></div><button type="button" class="secondary-button pedido-vinilo-add" data-vinyl-add>＋ Agregar vinilo</button><input type="hidden" name="vinilosJson" value="[]" data-vinyl-json></div>
@@ -168,7 +168,7 @@
               <% if (!catalogoVinilos.vinilos.length || !catalogoVinilos.colores.length) { %><small class="field-help">Cargá vinilos en Insumos y colores en Ajustes para habilitar la selección.</small><% } %>
             </div>
           </div></section>
-          <section class="new-order-step" data-step="3" hidden><div class="new-order-step-heading"><h3>Precio y entrega</h3><p>Definí el cobro y cuándo debería estar listo.</p></div><div class="new-order-form-grid">
+          <section class="new-order-step" data-step="3" hidden><div class="new-order-step-heading sc-panel-heading"><h3>Precio y entrega</h3><p>Definí el cobro y cuándo debería estar listo.</p></div><div class="new-order-form-grid">
             <label class="new-order-field"><span>Precio total (ARS) <b>*</b></span><input name="precio" id="quick-order-price" type="number" min="0" step="0.01" placeholder="0,00" required></label>
             <div class="new-order-field new-order-field-wide delivery-date-field" data-delivery-date-picker data-base-date="<%= configuracionFechaEntrega.fechaBase %>" data-work-days="<%= JSON.stringify(configuracionFechaEntrega.diasLaborables) %>" data-holidays="<%= JSON.stringify(configuracionFechaEntrega.feriados) %>">
               <span>Fecha de entrega</span>
