@@ -83,12 +83,12 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.7px}
 .order-description{max-width:230px;overflow:hidden;text-overflow:ellipsis}
 .order-price{font-weight:700;color:#252d3d!important}
 .order-status{display:inline-block;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:700;background:#211f28;color:#626b7a}
-.status-pendiente{background:#fff5df;color:#93650b}
-.status-en-curso{background:#211f28;color:#315f9e}
-.status-abonado{background:#211f28;color:#287447}
-.status-por-entregar{background:#211f28;color:#6949a5}
-.status-entregado{background:#211f28;color:#23776d}
-.status-cancelado{background:#211f28;color:#a52a35}
+.status-pendiente{background:#3b3020;color:#ffd27a}
+.status-en-curso{background:#202f45;color:#9cc8ff}
+.status-abonado{background:#1e392c;color:#91e2ae}
+.status-por-entregar{background:#332747;color:#d1b4ff}
+.status-entregado{background:#1d3937;color:#8fe0d6}
+.status-cancelado{background:#40252b;color:#ff9da7}
 .order-actions{display:flex;align-items:center;gap:12px}
 .order-actions form{margin:0}
 .table-action{border:0;background:none;padding:0;color:#6d3cc7;text-decoration:none;font-size:11px;font-weight:700;cursor:pointer}
