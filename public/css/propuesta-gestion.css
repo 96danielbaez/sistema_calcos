@@ -1,4 +1,4 @@
-:root{--pg-ink:#f2edf4;--pg-muted:#858195;--pg-line:#393440;--pg-purple:#7352c7;--pg-purple-soft:#f1edfa;--pg-bg:#f7f6fa;--pg-green:#26815d;--pg-orange:#b87932;--pg-red:#bd5961}
+:root{--pg-ink:#f2edf4;--pg-muted:#aaa3b1;--pg-line:#393440;--pg-purple:#f02b91;--pg-purple-soft:rgba(240,43,145,.14);--pg-bg:#101014;--pg-green:#26815d;--pg-orange:#b87932;--pg-red:#bd5961}
 *{box-sizing:border-box}
 .proposal-page{margin:0;min-height:100vh;background:var(--pg-bg);color:var(--pg-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}
 .pg-topbar{height:64px;display:flex;align-items:center;gap:25px;padding:0 clamp(18px,4vw,60px);background:#211f28;border-bottom:1px solid var(--pg-line);position:sticky;top:0;z-index:10}
@@ -45,7 +45,7 @@
 .pg-order-main strong{font-size:10px;font-weight:750}.pg-order-main small{margin-top:4px;color:#918da0;font-size:9px}
 .pg-order-date{color:#777286;font-size:9px;text-align:right;white-space:nowrap}
 .pg-status{padding:5px 8px;border-radius:20px;font-size:8px;font-weight:700;white-space:nowrap}
-.status-pending{background:#211f28;color:#777083}.status-waiting{background:#fff4e7;color:#a66c25}.status-progress{background:#211f28;color:#5575ae}.status-ready{background:#211f28;color:#267d5b}
+.status-pending{background:#211f28;color:#777083}.status-waiting{background:#3a3020;color:#f4cf85}.status-progress{background:#203047;color:#a9ceff}.status-ready{background:#1e382d;color:#8de0b2}
 .pg-row-arrow{color:#b1aaba;font-size:12px;text-align:right}
 .pg-orders-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:13px;margin-top:2px;border-top:1px solid #393440;color:#8a8598;font-size:9px}
 .pg-orders-footer strong{color:var(--pg-ink)}.pg-orders-footer a{color:var(--pg-purple);font-weight:700;text-decoration:none}
