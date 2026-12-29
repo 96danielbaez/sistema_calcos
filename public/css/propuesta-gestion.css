@@ -186,3 +186,31 @@
 .pg-tool-link:hover{background:#29232d!important;border-color:rgba(240,43,145,.42)!important}
 .pg-tool-link>b{color:#b4aab8!important}
 @media(prefers-reduced-motion:reduce){.pg-create-order,.pg-tool-link{transition:none!important}}
+
+
+/* Pulido nocturno del panel y de los componentes compartidos con Pedidos. */
+.pg-workflow,.pg-section,.pg-tools,.pg-attention-section,.pg-deliveries-section{
+  background:#19181f!important;border-color:#393440!important;color:#f2edf4!important;
+}
+.pg-workflow-item,.pg-workflow-total span,.pg-tools-heading>span{color:#b7afbd!important}
+.pg-workflow-item strong,.pg-workflow-total strong,.pg-attention-row strong,
+.pg-delivery-row strong{color:#f4eff5!important}
+.pg-workflow-total,.pg-order-list,.pg-order-row,.pg-orders-footer,
+.pg-section-heading{border-color:#393440!important}
+.pg-order-row{color:#f2edf4!important}
+.pg-order-number,.pg-order-date,.pg-order-main small,
+.pg-attention-row small,.pg-delivery-row small{color:#aaa3b1!important}
+.pg-order-row:hover{background:rgba(240,43,145,.055)!important}
+.pg-status{background:#302b36!important;color:#d8cfdb!important}
+.pg-status.status-progress{background:#203047!important;color:#a9ceff!important}
+.pg-status.status-waiting{background:#3a3020!important;color:#f4cf85!important}
+.pg-status.status-ready{background:#1e382d!important;color:#8de0b2!important}
+.pg-attention-row,.pg-delivery-row{border-color:#393440!important}
+.pg-attention-symbol,.pg-delivery-icon{background:rgba(240,43,145,.14)!important;color:#ff70b9!important}
+.pg-tool-link{background:#211f28!important;border-color:#393440!important;color:#f2edf4!important}
+.pg-tool-link:hover{background:#29232d!important;border-color:rgba(240,43,145,.42)!important}
+.pg-tool-icon{background:rgba(240,43,145,.16)!important;color:#ff70b9!important}
+.pg-empty-orders,.pg-empty-note{background:#211f28!important;color:#b9b0bf!important;border-color:#393440!important}
+.pg-orders-footer a,.pg-text-link{color:#ff70b9!important}
+.pg-topbar .pg-nav a.is-active{background:rgba(240,43,145,.16)!important;color:#ff70b9!important}
+.pg-create-order{background:linear-gradient(135deg,#d91d7d,#f02b91)!important}
