@@ -3187,14 +3187,8 @@ body.dashboard-page > header.topbar{width:min(1440px,96%) !important;max-width:1
 .ajustes-reset-feedback[hidden]{display:none;}
 .ajustes-reset-modal #ajustes-reset-confirm:disabled{opacity:.7;cursor:wait;transform:none;}
 
-/* Superficies principales: todos los módulos dentro del contenido de la aplicación
-   comparten una base blanca. Se excluyen controles y elementos de estado. */
-body.dashboard-page main.dashboard-main,
-body.dashboard-page main.pg-wrap {
-  background-color: #fff;
-}
-
-body.dashboard-page main.dashboard-main :is(.app-shell, .app-content),
+/* Superficies de los módulos: el fondo general de la página se conserva.
+   Solo los contenedores de contenido dentro de main usan blanco. */
 body.dashboard-page main.dashboard-main :is(
   [class*="-panel"],
   [class*="-card"],
