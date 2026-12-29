@@ -6564,3 +6564,278 @@ hr{border-color:var(--night-border)!important}
 .ajustes-reset-warning strong,.ajustes-reset-feedback{color:#ff9aa5!important}
 .ajustes-reset-button:hover{background:#a9324b!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* =========================================================
+   AJUSTE INTEGRAL DEL TEMA NOCTURNO
+   Sobrescribe estilos claros definidos en vistas individuales.
+   ========================================================= */
+:root{
+  --surface:#19181f;
+  --surface-raised:#211f28;
+  --border-color:#393440;
+  --text-primary:#f2edf4;
+  --text-secondary:#aaa3b1;
+  --accent:#f02b91;
+  --accent-soft:rgba(240,43,145,.14);
+}
+.dashboard-main,.app-shell,.app-content{color:#f2edf4}
+.dashboard-main .eyebrow,.app-content>.eyebrow{color:#ff70b9!important}
+.dashboard-main h1,.dashboard-main h2,.dashboard-main h3,.dashboard-main h4,
+.app-content h1,.app-content h2,.app-content h3,.app-content h4{color:#f2edf4}
+.dashboard-footer{background:#15141b!important;border-color:#35303b!important;color:#aaa3b1!important}
+.dashboard-footer-inner,.dashboard-footer-brand,.dashboard-footer-copy{color:#aaa3b1!important}
+.topbar-settings-link{color:#c7bfcb!important}
+.topbar-settings-link:hover,.back-link:hover{color:#ff70b9!important}
+
+/* Superficies, tarjetas y paneles que tienen fondos propios. */
+.activity-content,.activity-panel,.delivery-calendar-panel,.summary-card,
+.orders-balance-summary,.orders-balance-mini,.finance-goals-panel,
+.finance-goal-create,.finance-goal-dialog,.goal-create-panel,.goal-card,
+.purchase-settings,.purchase-week,.purchase-stat,.purchase-provider,
+.purchase-history,.purchase-history-item,.purchase-empty,
+.provider-analyzer-panel,.extractors-panel,.paquete-insumos-section,
+.cut-builder-panel,.cut-price-panel,.cut-cost-panel,.cut-template-toolbar,
+.insumos-group,.insumos-link-panel,.planner-work-panel,.planner-settings-panel,
+.ajustes-colors-panel,.provider-preview-dialog,.purchase-ticket-dialog{
+  background:#19181f!important;
+  color:#f2edf4!important;
+  border-color:#393440!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.18)!important;
+}
+.activity-content{background:#15141b!important}
+.activity-panel,.purchase-history-item,.goal-detail-row,.cut-rows,
+.insumos-link-issue,.purchase-provider-footer{background:#211f28!important;border-color:#393440!important}
+.activity-heading h1,.activity-summary,.activity-empty strong,
+.delivery-calendar-heading h2,.delivery-calendar-nav strong,
+.finance-goals-heading h2,.finance-goal-dialog h2,
+.goal-create-panel h2,.goal-list-heading h2,.goal-card h3,
+.goal-card h4,.purchase-schedule-copy h2,.purchase-week-head h2,
+.purchase-provider-head h2,.purchase-history-head h2,
+.paquete-insumos-heading label,.cut-builder-heading h3,
+.cut-price-heading h3,.cut-cost-heading h3,.provider-preview-heading h2{
+  color:#f4eff5!important;
+}
+.activity-heading p,.activity-updated,.activity-meta,.activity-note,
+.activity-empty,.delivery-calendar-heading p,.calendar-weekday,
+.finance-goals-heading p,.finance-goal-create>p,.goal-create-panel p,
+.goal-list-heading p,.goal-meta,.goal-progress-caption,
+.purchase-schedule-copy p:last-child,.purchase-week-head p,
+.purchase-day-status,.purchase-week-legend,.purchase-provider-meta,
+.purchase-history-head p,.purchase-history-item-head span,
+.paquete-insumos-heading p,.paquete-insumos-empty,.field-help{
+  color:#aaa3b1!important;
+}
+.activity-total,.activity-entity,.activity-icon,.activity-mark,
+.calendar-icon,.finance-date-icon,.finance-goal-dialog-icon,
+.purchase-next-date,.purchase-day-badge,.purchase-product-link-icon,
+.pg-tool-icon,.cut-builder-icon,.cut-saved-indicator{
+  background:rgba(240,43,145,.14)!important;
+  color:#ff70b9!important;
+  border-color:rgba(240,43,145,.25)!important;
+}
+.activity-item,.activity-list-toolbar,.activity-heading,
+.activity-pagination,.finance-goals-heading,.finance-goal-dialog-heading,
+.goal-detail,.goal-detail-list,.goal-detail-row,.purchase-history-table td,
+.purchase-history-table th,.purchase-history-item-head,.purchase-provider-footer,
+.form-footer,.orders-panel-heading,.form-section-title{
+  border-color:#393440!important;
+}
+.activity-summary,.goal-detail-info strong,.goal-detail-values strong,
+.purchase-history-item-head strong,.purchase-total strong,
+.purchase-stat strong,.purchase-next-date strong{color:#f4eff5!important}
+.activity-filters label,.activity-page-size,.finance-period-label,
+.finance-date-heading,.finance-date-field>span,.goal-form label,
+.goal-form span,.finance-goal-create .goal-form label,
+.finance-goal-create .goal-form span,.purchase-setting-form .planner-purchase-days>span,
+.purchase-shipping-form .field-group span,.purchase-date-inline label{
+  color:#c5bdca!important;
+}
+
+/* Campos, selectores y controles de todos los módulos. */
+.activity-filters input,.activity-filters select,
+.finance-goal-modal-form input,.finance-goal-modal-form select,
+.finance-goals-list-tools select,.goal-form input,.goal-form select,
+.goal-manual-form input,.purchase-shipping-form input,
+.purchase-date-inline select,.paquete-insumo-row select,
+.paquete-insumo-row input,.cut-builder input,.cut-builder select,
+.cut-builder textarea,.ajustes-colors-form input,
+.ajustes-colors-form select,.ajustes-group-modal-field input,
+.planner-work-form input,.planner-work-form select,
+.provider-analyzer-grid input,.provider-analyzer-grid select,
+.insumos-toolbar input,.insumos-toolbar select,
+.insumos-filters input,.insumos-filters select,
+.new-order-quick-form input,.new-order-quick-form select,
+.new-order-quick-form textarea{
+  background:#24222c!important;
+  color:#f2edf4!important;
+  border-color:#48414e!important;
+  color-scheme:dark;
+}
+.activity-filters input::placeholder,.activity-filters select::placeholder,
+input::placeholder,textarea::placeholder{color:#898290!important}
+.activity-filters input:focus,.activity-filters select:focus,
+.finance-goal-modal-form input:focus,.finance-goal-modal-form select:focus,
+.goal-form input:focus,.goal-form select:focus,
+.purchase-shipping-form input:focus,.paquete-insumo-row input:focus,
+.paquete-insumo-row select:focus,.cut-builder input:focus,
+.cut-builder select:focus,.cut-builder textarea:focus{
+  border-color:#f02b91!important;
+  box-shadow:0 0 0 3px rgba(240,43,145,.14)!important;
+  outline:0!important;
+}
+select option{background:#24222c!important;color:#f2edf4!important}
+input[type="checkbox"],input[type="radio"]{accent-color:#f02b91}
+
+/* Botones, filtros y acciones. */
+.activity-clear-button,.activity-pagination button,
+.purchase-reload-button,.purchase-week-nav a,
+.finance-period-presets,.finance-period-option,
+.finance-goals-heading>a,.finance-goal-modal-close,
+.finance-goal-dialog-actions button,.goal-detail-toggle,
+.goal-detail-pagination button,.paquete-insumo-remove,
+.cut-add-button,.cut-template-controls button,
+.cut-template-delete,.cut-template-modal-actions button,
+.insumos-columns-control,.insumos-columns-panel button,
+.insumos-new-group,.insumos-group-actions button,
+.ajustes-colors-tools button,.ajustes-color-add-row button,
+.provider-preview-actions button,.purchase-ticket-close{
+  background:#292631!important;
+  color:#e9e2ed!important;
+  border-color:#48414e!important;
+}
+.activity-clear-button:hover,.activity-pagination button:hover:not(:disabled),
+.purchase-reload-button:hover,.purchase-week-nav a:hover,
+.finance-period-option:hover,.finance-goal-modal-close:hover,
+.goal-detail-toggle:hover,.goal-detail-pagination button:hover,
+.paquete-insumo-remove:hover,.cut-add-button:hover,
+.cut-template-controls button:hover,.insumos-group-actions button:hover{
+  background:rgba(240,43,145,.15)!important;
+  border-color:rgba(240,43,145,.42)!important;
+  color:#ff75bb!important;
+}
+.finance-period-option.is-active,.finance-period-option[aria-pressed="true"],
+.order-filter.active,.finance-filter-search:focus-within{
+  background:rgba(240,43,145,.17)!important;
+  border-color:rgba(240,43,145,.38)!important;
+  color:#ff75bb!important;
+}
+.activity-delete-button,.goal-delete,.goal-detail-toggle,
+.purchase-history-delete,.delete-order-button{
+  color:#ff929e!important;
+}
+.activity-delete-button:hover,.goal-delete:hover,
+.purchase-history-delete:hover{background:rgba(220,75,95,.15)!important}
+.text-button,.finance-goals-list .goal-detail>summary,
+.goal-detail summary,.paquete-insumos-empty a,
+.purchase-table a,.orders-table-detail-link{
+  color:#ff70b9!important;
+}
+
+/* Calendarios, semanas y fechas. */
+.delivery-calendar-nav button,.finance-calendar,
+.purchase-week-day,.purchase-week-day.is-weekend{
+  background:#211f28!important;color:#e9e2ed!important;border-color:#393440!important;
+}
+.delivery-calendar-nav button:hover{background:rgba(240,43,145,.15)!important}
+.calendar-day,.finance-calendar button,.finance-calendar select{
+  color:#e9e2ed!important;
+}
+.calendar-day:hover,.finance-calendar button:hover{background:rgba(240,43,145,.15)!important}
+.calendar-day.is-selected,.calendar-day.selected,
+.finance-calendar .is-selected{background:#d91d7d!important;color:#fff!important}
+.purchase-week-day-head strong,.purchase-week-day-head span{color:#c8c0cc!important}
+.purchase-week-day.is-today{background:rgba(240,43,145,.09)!important;border-color:#e7479b!important}
+.purchase-week-day.is-weekend{background:#1b1a22!important}
+.purchase-week-day.is-holiday{background:rgba(190,75,91,.12)!important;border-color:#82444c!important}
+.purchase-day-badge.work{background:#302d37!important;color:#c7bfcb!important}
+.purchase-day-badge.holiday{background:rgba(190,75,91,.16)!important;color:#ff9da7!important}
+.purchase-next-date strong{color:#ff82c0!important}
+
+/* Tablas y listados específicos. */
+.activity-list,.purchase-history-table,.purchase-table,
+.insumos-group-table,.provider-table,.finance-orders-table{color:#e9e2ed!important}
+.activity-item[data-action="eliminacion"] .activity-icon{background:rgba(190,75,91,.16)!important;color:#ff9da7!important}
+.activity-item[data-action="creacion"] .activity-icon{background:rgba(55,160,105,.16)!important;color:#8fe0b2!important}
+.purchase-history-table th,.purchase-history-table td,
+.purchase-table th,.purchase-table td,
+.insumos-group-table th,.insumos-group-table td,
+.provider-table th,.provider-table td{border-color:#393440!important}
+.purchase-order-links a{background:#2b2430!important;border-color:#514052!important;color:#ff75bb!important}
+.purchase-product-link-unavailable{color:#898290!important}
+.purchase-provider-footer{background:#211f28!important}
+.purchase-total span:first-child,.purchase-total span:last-child,
+.purchase-selection-count{color:#b9b0bf!important}
+.purchase-urgent{background:rgba(190,100,45,.16)!important;color:#ffc18b!important}
+
+/* Finanzas: objetivos, metas, indicadores y progreso. */
+.finance-goals-list .goal-card,.finance-goal-create,
+.finance-goals-list .goal-empty,.finance-goals-list .goal-detail-row,
+.goal-detail-row,.goal-empty{
+  background:#211f28!important;border-color:#393440!important;color:#e9e2ed!important;
+}
+.finance-goals-list .goal-card h4,.finance-goal-create h3,
+.finance-goals-list .goal-value,.finance-goals-list .goal-value-current,
+.finance-goals-list .goal-value-target,.goal-value,
+.goal-detail-info strong,.goal-detail-values strong{color:#f4eff5!important}
+.finance-goals-list .goal-meta,.finance-goals-list .goal-detail-info small,
+.finance-goals-list .goal-detail-empty,.goal-meta,.goal-detail-info small,
+.goal-detail-empty{color:#aaa3b1!important}
+.finance-goals-list .goal-progress,.goal-progress{background:#38323e!important}
+.finance-goals-list .goal-progress>span,.goal-progress>span{
+  background:linear-gradient(90deg,#d91d7d,#ff62b1)!important;
+}
+.finance-goals-list .goal-progress-caption span:first-child{color:#ff79bb!important}
+.finance-goals-list .goal-detail-toggle{background:#302735!important;color:#ff78bb!important;border-color:#56354b!important}
+.finance-goals-list .goal-delete{background:#30232b!important;border-color:#62404a!important;color:#ff9aa5!important}
+.finance-goal-modal-backdrop,.provider-preview-backdrop,
+.purchase-ticket-backdrop,.cut-template-modal-backdrop{
+  background:rgba(5,4,9,.76)!important;
+  backdrop-filter:blur(6px);
+}
+.finance-goal-dialog,.provider-preview-dialog,
+.purchase-ticket-dialog,.cut-template-modal-dialog,
+.insumo-modal-dialog,.paquete-modal-dialog,
+.new-order-dialog,.delete-confirm-dialog{
+  background:#1d1b24!important;color:#f2edf4!important;border-color:#48404d!important;
+}
+.finance-goal-dialog h2,.provider-preview-dialog h2,
+.purchase-ticket-dialog h2,.cut-template-modal-dialog h2,
+.insumo-modal-dialog h2,.paquete-modal-dialog h2,
+.new-order-dialog h2,.delete-confirm-dialog h2{color:#f4eff5!important}
+.finance-goal-dialog-heading,.finance-goal-dialog-actions,
+.purchase-ticket-head,.cut-template-modal-actions{border-color:#393440!important}
+.finance-goal-modal-close,.purchase-ticket-close{color:#d8cfdb!important}
+.finance-goal-dialog-actions button:first-child{background:#292631!important;color:#eee7f0!important}
+.finance-goal-dialog-actions button:last-child{background:#d91d7d!important;color:#fff!important;border-color:#f02b91!important}
+
+/* Compras: tarjetas de proveedores, historial y totales. */
+.purchase-stat:before{background:#f02b91!important}
+.purchase-stat span{color:#aaa3b1!important}
+.purchase-stat strong{color:#f4eff5!important}
+.purchase-provider-footer .primary-button{background:#d91d7d!important;color:#fff!important}
+.purchase-empty,.purchase-supply-empty{background:#211f28!important;color:#b9b0bf!important;border-color:#514052!important}
+.purchase-supply-empty strong{color:#f2edf4!important}
+.purchase-history-item-head strong{color:#f2edf4!important}
+.purchase-history-item{background:#211f28!important}
+.purchase-ticket-table th,.purchase-ticket-table td{border-color:#393440!important;color:#e9e2ed!important}
+
+/* Paquetes, calculadora, insumos y proveedores. */
+.paquete-insumo-row select,.paquete-insumo-row input{background:#24222c!important;color:#f2edf4!important}
+.paquete-insumo-remove{background:#30232b!important;color:#ff929e!important}
+.cut-builder-panel,.cut-price-panel,.cut-cost-panel{background:#19181f!important}
+.cut-builder-heading,.cut-price-heading,.cut-cost-heading{color:#f4eff5!important;border-color:#393440!important}
+.cut-rows,.cut-price-table-wrap,.cut-price-table-head,
+.cut-price-row,.cut-cost-breakdown,.cut-cost-grand{background:#211f28!important;color:#e9e2ed!important;border-color:#393440!important}
+.cut-price-table-wrap th,.cut-price-table-wrap td{border-color:#393440!important;color:#e9e2ed!important}
+.cut-cost-grand{background:rgba(240,43,145,.13)!important;border-color:rgba(240,43,145,.32)!important}
+.insumos-group-heading,.module-panel-heading,.insumos-link-panel-heading{color:#f2edf4!important;border-color:#393440!important}
+.insumos-link-stat{background:#211f28!important;border-color:#393440!important;color:#e9e2ed!important}
+.insumos-link-issue{background:#211f28!important;border-color:#393440!important}
+.provider-preview-data,.provider-preview-note{background:#211f28!important;color:#d8cfdb!important;border-color:#393440!important}
+
+/* Avisos, etiquetas y mensajes de estado. */
+.alert,.form-alert{background:rgba(190,75,91,.15)!important;color:#ffabb2!important;border-color:rgba(220,100,120,.28)!important}
+.toast-stack .toast-notification{background:#292631!important;color:#f4eff5!important;border-color:#48414e!important;box-shadow:0 10px 28px #0007!important}
+.toast-notification .toast-message{color:#f4eff5!important}
+:focus-visible{outline-color:#ff5cad}
