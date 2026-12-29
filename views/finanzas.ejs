@@ -60,7 +60,7 @@
         <% } %>
 
         <div class="finance-main-grid sc-grid">
-        <section class="orders-panel finance-panel finance-orders-panel">
+        <section class="orders-panel finance-panel finance-orders-panel sc-panel">
           <div class="orders-panel-heading finance-orders-heading">
             <div><h2>Detalle de pedidos</h2><p>Consultá cada operación y compará venta, materiales y ganancia estimada.</p></div>
             <span class="finance-orders-total" id="finance-orders-total"><%= pedidosDetalleFinanzas.length %> pedidos</span>
@@ -82,7 +82,7 @@
           </tbody></table></div><div class="orders-table-pagination" id="finance-order-pagination" aria-label="Paginación de pedidos"><button type="button" class="finance-page-button" id="finance-page-prev" disabled>Anterior</button><span id="finance-page-indicator">Página 1 de 1</span><button type="button" class="finance-page-button" id="finance-page-next" disabled>Siguiente</button></div>
         </section>
 
-        <aside class="finance-goals-panel" id="finance-goals-panel">
+        <aside class="finance-goals-panel sc-panel" id="finance-goals-panel">
           <div class="finance-goals-heading"><div><h2>Mis objetivos</h2><p>Seguimiento de metas y progreso del negocio.</p></div><button class="finance-goal-open" type="button" data-goal-modal-open aria-haspopup="dialog" aria-controls="finance-goal-modal">＋ Crear objetivo</button></div>
           <section class="finance-goals-list"><div class="finance-goals-list-heading"><h3>Objetivos activos</h3><div class="finance-goals-list-tools"><label class="finance-goal-sort-label" for="finance-goal-sort">Orden de pedidos</label><select id="finance-goal-sort" aria-label="Ordenar pedidos dentro de los objetivos"><option value="desc" selected>Más reciente</option><option value="asc">Más antiguo</option></select><span><%= objetivos.length %></span></div></div>
             <% if(!objetivos.length){ %><div class="goal-empty">Todavía no creaste objetivos.<p>Creá tu primera meta para empezar a medir el crecimiento del negocio.</p></div><% } else { %>
@@ -100,7 +100,7 @@
         </aside>
         </div>
 
-        <section class="orders-panel finance-panel">
+        <section class="orders-panel finance-panel sc-panel">
           <div class="orders-panel-heading"><h2>Rentabilidad por paquete o servicio</h2><p>Se agrupan los pedidos por el nombre del paquete guardado en cada pedido.</p></div>
           <% if (!paquetesResumenFinanzas.length) { %><div class="empty-state"><p>Todavía no hay pedidos asociados a paquetes.</p></div><% } else { %>
           <div class="table-scroll"><table class="orders-table finance-table"><thead><tr><th>Paquete / servicio</th><th>Pedidos</th><th>Facturación</th><th>Materiales</th><th>Ganancia estimada</th><th>Margen</th></tr></thead><tbody>
