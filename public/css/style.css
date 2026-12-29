@@ -798,7 +798,7 @@ body.insumo-modal-open {overflow: hidden}
 .cut-template-chip-delete:hover {background: var(--sc-white);color: #b44f5b}
 .cut-template-empty {color: #a2a2a2;font-size: 10px;font-style: italic}
 /*Cotizador: resumen de costo y panel lateral alineados*/
-.cut-builder-columns{margin:0}
+.cut-builder-columns{margin:18px 0}
 .cut-builder-left > .cut-size-heading {margin: 0 0 -4px}
 .cut-calculated-costs {min-width: 0}
 .cut-calculated-costs > .cut-size-heading {margin: 0 0 1px}
@@ -3386,18 +3386,12 @@ body.proposal-page main.pg-wrap .pg-tools {color: var(--sc-text)}
 .sc-grid>*{min-width:0}
 .ajustes-grid.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:22px}
 
-/* Los layouts Bootstrap principales usan un gutter mayor sin alterar los formularios internos. */
-.orders-workspace.row.g-3,
-.insumos-layout.row.g-3,
-.purchase-planning-layout.row.g-3,
-.purchase-operations-layout.row.g-3,
-.finance-main-grid.row.g-3,
-.cut-builder-columns.row.g-3,
-.cut-builder-panels.row.g-3,
-.providers-layout.row.g-3,
-.goals-layout.row.g-3{--bs-gutter-x:1.5rem!important;--bs-gutter-y:1.5rem!important}
-
-/* Distribución común de módulos: principal 3/4 y secundario 1/4. */
+/* Estructura compartida para secciones con panel principal y panel lateral. */
+.sc-split-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:start;gap:22px;margin:18px 0;min-width:0}
+.sc-split-layout>*{min-width:0;width:auto;max-width:none}
+.sc-split-layout--equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.goals-layout>.goal-list-column{grid-column:1;grid-row:1;min-width:0}
+.goals-layout>.goal-create-panel{grid-column:2;grid-row:1;min-width:0}
 .providers-main-column,.providers-side-column{display:grid;align-content:start;gap:20px;min-width:0}
 .activity-content{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-rows:auto auto;align-items:start;gap:20px}
 .activity-content>.activity-panel:nth-child(1){grid-column:2;grid-row:1}
