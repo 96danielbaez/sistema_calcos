@@ -2358,7 +2358,7 @@ body{font-size:16px;zoom:1.06}
   transform:scale(.98);
 }
 .orders-finance-stats .finance-stat:hover{
-  border-color:#c8e7ed;
+  border-color:#3a3a3a;
   box-shadow:0 4px 14px rgba(53,125,125,.08);
 }
 
