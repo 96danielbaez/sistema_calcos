@@ -439,6 +439,7 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
     if (value === undefined || value === null || value === "") return;
     const item = document.createElement("div");
     item.className = "calendar-order-detail";
+    if (label === "Descripción" || label === "Información adicional") item.classList.add("is-wide-detail");
     const name = document.createElement("span");
     name.className = "calendar-order-detail-label";
     name.textContent = label;
@@ -558,6 +559,8 @@ document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new E
     } catch (error) {
       console.warn("No se pudieron mostrar los insumos del ticket:", error);
     }
+    const detailItems = ticketContent.querySelectorAll(".calendar-order-detail");
+    detailItems[detailItems.length - 1]?.classList.add("is-last-detail");
     ticketPaymentSummary(row);
     ticketModal.hidden = false;
     document.body.classList.add("calendar-modal-open");
