@@ -103,7 +103,7 @@
                 <button class="purchase-history-detail" type="button" data-open-ticket="<%= ticketId %>">▤ Ver ticket</button>
               </div>
               <template id="<%= ticketId %>">
-                <div class="purchase-ticket-head"><div><h3><%= registro.proveedor %></h3><p>Compra registrada · <%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %><% if(registro.fechaProgramada){ %> · Fecha prevista: <%= new Date(registro.fechaProgramada+"T12:00:00Z").toLocaleDateString("es-AR",{dateStyle:"medium",timeZone:"UTC"}) %><% } %></p></div><button type="button" class="purchase-ticket-close" data-close-ticket aria-label="Cerrar">×</button></div>
+                <div class="purchase-ticket-head sc-panel-heading"><div><h3><%= registro.proveedor %></h3><p>Compra registrada · <%= new Date(registro.fechaCompra || registro.createdAt).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Argentina/Buenos_Aires"}) %><% if(registro.fechaProgramada){ %> · Fecha prevista: <%= new Date(registro.fechaProgramada+"T12:00:00Z").toLocaleDateString("es-AR",{dateStyle:"medium",timeZone:"UTC"}) %><% } %></p></div><button type="button" class="purchase-ticket-close" data-close-ticket aria-label="Cerrar">×</button></div>
                 <div class="purchase-ticket-body">
                   <% if (registro.materiales && registro.materiales.length) { %>
                     <table class="purchase-ticket-table"><thead><tr><th>Insumo</th><th>Cant.</th><th>Subtotal</th></tr></thead><tbody>
