@@ -3381,14 +3381,25 @@ body.proposal-page main.pg-wrap .pg-section,
 body.proposal-page main.pg-wrap .pg-welcome,
 body.proposal-page main.pg-wrap .pg-tools {color: var(--sc-text)}
 
-/* Sistema de layouts compartidos: una única implementación de grid. */
-.sc-grid{display:grid;grid-template-columns:var(--sc-grid-columns,repeat(2,minmax(0,1fr)));align-items:var(--sc-grid-align,start);gap:var(--sc-grid-gap,18px);min-width:0}
+/* Separación uniforme entre módulos y paneles principales. */
+.sc-grid{display:grid;grid-template-columns:var(--sc-grid-columns,repeat(2,minmax(0,1fr)));align-items:var(--sc-grid-align,start);gap:var(--sc-grid-gap,22px);min-width:0}
 .sc-grid>*{min-width:0}
-.ajustes-grid.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:18px}
+.ajustes-grid.sc-grid{--sc-grid-columns:minmax(0,3fr) minmax(280px,1fr);--sc-grid-align:start;--sc-grid-gap:22px}
+
+/* Los layouts Bootstrap principales usan un gutter mayor sin alterar los formularios internos. */
+.orders-workspace.row.g-3,
+.insumos-layout.row.g-3,
+.purchase-planning-layout.row.g-3,
+.purchase-operations-layout.row.g-3,
+.finance-main-grid.row.g-3,
+.cut-builder-columns.row.g-3,
+.cut-builder-panels.row.g-3,
+.providers-layout.row.g-3,
+.goals-layout.row.g-3{--bs-gutter-x:1.5rem;--bs-gutter-y:1.5rem}
 
 /* Distribución común de módulos: principal 3/4 y secundario 1/4. */
-.providers-main-column,.providers-side-column{display:grid;align-content:start;gap:16px;min-width:0}
-.activity-content{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-rows:auto auto;align-items:start;gap:16px}
+.providers-main-column,.providers-side-column{display:grid;align-content:start;gap:20px;min-width:0}
+.activity-content{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-rows:auto auto;align-items:start;gap:20px}
 .activity-content>.activity-panel:nth-child(1){grid-column:2;grid-row:1}
 .activity-content>.activity-panel:nth-child(2){grid-column:2;grid-row:2}
 .activity-content>.activity-panel:nth-child(3){grid-column:1;grid-row:1 / span 2;min-width:0}
