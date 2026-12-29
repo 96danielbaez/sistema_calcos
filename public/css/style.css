@@ -6138,8 +6138,7 @@ input,select,textarea{
 .topbar{
   border:0!important;
   border-bottom:0!important;
-  box-shadow:0 10px 30px rgba(0,90,110,.085),
-    0 2px 7px rgba(0,70,85,.045)!important;
+  box-shadow:none!important;
 }
 
 
