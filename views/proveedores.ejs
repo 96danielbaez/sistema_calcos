@@ -13,10 +13,10 @@
   </div>
   <div class="providers-side-column col-3">
     <section class="orders-panel provider-analyzer-panel sc-panel"><div class="orders-panel-heading"><h2>Agregar proveedor con extractor automático</h2><p>Pegá un enlace público de un producto. El sistema analizará la página y guardará el método que pudo detectar para ese dominio.</p></div>
-<form id="provider-analyzer" class="order-form" action="/proveedores/analizar" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><div class="provider-analyzer-grid">
-<div class="field-group"><label for="provider-name">Nombre del proveedor *</label><input id="provider-name" name="nombre" maxlength="120" required placeholder="Ej. Vinilos del Sur"></div>
-<div class="field-group"><label for="provider-sample">Enlace de un producto *</label><input id="provider-sample" name="urlEjemplo" type="url" maxlength="500" required placeholder="https://tienda.com/producto/ejemplo"></div>
-<div class="provider-analyzer-action"><button class="primary-button" type="submit" id="provider-analyze-button">Analizar enlace</button></div>
+<form id="provider-analyzer" class="order-form" action="/proveedores/analizar" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><div class="provider-analyzer-grid row g-3">
+<div class="field-group col-3"><label for="provider-name">Nombre del proveedor *</label><input id="provider-name" name="nombre" maxlength="120" required placeholder="Ej. Vinilos del Sur"></div>
+<div class="field-group col-6"><label for="provider-sample">Enlace de un producto *</label><input id="provider-sample" name="urlEjemplo" type="url" maxlength="500" required placeholder="https://tienda.com/producto/ejemplo"></div>
+<div class="provider-analyzer-action col-3"><button class="primary-button" type="submit" id="provider-analyze-button">Analizar enlace</button></div>
 </div><p class="field-help" id="provider-analyze-status" role="status" aria-live="polite">Primero se analizará el enlace. Podrás revisar los datos extraídos antes de registrar el proveedor.</p></form></section>
     <section class="orders-panel extractors-panel sc-panel"><div class="orders-panel-heading"><h2>Extractores disponibles</h2><p>Polgraf, ELEA y CAPTA usan sus extractores existentes. Los nuevos proveedores utilizan el método detectado en el enlace de ejemplo. Si una tienda cambia su estructura, puede ser necesario volver a analizarla o ajustar su extractor.</p></div></section>
   </div>
