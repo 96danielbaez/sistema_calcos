@@ -3797,3 +3797,20 @@ body.proposal-page main.pg-wrap .pg-tools {color: var(--sc-text)}
 
 /* Superficie compartida de paneles principales. El padding y la estructura interna siguen siendo propios de cada módulo. */
 .sc-panel{background:var(--sc-white);border:1px solid var(--sc-border);border-radius:16px;color:var(--sc-text);box-shadow:0 8px 24px rgba(20,30,40,.06)}
+
+
+/* Ajuste final de columnas principales y paneles laterales. */
+.ajustes-grid>.ajustes-colors-panel{grid-column:1;grid-row:1 / span 2;min-width:0}
+.ajustes-grid>.planner-work-panel{grid-column:2;grid-row:1;min-width:0}
+.ajustes-grid>.ajustes-reset-panel{grid-column:2;grid-row:2;min-width:0}
+.goals-layout>.goal-create-panel{grid-column:2;grid-row:1;min-width:0}
+.goals-layout>section:not(.goal-create-panel){grid-column:1;grid-row:1;min-width:0}
+.providers-side-column .provider-analyzer-grid{grid-template-columns:minmax(0,1fr)}
+.providers-side-column .provider-analyzer-action .primary-button{width:100%}
+.activity-content{grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-rows:auto auto;gap:16px}
+.activity-content>.activity-panel:nth-child(1){grid-column:2;grid-row:1}
+.activity-content>.activity-panel:nth-child(2){grid-column:2;grid-row:2}
+.activity-content>.activity-panel:nth-child(3){grid-column:1;grid-row:1 / span 2;min-width:0}
+.activity-content .activity-filters{grid-template-columns:minmax(0,1fr)}
+.activity-content>.activity-panel:nth-child(1) .activity-heading{align-items:flex-start;flex-direction:column}
+.activity-content>.activity-panel:nth-child(1) .activity-status{flex-wrap:wrap}
