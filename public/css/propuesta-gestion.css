@@ -139,7 +139,7 @@
   border-bottom-color:rgba(115,82,199,.18)!important;
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .pg-topbar{background:#fff!important}
+  .pg-topbar{background:#19181f!important}
 }
 
 
@@ -214,3 +214,8 @@
 .pg-orders-footer a,.pg-text-link{color:#ff70b9!important}
 .pg-topbar .pg-nav a.is-active{background:rgba(240,43,145,.16)!important;color:#ff70b9!important}
 .pg-create-order{background:linear-gradient(135deg,#d91d7d,#f02b91)!important}
+
+/* Fallback oscuro también en navegadores sin backdrop-filter. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .pg-topbar{background:#19181f!important}
+}
