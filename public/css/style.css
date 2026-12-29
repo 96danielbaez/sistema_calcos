@@ -368,48 +368,6 @@ h3 {
   padding: 5px 8px;
   border-radius: 20px;
 }
-@media (max-width: 760px) {
-  .login-page {
-    padding: 16px;
-  }
-  .login-layout {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-  .login-card {
-    padding: 42px 28px;
-  }
-  .login-aside {
-    display: none;
-  }
-  .module-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .welcome-panel {
-    padding: 26px;
-  }
-  .welcome-symbol {
-    font-size: 64px;
-    padding: 0;
-  }
-  .topbar {
-    padding: 0 18px;
-  }
-  .user-label {
-    display: none;
-  }
-}
-@media (max-width: 420px) {
-  .module-grid {
-    grid-template-columns: 1fr;
-  }
-  .dashboard-main > h1 {
-    font-size: 29px;
-  }
-  .welcome-panel h2 {
-    font-size: 23px;
-  }
-}
 /*Módulo de pedidos*/
 .module-card-link {
   display: block;
@@ -743,44 +701,6 @@ h3 {
 .back-link:hover {
   color: var(--sc-accent-bright);
 }
-@media (max-width: 760px) {
-  .page-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .new-order-button {
-    width: 100%;
-    justify-content: center;
-  }
-  .order-form-panel {
-    padding: 20px;
-  }
-  .form-grid-three {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .orders-table {
-    min-width: 1050px;
-  }
-  .topbar-right {
-    gap: 10px;
-  }
-}
-@media (max-width: 480px) {
-  .form-grid,
-  .form-grid-three {
-    grid-template-columns: 1fr;
-  }
-  .form-footer {
-    flex-direction: column-reverse;
-  }
-  .form-footer > * {
-    width: 100%;
-  }
-  .page-heading h1,
-  .order-form-main > h1 {
-    font-size: 29px;
-  }
-}
 /*Panel inteligente de pedidos*/
 .order-summary-grid {
   display: grid;
@@ -947,35 +867,6 @@ h3 {
   white-space: nowrap;
   border: 0;
 }
-@media (max-width: 760px) {
-  .order-summary-grid {
-    gap: 9px;
-  }
-  .summary-card {
-    padding: 14px;
-  }
-  .summary-card > strong {
-    font-size: 24px;
-  }
-  .orders-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .orders-search {
-    width: 100%;
-  }
-}
-@media (max-width: 420px) {
-  .order-summary-grid {
-    gap: 7px;
-  }
-  .summary-card > span {
-    font-size: 9px;
-  }
-  .order-filters {
-    padding: 11px 13px;
-  }
-}
 .orders-balance-summary {
   display: flex;
   align-items: center;
@@ -994,13 +885,6 @@ h3 {
     800 16px "IBM Plex Sans",
     sans-serif;
   color: var(--sc-text);
-}
-@media (max-width: 480px) {
-  .orders-balance-summary {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
-  }
 }
 /*Saldo pendiente compacto en el panel lateral de Pedidos*/
 .orders-balance-mini {
@@ -1186,22 +1070,12 @@ h3 {
 .quick-payment-confirm:hover {
   background: var(--sc-surface-dark);
 }
-@media (max-width: 760px) {
-  .quick-payment-form {
-    max-width: 360px;
-  }
-}
 /*Ajustes visuales del resumen y acciones de cada pedido*/
 .order-summary-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .summary-card.summary-success > strong {
   color: var(--sc-success);
-}
-@media (max-width: 760px) {
-  .order-summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 .form-footer {
   align-items: center;
@@ -1225,22 +1099,6 @@ h3 {
 }
 .delete-order-button:hover {
   text-decoration: underline;
-}
-@media (max-width: 480px) {
-  .form-footer-actions {
-    flex-direction: column-reverse;
-    width: 100%;
-  }
-  .form-footer-actions > * {
-    width: 100%;
-  }
-  .form-footer > form {
-    width: 100%;
-  }
-  .delete-order-button {
-    width: 100%;
-    text-align: left;
-  }
 }
 /*Datos de contacto visibles en las tarjetas de pedidos*/
 .order-contact-details {
@@ -1461,33 +1319,6 @@ h3 {
   margin: 0;
   padding: 4px 0;
 }
-@media (max-width: 1050px) {
-  .orders-workspace {
-    grid-template-columns: minmax(0, 1fr) 270px;
-    gap: 13px;
-  }
-  .delivery-calendar-panel {
-    padding: 15px;
-  }
-}
-@media (max-width: 900px) {
-  .orders-workspace {
-    grid-template-columns: 1fr;
-  }
-  .delivery-calendar-panel {
-    position: static;
-    grid-row: 1;
-  }
-  .orders-panel {
-    grid-row: 2;
-  }
-  .delivery-calendar-grid {
-    max-width: 430px;
-  }
-  .calendar-day {
-    height: 42px;
-  }
-}
 /*Ventana flotante de detalles desde el calendario*/
 .calendar-order-item {
   width: 100%;
@@ -1590,21 +1421,6 @@ body.calendar-modal-open {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-@media (max-width: 520px) {
-  .calendar-order-modal {
-    padding: 12px;
-  }
-  .calendar-order-dialog {
-    padding: 19px;
-    border-radius: 15px;
-  }
-  .calendar-order-modal-content {
-    grid-template-columns: 1fr;
-  }
-  .calendar-order-detail:nth-child(4) {
-    grid-column: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1791,42 +1607,6 @@ a.module-nav-link:hover {
   cursor: not-allowed;
   opacity: 0.62;
 }
-@media (max-width: 900px) {
-  .app-shell {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .module-sidebar {
-    position: static;
-    padding: 12px;
-  }
-  .module-sidebar-label {
-    margin-bottom: 8px;
-  }
-  .module-sidebar-nav {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-  .module-nav-link {
-    flex: 0 0 auto;
-  }
-  .module-nav-link small {
-    display: none;
-  }
-}
-@media (max-width: 760px) {
-  .dashboard-main {
-    width: 90%;
-    margin: 36px auto;
-    color: var(--sc-text);
-  }
-  .orders-main,
-  .order-form-main {
-    margin-top: 26px;
-  }
-}
 /*Notificaciones toast para acciones del sistema*/
 .toast-notification {
   position: fixed;
@@ -1941,13 +1721,6 @@ a.module-nav-link:hover {
     transform: scaleX(0);
   }
 }
-@media (max-width: 520px) {
-  .toast-notification {
-    top: 12px;
-    right: 12px;
-    width: calc(100vw - 24px);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .toast-notification,
   .toast-hiding,
@@ -2005,11 +1778,6 @@ a.module-nav-link:hover {
 }
 .module-sidebar-nav .module-nav-link span:nth-child(2) {
   line-height: 1.35;
-}
-@media (max-width: 760px) {
-  .module-sidebar-nav .module-nav-link {
-    font-size: 11px;
-  }
 }
 /*Confirmación centralizada para acciones destructivas*/
 .delete-confirm-modal[hidden] {
@@ -2115,17 +1883,6 @@ body.delete-confirm-open {
     transform: translateY(0) scale(1);
   }
 }
-@media (max-width: 480px) {
-  .delete-confirm-dialog {
-    padding: 26px 20px 20px;
-  }
-  .delete-confirm-actions {
-    flex-direction: column-reverse;
-  }
-  .delete-confirm-actions button {
-    width: 100%;
-  }
-}
 /*Extracción de precio desde el proveedor en el formulario de insumos*/
 .scrape-controls {
   display: flex;
@@ -2159,15 +1916,6 @@ body.delete-confirm-open {
 .scrape-controls button:disabled {
   opacity: 0.65;
   cursor: wait;
-}
-@media (max-width: 520px) {
-  .scrape-controls {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .scrape-controls .secondary-button {
-    width: 100%;
-  }
 }
 /*Acciones del encabezado de insumos*/
 .insumos-heading-actions {
@@ -2208,20 +1956,6 @@ body.delete-confirm-open {
 }
 .insumos-heading-actions .secondary-button:hover {
   background: var(--sc-surface-soft);
-}
-@media (max-width: 520px) {
-  .insumos-heading-actions {
-    width: 100%;
-  }
-  .insumos-heading-actions form,
-  .insumos-heading-actions > a {
-    flex: 1;
-  }
-  .insumos-heading-actions button,
-  .insumos-heading-actions > a {
-    width: 100%;
-    justify-content: center;
-  }
 }
 /*Separación entre el listado de insumos y el acceso a proveedores*/
 .provider-shortcut {
@@ -2281,18 +2015,6 @@ body.delete-confirm-open {
   text-align: center;
   color: var(--sc-muted);
   padding: 28px 16px;
-}
-@media (max-width: 520px) {
-  .insumos-filters {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    padding: 10px 16px;
-  }
-  .insumos-filters select {
-    flex: 1;
-    min-width: 125px;
-    max-width: none;
-  }
 }
 /*Organización por grupos y arrastrar/soltar en insumos*/
 .insumos-toolbar {
@@ -2412,26 +2134,6 @@ body.delete-confirm-open {
 .insumos-groups.is-sorted .insumos-drag-handle {
   opacity: 0.25;
   cursor: not-allowed;
-}
-@media (max-width: 760px) {
-  .insumos-toolbar {
-    align-items: stretch;
-    padding: 10px 14px;
-  }
-  .insumos-toolbar .insumos-filters {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-  }
-  .insumos-new-group {
-    width: 100%;
-  }
-  .insumos-new-group input {
-    flex: 1;
-  }
-  .insumos-group-heading {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
 }
 .insumos-drop-placeholder td {
   text-align: center !important;
@@ -2564,17 +2266,6 @@ body.delete-confirm-open {
 .paquetes-save-status[data-state="error"] {
   color: #b42332;
 }
-@media (max-width: 520px) {
-  .paquetes-toolbar {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    padding: 10px 16px;
-  }
-  .paquetes-toolbar select {
-    flex: 1;
-    min-width: 150px;
-  }
-}
 /*Ventana modal para crear y editar paquetes y servicios*/
 .paquete-modal[hidden] {
   display: none;
@@ -2662,22 +2353,6 @@ body.delete-confirm-open {
 body.paquete-modal-open {
   overflow: hidden;
 }
-@media (max-width: 600px) {
-  .paquete-modal {
-    padding: 12px;
-  }
-  .paquete-modal-dialog {
-    padding: 21px 17px;
-    border-radius: 15px;
-    max-height: 92vh;
-  }
-  .paquete-modal-dialog .form-grid {
-    grid-template-columns: 1fr;
-  }
-  .paquete-modal-heading h2 {
-    font-size: 18px;
-  }
-}
 /*Ventana modal para crear y editar insumos y materiales*/
 .insumo-modal[hidden] {
   display: none;
@@ -2726,19 +2401,6 @@ body.paquete-modal-open {
 }
 body.insumo-modal-open {
   overflow: hidden;
-}
-@media (max-width: 760px) {
-  .insumo-modal {
-    padding: 12px;
-  }
-  .insumo-modal-dialog {
-    padding: 21px 17px;
-    border-radius: 15px;
-    max-height: 94vh;
-  }
-  .insumo-modal-dialog .form-grid {
-    grid-template-columns: 1fr;
-  }
 }
 /*Organizador del menú lateral*/
 .module-nav-drag {
@@ -2815,19 +2477,6 @@ body.insumo-modal-open {
 .module-menu-cancel[hidden] {
   display: none;
 }
-@media (max-width: 760px) {
-  .module-sidebar-editor {
-    flex: 0 0 100%;
-    margin-top: 8px;
-  }
-  .module-sidebar-nav.is-reordering {
-    display: grid;
-    overflow: visible;
-  }
-  .module-sidebar-nav.is-reordering .module-nav-link {
-    width: 100%;
-  }
-}
 /*Accesos del panel principal sincronizados con el menú lateral*/
 .dashboard-modules-heading {
   display: flex;
@@ -2894,24 +2543,6 @@ body.insumo-modal-open {
 .module-sidebar-nav .module-nav-link.is-dragging {
   opacity: 0.42;
   cursor: grabbing;
-}
-@media (max-width: 760px) {
-  .dashboard-modules-heading {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .dashboard-menu-editor {
-    width: 100%;
-    flex-basis: auto;
-  }
-  .dashboard-menu-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 420px) {
-  .dashboard-menu-list {
-    grid-template-columns: 1fr;
-  }
 }
 /*Favoritos en el listado de insumos*/
 .insumos-group-table tbody tr.is-favorite > td {
@@ -3024,12 +2655,6 @@ body.insumo-modal-open {
   color: var(--sc-muted);
   font-size: 11px;
 }
-@media (max-width: 760px) {
-  .quote-line-count {
-    width: 100%;
-    margin-left: 0;
-  }
-}
 /*Ficha de información por insumo en el cotizador*/
 .quote-line {
   grid-template-columns: minmax(190px, 1.5fr) minmax(110px, 0.65fr) 76px minmax(
@@ -3080,30 +2705,6 @@ body.insumo-modal-open {
   min-height: 100%;
   color: #9e9e9e;
   font-size: 11px;
-}
-@media (max-width: 1050px) {
-  .quote-line {
-    grid-template-columns: minmax(170px, 1.5fr) minmax(100px, 0.7fr) 76px;
-  }
-  .quote-insumo-info {
-    grid-column: 1/-1;
-  }
-}
-@media (max-width: 760px) {
-  .quote-line {
-    grid-template-columns: minmax(0, 1fr) 76px;
-  }
-  .quote-line .field-group:first-child {
-    grid-column: 1/-1;
-  }
-  .quote-line-tools {
-    grid-column: 2;
-    grid-row: 2;
-  }
-  .quote-insumo-info {
-    grid-column: 1/-1;
-    grid-row: auto;
-  }
 }
 /*Calculadora de corte: materiales, medidas y costos por cm²*/
 .cut-calculator {
@@ -3328,26 +2929,6 @@ body.insumo-modal-open {
   font-size: 11px;
   cursor: pointer;
 }
-@media (max-width: 850px) {
-  .cut-material-grid {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 520px) {
-  .cut-material-card,
-  .cut-total-panel {
-    padding: 16px;
-  }
-  .cut-total-grid {
-    grid-template-columns: 1fr;
-  }
-  .cut-total-grid .cut-grand-total {
-    grid-column: auto;
-  }
-  .cut-dimension-fields {
-    gap: 9px;
-  }
-}
 /*Calculadora de corte simplificada y configuración persistente*/
 .cut-simple {
   max-width: 850px;
@@ -3433,19 +3014,6 @@ body.insumo-modal-open {
   font-size: 10px;
   cursor: pointer;
 }
-@media (max-width: 650px) {
-  .cut-simple {
-    padding: 16px;
-  }
-  .cut-simple-materials,
-  .cut-simple-dimensions {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-  .cut-simple-total strong {
-    font-size: 19px;
-  }
-}
 /*Calculadora de corte con paneles independientes y filas de materiales*/
 .cut-size-heading {
   grid-column: 1/-1;
@@ -3496,19 +3064,6 @@ body.insumo-modal-open {
 }
 .cut-calculated-cost-main > strong {
   font-size: 24px;
-}
-@media (max-width: 760px) {
-  .cut-calculated-costs {
-    grid-column: 1;
-    grid-template-columns: 1fr;
-  }
-  .cut-calculated-cost-card {
-    padding: 15px;
-  }
-  .cut-calculated-cost-card > strong,
-  .cut-calculated-cost-main > strong {
-    font-size: 20px;
-  }
 }
 .cut-builder-panel,
 .cut-cost-panel {
@@ -3763,44 +3318,6 @@ body.insumo-modal-open {
 .cut-builder-footer .text-button:hover {
   color: var(--sc-accent-bright);
 }
-@media (max-width: 950px) {
-  .cut-builder-columns {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 600px) {
-  .cut-builder-panel,
-  .cut-cost-panel {
-    padding: 15px;
-  }
-  .cut-builder-heading {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-  .cut-builder-heading > div {
-    flex: 1 1 100%;
-  }
-  .cut-add-button {
-    width: 100%;
-  }
-  .cut-row-main {
-    grid-template-columns: minmax(0, 1fr) minmax(65px, 0.7fr) minmax(
-        65px,
-        0.7fr
-      );
-  }
-  .cut-cost-fields,
-  .cut-cost-breakdown {
-    grid-template-columns: 1fr;
-  }
-  .cut-cost-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .cut-cost-breakdown .cut-cost-grand strong {
-    font-size: 20px;
-  }
-}
 /*Mantener cada material en una única línea con medidas y acciones*/
 .cut-material-row {
   display: grid;
@@ -3814,30 +3331,6 @@ body.insumo-modal-open {
 .cut-row-note {
   grid-column: 1/-1;
   margin-top: -1px;
-}
-@media (max-width: 520px) {
-  .cut-material-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 7px;
-  }
-  .cut-row-main {
-    grid-template-columns: minmax(100px, 1.3fr) minmax(58px, 0.7fr) minmax(
-        58px,
-        0.7fr
-      );
-    gap: 5px;
-  }
-  .cut-row-tools {
-    gap: 4px;
-  }
-  .cut-row-cost {
-    font-size: 10px;
-  }
-  .cut-row-duplicate,
-  .cut-row-remove {
-    width: 24px;
-    height: 25px;
-  }
 }
 /*Cotizador: resumen de costos fijo a la derecha*/
 .cut-builder {
@@ -3854,28 +3347,6 @@ body.insumo-modal-open {
 .cut-cost-fields,
 .cut-cost-breakdown {
   grid-template-columns: 1fr;
-}
-@media (max-width: 1100px) {
-  .cut-builder {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .cut-builder-footer {
-    align-items: center;
-    flex-direction: row;
-  }
-}
-@media (max-width: 600px) {
-  .cut-cost-fields,
-  .cut-cost-breakdown {
-    grid-template-columns: 1fr;
-  }
-  .cut-cost-breakdown .cut-cost-grand {
-    grid-column: auto;
-  }
-  .cut-builder-footer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }
 /*Cotizador: tres paneles en una fila y sistema de plantillas*/
 .cut-builder {
@@ -3969,46 +3440,6 @@ body.insumo-modal-open {
 .cut-row-main input {
   padding: 6px;
 }
-@media (max-width: 1250px) {
-  .cut-builder-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cut-cost-panel {
-    grid-column: 1/-1;
-    position: static;
-    max-height: none;
-    overflow: visible;
-  }
-  .cut-cost-fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cut-cost-breakdown {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cut-cost-breakdown .cut-cost-grand {
-    grid-column: 1/-1;
-  }
-  .cut-builder-footer {
-    align-items: center;
-    flex-direction: row;
-  }
-}
-@media (max-width: 760px) {
-  .cut-template-controls input,
-  .cut-template-controls select {
-    grid-column: 1/-1;
-  }
-  .cut-builder-columns {
-    grid-template-columns: 1fr;
-  }
-  .cut-cost-panel {
-    grid-column: auto;
-  }
-  .cut-builder-footer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
 /*Plantillas en botones horizontales*/
 .cut-template-toolbar {
 }
@@ -4099,20 +3530,6 @@ body.insumo-modal-open {
   font-size: 10px;
   font-style: italic;
 }
-@media (max-width: 760px) {
-  .cut-template-controls input {
-    flex: 1 1 150px;
-  }
-  .cut-template-controls .cut-template-save {
-    flex: 0 0 auto;
-  }
-  .cut-template-list {
-    gap: 7px;
-  }
-  .cut-template-chip {
-    max-width: 100%;
-  }
-}
 /*Cotizador: resumen de costo y panel lateral alineados*/
 .cut-builder-columns {
   display: grid;
@@ -4188,44 +3605,6 @@ body.insumo-modal-open {
 .cut-cost-breakdown .cut-cost-grand {
   grid-column: auto;
 }
-@media (max-width: 1100px) {
-  .cut-builder-columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .cut-cost-panel {
-    grid-column: auto;
-    position: static;
-    max-height: none;
-    overflow: visible;
-  }
-  .cut-cost-fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cut-cost-breakdown {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cut-cost-breakdown .cut-cost-grand {
-    grid-column: 1/-1;
-  }
-}
-@media (max-width: 760px) {
-  .cut-cost-fields,
-  .cut-cost-breakdown {
-    grid-template-columns: 1fr;
-  }
-  .cut-cost-breakdown .cut-cost-grand {
-    grid-column: auto;
-  }
-  .cut-calculated-cost-row span {
-    font-size: 10px;
-  }
-  .cut-calculated-cost-row strong {
-    font-size: 14px;
-  }
-  .cut-calculated-cost-highlight strong {
-    font-size: 18px;
-  }
-}
 /*Cotizador: costo en disposición horizontal*/
 .cut-calculated-costs {
   display: grid;
@@ -4265,34 +3644,6 @@ body.insumo-modal-open {
 }
 .cut-calculated-cost-highlight strong {
   font-size: 18px;
-}
-@media (max-width: 760px) {
-  .cut-calculated-cost-table {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cut-calculated-cost-row {
-    min-height: 68px;
-    padding: 12px;
-  }
-  .cut-calculated-cost-row:nth-child(2) {
-    border-right: 0;
-  }
-  .cut-calculated-cost-row:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--sc-border);
-  }
-}
-@media (max-width: 390px) {
-  .cut-calculated-cost-table {
-    grid-template-columns: 1fr;
-  }
-  .cut-calculated-cost-row {
-    min-height: 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--sc-border);
-  }
-  .cut-calculated-cost-row:last-child {
-    border-bottom: 0;
-  }
 }
 /*Cotizador: paneles de precio final por cantidad*/
 .cut-price-panel {
@@ -4370,19 +3721,6 @@ body.insumo-modal-open {
   color: var(--sc-accent);
   font-size: 22px;
 }
-@media (max-width: 600px) {
-  .cut-price-controls,
-  .cut-price-results {
-    grid-template-columns: 1fr;
-  }
-  .cut-price-controls {
-    gap: 8px;
-  }
-  .cut-price-result > strong,
-  .cut-price-result-featured > strong {
-    font-size: 19px;
-  }
-}
 /*Corrección: conservar Vinilos y Transfer en dos columnas*/
 .cut-builder-left {
   display: grid;
@@ -4404,11 +3742,6 @@ body.insumo-modal-open {
 .cut-price-panel {
   grid-column: 1/-1;
   min-width: 0;
-}
-@media (max-width: 760px) {
-  .cut-builder-panels {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 /*Precios por cantidad: filas horizontales configurables*/
 .cut-price-panel {
@@ -4547,24 +3880,6 @@ body.insumo-modal-open {
   font-size: 10px;
   line-height: 1.45;
 }
-@media (max-width: 620px) {
-  .cut-price-table-head {
-    display: none;
-  }
-  .cut-price-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .cut-price-actions {
-    justify-content: flex-start;
-  }
-  .cut-price-generate {
-    justify-content: flex-start;
-  }
-  .cut-price-value strong {
-    font-size: 14px;
-  }
-}
 /*Precios por cantidad: ganancia, unitario, cantidad y total*/
 .cut-price-table-head,
 .cut-price-row {
@@ -4582,27 +3897,6 @@ body.insumo-modal-open {
 }
 .cut-price-value {
   min-width: 0;
-}
-@media (max-width: 760px) {
-  .cut-price-table-head {
-    display: none;
-  }
-  .cut-price-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .cut-price-actions {
-    justify-content: flex-start;
-  }
-  .cut-price-unit,
-  .cut-price-value strong {
-    font-size: 14px;
-  }
-}
-@media (max-width: 360px) {
-  .cut-price-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 /*Resumen: separar COSTO TOTAL de su importe para evitar recortes*/
 .cut-cost-breakdown .cut-cost-grand {
@@ -4668,21 +3962,6 @@ body.insumo-modal-open {
 }
 .cut-template-status {
   grid-column: 1/-1;
-}
-@media (max-width: 760px) {
-  .cut-template-toolbar {
-    grid-template-columns: 1fr;
-  }
-  .cut-template-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cut-template-controls select {
-    grid-column: 1/-1;
-    width: 100%;
-  }
-  .cut-template-controls button {
-    width: 100%;
-  }
 }
 /*Ventana visual para renombrar plantillas*/
 .cut-template-modal[hidden] {
@@ -4811,20 +4090,6 @@ body.insumo-modal-open {
   flex: 0 0 auto;
   width: auto;
   white-space: nowrap;
-}
-@media (max-width: 760px) {
-  .cut-builder-heading {
-    align-items: center;
-    flex-wrap: nowrap;
-  }
-  .cut-builder-heading > div {
-    flex: 1 1 auto;
-  }
-  .cut-builder-heading .cut-add-button {
-    width: auto;
-    padding: 8px 9px;
-    font-size: 9px;
-  }
 }
 /*Modal compacto para crear pedidos*/
 .new-order-modal[hidden] {
@@ -5033,30 +4298,6 @@ body.new-order-modal-open {
     transform: translateY(0) scale(1);
   }
 }
-@media (max-width: 560px) {
-  .new-order-modal {
-    padding: 10px;
-  }
-  .new-order-dialog {
-    max-height: 94vh;
-    padding: 21px 17px 17px;
-    border-radius: 16px;
-  }
-  .new-order-form-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .new-order-field-wide {
-    grid-column: auto;
-  }
-  .new-order-form-footer {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .new-order-form-footer > div {
-    width: 100%;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .new-order-dialog {
     animation: none;
@@ -5068,14 +4309,6 @@ body.new-order-modal-open {
 }
 .edit-order-dialog .new-order-field-wide {
   grid-column: 1/-1;
-}
-@media (max-width: 640px) {
-  .edit-order-dialog .new-order-form-grid {
-    grid-template-columns: 1fr;
-  }
-  .edit-order-dialog .new-order-field-wide {
-    grid-column: auto;
-  }
 }
 /*Selector de paquetes y servicios en el alta de pedidos*/
 .quick-order-package-row {
@@ -5577,87 +4810,6 @@ body.new-order-modal-open {
   padding: 0 15px;
   font-size: 11px;
 }
-@media (max-width: 900px) {
-  .finance-order-row {
-    grid-template-columns: minmax(120px, 1fr) minmax(135px, 1fr) minmax(
-        110px,
-        0.8fr
-      );
-    gap: 12px;
-  }
-  .finance-order-action {
-    grid-column: 1/-1;
-    justify-self: end;
-  }
-}
-@media (max-width: 640px) {
-  .finance-summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .finance-summary-card {
-    padding: 13px;
-  }
-  .finance-summary-card > strong {
-    font-size: 17px;
-  }
-  .finance-period-filter {
-    justify-content: flex-start;
-  }
-  .finance-order-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 10px;
-    padding: 13px;
-  }
-  .finance-order-result {
-    grid-column: 1;
-  }
-  .finance-order-action {
-    grid-column: 2;
-    align-self: end;
-  }
-  .finance-costing-top {
-    grid-template-columns: 1fr;
-  }
-  .finance-origin-options {
-    grid-template-columns: 1fr;
-  }
-  .finance-manual-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .finance-manual-item {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px;
-    gap: 8px;
-  }
-  .finance-item-name {
-    grid-column: 1/-1;
-  }
-  .finance-manual-item .finance-field:nth-child(2) {
-    grid-column: 1;
-  }
-  .finance-manual-item .finance-field:nth-child(3) {
-    grid-column: 2;
-  }
-  .finance-manual-item .finance-field:nth-child(4) {
-    grid-column: 1/3;
-  }
-  .finance-remove-item {
-    grid-column: 3;
-    grid-row: 3;
-    align-self: end;
-  }
-  .finance-manual-extra {
-    grid-template-columns: 1fr;
-  }
-  .finance-costing-actions {
-    flex-direction: column-reverse;
-  }
-  .finance-costing-actions > * {
-    width: 100%;
-    justify-content: center;
-  }
-}
 .cut-builder-footer-actions {
   display: flex;
   align-items: center;
@@ -5668,17 +4820,6 @@ body.new-order-modal-open {
   margin: 0;
   padding: 0 13px;
   font-size: 10px;
-}
-@media (max-width: 640px) {
-  .cut-builder-footer-actions {
-    align-items: stretch;
-    flex-direction: column;
-    width: 100%;
-  }
-  .cut-builder-footer-actions > * {
-    width: 100%;
-    justify-content: center;
-  }
 }
 /*Alineación específica del formulario y la tabla de proveedores*/
 .provider-analyzer-panel .order-form {
@@ -5880,49 +5021,6 @@ body.new-order-modal-open {
 body.provider-preview-open {
   overflow: hidden;
 }
-@media (max-width: 900px) {
-  .provider-analyzer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .provider-analyzer-action {
-    grid-column: 1/-1;
-  }
-  .provider-analyzer-action .primary-button {
-    width: auto;
-    min-width: 190px;
-  }
-}
-@media (max-width: 760px) {
-  .provider-table {
-    min-width: 820px;
-  }
-  .provider-analyzer-grid {
-    grid-template-columns: 1fr;
-  }
-  .provider-analyzer-action {
-    grid-column: auto;
-  }
-  .provider-analyzer-action .primary-button {
-    width: 100%;
-  }
-}
-@media (max-width: 520px) {
-  .provider-preview-dialog {
-    padding: 20px 17px;
-  }
-  .provider-preview-data {
-    grid-template-columns: 1fr;
-  }
-  .provider-preview-url {
-    grid-column: auto;
-  }
-  .provider-preview-actions {
-    flex-direction: column-reverse;
-  }
-  .provider-preview-actions button {
-    width: 100%;
-  }
-}
 /*Espaciado interior de los paneles de proveedores*/
 .provider-analyzer-panel > form#provider-analyzer {
   padding: 20px 24px 22px;
@@ -5935,14 +5033,6 @@ body.provider-preview-open {
 .provider-table th,
 .provider-table td {
   padding: 15px 13px;
-}
-@media (max-width: 760px) {
-  .provider-analyzer-panel > form#provider-analyzer {
-    padding: 18px 16px 20px;
-  }
-  .provider-table-scroll {
-    padding: 0 10px 12px;
-  }
 }
 /*Separación entre el formulario y la lista de proveedores*/
 .provider-analyzer-panel {
@@ -5959,11 +5049,6 @@ body.provider-preview-open {
 }
 .cut-template-controls > button {
   flex: 0 0 auto;
-}
-@media (max-width: 760px) {
-  .cut-template-list {
-    flex-basis: 100%;
-  }
 }
 /*Calculadora de corte: indicador compacto de cantidad por metro en el panel lateral*/
 .cut-quantity-per-meter {
@@ -6006,18 +5091,6 @@ body.provider-preview-open {
 .cut-template-controls > button {
   align-self: center;
 }
-@media (max-width: 760px) {
-  .cut-template-toolbar {
-    align-items: center;
-  }
-  .cut-template-controls {
-    align-content: center;
-  }
-  .cut-template-list {
-    align-items: center;
-    align-content: center;
-  }
-}
 /*Calculadora: plantillas y acciones en una misma línea, centradas verticalmente*/
 .cut-template-toolbar {
   align-items: center;
@@ -6051,27 +5124,6 @@ body.provider-preview-open {
 .cut-template-controls > button {
   align-self: center;
   flex-shrink: 0;
-}
-@media (max-width: 760px) {
-  .cut-template-toolbar {
-    min-height: 0;
-  }
-  .cut-template-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-  }
-  .cut-template-list {
-    order: 0;
-    flex: 1 1 100%;
-    width: 100%;
-    justify-content: flex-start;
-  }
-  .cut-template-controls > button {
-    flex: 1 1 auto;
-  }
 }
 /*Calculadora: reducir levemente el espacio inferior del panel de plantillas*/
 .cut-template-toolbar {
@@ -6126,14 +5178,6 @@ body.provider-preview-open {
 }
 .toast-stack .toast-notification.toast-hiding {
   animation: toastExit 0.22s ease-in forwards;
-}
-@media (max-width: 520px) {
-  .toast-stack {
-    top: 12px;
-    right: 12px;
-    width: calc(100vw - 24px);
-    max-height: calc(100vh - 24px);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .toast-stack .toast-notification,
@@ -6311,42 +5355,10 @@ body.provider-preview-open {
 .insumos-link-panel.is-checking {
   opacity: 0.8;
 }
-@media (max-width: 1120px) {
-  .insumos-layout {
-    grid-template-columns: minmax(0, 1fr) 245px;
-    gap: 12px;
-  }
-  .insumos-link-panel {
-    padding: 15px;
-  }
-}
-@media (max-width: 900px) {
-  .insumos-layout {
-    grid-template-columns: 1fr;
-  }
-  .insumos-link-panel {
-    position: static;
-    grid-row: 1;
-  }
-  .insumos-link-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 520px) {
-  .insumos-link-stats {
-    grid-template-columns: 1fr;
-  }
-}
 /*Separación inferior del contenido respecto al borde de la página*/
 .dashboard-main {
   padding-bottom: 56px;
   color: var(--sc-text);
-}
-@media (max-width: 760px) {
-  .dashboard-main {
-    padding-bottom: 44px;
-    color: var(--sc-text);
-  }
 }
 /*Planificador semanal*/
 .planner-main .app-content {
@@ -6790,54 +5802,6 @@ a.planner-event:hover {
   justify-content: center;
   font-size: 11px;
 }
-@media (max-width: 1150px) {
-  .planner-week-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .planner-lower-grid {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 760px) {
-  .planner-week-panel {
-    padding: 15px;
-  }
-  .planner-week-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .planner-day {
-    min-height: 165px;
-  }
-  .planner-smart-panel,
-  .planner-settings-panel {
-    padding: 16px;
-  }
-  .planner-page-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-@media (max-width: 460px) {
-  .planner-week-grid {
-    grid-template-columns: 1fr;
-  }
-  .planner-day {
-    min-height: 0;
-  }
-  .planner-smart-stats {
-    grid-template-columns: 1fr;
-  }
-  .planner-smart-stats > div {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-  .planner-week-heading {
-    align-items: flex-start;
-  }
-  .planner-legend {
-    gap: 9px;
-  }
-}
 .planner-last-purchase {
   margin: 10px 0 0;
   color: var(--sc-muted);
@@ -6972,34 +5936,6 @@ a.planner-event:hover {
   border-radius: 50%;
   background: #c43b4a;
 }
-@media (max-width: 900px) {
-  .planner-work-form {
-    grid-template-columns: 1fr;
-  }
-  .planner-work-form .planner-save-button {
-    grid-column: auto;
-    width: 100%;
-  }
-  .planner-work-hours {
-    flex-wrap: wrap;
-  }
-}
-@media (max-width: 480px) {
-  .planner-work-panel {
-    padding: 16px;
-  }
-  .planner-work-days {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .planner-work-day span {
-    width: 100%;
-  }
-  .planner-work-hours .field-group {
-    flex: 1;
-    min-width: 0;
-  }
-}
 .planner-holiday-note a {
   color: var(--sc-accent);
   font-weight: 700;
@@ -7116,35 +6052,6 @@ a.planner-event:hover {
 .planner-work-form > .planner-save-button {
   margin-top: 2px;
 }
-@media (max-width: 1120px) {
-  .planner-schedule-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-  }
-  .planner-schedule-days {
-    grid-column: 1/-1;
-  }
-  .planner-schedule-actions {
-    justify-content: flex-end;
-  }
-}
-@media (max-width: 650px) {
-  .planner-schedule-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .planner-schedule-days {
-    grid-column: auto;
-  }
-  .planner-schedule-hours .field-group {
-    flex: 1;
-    width: auto;
-    min-width: 0;
-  }
-  .planner-schedule-actions {
-    justify-content: flex-start;
-  }
-}
 /*El editor de rangos ocupa todo el ancho del panel*/
 .planner-work-form {
   grid-template-columns: minmax(0, 1fr);
@@ -7255,16 +6162,6 @@ body {
 }
 .orders-mini-summary-grid .mini-summary-finished strong {
   color: var(--sc-muted-strong);
-}
-@media (max-width: 900px) {
-  .orders-mini-summary-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 520px) {
-  .orders-mini-summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 /*Ajustes generales, independientes del Planificador*/
 .topbar-settings-link {
@@ -7401,16 +6298,6 @@ body {
 }
 .planner-lower-grid {
   grid-template-columns: minmax(0, 1fr);
-}
-@media (max-width: 1100px) {
-  .ajustes-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 760px) {
-  .ajustes-panel {
-    padding: 16px;
-  }
 }
 /*Selector horario personalizado con paleta violeta*/
 .ajustes-panel .custom-time-picker {
@@ -7563,11 +6450,6 @@ body {
   font-size: 17px;
   font-weight: 800;
   text-align: center;
-}
-@media (max-width: 650px) {
-  .custom-time-popover {
-    min-width: 180px;
-  }
 }
 /*Alineación vertical uniforme de los elementos del encabezado*/
 .topbar-right {
@@ -7748,25 +6630,6 @@ body {
   padding: 7px 10px;
   font-size: 11px;
 }
-@media (max-width: 600px) {
-  .pedido-vinilo-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 24px 25px;
-    gap: 5px;
-    padding: 6px;
-  }
-  .pedido-vinilo-row select {
-    padding: 7px 5px;
-    font-size: 11px;
-  }
-  .pedido-vinilo-preview {
-    width: 21px;
-    height: 21px;
-  }
-  .pedido-vinilo-remove {
-    width: 25px;
-    height: 25px;
-  }
-}
 /*Asistente de alta de pedidos en tres pasos*/
 .new-order-step[hidden] {
   display: none !important;
@@ -7838,26 +6701,6 @@ body {
 }
 .new-order-form-footer > div {
   flex-wrap: wrap;
-}
-@media (max-width: 560px) {
-  .new-order-step-progress {
-    gap: 5px;
-    padding-inline: 0;
-  }
-  .new-order-step-indicator {
-    gap: 4px;
-    font-size: 9px;
-  }
-  .new-order-step-indicator i {
-    width: 23px;
-    height: 23px;
-  }
-  .new-order-form-footer > div {
-    flex-wrap: wrap;
-  }
-  .new-order-form-footer > div button {
-    flex: 1;
-  }
 }
 /*Acceso directo a WhatsApp debajo de la fecha de entrega*/
 .order-whatsapp-button {
@@ -7974,32 +6817,6 @@ body {
 .orders-toolbar-actions .new-order-button {
   flex: 0 0 auto;
 }
-@media (max-width: 760px) {
-  .orders-toolbar-actions {
-    width: 100%;
-    justify-content: stretch;
-  }
-  .orders-toolbar-actions .orders-search {
-    width: auto;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  .orders-toolbar-actions .new-order-button {
-    width: auto;
-    flex: 0 0 auto;
-    padding-inline: 13px;
-  }
-}
-@media (max-width: 520px) {
-  .orders-toolbar-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .orders-toolbar-actions .orders-search,
-  .orders-toolbar-actions .new-order-button {
-    width: 100%;
-  }
-}
 .orders-agenda-layout {
   display: block;
   margin-bottom: 24px;
@@ -8042,16 +6859,6 @@ body {
 }
 .orders-panel > .orders-mini-summary .orders-mini-summary-grid > div {
   padding: 8px 10px;
-}
-@media (max-width: 700px) {
-  .orders-panel > .orders-mini-summary .orders-mini-summary-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 480px) {
-  .orders-panel > .orders-mini-summary .orders-mini-summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 /*Opciones rápidas para calcular fechas de entrega*/
 .delivery-date-field {
@@ -8111,14 +6918,6 @@ body {
   border-radius: 6px;
   padding: 3px 6px;
   white-space: nowrap;
-}
-@media (max-width: 480px) {
-  .ajustes-category-add-row {
-    grid-template-columns: 1fr;
-  }
-  .ajustes-category-add-row > button {
-    width: 100%;
-  }
 }
 /*Grupos de colores y asignación por insumo*/
 .ajustes-colors-layout {
@@ -8183,15 +6982,6 @@ body {
   background: var(--swatch-color);
   flex: none;
 }
-@media (max-width: 600px) {
-  .insumo-colors-assignment {
-    grid-column: 1;
-  }
-  .insumo-colors-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-}
 .ajustes-color-item[draggable="true"] {
   cursor: grab;
   touch-action: pan-y;
@@ -8255,27 +7045,6 @@ body {
 }
 .ajustes-color-add-row > .ajustes-create-group-button {
   margin: 0;
-}
-@media (max-width: 700px) {
-  .ajustes-color-add-row {
-    grid-template-columns: minmax(0, 1fr) minmax(110px, 0.7fr);
-  }
-  .ajustes-color-add-row .field-group:nth-child(2) {
-    grid-column: auto;
-    grid-row: auto;
-  }
-  .ajustes-color-add-row > button {
-    grid-column: auto;
-    width: 100%;
-  }
-}
-@media (max-width: 480px) {
-  .ajustes-color-add-row {
-    grid-template-columns: 1fr 1fr;
-  }
-  .ajustes-color-add-row .field-group:first-child {
-    grid-column: 1/-1;
-  }
 }
 /*Ventanas emergentes para editar y eliminar grupos de colores*/
 .ajustes-group-modal .delete-confirm-icon {
@@ -8438,23 +7207,6 @@ body {
   margin: 16px 2px;
   color: var(--sc-muted-strong);
   line-height: 1.6;
-}
-@media (max-width: 1100px) {
-  .finance-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 700px) {
-  .finance-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .finance-stat {
-    padding: 14px;
-  }
-  .finance-stat strong {
-    font-size: 19px;
-  }
 }
 /*Finanzas: lectura rápida y tablas compactas*/
 .finance-stats {
@@ -8677,19 +7429,6 @@ body {
 .orders-finance-open {
   overflow: hidden;
 }
-@media (max-width: 700px) {
-  .orders-finance-dialog {
-    max-height: 94vh;
-    padding: 15px;
-    border-radius: 14px;
-  }
-  .orders-finance-dialog-heading h2 {
-    font-size: 19px;
-  }
-  .orders-finance-details-trigger {
-    margin-bottom: 14px;
-  }
-}
 /*Ajustes del diálogo nativo de detalles financieros*/
 .orders-finance-modal {
   width: min(1224px, calc(100vw - 44px));
@@ -8707,13 +7446,6 @@ body {
 }
 .orders-finance-modal .orders-finance-dialog {
   z-index: 1;
-}
-@media (max-width: 700px) {
-  .orders-finance-modal {
-    width: calc(100vw - 16px);
-    max-height: calc(100vh - 16px);
-    padding: 8px;
-  }
 }
 /*El diálogo financiero solo debe mostrarse cuando está abierto*/
 /*Estado fiable del popup financiero: oculto hasta abrirlo*/
@@ -8808,15 +7540,6 @@ body {
   outline: 2px solid #b6e0e8;
   outline-offset: 1px;
 }
-@media (max-width: 520px) {
-  .orders-finance-period-control {
-    margin-bottom: 0;
-  }
-  .orders-finance-period-control select {
-    flex: 1;
-    max-width: 180px;
-  }
-}
 /*Vista compacta vertical para el listado de pedidos*/
 .orders-view-toggle {
   display: inline-flex;
@@ -8831,11 +7554,6 @@ body {
 .orders-view-toggle > span:first-child {
   font-size: 16px;
   line-height: 1;
-}
-@media (max-width: 520px) {
-  .orders-view-toggle {
-    width: 100%;
-  }
 }
 /*Finanzas: detalle de pedidos con filtros y jerarquía visual*/
 .finance-orders-panel {
@@ -9024,43 +7742,6 @@ body {
   color: #8e8e8e !important;
   font-size: 12px !important;
 }
-@media (max-width: 850px) {
-  .finance-order-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .finance-filter-search {
-    grid-column: 1/-1;
-  }
-  .finance-sort-direction {
-    width: 100%;
-  }
-}
-@media (max-width: 560px) {
-  .finance-orders-heading {
-    align-items: flex-start;
-  }
-  .finance-order-filters {
-    grid-template-columns: 1fr 1fr;
-    padding: 12px;
-  }
-  .finance-order-filters label > span {
-    font-size: 9px;
-  }
-  .finance-order-filters input,
-  .finance-order-filters select {
-    font-size: 11px;
-    padding: 0 8px;
-  }
-  .finance-sort-direction {
-    grid-column: 1/-1;
-  }
-  .finance-order-results {
-    padding: 8px 12px;
-  }
-  .finance-order-results span:last-child {
-    display: none;
-  }
-}
 /*Finanzas: corrección de alineación del detalle de pedidos*/
 .finance-orders-panel,
 .finance-orders-panel * {
@@ -9135,49 +7816,6 @@ body {
 }
 .finance-orders-table .finance-order-id {
   align-items: flex-start;
-}
-@media (max-width: 1050px) {
-  .finance-order-filters {
-    grid-template-columns: minmax(180px, 1.4fr) minmax(140px, 1fr) minmax(
-        140px,
-        1fr
-      );
-  }
-  .finance-sort-direction {
-    grid-column: 1/-1;
-    justify-self: end;
-    width: 190px;
-  }
-}
-@media (max-width: 700px) {
-  .finance-orders-heading {
-    min-height: 0;
-    padding: 16px;
-  }
-  .finance-order-filters {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    padding: 12px;
-    gap: 10px;
-  }
-  .finance-filter-search {
-    grid-column: 1/-1;
-  }
-  .finance-sort-direction {
-    grid-column: 1/-1;
-    width: 100%;
-  }
-  .finance-order-results {
-    padding: 8px 12px;
-  }
-}
-@media (max-width: 420px) {
-  .finance-order-filters {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .finance-filter-search,
-  .finance-sort-direction {
-    grid-column: auto;
-  }
 }
 /*Finanzas: mantener cada pedido en una sola línea*/
 .finance-orders-table tbody tr.finance-order-row > td {
@@ -9402,22 +8040,6 @@ body {
 .order-details-modal-open {
   overflow: hidden;
 }
-@media (max-width: 560px) {
-  .order-details-modal:not([hidden]) {
-    padding: 10px;
-  }
-  .order-details-dialog {
-    max-height: 92vh;
-    border-radius: 13px;
-  }
-  .order-details-heading {
-    padding: 16px;
-  }
-  .order-details-content {
-    grid-template-columns: 1fr;
-    padding: 8px 16px 18px;
-  }
-}
 /*Tipografía general renovada: 'IBM Plex Sans' para lectura y 'IBM Plex Sans' para títulos.*/
 :root {
   font-family: "IBM Plex Sans", sans-serif;
@@ -9448,20 +8070,6 @@ textarea {
 }
 .orders-panel > .orders-panel-heading.orders-toolbar .new-order-button {
   flex: 0 0 auto !important;
-}
-@media (max-width: 600px) {
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    > .orders-toolbar-actions {
-    flex-wrap: wrap !important;
-  }
-  .orders-panel > .orders-panel-heading.orders-toolbar .orders-search {
-    flex: 1 1 100% !important;
-    order: 3 !important;
-  }
-  .orders-panel > .orders-panel-heading.orders-toolbar .new-order-button {
-    margin-left: auto !important;
-  }
 }
 /*Igualar la altura visual de los tres controles del encabezado de Pedidos.*/
 .orders-panel
@@ -9643,33 +8251,6 @@ textarea {
   opacity: 0.4;
   cursor: default;
 }
-@media (max-width: 700px) {
-  .orders-list-filters {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    padding: 12px;
-    gap: 10px;
-  }
-  .orders-list-filters .orders-filter-reset {
-    width: 100%;
-    height: 40px;
-  }
-  .orders-list-filters label > span {
-    font-size: 9px;
-  }
-  .orders-list-filters input,
-  .orders-list-filters select {
-    font-size: 11px;
-    padding: 0 8px;
-  }
-  .orders-list-results {
-    padding: 8px 12px;
-  }
-}
-@media (max-width: 420px) {
-  .orders-list-filters {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 /*Pedidos: encabezados de agrupación, sin alterar el diseño de las tarjetas.*/
 .orders-group-heading {
   grid-column: 1 / -1;
@@ -9747,18 +8328,6 @@ textarea {
   white-space: nowrap;
   overflow-wrap: normal;
 }
-@media (max-width: 640px) {
-  .order-details-financial-summary {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .order-details-financial-item {
-    padding: 11px 13px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
 /*Ajustes de separación y fechas en el ticket de pedido.*/
 .order-details-item-no-border {
   border-bottom: 0 !important;
@@ -9772,12 +8341,6 @@ textarea {
 }
 .order-details-date-row .order-details-item {
   min-width: 0;
-}
-@media (max-width: 560px) {
-  .order-details-date-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 14px;
-  }
 }
 /*Edición de pedidos en tres pasos: diálogo más compacto y contenido por etapa.*/
 .edit-order-dialog {
@@ -9810,20 +8373,6 @@ textarea {
 }
 .edit-order-dialog .edit-order-form-footer > div {
   margin-left: auto;
-}
-@media (max-width: 560px) {
-  .edit-order-dialog {
-    max-height: 94vh !important;
-  }
-  .edit-order-dialog .edit-order-steps {
-    min-height: 260px;
-  }
-  .edit-order-dialog .new-order-step-progress {
-    gap: 4px;
-  }
-  .edit-order-dialog .new-order-step-indicator span {
-    font-size: 8px;
-  }
 }
 /*Navegación del editor: acciones siempre visibles y ordenadas.*/
 .edit-order-dialog .edit-order-form-footer {
@@ -9867,24 +8416,6 @@ textarea {
   outline: 2px solid var(--sc-accent-soft);
   outline-offset: 4px;
   border-radius: 8px;
-}
-@media (max-width: 560px) {
-  .edit-order-dialog .edit-order-form-footer {
-    flex-direction: row !important;
-    align-items: center !important;
-  }
-  .edit-order-dialog .edit-order-footer-secondary,
-  .edit-order-dialog .edit-order-footer-primary {
-    width: auto !important;
-    flex: 1 1 auto !important;
-  }
-  .edit-order-dialog .edit-order-footer-primary button {
-    min-width: 0;
-    flex: 1 1 auto !important;
-  }
-  .edit-order-dialog .edit-order-form-footer > span {
-    order: 3;
-  }
 }
 /*Editor de pedidos: navegación superior y acciones inferiores despejadas.*/
 .edit-order-dialog .edit-order-step-progress {
@@ -9943,26 +8474,6 @@ textarea {
 .edit-order-dialog .edit-order-form-footer .secondary-button,
 .edit-order-dialog .edit-order-form-footer .delete-order-button {
   margin-top: 0 !important;
-}
-@media (max-width: 560px) {
-  .edit-order-dialog .edit-order-step-indicator {
-    gap: 3px;
-    padding: 3px 0;
-  }
-  .edit-order-dialog .edit-order-step-indicator span {
-    font-size: 8px;
-  }
-  .edit-order-dialog .edit-order-form-footer {
-    gap: 7px !important;
-  }
-  .edit-order-dialog .edit-order-footer-left,
-  .edit-order-dialog .edit-order-footer-right {
-    gap: 6px !important;
-  }
-  .edit-order-dialog .edit-order-form-footer button {
-    padding: 10px 11px;
-    font-size: 11px;
-  }
 }
 /*Refinamiento visual de la navegación por pasos: controles livianos y sin bordes.*/
 .edit-order-dialog .edit-order-step-arrow {
@@ -10065,17 +8576,6 @@ textarea {
   order: 3;
   flex: 0 0 auto;
 }
-@media (max-width: 560px) {
-  .edit-order-dialog .edit-order-step-navigation {
-    gap: 0;
-  }
-  .edit-order-dialog .edit-order-step-arrow {
-    width: 26px !important;
-    height: 28px !important;
-    flex-basis: 26px !important;
-    font-size: 23px !important;
-  }
-}
 /*Contactos dinámicos del formulario de alta de pedidos*/
 .quick-order-contact-list {
   display: grid;
@@ -10143,12 +8643,6 @@ textarea {
   opacity: 0.45;
   cursor: default;
 }
-@media (max-width: 560px) {
-  .quick-order-contact-row {
-    grid-template-columns: minmax(105px, 0.85fr) minmax(0, 1.3fr) 32px;
-    gap: 6px;
-  }
-}
 /*Estado vacío centrado dentro del panel al filtrar pedidos.*/
 .orders-group-empty {
   grid-column: 1 / -1;
@@ -10197,17 +8691,6 @@ textarea {
   min-height: 260px;
   box-sizing: border-box;
 }
-@media (max-width: 900px) {
-  .orders-workspace {
-    align-items: start !important;
-  }
-  .orders-workspace > .orders-panel {
-    min-height: 0 !important;
-  }
-  .orders-workspace > .orders-panel > .empty-state {
-    min-height: 260px;
-  }
-}
 /*Entrada de notificaciones: rebote visible y consistente*/
 @keyframes toastBounceIn {
   0% {
@@ -10232,18 +8715,6 @@ textarea {
   min-height: 42px;
   height: 42px;
   white-space: nowrap;
-}
-@media (max-width: 560px) {
-  .orders-board-toolbar-row {
-    gap: 6px;
-    margin: 16px 10px 10px;
-  }
-  .orders-board-toolbar-row > .new-order-button {
-    min-height: 38px;
-    height: 38px;
-    padding: 7px 9px;
-    font-size: 10px;
-  }
 }
 /*Iconografía SVG unificada para accesos del panel y menú lateral*/
 .module-icon svg {
@@ -10325,19 +8796,6 @@ textarea {
 .dashboard-footer-copy {
   color: #d1dddf;
   font-size: 10px;
-}
-@media (max-width: 480px) {
-  .dashboard-footer-inner {
-    min-height: 62px;
-    gap: 8px;
-  }
-  .dashboard-footer-brand {
-    font-size: 10px;
-  }
-  .dashboard-footer-copy {
-    font-size: 9px;
-    text-align: right;
-  }
 }
 /*Sistema global de microinteracciones: respuestas suaves y consistentes.*/
 :root {
@@ -10484,28 +8942,6 @@ textarea {
 .orders-board-content.is-updating {
   opacity: 0.72;
   transition: opacity 100ms ease;
-}
-@media (max-width: 900px) {
-  .orders-board-content {
-    min-height: 420px;
-  }
-  .orders-board-content > .empty-state {
-    height: 420px !important;
-    min-height: 420px !important;
-    max-height: 420px !important;
-    flex-basis: 420px !important;
-  }
-}
-@media (max-width: 480px) {
-  .orders-board-content {
-    min-height: 380px;
-  }
-  .orders-board-content > .empty-state {
-    height: 380px !important;
-    min-height: 380px !important;
-    max-height: 380px !important;
-    flex-basis: 380px !important;
-  }
 }
 /*El botón Agregar pedido permanece fijo al pasar el cursor.*/
 @media (hover: hover) {
@@ -10662,12 +9098,6 @@ textarea {
   color: var(--sc-muted);
   font-size: 11px;
 }
-@media (max-width: 760px) {
-  .insumos-columns-panel {
-    right: auto;
-    left: 0;
-  }
-}
 /*Tabla de Insumos compacta: todas las columnas dentro del panel, sin scroll horizontal.*/
 .insumos-group .table-scroll {
   width: 100%;
@@ -10752,22 +9182,6 @@ textarea {
   display: flex;
   justify-content: flex-start;
   min-width: 0;
-}
-@media (max-width: 900px) {
-  .insumos-group-table th,
-  .insumos-group-table td {
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-    font-size: 10px;
-  }
-  .insumos-group-table th:nth-child(11),
-  .insumos-group-table td:nth-child(11) {
-    width: 17% !important;
-  }
-  .insumos-group-table th:nth-child(2),
-  .insumos-group-table td:nth-child(2) {
-    width: 13% !important;
-  }
 }
 /*Herramientas del catálogo de vinilos: alta manual e importación en paralelo*/
 .ajustes-colors-tools {
@@ -10901,28 +9315,6 @@ textarea {
   min-height: 36px;
   padding: 8px 13px;
   font-size: 11px;
-}
-@media (max-width: 850px) {
-  .ajustes-colors-tools {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 600px) {
-  .ajustes-color-tool-card {
-    padding: 12px;
-  }
-  .ajustes-color-add-row {
-    grid-template-columns: minmax(0, 1fr) 66px;
-  }
-  .ajustes-color-add-row > button {
-    grid-column: 1/-1;
-  }
-  .ajustes-color-scrape-controls {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ajustes-color-scrape-controls > button {
-    width: 100%;
-  }
 }
 /*Variantes detectadas al aplicar scrap en Insumos*/
 .insumos-scrape-variants {
@@ -11112,17 +9504,6 @@ textarea {
   height: 21px;
   flex-basis: 21px;
   font-size: 15px;
-}
-@media (max-width: 600px) {
-  .ajustes-colors-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ajustes-color-group-items {
-    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
-  }
-  .ajustes-color-group-heading {
-    padding: 9px 10px;
-  }
 }
 /*Indicador compacto de integridad del scrap en la lista de insumos.*/
 .insumo-scrape-check {
@@ -11338,56 +9719,6 @@ textarea {
   height: 44px;
   background: var(--sc-white) !important;
   color: var(--sc-accent-soft) !important;
-}
-@media (max-width: 900px) {
-  .insumos-group {
-    margin-left: 8px;
-    margin-right: 8px;
-  }
-  .insumos-group-heading {
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-  }
-  .insumos-group-table thead th {
-    text-align: center !important;
-  }
-  .insumos-group-table thead th {
-    font-size: 8px !important;
-    letter-spacing: 0;
-  }
-  .insumos-group-table tbody td {
-    font-size: 9px !important;
-  }
-  .insumos-group-table thead th:last-child {
-    text-align: center !important;
-  }
-  .insumos-group-table tbody td:last-child .order-actions {
-    justify-content: center !important;
-  }
-  .insumos-group-table .order-actions {
-    gap: 2px;
-    flex-wrap: wrap;
-  }
-  .insumos-group-table .order-actions .table-action {
-    padding: 4px 5px;
-    font-size: 8px;
-  }
-}
-@media (max-width: 600px) {
-  .insumos-group-heading {
-    gap: 7px;
-  }
-  .insumos-group-heading h3 {
-    max-width: 58%;
-    font-size: 11px;
-  }
-  .insumos-group-actions {
-    gap: 4px;
-  }
-  .insumos-group-actions button {
-    padding: 4px 6px;
-    font-size: 9px;
-  }
 }
 /*Encabezados de grupos sin acciones: evitar el hueco lateral reservado a botones.*/
 .insumos-group-heading:not(:has(.insumos-group-actions)) {
@@ -11998,23 +10329,6 @@ textarea {
 .edit-order-dialog .edit-order-footer-left {
   gap: 14px !important;
 }
-@media (max-width: 560px) {
-  .edit-order-dialog .new-order-dialog-heading {
-    gap: 7px;
-  }
-  .edit-order-header-arrows {
-    gap: 0;
-  }
-  .edit-order-header-arrows .edit-order-step-arrow {
-    width: 28px;
-    height: 28px;
-    flex-basis: 28px;
-    font-size: 23px;
-  }
-  .edit-order-dialog .edit-order-step-caption {
-    font-size: 9px;
-  }
-}
 /*Ticket de pedido: jerarquía visual y resumen económico destacado.*/
 .calendar-order-dialog {
   width: min(100%, 680px);
@@ -12112,33 +10426,6 @@ textarea {
 .calendar-order-modal-footer .secondary-button {
   min-width: 90px;
 }
-@media (max-width: 560px) {
-  .calendar-order-dialog {
-    padding: 20px 17px 17px;
-  }
-  .order-ticket-payment-summary {
-    padding: 11px;
-  }
-  .order-ticket-payment-cards {
-    grid-template-columns: 1fr;
-    gap: 7px;
-  }
-  .order-ticket-payment-card {
-    min-height: 0;
-    flex-direction: row;
-    align-items: center;
-    padding: 10px;
-  }
-  .order-ticket-payment-card strong {
-    font-size: 13px;
-  }
-  .calendar-order-modal-content {
-    grid-template-columns: 1fr;
-  }
-  .order-ticket-payment-summary {
-    grid-column: 1;
-  }
-}
 /*Pedidos: encabezado con acción a la derecha y controles compactos en una sola línea.*/
 .orders-panel-heading.orders-toolbar {
   display: flex;
@@ -12192,24 +10479,6 @@ textarea {
 }
 .orders-table-pagination button {
   min-width: 74px;
-}
-@media (max-width: 900px) {
-  .orders-list-controls {
-    align-items: stretch;
-    flex-direction: column;
-  }
-}
-@media (max-width: 560px) {
-  .orders-panel-heading.orders-toolbar {
-    align-items: flex-start;
-    padding: 15px;
-    gap: 10px;
-  }
-  .orders-panel-heading.orders-toolbar .new-order-button {
-    min-height: 32px;
-    padding: 6px 9px !important;
-    font-size: 10px;
-  }
 }
 /*Encabezado de Pedidos: jerarquía clara y acción alineada al título.*/
 .orders-panel > .orders-panel-heading.orders-toolbar {
@@ -12273,19 +10542,6 @@ textarea {
   transform: translateY(-1px);
   box-shadow: 0 5px 12px rgba(68, 160, 160, 0.2);
 }
-@media (max-width: 560px) {
-  .orders-panel > .orders-panel-heading.orders-toolbar {
-    column-gap: 12px;
-  }
-  .orders-panel > .orders-panel-heading.orders-toolbar h2 {
-    font-size: 16px;
-  }
-  .orders-panel > .orders-panel-heading.orders-toolbar > [data-open-new-order] {
-    min-height: 34px;
-    padding: 7px 10px !important;
-    font-size: 10px;
-  }
-}
 /*Pedidos: el listado ocupa todo el ancho al retirar el calendario lateral.*/
 /*Pedidos: unificar filtros y selector de páginas, sin bordes duplicados.*/
 .orders-list-controls {
@@ -12344,30 +10600,6 @@ textarea {
 .orders-table-pagination {
   box-shadow: none !important;
 }
-@media (max-width: 900px) {
-  .orders-list-controls {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-  .orders-list-controls .orders-list-results {
-    justify-content: space-between;
-  }
-}
-@media (max-width: 560px) {
-  .orders-list-controls {
-    padding: 10px 14px;
-  }
-  .orders-list-controls .orders-list-filters {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(120px, 0.8fr);
-  }
-  .orders-list-controls .orders-list-filters .finance-filter-search {
-    max-width: none;
-  }
-  .orders-list-controls .orders-list-filters label:not(.finance-filter-search) {
-    flex-basis: auto;
-  }
-}
 /*Pedidos: filtros con controles a la misma altura y paginación inferior visible.*/
 .orders-list-controls .orders-list-filters {
   align-self: center;
@@ -12397,16 +10629,6 @@ textarea {
   font-size: 11px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-}
-@media (max-width: 900px) {
-  .orders-list-controls .orders-list-filters label {
-    min-height: 52px;
-  }
-}
-@media (max-width: 560px) {
-  .orders-list-controls .orders-list-results {
-    min-height: 34px;
-  }
 }
 /*Ticket de pedido: encabezado en dos bloques y foco discreto en el listado.*/
 .orders-table-row:focus-within {
@@ -12456,17 +10678,6 @@ textarea {
   font-size: 22px;
   line-height: 1;
 }
-@media (max-width: 520px) {
-  .calendar-order-modal-heading {
-    gap: 12px;
-  }
-  .calendar-order-ticket-heading-copy h2 {
-    font-size: 18px;
-  }
-  .calendar-order-ticket-client {
-    font-size: 11px;
-  }
-}
 /*Ticket: agrupar fechas y datos de pago en filas dobles.*/
 .calendar-order-detail-pair {
   grid-column: 1/-1;
@@ -12482,15 +10693,6 @@ textarea {
   margin-top: 8px !important;
   padding-top: 14px;
   border-top: 1px solid var(--sc-border-dark);
-}
-@media (max-width: 560px) {
-  .calendar-order-detail-pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-  }
-  .calendar-order-detail-pair .calendar-order-detail strong {
-    font-size: 10px;
-  }
 }
 /*Ticket: separación del resumen de pago y última fila sin divisores.*/
 #order-ticket-content .calendar-order-detail {
@@ -12568,15 +10770,6 @@ textarea {
   height: 36px !important;
   min-height: 36px !important;
   margin: 17px 0 0 !important;
-}
-@media (max-width: 560px) {
-  .orders-list-controls .orders-list-filters label {
-    grid-template-rows: 12px 36px;
-    min-height: 0 !important;
-  }
-  .orders-list-controls .orders-list-filters .orders-filter-reset {
-    margin-top: 17px !important;
-  }
 }
 /*Pedidos: alinear el selector de páginas con la base de los campos de filtro.*/
 .orders-list-controls .orders-list-results {
@@ -12679,55 +10872,6 @@ textarea {
   font-size: 9px;
   font-weight: 500;
 }
-@media (max-width: 900px) {
-  .orders-main .orders-workflow {
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 13px;
-  }
-  .orders-main .orders-workflow .pg-workflow-item {
-    flex: 1 1 40%;
-    justify-content: flex-start;
-  }
-  .orders-main .orders-workflow .pg-workflow-arrow {
-    display: none;
-  }
-  .orders-main .orders-workflow .pg-workflow-total {
-    margin-left: auto;
-  }
-}
-@media (max-width: 560px) {
-  .orders-main .orders-workflow {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .orders-main .orders-workflow .pg-workflow-item {
-    display: grid;
-    grid-template-columns: 9px 1fr auto;
-    gap: 6px;
-  }
-  .orders-main .orders-workflow .pg-workflow-item strong {
-    font-size: 15px;
-  }
-  .orders-main .orders-workflow .pg-workflow-total {
-    grid-column: 1/-1;
-    margin: 0;
-    border: 0;
-    border-top: 1px solid var(--sc-border);
-  }
-  .orders-panel > .orders-panel-heading.orders-toolbar {
-    justify-items: center;
-    row-gap: 12px;
-  }
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    > [data-open-new-order].orders-create-order {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-    justify-self: center;
-  }
-}
 /*Estilos autónomos del flujo trasladado a Pedidos.*/
 .orders-main .orders-workflow .pg-workflow-item {
   display: flex;
@@ -12776,17 +10920,6 @@ textarea {
   color: var(--sc-muted-strong);
   font-size: 9px;
 }
-@media (max-width: 900px) {
-  .orders-main .orders-workflow .pg-workflow-total {
-    padding-left: 12px;
-  }
-}
-@media (max-width: 560px) {
-  .orders-main .orders-workflow .pg-workflow-total {
-    padding: 10px 0 0;
-    border-left: 0;
-  }
-}
 /*Pedidos: flujo centrado y botón principal alineado al extremo derecho.*/
 .orders-main .orders-workflow-bar {
   position: relative;
@@ -12809,49 +10942,6 @@ textarea {
 }
 .orders-main .orders-workflow-bar > .orders-create-order:hover {
   transform: translateY(calc(-50% - 1px));
-}
-@media (max-width: 1050px) {
-  .orders-main .orders-workflow-bar {
-    padding: 8px 220px 8px 8px;
-  }
-  .orders-main .orders-workflow-bar > .orders-workflow {
-    gap: 9px;
-    padding: 12px;
-  }
-  .orders-main .orders-workflow-bar > .orders-workflow .pg-workflow-item {
-    gap: 5px;
-    font-size: 10px;
-  }
-  .orders-main .orders-workflow-bar > .orders-workflow .pg-workflow-arrow {
-    font-size: 14px;
-  }
-  .orders-main .orders-workflow-bar > .orders-create-order {
-    min-width: 190px;
-  }
-}
-@media (max-width: 760px) {
-  .orders-main .orders-workflow-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 0;
-    padding: 0;
-    margin-bottom: 18px;
-  }
-  .orders-main .orders-workflow-bar > .orders-workflow {
-    width: 100%;
-    max-width: 100%;
-    justify-content: center;
-  }
-  .orders-main .orders-workflow-bar > .orders-create-order {
-    position: static;
-    transform: none;
-    width: min(100%, 280px);
-    min-width: 0;
-  }
-  .orders-main .orders-workflow-bar > .orders-create-order:hover {
-    transform: translateY(-1px);
-  }
 }
 /*Encabezado del listado: título a la izquierda y acción a la derecha.*/
 .orders-panel > .orders-panel-heading.orders-toolbar {
@@ -12901,49 +10991,6 @@ textarea {
   max-width: 100%;
   justify-content: center;
 }
-@media (max-width: 560px) {
-  .orders-panel > .orders-panel-heading.orders-toolbar {
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-    min-height: 72px;
-  }
-  .orders-panel > .orders-panel-heading.orders-toolbar > div {
-    flex: 1 1 auto !important;
-    width: auto !important;
-    align-items: flex-start !important;
-    text-align: left !important;
-  }
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    > [data-open-new-order].orders-create-order {
-    width: auto !important;
-    min-width: 0;
-    padding: 8px 10px !important;
-  }
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    .orders-create-order
-    small {
-    display: none;
-  }
-}
-@media (max-width: 380px) {
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    > [data-open-new-order].orders-create-order {
-    min-width: 42px;
-    width: 42px !important;
-    padding: 5px !important;
-  }
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    .orders-create-order
-    > span:last-child {
-    display: none;
-  }
-}
 /*Pedidos: flujo centrado dentro del encabezado sin alterar título ni botón.*/
 .orders-panel > .orders-panel-heading.orders-toolbar {
   position: relative !important;
@@ -12987,65 +11034,6 @@ textarea {
   .pg-workflow-total {
   gap: 5px;
   padding-left: 9px;
-}
-@media (max-width: 1100px) {
-  .orders-panel > .orders-panel-heading.orders-toolbar {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto !important;
-    row-gap: 12px !important;
-    min-height: 0 !important;
-  }
-  .orders-panel > .orders-panel-heading.orders-toolbar > .orders-workflow {
-    position: static !important;
-    grid-column: 1/-1 !important;
-    grid-row: 2 !important;
-    transform: none !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    flex-wrap: wrap !important;
-  }
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    > [data-open-new-order].orders-create-order {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-    justify-self: end !important;
-  }
-}
-@media (max-width: 560px) {
-  .orders-panel > .orders-panel-heading.orders-toolbar {
-    grid-template-columns: minmax(0, 1fr) auto !important;
-    padding: 13px 15px !important;
-  }
-  .orders-panel > .orders-panel-heading.orders-toolbar > .orders-workflow {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 12px !important;
-  }
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    > .orders-workflow
-    .pg-workflow-item {
-    display: grid !important;
-    grid-template-columns: 9px 1fr auto !important;
-    justify-content: start !important;
-  }
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    > .orders-workflow
-    .pg-workflow-arrow {
-    display: none !important;
-  }
-  .orders-panel
-    > .orders-panel-heading.orders-toolbar
-    > .orders-workflow
-    .pg-workflow-total {
-    grid-column: 1/-1 !important;
-    margin: 0 !important;
-    padding: 10px 0 0 !important;
-    border-left: 0 !important;
-    border-top: 1px solid var(--sc-border);
-  }
 }
 /*Navegación principal integrada al topbar*/
 .topbar {
@@ -13160,38 +11148,6 @@ textarea {
 .module-sidebar {
   display: none;
 }
-@media (max-width: 1180px) {
-  .topbar {
-    padding-left: 22px;
-    padding-right: 22px;
-    flex-wrap: wrap;
-    row-gap: 5px;
-  }
-  .topbar-module-menu {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: flex-start;
-  }
-  .topbar-module-nav {
-    justify-content: flex-start;
-  }
-  .topbar-right {
-    margin-left: auto;
-  }
-}
-@media (max-width: 600px) {
-  .topbar-menu-status {
-    position: static;
-    white-space: normal;
-  }
-  .topbar-menu-editor {
-    gap: 3px;
-  }
-  .topbar-menu-edit,
-  .topbar-menu-edit-actions button {
-    min-height: 30px;
-  }
-}
 .topbar-menu-edit-actions button {
   width: auto;
   flex: 0 0 auto;
@@ -13217,14 +11173,6 @@ textarea {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-@media (max-width: 600px) {
-  .topbar {
-    top: 7px;
-    width: calc(100% - 20px);
-    margin-top: 7px;
-    border-radius: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -13262,43 +11210,6 @@ textarea {
   width: 29px;
   min-height: 30px;
 }
-@media (max-width: 980px) {
-  .topbar {
-    padding-left: 18px;
-    padding-right: 18px;
-    flex-wrap: wrap;
-    row-gap: 5px;
-  }
-  .topbar-module-menu {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: flex-start;
-  }
-  .topbar-module-nav {
-    justify-content: flex-start;
-    overflow-x: auto;
-  }
-  .topbar-module-link {
-    font-size: 10px;
-    padding: 6px 8px;
-  }
-}
-@media (max-width: 600px) {
-  .topbar {
-    padding: 9px 14px;
-    gap: 8px;
-  }
-  .topbar-module-menu {
-    gap: 5px;
-  }
-  .topbar-module-nav {
-    justify-content: flex-start;
-    overflow-x: auto;
-  }
-  .topbar-module-link {
-    font-size: 10px;
-  }
-}
 /*Pedidos: listado principal más compacto y panel lateral con mayor espacio.*/
 .orders-workspace {
   display: grid !important;
@@ -13327,35 +11238,6 @@ textarea {
 }
 .orders-side-column .pg-section-heading h2 {
   font-size: 15px;
-}
-@media (max-width: 1100px) {
-  .orders-workspace {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 320px);
-    gap: 13px;
-  }
-  .orders-side-column .pg-section {
-    padding: 14px;
-  }
-}
-@media (max-width: 850px) {
-  .orders-workspace {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start !important;
-  }
-  .orders-workspace > .orders-panel,
-  .orders-workspace > .orders-side-column {
-    grid-column: 1;
-  }
-  .orders-side-column {
-    position: static;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 560px) {
-  .orders-side-column {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 /*Pedidos: acciones compactas con iconos para evitar scroll horizontal innecesario.*/
 .orders-compact-table th:nth-child(9) {
@@ -13453,42 +11335,6 @@ textarea {
   width: 14px;
   height: 14px;
 }
-@media (max-width: 1100px) {
-  .orders-compact-table th:nth-child(1) {
-    width: 55px !important;
-  }
-  .orders-compact-table th:nth-child(3) {
-    width: 48px !important;
-  }
-  .orders-compact-table th:nth-child(4) {
-    width: 74px !important;
-  }
-  .orders-compact-table th:nth-child(5) {
-    width: 82px !important;
-  }
-  .orders-compact-table th:nth-child(6) {
-    width: 55px !important;
-  }
-  .orders-compact-table th:nth-child(7),
-  .orders-compact-table th:nth-child(8) {
-    width: 68px !important;
-  }
-  .orders-compact-table th:nth-child(9) {
-    width: 94px !important;
-    min-width: 94px !important;
-  }
-  .orders-table-actions {
-    gap: 3px !important;
-  }
-  .orders-table-icon-button,
-  .orders-table-priority-toggle {
-    width: 25px !important;
-    min-width: 25px !important;
-    height: 25px !important;
-    min-height: 25px !important;
-    flex-basis: 25px !important;
-  }
-}
 /*Pedidos: recuperar espacio de Cliente y detalle y mejorar legibilidad.*/
 .orders-compact-table th:nth-child(7) {
   width: 10% !important;
@@ -13524,28 +11370,6 @@ textarea {
 }
 .orders-compact-table .orders-table-state {
   font-size: 10px !important;
-}
-@media (max-width: 1100px) {
-  .orders-compact-table th {
-    font-size: 8px !important;
-    padding-inline: 4px !important;
-  }
-  .orders-compact-table td {
-    font-size: 10px !important;
-    padding-inline: 4px !important;
-  }
-  .orders-compact-table td:nth-child(2) > strong {
-    font-size: 11px !important;
-  }
-  .orders-compact-table .orders-table-description {
-    font-size: 9.5px !important;
-  }
-  .orders-compact-table .orders-table-number,
-  .orders-compact-table .orders-table-price,
-  .orders-compact-table .orders-table-date,
-  .orders-compact-table .orders-table-state {
-    font-size: 9px !important;
-  }
 }
 /*Pedidos: borde lateral grueso por estado para identificar cada fila de un vistazo.*/
 .orders-compact-table tbody tr.orders-table-row > td:first-child {
@@ -13701,19 +11525,6 @@ textarea {
   font-size: 10px;
   text-align: right;
 }
-@media (max-width: 560px) {
-  .order-ticket-materials {
-    grid-column: 1;
-  }
-  .order-ticket-material-text {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .order-ticket-material-text small {
-    text-align: left;
-  }
-}
 /*Pedidos: vista principal simplificada para priorizar la gestión diaria.*/
 .orders-compact-table {
   table-layout: fixed !important;
@@ -13744,25 +11555,6 @@ textarea {
 }
 .orders-compact-table .orders-table-actions {
   justify-content: center;
-}
-@media (max-width: 560px) {
-  .orders-compact-table th {
-    font-size: 9px !important;
-  }
-  .orders-compact-table td {
-    font-size: 10px !important;
-  }
-  .orders-compact-table .orders-table-actions {
-    gap: 2px !important;
-  }
-  .orders-compact-table .orders-table-icon-button,
-  .orders-compact-table .orders-table-priority-toggle {
-    width: 24px !important;
-    min-width: 24px !important;
-    height: 24px !important;
-    min-height: 24px !important;
-    flex-basis: 24px !important;
-  }
 }
 /*Pedidos: alinear a la izquierda la columna Cliente y detalle.*/
 .orders-compact-table th:nth-child(3),
@@ -13833,39 +11625,9 @@ textarea {
 .orders-table-no-colors {
   color: var(--sc-muted-strong);
 }
-@media (max-width: 560px) {
-  .orders-compact-table th:nth-child(1) {
-    width: 13% !important;
-  }
-  .orders-compact-table th:nth-child(2) {
-    width: 19% !important;
-  }
-  .orders-compact-table th:nth-child(3) {
-    width: 27% !important;
-  }
-  .orders-compact-table th:nth-child(4) {
-    width: 17% !important;
-  }
-  .orders-compact-table th:nth-child(5) {
-    width: 12% !important;
-  }
-  .orders-compact-table th:nth-child(6) {
-    width: 12% !important;
-  }
-  .orders-table-color-item {
-    width: 24px;
-    height: 15px;
-    flex-basis: 24px;
-  }
-}
 /*Pedidos: flujo de estados ubicado en el panel lateral derecho.*/
 .orders-workflow-right .pg-workflow-total {
   border-top: 1px solid var(--sc-border);
-}
-@media (max-width: 900px) {
-  .orders-workflow-right-panel {
-    padding: 14px !important;
-  }
 }
 /*Refinamiento visual del módulo Flujo de pedidos: estética violeta y tarjetas suaves.*/
 .orders-workflow-right-panel {
@@ -14103,29 +11865,6 @@ textarea {
   line-height: 1.5;
   text-align: center;
 }
-@media (max-width: 560px) {
-  .pg-deliveries-section {
-    padding: 15px !important;
-  }
-  .pg-deliveries-section .pg-delivery-row {
-    grid-template-columns: 48px minmax(0, 1fr) 8px;
-    gap: 9px;
-    padding: 9px;
-  }
-  .pg-deliveries-section .pg-delivery-date {
-    width: 48px;
-    min-height: 48px;
-  }
-  .pg-deliveries-section .pg-delivery-date strong {
-    font-size: 18px;
-  }
-  .pg-deliveries-section .pg-delivery-info strong {
-    font-size: 12px;
-  }
-  .pg-deliveries-section .pg-delivery-info small {
-    font-size: 10px;
-  }
-}
 /*Pedidos: igualar la escala visual de Flujo de pedidos con Próximas entregas.*/
 .orders-workflow-right-panel {
   padding: 20px !important;
@@ -14179,23 +11918,6 @@ textarea {
 }
 .orders-workflow-right .pg-workflow-total span {
   font-size: 11px !important;
-}
-@media (max-width: 1100px) {
-  .orders-workflow-right-panel {
-    padding: 20px !important;
-  }
-}
-@media (max-width: 560px) {
-  .orders-workflow-right-panel {
-    padding: 15px !important;
-  }
-  .orders-workflow-right .pg-workflow-item {
-    min-height: 49px;
-    padding: 9px 10px !important;
-  }
-  .orders-workflow-right .pg-workflow-item > span:nth-child(2) {
-    font-size: 12px !important;
-  }
 }
 /*Pedidos: conservar la altura natural del listado; el fondo blanco no debe estirar el panel.*/
 .orders-workspace > .orders-panel {
@@ -14288,19 +12010,6 @@ textarea {
   font-size: 10px !important;
   font-weight: 600 !important;
 }
-@media (max-width: 560px) {
-  .orders-workflow-inline {
-    gap: 5px 7px !important;
-  }
-  .orders-workflow-inline .pg-workflow-item,
-  .orders-workflow-inline .pg-workflow-item strong,
-  .orders-workflow-inline .pg-workflow-total span {
-    font-size: 9px !important;
-  }
-  .orders-workflow-inline .pg-workflow-total {
-    padding-left: 7px !important;
-  }
-}
 /*Flujo de pedidos: contadores con el mismo formato de visible-count y tonos por estado.*/
 .orders-workflow-inline .pg-workflow-item strong,
 .orders-workflow-inline .pg-workflow-total strong {
@@ -14392,17 +12101,6 @@ textarea {
   margin-left: 1px !important;
   padding-left: 8px !important;
 }
-@media (max-width: 560px) {
-  .orders-panel-meta-line {
-    gap: 6px 9px !important;
-  }
-  .orders-panel-meta-line .orders-workflow-inline {
-    gap: 5px !important;
-  }
-  .orders-workflow-inline .pg-workflow-item {
-    padding: 4px 6px !important;
-  }
-}
 /*Flujo en la misma línea del resumen: texto sencillo y contador tipo visible-count.*/
 .orders-panel-meta-line {
   display: flex !important;
@@ -14459,18 +12157,6 @@ textarea {
   color: var(--sc-muted) !important;
   font-size: 11px !important;
   white-space: nowrap !important;
-}
-@media (max-width: 900px) {
-  .orders-panel-meta-line {
-    flex-wrap: wrap !important;
-    white-space: normal !important;
-    gap: 7px 10px !important;
-  }
-  .orders-panel-meta-line .orders-workflow-inline {
-    flex-wrap: wrap !important;
-    white-space: normal !important;
-    gap: 7px 10px !important;
-  }
 }
 /*Contadores del flujo: mismo tratamiento tipográfico que visible-count, sin cajas; alineados a la izquierda.*/
 .orders-panel-meta-line {
@@ -14925,13 +12611,6 @@ textarea {
   box-shadow: 0 3px 9px rgba(0, 190, 220, 0.09) !important;
   transform: translateY(-1px);
 }
-@media (max-width: 600px) {
-  .topbar-module-link {
-    min-height: 36px !important;
-    padding: 7px 9px !important;
-    border-radius: 9px !important;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .topbar-module-link,
   .topbar-module-icon,
@@ -14975,17 +12654,6 @@ textarea {
 .module-panel-heading-actions .primary-button,
 .module-panel-heading-actions .secondary-button {
   white-space: nowrap;
-}
-@media (max-width: 620px) {
-  .module-panel-heading {
-    align-items: flex-start !important;
-    flex-wrap: wrap;
-  }
-  .module-panel-heading-actions {
-    width: 100%;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
 }
 /*Finanzas: tabla sin paquete y acceso al ticket con el mismo icono que /pedidos.*/
 .finance-orders-panel .finance-orders-table thead th:nth-child(3),
@@ -15134,29 +12802,6 @@ textarea {
   padding-left: 8px !important;
   padding-right: 8px !important;
 }
-@media (max-width: 760px) {
-  .finance-order-results {
-    align-items: flex-start;
-  }
-  .finance-order-results-right {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-    margin-left: 0;
-  }
-  .finance-order-sort-hint {
-    white-space: normal;
-  }
-}
-@media (max-width: 460px) {
-  .finance-order-results-right {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .finance-order-pagination-tools {
-    align-self: flex-end;
-  }
-}
 /*Finanzas: tabla de pedidos ajustada al ancho disponible, sin scroll horizontal.*/
 .finance-orders-panel .table-scroll {
   overflow-x: hidden !important;
@@ -15239,61 +12884,12 @@ textarea {
   color: #263c40;
   background: var(--sc-white);
 }
-@media (max-width: 900px) {
-  .finance-orders-panel .finance-orders-table th,
-  .finance-orders-panel .finance-orders-table td {
-    padding: 9px 5px !important;
-  }
-  .finance-orders-panel .finance-orders-table tbody td {
-    font-size: 10px;
-  }
-  .finance-orders-panel .finance-orders-table .finance-sale-value,
-  .finance-orders-panel .finance-orders-table .finance-material-value,
-  .finance-orders-panel .finance-orders-table .finance-profit-value {
-    font-size: 9px;
-  }
-}
-@media (max-width: 620px) {
-  .finance-orders-panel .finance-orders-table th,
-  .finance-orders-panel .finance-orders-table td {
-    padding: 8px 3px !important;
-  }
-  .finance-orders-panel .finance-orders-table thead th {
-    font-size: 9px;
-  }
-  .finance-orders-panel .finance-orders-table tbody td {
-    font-size: 9px;
-  }
-  .finance-orders-panel .finance-orders-table .finance-sale-value,
-  .finance-orders-panel .finance-orders-table .finance-material-value,
-  .finance-orders-panel .finance-orders-table .finance-profit-value {
-    font-size: 8px;
-    letter-spacing: -0.2px;
-  }
-  .finance-orders-panel .finance-orders-table .finance-order-ticket-button {
-    width: 26px;
-    min-width: 26px;
-    height: 26px;
-    padding: 4px;
-  }
-  .finance-order-pagination-tools {
-    gap: 6px;
-    padding: 4px 8px;
-  }
-}
 /*Topbar sticky: mismo ancho que el contenedor principal de los módulos.*/
 .dashboard-page > .topbar {
   width: min(1440px, 96%);
   max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
-}
-@media (max-width: 600px) {
-  .dashboard-page > .topbar {
-    width: 96%;
-    margin-left: auto;
-    margin-right: auto;
-  }
 }
 /*Igualar exactamente el ancho exterior del topbar al de .dashboard-main.orders-main.*/
 body.dashboard-page > header.topbar {
@@ -15324,18 +12920,6 @@ body.dashboard-page > header.topbar {
   background: var(--sc-white);
   box-shadow: 0 2px 7px rgba(37, 72, 72, 0.035);
 }
-@media (max-width: 700px) {
-  .finance-orders-panel .finance-order-results {
-    width: calc(100% - 16px);
-    margin: 0 8px 9px;
-    padding: 9px 10px;
-  }
-  .finance-orders-panel .table-scroll {
-    width: calc(100% - 16px);
-    max-width: calc(100% - 16px);
-    margin: 0 8px 10px;
-  }
-}
 /*Pedidos: separar la tabla del borde del panel, con el mismo tratamiento visual de Finanzas.*/
 .orders-panel .orders-table-scroll {
   box-sizing: border-box;
@@ -15346,13 +12930,6 @@ body.dashboard-page > header.topbar {
   border-radius: 11px;
   background: var(--sc-white);
   box-shadow: 0 2px 7px rgba(37, 72, 72, 0.035);
-}
-@media (max-width: 700px) {
-  .orders-panel .orders-table-scroll {
-    width: calc(100% - 16px);
-    max-width: calc(100% - 16px);
-    margin: 0 8px 10px;
-  }
 }
 /*Ajustes: reinicio de pedidos de prueba*/
 .ajustes-reset-panel {
@@ -15558,10 +13135,6 @@ body.proposal-page main.pg-wrap .pg-tools {
 .finance-main-grid.sc-grid{--sc-grid-columns:minmax(0,1.55fr) minmax(320px,.85fr);--sc-grid-align:start;--sc-grid-gap:18px}
 .ajustes-grid.sc-grid{--sc-grid-columns:repeat(2,minmax(0,1fr));--sc-grid-align:start;--sc-grid-gap:20px}
 .goals-layout.sc-grid{--sc-grid-columns:minmax(260px,.75fr) minmax(0,1.5fr);--sc-grid-align:start;--sc-grid-gap:18px}
-@media(max-width:1050px){.purchase-planning-layout.sc-grid,.purchase-operations-layout.sc-grid{grid-template-columns:minmax(0,1fr)}.purchase-planning-layout.sc-grid>.purchase-settings{grid-template-columns:minmax(0,1fr) minmax(155px,auto)}}
-@media(max-width:900px){.finance-main-grid.sc-grid,.insumos-layout.sc-grid{grid-template-columns:minmax(0,1fr)}.purchase-operations-layout.sc-grid .purchase-history{position:static}}
-@media(max-width:800px){.ajustes-grid.sc-grid,.goals-layout.sc-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:680px){.purchase-planning-layout.sc-grid>.purchase-settings{grid-template-columns:minmax(0,1fr)}}
 
 /* Estilos centralizados desde views/compras.ejs */
 .purchase-reload-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid var(--sc-border-dark);border-radius:8px;background:var(--sc-surface-dark);color:#4297a8;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
@@ -15572,7 +13145,6 @@ body.proposal-page main.pg-wrap .pg-tools {
     .purchase-supply-head{margin:16px 0 10px;padding:0 2px}.purchase-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}.purchase-header-actions .purchase-shipping-form{margin:0}
     .purchase-supply-empty{margin:16px 0;padding:17px 20px;border:1px dashed var(--sc-border-dark);border-radius:12px;background:var(--sc-surface-dark);color:#777777;font-size:12px}
     .purchase-supply-empty strong{display:block;margin-bottom:3px;color:#43686f;font-size:13px}
-    @media(max-width:680px){.purchase-header-actions{width:100%;align-items:stretch}.purchase-header-actions .purchase-reload-button{width:100%}.purchase-header-actions .purchase-shipping-form{width:100%;justify-content:space-between;flex-wrap:wrap}}
     .purchase-settings{display:grid;grid-template-columns:minmax(190px,.9fr) minmax(300px,1.35fr) auto;align-items:center;gap:22px;margin-bottom:18px;padding:20px 22px;border:1px solid var(--sc-border-dark);border-radius:15px;background:linear-gradient(115deg,var(--sc-surface-dark) 0%,var(--sc-surface-dark) 100%);box-shadow:0 4px 16px rgba(31,64,70,.035)}
     .purchase-schedule-copy{min-width:0}.purchase-schedule-copy .eyebrow{margin:0 0 7px;font-size:9px;letter-spacing:1.35px}.purchase-schedule-copy h2{margin:0 0 6px;color:var(--sc-text-light);font-size:17px;line-height:1.25}.purchase-schedule-copy p:last-child{margin:0;color:var(--sc-gray-2);font-size:11px;line-height:1.55}
     .purchase-setting-form{display:flex;align-items:flex-end;gap:12px;min-width:0;margin:0}.purchase-setting-form .planner-purchase-days{display:grid;gap:8px;min-width:0;margin:0}.purchase-setting-form .planner-purchase-days>span{color:#626262;font-size:10px;font-weight:750}.purchase-setting-form .planner-work-days{display:flex;flex-wrap:nowrap;gap:5px}.purchase-setting-form .planner-work-day{flex:0 0 auto}.purchase-setting-form .planner-work-day span{width:37px;height:36px;border-radius:8px;font-size:9px}
@@ -15594,10 +13166,7 @@ body.proposal-page main.pg-wrap .pg-tools {
     .purchase-operations-layout .purchase-provider,.purchase-operations-layout .purchase-history{margin:0 0 14px}
     .purchase-operations-layout .purchase-history{position:sticky;top:16px}
     .purchase-operations-layout .purchase-table{max-width:100%}
-    @media(max-width:1050px){.purchase-operations-layout{grid-template-columns:minmax(0,1fr)}.purchase-operations-layout .purchase-history{position:static}}
 
-    @media(max-width:1050px){.purchase-planning-layout{grid-template-columns:minmax(0,1fr)}.purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr) minmax(155px,auto)}.purchase-planning-layout>.purchase-settings .purchase-schedule-copy{grid-column:1/-1}.purchase-planning-layout>.purchase-settings .purchase-setting-form{grid-column:1;flex-direction:row;align-items:flex-end;flex-wrap:wrap}.purchase-planning-layout>.purchase-settings .purchase-next-date{grid-column:2;grid-row:2}}
-    @media(max-width:720px){.purchase-planning-layout>.purchase-settings{grid-template-columns:minmax(0,1fr)}.purchase-planning-layout>.purchase-settings .purchase-schedule-copy,.purchase-planning-layout>.purchase-settings .purchase-setting-form,.purchase-planning-layout>.purchase-settings .purchase-next-date{grid-column:1;grid-row:auto}.purchase-planning-layout>.purchase-settings .purchase-setting-form{flex-direction:column;align-items:stretch}}
     .purchase-week-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
     .purchase-week-head h2{margin:0;color:var(--sc-text-light);font-size:16px}.purchase-week-head p{margin:4px 0 0;color:var(--sc-gray-2);font-size:11px}
     .purchase-week-nav{display:flex;align-items:center;gap:6px}
@@ -15685,10 +13254,6 @@ body.proposal-page main.pg-wrap .pg-tools {
     .purchase-ticket-total-row strong{color:var(--sc-text-light)}
     .purchase-ticket-total-row.grand{margin-top:3px;padding-top:9px;border-top:1px solid var(--sc-border-dark);color:var(--sc-text-light);font-size:13px;font-weight:800}
     .purchase-ticket-legacy{padding:12px;border-radius:9px;background:var(--sc-surface-dark);color:var(--sc-gray);font-size:11px;line-height:1.5}
-    @media(max-width:600px){.purchase-history-item{grid-template-columns:1fr auto;gap:8px}.purchase-history-item-select{grid-column:1/-1}.purchase-history-item-head{grid-column:1}.purchase-history-actions{grid-column:2;grid-row:2;gap:8px}.purchase-history-amount{font-size:12px}.purchase-ticket-dialog{padding:17px}}
-    @media(max-width:1050px){.purchase-settings{grid-template-columns:minmax(0,1fr) auto}.purchase-schedule-copy{grid-column:1/-1}.purchase-setting-form{grid-column:1}.purchase-next-date{grid-column:2;grid-row:2}}
-    @media(max-width:1000px){.purchase-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    @media(max-width:720px){.purchase-settings{grid-template-columns:minmax(0,1fr);gap:15px;padding:16px}.purchase-schedule-copy,.purchase-setting-form,.purchase-next-date{grid-column:1;grid-row:auto}.purchase-setting-form{flex-wrap:wrap}.purchase-setting-form .planner-work-days{flex-wrap:wrap}.purchase-setting-form .planner-work-day span{width:39px}.purchase-next-date{min-width:0}.purchase-summary{grid-template-columns:1fr}.purchase-provider{padding:13px}.purchase-provider-footer{grid-template-columns:1fr;gap:12px}.purchase-total{justify-content:space-between}.purchase-provider-footer form[id^="purchase-form-"]{justify-content:space-between}.purchase-provider-footer .primary-button{flex:1}.purchase-date-inline{min-width:0;flex:1}.purchase-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.purchase-week-day{min-height:92px}}
 
 
 /* Estilos centralizados desde views/finanzas.ejs */
@@ -15749,8 +13314,6 @@ body.proposal-page main.pg-wrap .pg-tools {
           .finance-goal-modal-form input:focus,.finance-goal-modal-form select:focus{outline:3px solid rgba(80,171,189,.14);border-color:#75b4c1}
           .finance-goal-dialog-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:7px}
           .finance-goal-dialog-actions button{min-height:40px;padding:0 16px;border-radius:9px;font-size:12px;font-weight:750}
-          @media(max-width:850px){.finance-goals-panel{padding:15px}}
-          @media(max-width:520px){.finance-goals-heading{align-items:flex-start}.finance-goal-open{min-height:35px;padding:0 10px;font-size:11px}.finance-goal-dialog{padding:18px;border-radius:16px}.finance-goal-dialog-actions{flex-direction:column-reverse}.finance-goal-dialog-actions button{width:100%}}
           @media(prefers-reduced-motion:reduce){.finance-goal-dialog{animation:none}.finance-goal-open{transition:none}}
           .finance-main-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.85fr);align-items:start;gap:18px;margin:18px 0 22px}
           .finance-main-grid>.finance-orders-panel{min-width:0;margin:0}
@@ -15796,8 +13359,6 @@ body.proposal-page main.pg-wrap .pg-tools {
           .finance-goals-list .goal-detail-values strong{font-size:10px}
           .finance-goals-list .goal-empty{padding:17px;font-size:11px;background:var(--sc-surface-dark)}
           .finance-goals-list .goal-empty p{margin:5px 0 0}
-          @media(max-width:1100px){.finance-main-grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:13px}}
-          @media(max-width:850px){.finance-main-grid{grid-template-columns:1fr}.finance-goals-panel{grid-row:2}}
           /* Detalle de pedidos: filas simples, compactas y con separación clara. */
           .finance-goals-list .goal-detail{margin-top:9px;padding-top:8px;border-top:1px solid var(--sc-border-dark)}
           .finance-goals-list .goal-detail>summary{display:flex;align-items:center;gap:5px;padding:3px 0;color:#508e9a;font-size:11px;line-height:1.35;cursor:pointer}
@@ -15812,7 +13373,6 @@ body.proposal-page main.pg-wrap .pg-tools {
           .finance-goals-list .goal-detail-toggle:hover{background:var(--sc-surface-dark);border-color:var(--sc-border-dark)}
           .finance-goals-list .goal-detail-row.is-excluded{opacity:.62}
           .finance-goals-list .goal-detail-empty{padding:9px 2px;color:#939393;font-size:10px}
-          @media(max-width:420px){.finance-goals-list .goal-detail-row{gap:6px}.finance-goals-list .goal-detail-values{gap:5px}.finance-goals-list .goal-detail-info small{max-width:190px}}
           .finance-goals-list .goal-detail-row[hidden]{display:none!important}
           .finance-goals-list .goal-detail-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:7px;color:#8d8d8d;font-size:9px}
           .finance-goals-list .goal-detail-pagination button{min-height:25px;padding:0 8px;border:1px solid var(--sc-border-dark);border-radius:6px;background:var(--sc-surface-dark);color:var(--sc-link);font-size:9px;font-weight:700;cursor:pointer}
@@ -15854,8 +13414,6 @@ body.proposal-page main.pg-wrap .pg-tools {
           .button.button-primary.finance-apply-dates:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 12px rgba(56,150,169,.25)}
           .button.button-primary.finance-apply-dates:active{transform:translateY(0);box-shadow:0 2px 5px rgba(56,150,169,.18)}
           .button.button-primary.finance-apply-dates:disabled{opacity:.65;cursor:wait;transform:none}
-          @media(max-width:760px){.orders-finance-period-control{align-items:stretch}.finance-period-presets{align-self:flex-start}.finance-date-range{width:100%;gap:8px}.finance-date-heading{width:100%;margin-bottom:2px}.finance-date-field{flex:1;min-width:0;align-items:flex-start;flex-direction:column;gap:5px}.finance-date-field input{width:100%;min-width:0;box-sizing:border-box}.finance-date-field{flex:0 0 auto}}
-          @media(max-width:420px){.finance-period-presets{width:100%;box-sizing:border-box}.finance-period-option{flex:1;padding:0 8px}.finance-date-range{display:grid;grid-template-columns:1fr 1fr}.finance-date-heading{grid-column:1/-1}.finance-date-separator{display:none}.finance-date-field{min-width:0}}
 
 
 /* Estilos centralizados desde views/paquetes.ejs */
@@ -15869,7 +13427,6 @@ body.proposal-page main.pg-wrap .pg-tools {
 .paquete-insumo-quantity{display:grid;gap:4px;color:var(--sc-gray);font-size:10px;font-weight:700}
 .paquete-insumo-remove{width:32px;height:32px;border:1px solid var(--sc-border-dark);border-radius:8px;background:var(--sc-surface-dark);color:#b45b70;font-size:20px;cursor:pointer}
 .paquete-insumos-empty{margin:9px 0 0;color:#8a8a8a;font-size:11px}.paquete-insumos-empty a{color:#449cae;font-weight:700}
-@media(max-width:520px){.paquete-insumo-row{grid-template-columns:minmax(0,1fr) 92px 30px;gap:6px}.paquete-insumos-heading{align-items:flex-start;flex-direction:column}}
 
 
 /* Estilos centralizados desde views/actividad.ejs */
@@ -15915,8 +13472,6 @@ body.proposal-page main.pg-wrap .pg-tools {
     .activity-delete-button{height:31px;padding:0 10px;border:1px solid var(--sc-border-dark);border-radius:7px;background:var(--sc-surface-dark);color:#b45b65;font-size:11px;font-weight:650;cursor:pointer}
     .activity-delete-button:hover{background:var(--sc-surface-dark);border-color:var(--sc-border-dark)}
     .activity-filters .activity-page-size{min-width:0}
-    @media(max-width:1050px){.activity-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:650px){.activity-content{padding:9px;gap:9px}.activity-panel{padding:12px}.activity-heading h1{font-size:18px}.activity-heading p{max-width:230px}.activity-status{align-items:flex-end;flex-direction:column;gap:3px}.activity-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.activity-filters label:last-of-type{grid-column:1/-1}.activity-item{grid-template-columns:28px minmax(0,1fr);gap:8px}.activity-entity{grid-column:2;justify-self:start;margin-top:-2px}.activity-meta{gap:3px 8px}}
 
 
 /* Estilos centralizados desde views/objetivos.ejs */
@@ -15929,7 +13484,6 @@ body.proposal-page main.pg-wrap .pg-tools {
     .goal-progress-caption{display:flex;justify-content:space-between;color:#848484;font-size:11px}.goal-card-footer{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-top:12px}
     .goal-manual-form{display:flex;align-items:end;gap:7px}.goal-manual-form .field-group{width:145px}.goal-delete{border:0;background:transparent;color:#9a5260;font-size:12px;font-weight:700;cursor:pointer;padding:7px}
     .goal-detail{margin-top:14px;border-top:1px solid var(--sc-border-dark);padding-top:12px}.goal-detail summary{cursor:pointer;color:var(--sc-link);font-size:12px;font-weight:750;list-style:none}.goal-detail summary::-webkit-details-marker{display:none}.goal-detail summary:after{content:"＋";float:right}.goal-detail[open] summary:after{content:"−"}.goal-detail-list{display:grid;gap:7px;margin-top:12px}.goal-detail-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--sc-border-dark);border-radius:9px;background:var(--sc-surface-dark)}.goal-detail-row.is-excluded{opacity:.58;background:var(--sc-surface-dark)}.goal-detail-info{min-width:0}.goal-detail-info strong{display:block;color:var(--sc-text-light);font-size:12px}.goal-detail-info small{display:block;color:#888888;font-size:10px;margin-top:3px}.goal-detail-values{text-align:right;white-space:nowrap}.goal-detail-values strong{display:block;font-size:11px;color:var(--sc-text-light)}.goal-detail-values form{margin-top:4px}.goal-detail-toggle{border:0;background:var(--sc-surface-dark);color:var(--sc-link);border-radius:6px;padding:5px 8px;font-size:10px;font-weight:750;cursor:pointer}.goal-detail-row.is-excluded .goal-detail-toggle{background:var(--sc-surface-dark);color:#606060}.goal-detail-empty{color:#888888;font-size:11px;padding:10px 0}.goal-empty{padding:28px;border:1px dashed var(--sc-border-dark);border-radius:14px;text-align:center;color:#797979;background:var(--sc-surface-dark)}
-    @media(max-width:800px){.goals-layout{grid-template-columns:1fr}.goal-card-footer{align-items:stretch;flex-direction:column}.goal-manual-form{flex-wrap:wrap}}
 
 
 /* Superficie compartida de paneles principales. El padding y la estructura interna siguen siendo propios de cada módulo. */
