@@ -1887,8 +1887,7 @@ textarea {font-family: "IBM Plex Sans", sans-serif}
 /*Pedidos: controles en una segunda línea, debajo del título y el resumen.*/
 .orders-panel > .orders-panel-heading.orders-toolbar > .orders-toolbar-actions {display: flex !important;width: 100% !important;align-items: center !important;justify-content: flex-start !important;flex-wrap: nowrap !important;gap: 10px !important}
 .orders-panel > .orders-panel-heading.orders-toolbar .orders-search {width: auto !important;min-width: 160px !important;max-width: none !important;flex: 1 1 auto !important}
-.orders-panel > .orders-panel-heading.orders-toolbar .new-order-button {flex: 0 0 auto !important}
-/*Igualar la altura visual de los tres controles del encabezado de Pedidos.*/
+.orders-panel > .orders-panel-heading.orders-toolbar .new-order-button {flex: 0 0 auto !important}/*Igualar la altura visual de los tres controles del encabezado de Pedidos.*/
 .orders-panel
   > .orders-panel-heading.orders-toolbar
   > .orders-toolbar-actions
@@ -1896,7 +1895,7 @@ textarea {font-family: "IBM Plex Sans", sans-serif}
 .orders-panel
   > .orders-panel-heading.orders-toolbar
   > .orders-toolbar-actions
-  .new-order-button {height: 40px !important;min-height: 40px !important;box-sizing: border-box !important}
+  .new-order-button{height: 40px !important;min-height: 40px !important;}
 .orders-panel
   > .orders-panel-heading.orders-toolbar
   > .orders-toolbar-actions
@@ -2148,8 +2147,7 @@ textarea {transition:
 .orders-workspace > .orders-panel > .empty-state {overflow: hidden !important}
 /*Cambio de Pizarra/Archivados sin mover el panel ni el calendario.*/
 .orders-workspace.is-refreshing {opacity: 1 !important;transform: none !important}
-.orders-board-content {display: flex;flex-direction: column;min-height: 560px;transition: opacity 120ms ease}
-.orders-board-content > .empty-state {height: 560px !important;min-height: 560px !important;max-height: 560px !important;flex: 0 0 560px !important;box-sizing: border-box !important;overflow: hidden !important}
+.orders-board-content {display: flex;flex-direction: column;min-height: 560px;transition: opacity 120ms ease}.orders-board-content > .empty-state{height: 560px !important;min-height: 560px !important;max-height: 560px !important;flex: 0 0 560px !important;overflow: hidden !important}
 .orders-board-content.is-updating {opacity: 0.72;transition: opacity 100ms ease}
 /*El botón Agregar pedido permanece fijo al pasar el cursor.*/
 @media (hover: hover) {
@@ -2362,9 +2360,8 @@ textarea {transition:
 .insumos-group-table tbody tr.insumos-drop-placeholder > td {height: 44px !important;padding: 0 !important;background: transparent !important;border: 0 !important}
 .insumos-group-table tbody tr.insumos-drop-placeholder::after {content: "Arrastrá materiales hasta acá";position: absolute;inset: 0;display: flex;align-items: center;justify-content: center;box-sizing: border-box;border: 1px dashed var(--sc-border);border-radius: 4px;color: var(--sc-accent-soft);font-size: 10px;text-align: center;pointer-events: none}
 .insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder {display: table-row !important;background: var(--sc-white) !important}
-.insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder::after {border-color: var(--sc-color-18);color: var(--sc-accent);background: var(--sc-white)}
-/*El texto del placeholder se dibuja sobre la fila; ninguna celda debe salir del flujo de la tabla.*/
-.insumos-group-table tbody tr.insumos-drop-placeholder > td:nth-child(2) {position: static !important;inset: auto !important;display: table-cell !important;width: auto !important;min-width: 0 !important;max-width: none !important;box-sizing: border-box !important;border: 0 !important;border-radius: 0 !important;color: transparent !important;font-size: 0 !important;pointer-events: none !important}
+.insumos-group-table tbody.is-drag-over tr.insumos-drop-placeholder::after {border-color: var(--sc-color-18);color: var(--sc-accent);background: var(--sc-white)}/*El texto del placeholder se dibuja sobre la fila; ninguna celda debe salir del flujo de la tabla.*/
+.insumos-group-table tbody tr.insumos-drop-placeholder > td:nth-child(2){position: static !important;inset: auto !important;display: table-cell !important;width: auto !important;min-width: 0 !important;max-width: none !important;border: 0 !important;border-radius: 0 !important;color: transparent !important;font-size: 0 !important;pointer-events: none !important}
 /*Estado vacío fuera de la tabla: no participa del algoritmo de anchos de columnas.*/
 .insumos-group .table-scroll:has(> table > tbody:empty)::after {content: "Arrastrá materiales hasta acá";display: flex;align-items: center;justify-content: center;box-sizing: border-box;width: 100%;height: 44px;margin: 0;border: 1px dashed var(--sc-border);border-radius: 4px;color: var(--sc-accent-soft);background: var(--sc-white);font-size: 10px;font-weight: 500;text-align: center;pointer-events: none}
 .insumos-group .table-scroll:has(> table > tbody.is-drag-over:empty)::after {border-color: var(--sc-color-18);color: var(--sc-accent);background: var(--sc-white)}
@@ -2940,10 +2937,9 @@ textarea {transition:
 .orders-workflow-inline .pg-workflow-arrow {display: inline !important;line-height: 1}
 .orders-workflow-inline .pg-workflow-total {display: inline-flex !important;align-items: center !important;gap: 4px !important;margin: 0 0 0 2px !important;padding: 0 0 0 9px !important;border: 0 !important;border-left: 1px solid var(--sc-border) !important;border-radius: 0 !important;background: transparent !important}
 .orders-workflow-inline .pg-workflow-total strong {color: var(--sc-accent) !important;font-size: 11px !important;font-weight: 800 !important}
-.orders-workflow-inline .pg-workflow-total span {color: var(--sc-muted) !important;font-size: 10px !important;font-weight: 600 !important}
-/*Flujo de pedidos: contadores con el mismo formato de visible-count y tonos por estado.*/
+.orders-workflow-inline .pg-workflow-total span {color: var(--sc-muted) !important;font-size: 10px !important;font-weight: 600 !important}/*Flujo de pedidos: contadores con el mismo formato de visible-count y tonos por estado.*/
 .orders-workflow-inline .pg-workflow-item strong,
-.orders-workflow-inline .pg-workflow-total strong {display: inline-flex !important;align-items: center !important;justify-content: center !important;min-width: 22px !important;height: 20px !important;padding: 0 7px !important;box-sizing: border-box !important;border: 0 !important;border-radius: 7px !important;font-size: 10px !important;line-height: 1 !important;font-weight: 800 !important;font-variant-numeric: tabular-nums !important}
+.orders-workflow-inline .pg-workflow-total strong{display: inline-flex !important;align-items: center !important;justify-content: center !important;min-width: 22px !important;height: 20px !important;padding: 0 7px !important;border: 0 !important;border-radius: 7px !important;font-size: 10px !important;line-height: 1 !important;font-weight: 800 !important;font-variant-numeric: tabular-nums !important}
 .orders-workflow-inline [data-workflow-count="pendientes"] {background: var(--sc-white) !important;color: var(--sc-palette-302) !important}
 .orders-workflow-inline [data-workflow-count="insumos"] {background: var(--sc-white) !important;color: var(--sc-palette-303) !important}
 .orders-workflow-inline [data-workflow-count="produccion"] {background: var(--sc-white) !important;color: var(--sc-accent-soft) !important}
@@ -2983,8 +2979,7 @@ textarea {transition:
 .orders-panel-meta-line [data-workflow-count="insumos"] {background: var(--sc-white) !important;border-color: var(--sc-border) !important;color: #b17b38 !important}
 .orders-panel-meta-line [data-workflow-count="produccion"] {background: var(--sc-white) !important;border-color: var(--sc-border) !important;color: #62aab8 !important}
 .orders-panel-meta-line [data-workflow-count="entrega"] {background: var(--sc-white) !important;border-color: var(--sc-border) !important;color: #41936f !important}
-.orders-panel-meta-line [data-workflow-count="total"] {background: var(--sc-white) !important;border-color: var(--sc-border) !important;color: var(--sc-accent) !important}
-/*Igualar exactamente las cifras del flujo al span #visible-count.*/
+.orders-panel-meta-line [data-workflow-count="total"] {background: var(--sc-white) !important;border-color: var(--sc-border) !important;color: var(--sc-accent) !important}/*Igualar exactamente las cifras del flujo al span #visible-count.*/
 .orders-panel
   > .orders-panel-heading.orders-toolbar
   .orders-panel-meta-line
@@ -2994,7 +2989,7 @@ textarea {transition:
   > .orders-panel-heading.orders-toolbar
   .orders-panel-meta-line
   .pg-workflow-total
-  strong {display: inline-flex !important;align-items: center !important;justify-content: center !important;min-width: 22px !important;height: 20px !important;padding: 0 7px !important;box-sizing: border-box !important;border: 0 !important;border-radius: 7px !important;font-size: 10px !important;line-height: 1 !important;font-weight: 800 !important;font-variant-numeric: tabular-nums !important}
+  strong{display: inline-flex !important;align-items: center !important;justify-content: center !important;min-width: 22px !important;height: 20px !important;padding: 0 7px !important;border: 0 !important;border-radius: 7px !important;font-size: 10px !important;line-height: 1 !important;font-weight: 800 !important;font-variant-numeric: tabular-nums !important}
 .orders-panel
   > .orders-panel-heading.orders-toolbar
   .orders-panel-meta-line
