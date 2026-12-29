@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#121212">
   <title>Pedidos | Sistema Calcos</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261229-layout-1">
+  <link rel="stylesheet" href="<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap-grid.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/style.css?v=20261229-bootstrap-1">">
   <style>@import url("/css/propuesta-gestion.css?v=20261229-ui-4");</style>
 
 
@@ -41,8 +42,8 @@
     %>
 
 
-    <div class="orders-workspace sc-grid sc-grid--main">
-    <section class="orders-panel sc-panel">
+    <div class="orders-workspace row g-3">
+    <section class="orders-panel sc-panel col-9">
       <div class="orders-panel-heading orders-toolbar">
         <div class="orders-panel-title-block">
           <h2 id="orders-panel-title">Todos los pedidos</h2>
@@ -118,7 +119,7 @@
         </div>
       </div>
     </section>
-    <aside class="orders-side-column">
+    <aside class="orders-side-column col-3">
       <section class="pg-section pg-deliveries-section">
         <div class="pg-section-heading"><div><p class="pg-section-kicker">ORGANIZÁ TUS TIEMPOS</p><h2>Próximas entregas</h2></div><a href="/pedidos" class="pg-icon-link" aria-label="Ver pedidos">↗</a></div>
         <div class="pg-delivery-list" data-deliveries-list aria-live="polite"></div>
