@@ -37,7 +37,7 @@ h3 {font-family: "IBM Plex Sans", sans-serif;letter-spacing: -0.7px}
 .login-aside h2 {font-size: 43px;line-height: 1.12;margin: 0 0 16px;position: relative}
 .login-aside > p:not(.eyebrow) {color: #f3cbd0;line-height: 1.7;max-width: 330px;position: relative}
 .aside-caption {font-size: 10px;letter-spacing: 2px;color: #e8aeb5;margin-top: 50px;position: relative}
-.dashboard-page {position: relative;isolation: isolate}
+.dashboard-page {--sc-surface-dark:var(--sc-white);--sc-border-dark:var(--sc-border);--sc-text-light:var(--sc-text);--sc-muted-dark:var(--sc-muted);--sc-color-02:var(--sc-muted);position:relative;isolation:isolate}
 .dashboard-page::before {content: none !important}
 .topbar {padding: 0 max(5vw, 24px);display: flex;align-items: center;justify-content: space-between}
 .dashboard-brand,
@@ -327,11 +327,11 @@ body.calendar-modal-open {overflow: hidden}
 /*Navegación lateral de los módulos*/
 .dashboard-main {width: min(1100px, 90%);margin: 54px auto;color: var(--sc-text)}
 .dashboard-main .muted {color: var(--sc-muted)}
-.dashboard-main.orders-main {width: min(1440px, 96%);margin: 36px auto}
+.dashboard-main.orders-main {width:min(1440px,calc(100% - 64px));margin:32px auto 48px}
 .orders-main,
 .order-form-main {margin-top: 36px}
 .app-shell {grid-template-columns: 218px minmax(0, 1fr);gap: 26px;align-items: start}
-.app-content {min-width: 0}
+.app-content {display:grid;gap:16px;align-content:start;min-width:0}
 .module-sidebar {position: sticky;top: 22px;padding: 17px 12px;background: var(--sc-white);border: 1px solid var(--sc-border);border-radius: 15px}
 .module-sidebar-label {margin: 2px 10px 13px;color: var(--sc-muted);font-size: 9px;font-weight: 800;letter-spacing: 1.2px}
 .module-sidebar-nav {display: grid;gap: 5px}
@@ -2064,7 +2064,7 @@ textarea {font-family: "IBM Plex Sans", sans-serif}
 /*Pie de página del panel principal*/
 .dashboard-page {display: flex;flex-direction: column;min-height: 100vh}
 .dashboard-main {flex: 1 0 auto;color: var(--sc-text)}
-.dashboard-footer {width: 100%;margin-top: 28px;border-top: 1px solid var(--sc-border-dark);background: rgba(28, 28, 28, 0.72)}
+.dashboard-footer {--sc-surface-dark:#242424;--sc-border-dark:#3a3a3a;--sc-text-light:#edf3f4;--sc-muted-dark:#555b5e;width:100%;margin-top:28px;border-top:1px solid var(--sc-border-dark);background:rgba(28,28,28,.72)}
 .dashboard-footer-inner {width: min(1100px, 90%);min-height: 68px;margin: 0 auto;display: flex;align-items: center;justify-content: space-between;gap: 16px}
 .dashboard-footer-brand {display: inline-flex;align-items: center;gap: 9px;color: var(--sc-color-02);font-size: 11px;font-weight: 700}
 .footer-brand-mark {width: 25px;height: 25px;border-radius: 8px;font-size: 9px;letter-spacing: -0.5px}
@@ -3269,7 +3269,7 @@ textarea {transition:
 /*Topbar sticky: mismo ancho que el contenedor principal de los módulos.*/
 .dashboard-page > .topbar {width: min(1440px, 96%);max-width: 1440px;margin-left: auto;margin-right: auto}
 /*Igualar exactamente el ancho exterior del topbar al de .dashboard-main.orders-main.*/
-body.dashboard-page > header.topbar {width: min(1440px, 96%) !important;max-width: 1440px !important;margin-left: auto;margin-right: auto;align-self: center}/*Finanzas: separar resultados y tabla del borde del panel, como las tarjetas de objetivos.*/
+body.dashboard-page > header.topbar {--sc-surface-dark:#242424;--sc-border-dark:#3a3a3a;--sc-text-light:#edf3f4;--sc-muted-dark:#555b5e;width:min(1440px,calc(100% - 64px))!important;max-width:1440px!important;margin-left:auto;margin-right:auto;align-self:center}/*Finanzas: separar resultados y tabla del borde del panel, como las tarjetas de objetivos.*/
 .finance-orders-panel .finance-order-results{;width: calc(100% - 24px);margin: 10px 12px 10px;padding: 10px 13px;border: 1px solid var(--sc-border);border-radius: 11px;background: var(--sc-white);box-shadow: 0 2px 7px var(--sc-color-44)}.finance-orders-panel .table-scroll{;width: calc(100% - 24px);max-width: calc(100% - 24px);margin: 0 12px 14px;border: 1px solid var(--sc-border);border-radius: 11px;background: var(--sc-white);box-shadow: 0 2px 7px var(--sc-color-44)}/*Pedidos: separar la tabla del borde del panel, con el mismo tratamiento visual de Finanzas.*/
 .orders-panel .orders-table-scroll{;width: calc(100% - 24px);max-width: calc(100% - 24px);margin: 0 12px 10px;border: 1px solid var(--sc-border);border-radius: 11px;background: var(--sc-white);box-shadow: 0 2px 7px var(--sc-color-44)}/*Ajustes: reinicio de pedidos de prueba*/
 .ajustes-reset-panel{min-width: 0;width: 100%;border: 1px solid rgba(190, 75, 91, 0.18)}
