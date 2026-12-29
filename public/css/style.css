@@ -1188,7 +1188,6 @@ body.provider-preview-open {overflow: hidden}/*Espaciado interior de los paneles
 .insumos-layout > .orders-panel {min-width: 0}
 .insumos-link-panel {position: sticky;top: 18px;display: grid;gap: 16px;min-width: 0;padding: 19px;background: var(--sc-white);border: 1px solid var(--sc-border);border-radius: 16px;border-color: var(--sc-border);color: var(--sc-text)}
 .insumos-link-panel-heading .eyebrow {margin: 0 0 7px;font-size: 9px;letter-spacing: 1px}
-.insumos-link-panel-heading p:not(.eyebrow) {margin: 0;color: var(--sc-muted);font-size: 10px;line-height: 1.5}
 .insumos-link-last-check {color: var(--sc-muted-strong);font-size: 9px;line-height: 1.4}
 .insumos-link-stats {display: grid;gap: 8px}
 .insumos-link-stat {display: flex;align-items: center;justify-content: space-between;gap: 8px;padding: 10px 11px;border: 1px solid var(--sc-border);border-radius: 9px;background: var(--sc-white)}
