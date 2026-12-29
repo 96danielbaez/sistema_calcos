@@ -3,7 +3,7 @@
 :root{font-family:'IBM Plex Sans',sans-serif;color:#edf3f4;background:#242424;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 html{scrollbar-gutter:stable}
-body{margin:0;min-height:100vh;background:linear-gradient(180deg,#050505 0%,#171717 48%,#303030 100%);background-attachment:fixed}
+body{margin:0;min-height:100vh;background-image:radial-gradient(circle,rgba(145,155,160,.19) .8px,transparent 1px),linear-gradient(180deg,#050505 0%,#171717 48%,#303030 100%);background-size:15px 15px,100% 100%;background-position:7px 7px,0 0;background-attachment:fixed,fixed}
 button,input{font:inherit}
 .login-page{display:grid;place-items:center;padding:32px;background:#111827}
 .login-layout{width:min(100%,1040px);min-height:650px;display:grid;grid-template-columns:1fr 1fr;background:#242424;border-radius:24px;overflow:hidden;box-shadow:0 28px 90px #0005}
@@ -30,7 +30,7 @@ h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.7px}
 .login-aside>p:not(.eyebrow){color:#f3cbd0;line-height:1.7;max-width:330px;position:relative}
 .aside-caption{font-size:10px;letter-spacing:2px;color:#e8aeb5;margin-top:50px;position:relative}
 .dashboard-page{position:relative;isolation:isolate;background:transparent}
-.dashboard-page::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(130,145,150,.16) .8px,transparent 1px);background-size:15px 15px;background-position:7px 7px}
+.dashboard-page::before{content:none!important}
 .topbar{height:76px;padding:0 max(5vw,24px);background:#242424;border-bottom:2px solid #00d9f5;display:flex;align-items:center;justify-content:space-between}
 .dashboard-brand,.topbar-right{display:flex;align-items:center;gap:12px}
 .dashboard-brand{text-decoration:none;color:#edf3f4;font-weight:700}
@@ -655,7 +655,7 @@ body.insumo-modal-open{overflow:hidden}
 .quote-line{grid-template-columns:minmax(0,2fr) minmax(130px,1fr) 76px;align-items:end}
 .quote-line-tools{display:flex;align-items:center;gap:6px}
 .quote-line-remove,.quote-line-duplicate{width:34px;height:38px;display:grid;place-items:center;padding:0;border:1px solid #3a3a3a;border-radius:9px;background:#242424;color:#70f2ff;font-size:19px;cursor:pointer}
-.quote-line-remove:hover{background:#242424;border-color:#efd0d0;color:#b65b65}
+.quote-line-remove:hover{background:#242424;border-color:#555b5e;color:#b65b65}
 .quote-line-duplicate{font-size:17px;color:#5398a6}
 .quote-line-duplicate:hover{background:#242424;border-color:#555b5e;color:#48a3b5}
 .quote-line-duplicate:disabled{opacity:.35;cursor:not-allowed}
@@ -1297,7 +1297,7 @@ body.new-order-modal-open{overflow:hidden}
 .quick-order-package-clear[hidden]{display:none!important}
 .quick-order-package-help{color:#d1dddf;font-size:10px;line-height:1.4}
 .order-delete-button{font-size:21px;color:#a52a35}
-.order-delete-button:hover{border-color:#e6a5aa;background:#242424;color:#8d1722}
+.order-delete-button:hover{border-color:#555b5e;background:#242424;color:#8d1722}
 @media(max-width:760px){
 }
 @media(prefers-reduced-motion:reduce){}
@@ -1413,7 +1413,7 @@ body.new-order-modal-open{overflow:hidden}
 .finance-manual-items{display:grid;gap:9px}
 .finance-manual-item{display:grid;grid-template-columns:minmax(160px,2fr) minmax(75px,.7fr) minmax(90px,.8fr) minmax(110px,1fr) 30px;align-items:end;gap:9px;padding:11px;border:1px solid #3a3a3a;border-radius:10px;background:#242424}
 .finance-remove-item{width:29px;height:37px;border:1px solid #3a3a3a;border-radius:8px;background:#242424;color:#a34c62;font-size:19px;cursor:pointer}
-.finance-remove-item:hover{background:#242424;border-color:#e7c1c7}
+.finance-remove-item:hover{background:#242424;border-color:#555b5e}
 .finance-manual-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px;padding-top:15px;border-top:1px solid #3a3a3a}
 .finance-current-cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:15px;border:1px solid #3a3a3a;border-radius:12px;background:#242424}
 .finance-current-cost strong{color:#edf3f4;font:800 18px 'IBM Plex Sans',sans-serif}
@@ -1809,7 +1809,7 @@ a.planner-event:hover{border-color:#555b5e;box-shadow:0 3px 10px #0002}
 .planner-schedule-actions button{min-height:36px;padding:0 10px;font-size:10px;white-space:nowrap}
 .planner-schedule-actions button:disabled{opacity:.4;cursor:not-allowed}
 .planner-schedule-delete{color:#a63c48;border-color:#3a3a3a;background:#242424}
-.planner-schedule-delete:hover{background:#242424;border-color:#e8c3c8}
+.planner-schedule-delete:hover{background:#242424;border-color:#555b5e}
 .planner-work-form>.planner-save-button{margin-top:2px}
 @media(max-width:1120px){
   .planner-schedule-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}
@@ -1910,7 +1910,7 @@ body{font-size:16px;zoom:1.06}
 .ajustes-panel .custom-time-picker{position:relative;width:100%;min-width:0}
 .ajustes-panel .custom-time-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .ajustes-panel .custom-time-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;padding:8px 12px;border:1px solid #3a3a3a;border-radius:10px;background:linear-gradient(180deg,#242424 0%,#242424 100%);color:#304a4f;font:inherit;font-size:13px;font-weight:650;letter-spacing:.3px;box-shadow:0 2px 5px rgba(35,90,90,.04);cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
-.ajustes-panel .custom-time-trigger:hover,.ajustes-panel .custom-time-trigger[aria-expanded="true"]{border-color:#8bccd9;background:#242424}
+.ajustes-panel .custom-time-trigger:hover,.ajustes-panel .custom-time-trigger[aria-expanded="true"]{border-color:#555b5e;background:#242424}
 .ajustes-panel .custom-time-trigger[aria-expanded="true"]{box-shadow:0 0 0 3px rgba(107,209,209,.12)}
 .custom-time-chevron{display:flex;align-items:center;justify-content:center;align-self:center;flex:0 0 18px;width:18px;height:100%;min-height:18px;margin:0;color:#64aebd;transform:none;transition:none}.custom-time-chevron svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .custom-time-trigger[aria-expanded="true"] .custom-time-chevron{transform:none}
@@ -2061,9 +2061,9 @@ body{font-size:16px;zoom:1.06}
 .order-contact-actions .order-whatsapp-button,
 .order-contact-actions .order-instagram-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:25px;padding:3px 8px;border:1px solid;border-radius:7px;font:inherit;font-size:9px;font-weight:750;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .order-contact-actions .order-whatsapp-button{margin:0;background:#242424;border-color:#b9e5c8;color:#168447}
-.order-contact-actions .order-whatsapp-button:hover{background:#d8f2e2;border-color:#8ed3a7}
+.order-contact-actions .order-whatsapp-button:hover{background:#d8f2e2;border-color:#555b5e}
 .order-contact-actions .order-instagram-button{background:#242424;border-color:#c9e3e8;color:#3b92a3}
-.order-contact-actions .order-instagram-button:hover{background:#242424;border-color:#a8d3dc}
+.order-contact-actions .order-instagram-button:hover{background:#242424;border-color:#555b5e}
 .order-contact-actions svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .order-contact-actions .instagram-dot{fill:currentColor;stroke:none}
 
@@ -3006,7 +3006,7 @@ body,button,input,select,textarea{
 .quick-order-contact-row select,.quick-order-contact-row input{width:100%;min-width:0;height:40px;padding:0 11px;border:1px solid #3a3a3a;border-radius:9px;background:#242424;color:#edf3f4;font:500 12px 'IBM Plex Sans',sans-serif;outline:none}
 .quick-order-contact-row select:focus,.quick-order-contact-row input:focus{border-color:#70f2ff;background:#242424;box-shadow:0 0 0 3px #70f2ff1a}
 .quick-order-contact-remove{width:34px;height:34px;border:1px solid #3a3a3a;border-radius:9px;background:#242424;color:#808080;font-size:20px;line-height:1;cursor:pointer}
-.quick-order-contact-remove:hover{background:#242424;color:#b34c65;border-color:#efd6df}
+.quick-order-contact-remove:hover{background:#242424;color:#b34c65;border-color:#555b5e}
 .quick-order-contact-add{justify-self:start;margin-top:9px;padding:6px 0;border:0;background:transparent;color:#5098a6;font:700 11px 'IBM Plex Sans',sans-serif;cursor:pointer}
 .quick-order-contact-add:hover{text-decoration:underline}
 .quick-order-contact-add:disabled{opacity:.45;cursor:default}
@@ -3791,12 +3791,12 @@ input,select,textarea{
 .orders-table-archive-button:hover{border-color:#555b5e;background:#242424;color:#70f2ff}
 .orders-table-priority-form{display:inline-flex;margin:0}
 .orders-table-priority-toggle{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;padding:0;border:1px solid #3a3a3a;border-radius:7px;background:#242424;color:#bbbbbb;font-size:17px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.orders-table-priority-toggle:hover{border-color:#e8d7a8;background:#242424;color:#c39a42}
+.orders-table-priority-toggle:hover{border-color:#555b5e;background:#242424;color:#c39a42}
 .orders-table-priority-toggle.is-high{border-color:#3a3a3a;background:#242424;color:#c18d2e}
 .orders-table-priority-toggle.is-high:hover{border-color:#71552c;background:#3a3020;color:#f4cf85}
 .orders-table-delete-form{display:inline-flex;margin:0}
 .orders-table-delete-button{min-height:29px;padding:5px 8px;border:1px solid #3a3a3a;border-radius:7px;background:#242424;color:#ad5965;font-size:10px;font-weight:650;cursor:pointer}
-.orders-table-delete-button:hover{border-color:#e7c4ca;background:#242424;color:#a33e4c}
+.orders-table-delete-button:hover{border-color:#555b5e;background:#242424;color:#a33e4c}
 .orders-compact-table th:nth-child(9){width:245px;text-align:center}
 .orders-board-content.orders-table-only{min-height:0}
 .orders-table-row[hidden]{display:none!important}
