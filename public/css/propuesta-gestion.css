@@ -15,7 +15,7 @@
 .pg-user,.pg-logout{font-size:10px;font-weight:600;color:var(--pg-muted)}
 .pg-top-actions form{margin:0}.pg-logout{border:0;background:none;font:inherit;cursor:pointer}.pg-logout:hover{color:var(--pg-purple)}
 .pg-wrap{max-width:1440px;margin:0 auto;padding:34px clamp(18px,4vw,60px) 55px}
-.pg-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+.pg-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px;padding:22px 24px;background:#fff;border:1px solid var(--pg-line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .pg-eyebrow,.pg-section-kicker{margin:0 0 7px;color:var(--pg-purple);font-size:9px;font-weight:800;letter-spacing:.15em}
 .pg-welcome h1{margin:0;font-size:28px;line-height:1.2;font-weight:750;letter-spacing:-.06em}
 .pg-welcome p:not(.pg-eyebrow){margin:7px 0 0;color:var(--pg-muted);font-size:11px}
