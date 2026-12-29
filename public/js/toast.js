@@ -1,11 +1,26 @@
 (() => {
-  const stack = document.querySelector("[data-toast-stack]");
-  if (!stack) return;
+  "use strict";
 
   const DURATION = 4000;
   const icons = { success: "✓", error: "!", warning: "!", info: "i" };
 
+  function getStack(create = false) {
+    let stack = document.querySelector("[data-toast-stack]");
+    if (!stack && create) {
+      stack = document.createElement("div");
+      stack.className = "toast-stack";
+      stack.setAttribute("data-toast-stack", "");
+      stack.setAttribute("aria-live", "polite");
+      stack.setAttribute("aria-relevant", "additions");
+      document.body.appendChild(stack);
+    }
+    return stack;
+  }
+
   function prepareToast(toast) {
+    if (toast.dataset.toastReady === "true") return;
+    toast.dataset.toastReady = "true";
+
     let remaining = DURATION;
     let startedAt = 0;
     let timer = null;
@@ -49,11 +64,16 @@
     startTimer();
   }
 
-  stack.querySelectorAll("[data-toast-initial]").forEach(prepareToast);
+  function initializeCurrentStack() {
+    const stack = getStack();
+    if (!stack) return;
+    stack.querySelectorAll(".toast-notification").forEach(prepareToast);
+  }
 
   window.showToast = (message, type = "success") => {
     if (!message) return;
     const safeType = Object.prototype.hasOwnProperty.call(icons, type) ? type : "success";
+    const stack = getStack(true);
     const toast = document.createElement("div");
     toast.className = "toast-notification toast-" + safeType;
     toast.setAttribute("role", safeType === "error" ? "alert" : "status");
@@ -89,4 +109,9 @@
     const detail = event.detail || {};
     window.showToast(detail.message, detail.type);
   });
+
+  // La navegación SPA reemplaza el contenedor de notificaciones. Volver a
+  // buscarlo en cada uso evita conservar referencias a nodos ya desconectados.
+  document.addEventListener("section:shown", initializeCurrentStack);
+  initializeCurrentStack();
 })();
